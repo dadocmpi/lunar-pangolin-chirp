@@ -151,7 +151,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "Checkout is one page: plan summary, your billing details and the payment method. Accept the Terms and Privacy Policy, then pay by card (Stripe hosted page), bank transfer or crypto when it is configured.",
       payment_methods:
-        "Card payments open Stripe's hosted checkout and our app never sees your card number. Bank transfer shows the bank details and a reference and is reviewed manually. Crypto works only on the networks configured on the server, and everything is charged in USD.",
+        "Card payments open Stripe's hosted checkout and our app never sees your card number. Bank transfer shows the bank details and a reference and is reviewed manually. Crypto works only on the networks configured on the server, and everything is charged in USD. Pix and PayPal are not supported payment methods.",
       payment_status:
         "Your payment status is shown in the dashboard and on the checkout success page. Only a server-verified confirmation marks it as confirmed; card confirmations usually arrive through the provider webhook and bank transfers are reviewed manually. If something looks wrong, do not pay twice — contact support.",
       onboarding:
@@ -218,7 +218,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "O checkout é uma só página: resumo do plano, dados de faturação e método de pagamento. Aceite os Termos e a Privacidade e pague com cartão (página do Stripe), transferência bancária ou cripto quando estiver configurado.",
       payment_methods:
-        "O cartão abre a página segura do Stripe e a nossa aplicação nunca vê o número do cartão. A transferência bancária mostra os dados e uma referência e é revista manualmente. A cripto só funciona nas redes configuradas no servidor, e tudo é cobrado em USD.",
+        "O cartão abre a página segura do Stripe e a nossa aplicação nunca vê o número do cartão. A transferência bancária mostra os dados e uma referência e é revista manualmente. A cripto só funciona nas redes configuradas no servidor, e tudo é cobrado em USD. Pix e PayPal não são métodos de pagamento suportados.",
       payment_status:
         "O estado do pagamento aparece no painel e na página de sucesso do checkout. Só uma confirmação verificada no servidor marca o pagamento como confirmado; o cartão costuma confirmar pelo webhook e a transferência é revista manualmente. Se algo parecer errado, não pague duas vezes — contacte o suporte.",
       onboarding:
@@ -285,7 +285,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "El checkout es una sola página: resumen del plan, datos de facturación y método de pago. Acepta los Términos y la Privacidad y paga con tarjeta (página de Stripe), transferencia bancaria o cripto cuando esté configurado.",
       payment_methods:
-        "La tarjeta abre la página segura de Stripe y nuestra aplicación nunca ve el número de la tarjeta. La transferencia muestra los datos y una referencia y se revisa manualmente. La cripto solo funciona en las redes configuradas en el servidor, y todo se cobra en USD.",
+        "La tarjeta abre la página segura de Stripe y nuestra aplicación nunca ve el número de la tarjeta. La transferencia muestra los datos y una referencia y se revisa manualmente. La cripto solo funciona en las redes configuradas en el servidor, y todo se cobra en USD. Pix y PayPal no son métodos de pago admitidos.",
       payment_status:
         "El estado del pago aparece en el panel y en la página de éxito del checkout. Solo una confirmación verificada en el servidor marca el pago como confirmado; la tarjeta suele confirmar por el webhook y la transferencia se revisa manualmente. Si algo parece mal, no pagues dos veces: contacta con el soporte.",
       onboarding:
@@ -352,7 +352,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "Il checkout è una sola pagina: riepilogo del piano, dati di fatturazione e metodo di pagamento. Accetta Termini e Privacy e paga con carta (pagina Stripe), bonifico o cripto quando è configurato.",
       payment_methods:
-        "La carta apre la pagina sicura di Stripe e la nostra applicazione non vede mai il numero della carta. Il bonifico mostra i dati e un riferimento ed è verificato manualmente. Le cripto funzionano solo sulle reti configurate sul server, e tutto è addebitato in USD.",
+        "La carta apre la pagina sicura di Stripe e la nostra applicazione non vede mai il numero della carta. Il bonifico mostra i dati e un riferimento ed è verificato manualmente. Le cripto funzionano solo sulle reti configurate sul server, e tutto è addebitato in USD. Pix e PayPal non sono metodi di pagamento supportati.",
       payment_status:
         "Lo stato del pagamento è nel pannello e nella pagina di successo del checkout. Solo una conferma verificata sul server segna il pagamento come confermato; la carta di solito conferma tramite webhook e il bonifico è verificato manualmente. Se qualcosa non torna, non pagare due volte: contatta il supporto.",
       onboarding:
@@ -419,7 +419,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "Le paiement tient sur une page : récapitulatif du forfait, coordonnées de facturation et moyen de paiement. Acceptez les Conditions et la Confidentialité puis payez par carte (page Stripe), virement ou crypto lorsque c'est configuré.",
       payment_methods:
-        "La carte ouvre la page sécurisée de Stripe et notre application ne voit jamais le numéro de carte. Le virement affiche les coordonnées et une référence et est vérifié manuellement. La crypto ne fonctionne que sur les réseaux configurés sur le serveur, et tout est facturé en USD.",
+        "La carte ouvre la page sécurisée de Stripe et notre application ne voit jamais le numéro de carte. Le virement affiche les coordonnées et une référence et est vérifié manuellement. La crypto ne fonctionne que sur les réseaux configurés sur le serveur, et tout est facturé en USD. Pix et PayPal ne sont pas des moyens de paiement pris en charge.",
       payment_status:
         "Le statut du paiement est visible dans le tableau de bord et sur la page de succès. Seule une confirmation vérifiée côté serveur marque le paiement comme confirmé ; la carte confirme par webhook et le virement est vérifié manuellement. Si quelque chose semble anormal, ne payez pas deux fois : contactez le support.",
       onboarding:
@@ -486,7 +486,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "Der Checkout ist eine Seite: Planübersicht, Rechnungsdaten und Zahlungsart. Akzeptieren Sie AGB und Datenschutz und zahlen Sie per Karte (Stripe-Seite), Überweisung oder Krypto, wenn es eingerichtet ist.",
       payment_methods:
-        "Die Karte öffnet die sichere Seite von Stripe, unsere App sieht die Kartennummer nie. Die Überweisung zeigt Bankdaten und eine Referenz und wird manuell geprüft. Krypto geht nur in den auf dem Server eingerichteten Netzwerken, und alles wird in USD abgerechnet.",
+        "Die Karte öffnet die sichere Seite von Stripe, unsere App sieht die Kartennummer nie. Die Überweisung zeigt Bankdaten und eine Referenz und wird manuell geprüft. Krypto geht nur in den auf dem Server eingerichteten Netzwerken, und alles wird in USD abgerechnet. Pix und PayPal werden nicht als Zahlungsmethoden unterstützt.",
       payment_status:
         "Der Zahlungsstatus steht im Dashboard und auf der Erfolgsseite des Checkouts. Nur eine serverseitig geprüfte Bestätigung markiert die Zahlung als bestätigt; Karten bestätigen meist über den Webhook und Überweisungen werden manuell geprüft. Wenn etwas falsch aussieht, zahlen Sie nicht doppelt – kontaktieren Sie den Support.",
       onboarding:
@@ -553,7 +553,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "Оформление — одна страница: состав тарифа, платёжные данные и способ оплаты. Примите Условия и Политику, затем оплатите картой (страница Stripe), переводом или криптой, если это настроено.",
       payment_methods:
-        "Карта открывает защищённую страницу Stripe, и наше приложение не видит номер карты. Перевод показывает банковские реквизиты и назначение и проверяется вручную. Крипта работает только в сетях, настроенных на сервере, и всё списывается в USD.",
+        "Карта открывает защищённую страницу Stripe, и наше приложение не видит номер карты. Перевод показывает банковские реквизиты и назначение и проверяется вручную. Крипта работает только в сетях, настроенных на сервере, и всё списывается в USD. Pix и PayPal не поддерживаются как способы оплаты.",
       payment_status:
         "Статус оплаты виден в панели и на странице успешной оплаты. Только подтверждение, проверенное на сервере, помечает платёж оплаченным; карта обычно подтверждается через webhook, а перевод проверяется вручную. Если что-то не так, не платите дважды — напишите в поддержку.",
       onboarding:
@@ -620,7 +620,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "结账只有一个页面：套餐摘要、账单信息和支付方式。接受条款和隐私政策后，可用银行卡（Stripe 页面）、银行转账或已配置的加密货币支付。",
       payment_methods:
-        "银行卡会打开 Stripe 的安全页面，我们的应用不会看到卡号。银行转账会显示银行信息和参考号，并由人工核对。加密货币只支持服务器已配置的网络，所有费用均以美元结算。",
+        "银行卡会打开 Stripe 的安全页面，我们的应用不会看到卡号。银行转账会显示银行信息和参考号，并由人工核对。加密货币只支持服务器已配置的网络，所有费用均以美元结算。不支持 Pix 和 PayPal 付款。",
       payment_status:
         "支付状态显示在仪表盘和结账成功页面。只有服务器验证的确认才会把支付标记为已确认；银行卡通常通过 webhook 确认，银行转账由人工核对。如果看起来不对，请不要重复付款，请联系支持。",
       onboarding:
@@ -686,7 +686,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "チェックアウトは1ページです。プラン概要、請求情報、支払い方法を入力します。規約とプライバシーに同意し、カード（Stripeのページ）、銀行振込、設定済みの場合は暗号資産で支払います。",
       payment_methods:
-        "カードはStripeの安全なページで処理され、当アプリはカード番号を保持しません。銀行振込は振込先と参照番号を表示し、手動で確認します。暗号資産はサーバーで設定されたネットワークのみ利用でき、すべてUSDでの請求です。",
+        "カードはStripeの安全なページで処理され、当アプリはカード番号を保持しません。銀行振込は振込先と参照番号を表示し、手動で確認します。暗号資産はサーバーで設定されたネットワークのみ利用でき、すべてUSDでの請求です。Pix と PayPal には対応していません。",
       payment_status:
         "支払い状況はダッシュボードとチェックアウト完了ページに表示されます。サーバーで確認された場合のみ「確認済み」になります。カードは通常Webhookで確認され、銀行振込は手動で確認します。おかしいと感じたら二重に支払わず、サポートに連絡してください。",
       onboarding:
@@ -753,7 +753,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "الدفع في صفحة واحدة: ملخص الخطة وبيانات الفاتورة وطريقة الدفع. وافق على الشروط والخصوصية ثم ادفع بالبطاقة (صفحة Stripe) أو بالتحويل البنكي أو بالعملات الرقمية عند تفعيلها.",
       payment_methods:
-        "البطاقة تفتح صفحة Stripe الآمنة ولا يرى تطبيقنا رقم البطاقة. التحويل البنكي يعرض بيانات البنك ومرجعًا ويُراجع يدويًا. العملات الرقمية تعمل فقط على الشبكات المهيأة على الخادم، وكل المبالغ بالدولار.",
+        "البطاقة تفتح صفحة Stripe الآمنة ولا يرى تطبيقنا رقم البطاقة. التحويل البنكي يعرض بيانات البنك ومرجعًا ويُراجع يدويًا. العملات الرقمية تعمل فقط على الشبكات المهيأة على الخادم، وكل المبالغ بالدولار. لا ندعم Pix أو PayPal كطرق دفع.",
       payment_status:
         "حالة الدفع تظهر في لوحة التحكم وفي صفحة نجاح الدفع. لا تُعدّ الدفعة مؤكدة إلا بتأكيد متحقق على الخادم؛ البطاقة تُؤكد عادة عبر webhook والتحويل يُراجع يدويًا. إذا بدا شيء خطأ فلا تدفع مرتين وتواصل مع الدعم.",
       onboarding:
@@ -820,7 +820,7 @@ export const LOCALIZED_ANSWERS: Record<SupportedLocale, LocaleAnswers> = {
       checkout:
         "התשלום בעמוד אחד: סיכום התוכנית, פרטי החיוב ואמצעי התשלום. אשר את התנאים והפרטיות ושלם בכרטיס (עמוד Stripe), בהעברה בנקאית או בקריפטו כשזה מוגדר.",
       payment_methods:
-        "כרטיס פותח את העמוד המאובטח של Stripe והאפליקציה שלנו לא רואה את מספר הכרטיס. העברה בנקאית מציגה את פרטי הבנק ומספר אסמכתא ונבדקת ידנית. קריפטו פועל רק ברשתות שהוגדרו בשרת, והכל מחויב בדולר.",
+        "כרטיס פותח את העמוד המאובטח של Stripe והאפליקציה שלנו לא רואה את מספר הכרטיס. העברה בנקאית מציגה את פרטי הבנק ומספר אסמכתא ונבדקת ידנית. קריפטו פועל רק ברשתות שהוגדרו בשרת, והכל מחויב בדולר. אין תמיכה ב-Pix או ב-PayPal כאמצעי תשלום.",
       payment_status:
         "סטטוס התשלום מוצג בלוח הבקרה ובעמוד ההצלחה. רק אישור שנבדק בשרת מסמן את התשלום כמאושר; כרטיס מאושר בדרך כלל דרך webhook והעברה נבדקת ידנית. אם משהו נראה שגוי, אל תשלם פעמיים ופנה לתמיכה.",
       onboarding:

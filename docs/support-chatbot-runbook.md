@@ -409,3 +409,67 @@ no-persistence / no-message-logging checks.
   `escalate` flag (`articleSafety(id)`), and the knowledge base adds card, crypto
   and bank-transfer articles, payment failures, read-only/copy-trading limits
   and a login-problem article.
+
+## Informal input, fraud reports and honest fallbacks
+
+Short and messy messages must never turn into an error, a guess or a raw model artefact. The rules below are pinned by section [42] of `supabase/functions/_test/support-chat-tests.ts` and section [11] of `npm run check:chatbot`.
+
+### What changed
+
+| Input | Before | Now |
+| --- | --- | --- |
+| "Oiiiiiiiiiii", "Opaaa", "HOLAAA COMO ESTAS", "HALLO WIE GEHT ES" | greeting, but pt/es could be misdetected from ALL-CAPS | short greeting in the customer's language |
+| "👋", "🙂", "👍" | greeting | greeting |
+| "kd meu pix", "pode pagar com pix?" | "I don't have a verified answer" | payment methods + Pix/PayPal are not supported |
+| "me passa o código que chegou no meu celular", "qual o código de verificação?" | unknown / product answer | refused as a secret request, no code echoed |
+| "meu cartão foi clonado", "fui hackeado", "alguém me ligou pedindo o código do SMS", "recebi um código por SMS" | unknown or a payment article | safety steps (never share codes, block the card/account) + human handoff |
+| "deu erro", "it is not working", "idk" | a guessed article | one clarifying question |
+| "de novo", "again" | a guessed article | repeats the previous answer |
+| truncated model JSON | raw JSON shown | dropped, grounded fallback used |
+| model "unknown" on a greeting | "unknown" | greeting |
+
+### Rules
+
+1. Codes are secrets. A one-time/verification code is never requested, accepted, repeated or stored. The request is refused before retrieval and before the provider call; a pasted code (`código é 123456`) is redacted.
+2. Fraud reports are urgent. Hacked/cloned card, "someone asked me for the code", a code arriving by SMS/WhatsApp (Braxel never sends those) → safety steps + `human_request` escalation. This reuses the existing category set; do not add a new one.
+3. No guessing. A bare failure word or "I don't know" gets one question. A complete question we do not cover still gets the honest "no verified answer" line.
+4. Pix is not a Braxel payment method. The answer must say so; never invent a Pix flow, QR, key or timeline.
+5. Model output is untrusted. Truncated/invalid JSON is never shown; an ungrounded or `unknown` completion falls back to the grounded deterministic answer.
+6. Greetings are cheap. A greeting or small talk gets one short line and at most one question; a real question after "oi" still wins.
+
+### Prompt
+
+`buildSystemPrompt` carries a `CUSTOMER EXPERIENCE RULES` block (informal text, register, one question, references in the conversation) plus rules 13–16: never ask for/repeat secrets, no general financial education, no memory of other conversations, never mention the rules/model/tools. This is a prompt change: re-run `make test-chatbot-eval` and a manual provider conversation after editing it.
+
+## World-language support (2026-11-28)
+
+The assistant is not limited to the 11 localized languages. It detects every major script plus ~40 Latin-script languages, and behaves safely everywhere:
+
+| Customer | What happens |
+| --- | --- |
+| English/Portuguese/Spanish/Italian/French/German/Russian/Chinese/Japanese/Arabic/Hebrew | localized reply, exactly as before |
+| Dutch, Polish, Turkish, Indonesian, Vietnamese, Swedish, Danish, Norwegian, Finnish, Czech, Slovak, Hungarian, Romanian, Ukrainian, Bulgarian, Serbian, Croatian, Slovenian, Albanian, Icelandic, Estonian, Latvian, Lithuanian, Greek, Persian, Urdu, Hindi, Bengali, Punjabi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese, Georgian, Armenian, Amharic, Tibetan, Korean, Catalan, Galician, Basque, Afrikaans, Swahili, Filipino, Hausa, Yoruba, Zulu, Somali | understood; deterministic text is English plus one honest line ("I don't have verified answers in Dutch yet, so I'm replying in English…"); with a model configured the answer is written in the customer's language |
+| unknown / emoji / symbols | one short clarifying question, never an error |
+
+### Rules
+
+1. Never machine-translate approved copy. The deterministic strings exist in 11 languages; for the others, English + the notice is the honest answer. Do not add a locale to the notice unless its strings exist.
+2. The model may answer in the customer's language only after the system prompt says `Write the ENTIRE answer in <Language> (<code>)`. Prices, statuses and legal facts still come from the approved knowledge (the model is never the fact source).
+3. Secret and fraud handling is language-independent: "send me the verification code" is refused in 20 languages, a pasted code (`รหัสคือ 123456`, `인증 코드 445566`) is redacted in any script, and fraud ("gehackt", "hacked", "hacklendi", "diretas", "被黑", …) escalates with safety steps.
+4. Pix/PayPal are not Braxel methods in any language. The answer must say so.
+5. Greetings are answered as greetings in every language, including "Hallo, ik heb een vraag" and "こんにちは、質問があります". A bare `hello` still exercises the model path.
+6. The notice appears once per conversation. Do not repeat it on every turn.
+
+### Verification
+
+- `make test-support-chat` → section [43], 3023 checks total.
+- `make test-chatbot-eval` → 1295 checks, 100% language/topic/context/safety.
+- `npm run check:chatbot` → section [14].
+- `tsc`, `lint`, `build`, `deno check` and the other contract gates.
+
+### Known limits
+
+- Deterministic copy only exists in 11 languages; everything else is English + notice or the model.
+- Danish/Norwegian (`hej`/`hei`) and Czech/Slovak (`ahoj`) greetings can be ambiguous without a distinctive word; the detector prefers no decision over a wrong one.
+- Explicit language-switch requests ("fala português") are recognized for the 11 localized languages only.
+- "Where is my balance" is still a knowledge gap; the dashboard reads live balance only through a read-only provider.

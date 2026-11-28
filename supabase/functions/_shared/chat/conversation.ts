@@ -25,6 +25,7 @@
 import {
   contextIntentFromHistory,
   detectPlanReference,
+  GENERIC_WORDS,
   isAcknowledgement,
   isExplainRequest,
   isFarewell,
@@ -476,9 +477,12 @@ const RULES: IntentRule[] = [
     topic: null,
     phrases: [
       "repete", "pode repetir", "repita", "repete isso", "repete por favor",
+      "de novo", "mais uma vez", "de novo por favor",
       "repeat", "repeat that", "say that again", "can you repeat", "repeat please",
-      "repiteme", "otra vez", "repite", "wiederholen", "повтори",
-      "再说一遍", "もう一度", "أعد", "תחזור",
+      "again", "again please", "once more", "one more time",
+      "repiteme", "otra vez", "repite", "una vez mas", "wiederholen", "wieder", "nochmal",
+      "encore", "di nuovo", "ancora", "повтори", "еще раз",
+      "再说一遍", "再一遍", "もう一度", "أعد", "مرة أخرى", "תחזור", "שוב",
     ],
   },
   {
@@ -842,6 +846,30 @@ function matchesAny(normalized: string, phrases: string[]): string | null {
   return best;
 }
 
+/** Short "no information" replies: ask one open question, never guess. */
+const NO_INFO_PHRASES = [
+  "idk", "i dont know", "i don't know", "dunno", "dont know", "no idea",
+  "no se", "não sei", "nao sei", "n sei", "sei la", "sei lá", "ni idea",
+  "keine ahnung", "je ne sais pas", "non lo so", "не знаю", "不知道", "わからない",
+  "لا أعرف", "לא יודע",
+];
+
+/** Generic failure words with no object: where did it fail? Ask, don't guess. */
+const VAGUE_FAILURE_TOKENS = new Set([
+  "deu", "da", "erro", "error", "errore", "problema", "problem", "failed", "falhou",
+  "falha", "not", "working", "funciona", "nao", "não", "no", "is", "it", "stopped",
+  "parou", "quebrou", "broke", "broken", "bug", "bugou",
+]);
+
+function isVagueFailure(normalized: string): boolean {
+  const tokens = tokenize(normalized);
+  if (tokens.length === 0 || tokens.length > 4) return false;
+  // Must carry an actual failure word: "who are you" is all generic words but
+  // is a complete question, not a vague failure.
+  if (!tokens.some((t) => VAGUE_FAILURE_TOKENS.has(t))) return false;
+  return tokens.every((t) => VAGUE_FAILURE_TOKENS.has(t) || GENERIC_WORDS.has(t));
+}
+
 function matchRule(normalized: string): { rule: CompiledRule; words: number } | null {
   let best: { rule: CompiledRule; words: number } | null = null;
   for (const rule of COMPILED_RULES) {
@@ -985,6 +1013,13 @@ export function classifyConversation(
   const confused = matchesAny(normalized, FOLLOW_UP_EXPLAIN) !== null;
   if (isAcknowledgement(normalized) && !isReferential(query) && !explain && !confused) {
     return { ...base, intent: "acknowledgement", confidence: 0.85 };
+  }
+
+  // 1b. A bare failure word ("deu erro", "not working") has no object, so
+  //     asking which part failed is the honest answer unless the conversation
+  //     already established the topic.
+  if (!contextTopic && isVagueFailure(normalized)) {
+    return { ...base, intent: "unclear", unclear: true, confidence: 0.35 };
   }
 
   // 2. An explicit intent phrase ("quero começar", "qual plano", ...).
@@ -1141,6 +1176,15 @@ export function classifyConversation(
   // 6. A named plan without any other topic is a plans question.
   if (planId) {
     return { ...base, intent: "plans", topic: "plans", confidence: 0.7 };
+  }
+
+  // 6b. "I don't know" / "deu erro" with no object: do not guess a topic or an
+  //     article — ask one open question instead.
+  if (matchesAny(normalized, NO_INFO_PHRASES) && !contextTopic) {
+    return { ...base, intent: "unclear", unclear: true, confidence: 0.4 };
+  }
+  if (!contextTopic && !knowledgeTopic && isVagueFailure(normalized)) {
+    return { ...base, intent: "unclear", unclear: true, confidence: 0.35 };
   }
 
   // 7. The approved knowledge matcher found a topic: answer it.

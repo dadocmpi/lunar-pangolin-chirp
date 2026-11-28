@@ -85,7 +85,7 @@ export interface IntentResult {
 // ---------------------------------------------------------------------------
 
 /** Words that carry no topic on their own. Multilingual on purpose. */
-const GENERIC_WORDS = new Set([
+export const GENERIC_WORDS = new Set([
   "a", "an", "the", "i", "you", "we", "me", "my", "your", "our", "it", "is", "are", "am",
   "be", "do", "does", "did", "can", "could", "would", "should", "will", "to", "of", "for",
   "in", "on", "at", "with", "about", "and", "or", "but", "so", "if", "this", "that", "these",
@@ -210,11 +210,18 @@ const WEAK_REFERENTIAL = new Set([
 
 const WEAK_REFERENTIAL_MAX_TOKENS = 4;
 
-/** Follow-up phrases that mean "and now?" / "already did". */
+/** Follow-up phrases that mean "and now?" / "already did" / "the other one". */
 const FOLLOW_UP_PHRASES = [
   "e agora", "y ahora", "and now", "what now", "now what", "e depois", "y después",
   "ja fiz", "ya lo hice", "ya hice", "already did", "i did it", "done that",
   "e então", "o que faco agora", "qué hago ahora", "what do i do now",
+  // A bare reference to "the other" thing said earlier.
+  "the other one", "other one", "the other", "and the other", "what about the other",
+  "o outro", "a outra", "e o outro", "e a outra", "e sobre isso",
+  "el otro", "la otra", "y el otro", "y sobre eso",
+  "l autre", "l'autre", "et l autre", "et l'autre",
+  "der andere", "die andere", "l altro", "l'altro",
+  "другой", "другая", "另一个", "もう一つ", "الآخر", "האחר",
 ];
 
 /** "Explain it simply / step by step" requests. */
@@ -306,19 +313,47 @@ function isGreetingToken(token: string): boolean {
   return COLLAPSED_GREETINGS.has(collapseAllRepeats(token));
 }
 
+/** Words that decorate a greeting across languages ("hola, ¿cómo estás?"). */
+const GREETING_SMALLTALK = new Set([
+  // en
+  "how", "are", "you", "doing", "going", "today", "whats", "up", "everything", "fine", "there",
+  // pt
+  "como", "estas", "esta", "vai", "voce", "vc", "tudo", "td", "beleza", "indo", "familia", "por",
+  // es
+  "estoy", "que", "tal", "va", "todo", "bien", "familia", "senor", "amigo",
+  // it
+  "come", "stai", "tutto", "bene", "oggi",
+  // fr
+  "comment", "vas", "tu", "vous", "ca", "va", "bien", "tout", "aujourdhui",
+  // de
+  "wie", "geht", "gehts", "es", "dir", "ihnen", "alles", "gut", "heute",
+  // ru
+  "как", "дела", "ты", "вы", "у", "вас", "все",
+]);
+
 /**
  * True for a greeting, including elongated ("Oiiiiiiiiii", "Hellooooo"),
- * decorated ("olá tudo bem, pessoal") and emoji-only ("👋") greetings. `raw`
- * is the original message, needed because emoji are stripped by normalisation.
+ * decorated ("olá tudo bem, pessoal", "hola ¿cómo estás?") and emoji-only
+ * ("👋") greetings. `raw` is the original message, needed because emoji are
+ * stripped by normalisation.
  */
 export function isGreeting(normalized: string, raw?: string): boolean {
   if (raw && isEmojiGreeting(raw)) return true;
   const tokens = tokenize(normalized);
-  if (tokens.length === 0 || tokens.length > 5) return false;
+  if (tokens.length === 0 || tokens.length > 6) return false;
   if (!tokens.some(isGreetingToken)) return false;
-  return tokens.every(
-    (t) => isGreetingToken(t) || GREETING_FILLER.has(t) || GENERIC_WORDS.has(t),
-  );
+  let smallTalkTokens = 0;
+  for (const t of tokens) {
+    if (isGreetingToken(t) || GREETING_FILLER.has(t) || GENERIC_WORDS.has(t)) continue;
+    if (GREETING_SMALLTALK.has(t)) {
+      smallTalkTokens++;
+      continue;
+    }
+    return false;
+  }
+  // Only a genuinely short greeting-with-small-talk ("hola cómo estás") is
+  // accepted; a longer sentence that merely starts with "oi" is a question.
+  return smallTalkTokens <= 3;
 }
 
 /** True for a short closing ("tchau", "bye", "até logo", "hasta luego"). */
@@ -460,7 +495,7 @@ export function classifyIntent(
   // topic in play, not about whatever word the matcher happened to hit. A
   // strong, explicit topic still wins.
   const preferContext = Boolean(contextIntent) &&
-    (topicless || explain) &&
+    (topicless || explain || referential) &&
     (ranked.length === 0 || ranked[0].score < HIGH_CONFIDENCE_SCORE);
 
   if (preferContext) {
