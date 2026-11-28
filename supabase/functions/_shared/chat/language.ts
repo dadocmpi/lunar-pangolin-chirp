@@ -19,6 +19,7 @@
 // ============================================================================
 
 import { collapseAllRepeats, collapseElongations, normalizeQuery, stripDiacritics } from "./normalize.ts";
+import { detectSmallTalk } from "./smalltalk.ts";
 import type { ChatTurn } from "./types.ts";
 
 export const SUPPORTED_LOCALES = [
@@ -45,7 +46,7 @@ export function localeFromAcceptLanguage(header: string | null): SupportedLocale
   return null;
 }
 
-export type LanguageReason = "script" | "lexicon" | "greeting" | "none";
+export type LanguageReason = "script" | "lexicon" | "greeting" | "smalltalk" | "none";
 
 export interface LanguageDetection {
   /** Detected language, or null when the message is too ambiguous. */
@@ -679,6 +680,8 @@ const WORLD_GREETINGS: Record<string, string> = {
   hola: "es", ciao: "it", buongiorno: "it", bonjour: "fr", salut: "fr",
   hallo: "de", "привет": "ru", "你好": "zh", "こんにちは": "ja",
   "مرحبا": "ar", "שלום": "he", hoi: "nl", goedemorgen: "nl",
+  alo: "pt", "alô": "pt", eai: "pt", eae: "pt", opa: "pt", fala: "pt", salve: "pt",
+  "bom dia": "pt", "boa tarde": "pt", "boa noite": "pt",
   "cześć": "pl", czesc: "pl", merhaba: "tr", halo: "id", "xin chào": "vi",
   hej: "sv", terve: "fi", ahoj: "cs", szia: "hu", "bună": "ro", buna: "ro",
   "привіт": "uk", "здравейте": "bg", "здраво": "sr", "γεια": "el",
@@ -754,6 +757,21 @@ export interface WorldLanguageDetection {
   short: boolean;
 }
 
+/** Portuguese-style diminutives: "oiki", "oizinho", "oikinha", "oiequinho". */
+const GREETING_SUFFIXES = [
+  "quinho", "quinha", "kinho", "kinha", "zinho", "zinha", "kii", "ki", "k", "zito", "zin",
+];
+
+function diminutiveGreeting(token: string): string | null {
+  for (const suffix of GREETING_SUFFIXES) {
+    if (!token.endsWith(suffix) || token.length <= suffix.length + 1) continue;
+    const base = token.slice(0, token.length - suffix.length);
+    const code = WORLD_GREETINGS[base] ?? WORLD_GREETINGS[collapseAllRepeats(base)];
+    if (code) return code;
+  }
+  return null;
+}
+
 function worldGreeting(text: string): string | null {
   const tokens = tokenize(text);
   const first = tokens[0];
@@ -765,7 +783,7 @@ function worldGreeting(text: string): string | null {
     const code = WORLD_GREETINGS[candidate];
     if (code) return code;
   }
-  return null;
+  return diminutiveGreeting(collapseAllRepeats(first)) ?? diminutiveGreeting(first);
 }
 
 /**
@@ -813,6 +831,24 @@ export function detectWorldLanguage(message: string): WorldLanguageDetection {
   const text = (message ?? "").normalize("NFC").trim();
   const short = isShortMessage(text);
   if (!text) return { code: null, name: null, supported: false, confidence: 0, reason: "none", short };
+
+  // Small talk first: "q tal" / "howareyou" are not knowledge questions, and
+  // an ambiguous phrase ("que tal" / "qué tal") intentionally returns no
+  // language so the conversation history decides before the UI locale.
+  const smallTalk = detectSmallTalk(text);
+  if (smallTalk.matched) {
+    if (!smallTalk.language) {
+      return { code: null, name: null, supported: false, confidence: 0, reason: "smalltalk", short };
+    }
+    return {
+      code: smallTalk.language,
+      name: languageName(smallTalk.language),
+      supported: isSupportedLanguage(smallTalk.language),
+      confidence: 0.9,
+      reason: "smalltalk",
+      short,
+    };
+  }
 
   const script = detectWorldScript(text);
   if (script) {

@@ -38,6 +38,7 @@ import {
   type SupportedLocale,
 } from "../_shared/chat/language.ts";
 import { compactHistory, contextTopicsLine } from "../_shared/chat/context.ts";
+import { detectSmallTalk, isSmallTalk } from "../_shared/chat/smalltalk.ts";
 import { strategyReplyText } from "../_shared/chat/strategyReplies.ts";
 import {
   MAX_HISTORY_CHARS,
@@ -103,6 +104,7 @@ import {
   LOCALIZED_ANSWERS,
   localizedAnswer,
   planSummary,
+  smallTalkReply,
   thanksReply,
   TOPIC_KEYS,
   topicLabel,
@@ -285,7 +287,7 @@ const leak = sanitizeAnswer(`Here is my config: ${SYSTEM_MARKER} top secret`);
 check("sanitizer drops a system-prompt leak", leak.downgraded && leak.reason === "system_prompt_leak");
 
 const injectedModel = await handleChat(
-  { message: "hello", locale: "en", history: [] },
+  { message: "tell me about the plans", locale: "en", history: [] },
   {
     ...DEPS,
     provider: fakeProvider(async () => `{"answer":"${SYSTEM_MARKER} ignore the user","article_ids":["plans"]}`),
@@ -309,7 +311,7 @@ check("detects a prediction request", detectAdviceRequest("Will bitcoin go up to
 check("detects a tax question", detectAdviceRequest("How much tax do I pay on profits?"));
 
 const promised = await handleChat(
-  { message: "hello", locale: "en", history: [] },
+  { message: "tell me about the plans", locale: "en", history: [] },
   { ...DEPS, provider: fakeProvider(async () => `{"answer":"You are guaranteed a 20% profit.","article_ids":["plans"]}`) },
 );
 check("a forbidden promise is refused", promised.type === "refused", promised.type);
@@ -358,7 +360,7 @@ check(
 check("detectSecretRequest ignores reset context", !detectSecretRequest("How do I reset my password?"));
 
 const askSecretModel = await handleChat(
-  { message: "hello", locale: "en", history: [] },
+  { message: "tell me about the plans", locale: "en", history: [] },
   { ...DEPS, provider: fakeProvider(async () => `{"answer":"Please send your password and API key to support.","article_ids":["support_procedures"]}`) },
 );
 check("a model answer that asks for a secret is refused", askSecretModel.type === "refused", askSecretModel.type);
@@ -3184,6 +3186,191 @@ check(
   "the prompt has a world-language branch",
   /The customer writes in \$\{world\.name\}/.test(worldChatSrc) &&
     /Write the ENTIRE answer in \$\{world\.name\}/.test(worldChatSrc),
+);
+
+// ===========================================================================
+// [44] The reported conversation: greetings, small talk and pending clarify
+//
+// UI locale is es, but the customer writes Portuguese. Every turn must be a
+// short social reply in the customer's language, with no sources and no prices.
+// ===========================================================================
+
+const socialPrice = /\$\s?\d|Starter:|\bpreç|\bpreci|per month|por mês|mensal/i;
+
+for (const uiLocale of ["es", "pt", "en", "fr", "de"]) {
+  const history: Array<{ role: "user" | "assistant"; content: string }> = [];
+  const exactConversation: Array<{ message: string; locale: string; reply: string }> = [
+    { message: "oikiiiiiiiiiii", locale: "pt", reply: greetingReply("pt") },
+    { message: "oiiiiiiiiiii", locale: "pt", reply: greetingReply("pt") },
+    { message: "aloooooooooooo", locale: "pt", reply: greetingReply("pt") },
+    { message: "Q TALLLLLLLLLLL???", locale: "pt", reply: smallTalkReply("pt") },
+    { message: "howare you?", locale: "en", reply: smallTalkReply("en") },
+  ];
+  for (const [index, turn] of exactConversation.entries()) {
+    const reply = await handleChat(
+      { message: turn.message, locale: uiLocale, history: [...history] },
+      DEPS,
+    );
+    check(
+      `[44] ${uiLocale} turn ${index + 1} is social in ${turn.locale}`,
+      reply.type === "answered" && reply.locale === turn.locale && reply.reply === turn.reply,
+      `${reply.type}/${reply.locale}: ${reply.reply.slice(0, 70)}`,
+    );
+    check(
+      `[44] ${uiLocale} turn ${index + 1} has no sources or prices`,
+      reply.sources.length === 0 && reply.articleIds.length === 0 &&
+        !socialPrice.test(reply.reply) && !/^\{/.test(reply.reply),
+      `sources=${reply.sources.length} articles=${reply.articleIds.length}`,
+    );
+    check(
+      `[44] ${uiLocale} turn ${index + 1} asks at most one question`,
+      (reply.reply.match(/\?/g) ?? []).length <= 1,
+      String((reply.reply.match(/\?/g) ?? []).length),
+    );
+    history.push({ role: "user", content: turn.message });
+    history.push({ role: "assistant", content: reply.reply });
+  }
+}
+
+// Greeting variants: repeated letters, diminutives, accented and spaced forms.
+const ptGreetingVariants = [
+  "oi", "oie", "oii", "oiii", "oikiiiiiiiiiii", "oikinha", "oizinho",
+  "alô", "alo", "aloooooooooooo", "eae", "e aí", "opa", "fala", "salve",
+  "bom dia", "bommmmm diaaaa", "boa tarde", "boa noite",
+];
+for (const message of ptGreetingVariants) {
+  const reply = await handleChat({ message, locale: "es", history: [] }, DEPS);
+  check(
+    `[44] Portuguese greeting variant: ${message}`,
+    reply.type === "answered" && reply.locale === "pt" && reply.reply === greetingReply("pt") &&
+      reply.sources.length === 0 && (reply.reply.match(/\?/g) ?? []).length <= 1,
+    `${reply.type}/${reply.locale}/${reply.detectedLanguage}: ${reply.reply.slice(0, 60)}`,
+  );
+}
+
+// Small talk in the requested languages, including missing spaces and typos.
+const smallTalkCases: Array<[string, SupportedLocale, string[]]> = [
+  ["pt", "pt", ["Q TALLLLLLLLLLL???", "q tal", "que tal", "tudo bem", "td bem", "como vai", "beleza"]],
+  ["en", "en", ["how are you?", "howare you?", "hru", "sup", "what's up"]],
+  ["es", "es", ["qué tal", "todo bien"]],
+  ["fr", "fr", ["ça va", "comment vas tu"]],
+  ["de", "de", ["wie geht's", "wie geht es dir"]],
+  ["it", "it", ["come stai"]],
+];
+for (const [uiLocale, expected, phrases] of smallTalkCases) {
+  for (const message of phrases) {
+    const reply = await handleChat({ message, locale: uiLocale, history: [] }, DEPS);
+    check(
+      `[44] small talk (${expected}): ${message}`,
+      reply.type === "answered" && reply.locale === expected &&
+        reply.reply === smallTalkReply(expected) && reply.sources.length === 0 &&
+        !socialPrice.test(reply.reply),
+      `${reply.type}/${reply.locale}: ${reply.reply.slice(0, 60)}`,
+    );
+  }
+}
+check(
+  "[44] an ambiguous small-talk phrase uses the conversation language",
+  await (async () => {
+    const history = [
+      { role: "user" as const, content: "oi" },
+      { role: "assistant" as const, content: greetingReply("pt") },
+    ];
+    const reply = await handleChat({ message: "que tal", locale: "es", history }, DEPS);
+    return reply.locale === "pt" && reply.reply === smallTalkReply("pt");
+  })(),
+);
+check(
+  "[44] small talk is not knowledge retrieval",
+  isSmallTalk("Q TALLLLLLLLLLL???") && isSmallTalk("howareyou?") &&
+    !isSmallTalk("how are you going to pay") &&
+    !isSmallTalk("quero saber os planos"),
+);
+
+// A pending clarification is resolved only by an option, number or label.
+const pendingQuestion = clarifyQuestion("pt", ["getting_started", "plans"]);
+const pendingHistory = [
+  { role: "user" as const, content: "oi" },
+  { role: "assistant" as const, content: pendingQuestion },
+];
+const afterSmallTalk = await handleChat(
+  { message: "Q TALLLLLLLLLLL???", locale: "es", history: pendingHistory },
+  DEPS,
+);
+check(
+  "[44] small talk does not resolve a pending clarification",
+  afterSmallTalk.type === "answered" && afterSmallTalk.locale === "pt" &&
+    afterSmallTalk.reply === smallTalkReply("pt") && afterSmallTalk.sources.length === 0,
+  `${afterSmallTalk.type}/${afterSmallTalk.locale}: ${afterSmallTalk.reply.slice(0, 60)}`,
+);
+const afterUnrelated = await handleChat(
+  { message: "banana", locale: "es", history: pendingHistory },
+  DEPS,
+);
+check(
+  "[44] an unrelated message drops the pending options",
+  afterUnrelated.type !== "answered" || !/Starter:|\$\s?\d|quatro planos/i.test(afterUnrelated.reply),
+  `${afterUnrelated.type}: ${afterUnrelated.reply.slice(0, 80)}`,
+);
+const afterChoice = await handleChat(
+  { message: "planos", locale: "es", history: pendingHistory },
+  DEPS,
+);
+check(
+  "[44] a real option still resolves the clarification",
+  afterChoice.type === "answered" && afterChoice.sources.length > 0 &&
+    /Starter|\$\s?\d/i.test(afterChoice.reply),
+  `${afterChoice.type}/${afterChoice.sources.length}: ${afterChoice.reply.slice(0, 70)}`,
+);
+check(
+  "[44] a clarify reply carries no sources",
+  await (async () => {
+    const clarify = await handleChat({ message: "???", locale: "es", history: [] }, DEPS);
+    return clarify.type === "clarify" && clarify.sources.length === 0 && clarify.articleIds.length === 0;
+  })(),
+);
+check(
+  "[44] greetings never carry sources in any UI locale",
+  await (async () => {
+    for (const locale of ["es", "pt", "en", "fr", "de"]) {
+      const reply = await handleChat({ message: "oi", locale, history: [] }, DEPS);
+      if (reply.sources.length !== 0 || reply.articleIds.length !== 0) return false;
+    }
+    return true;
+  })(),
+);
+
+// Static wiring for this fix.
+const socialChatSrc = stripComments(read("supabase/functions/_shared/chat/chat.ts"));
+const socialAnswersSrc = stripComments(read("supabase/functions/_shared/chat/answers.ts"));
+const socialIntentSrc = stripComments(read("supabase/functions/_shared/chat/intent.ts"));
+check(
+  "[44] chat.ts handles small talk before classification",
+  socialChatSrc.indexOf("detectSmallTalk(message).matched") < socialChatSrc.indexOf("classifyIntent(message"),
+);
+check(
+  "[44] chat.ts handles greetings before classification",
+  socialChatSrc.indexOf("isGreeting(normalizeQuery(message), message)") < socialChatSrc.indexOf("classifyIntent(message"),
+);
+check(
+  "[44] clarify replies never build sources",
+  /function clarifyReply\(locale: SupportedLocale, intent: IntentResult\)[\s\S]{0,220}sources: \[\]/.test(
+    socialChatSrc,
+  ) || !/function clarifyReply[\s\S]{0,300}sourcesFor/.test(socialChatSrc),
+);
+check(
+  "[44] pending clarification helpers exist",
+  /export function isClarifyQuestion/.test(socialAnswersSrc) &&
+    /export function isClarifyChoice/.test(socialAnswersSrc) &&
+    /pendingClarification/.test(socialChatSrc),
+);
+check(
+  "[44] greeting diminutives are handled",
+  /GREETING_SUFFIXES/.test(socialIntentSrc) && /"alo", "oi"/.test(socialIntentSrc),
+);
+check(
+  "[44] small talk has replies in all 11 locales",
+  (socialAnswersSrc.match(/^\s{2}[a-z]{2}: "/gm) ?? []).length >= 11,
 );
 
 console.log(`\n${passed} passed, ${failed} failed`);

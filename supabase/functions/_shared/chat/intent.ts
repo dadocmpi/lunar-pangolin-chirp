@@ -129,7 +129,7 @@ export const GENERIC_WORDS = new Set([
 
 const GREETING_TOKENS = new Set([
   "hello", "hi", "hey", "yo", "sup", "morning", "evening", "afternoon",
-  "ola", "oi", "oie", "eai", "eae", "ai", "opa", "salve", "bom", "boa", "dia", "tarde", "noite",
+  "ola", "alo", "oi", "oie", "eai", "eae", "ai", "opa", "salve", "fala", "bom", "boa", "dia", "tarde", "noite",
   "hola", "buenas", "buenos", "dias", "días", "tardes", "noches", "ciao", "buongiorno",
   "buonasera", "bonjour", "salut", "bonsoir", "hallo", "guten", "tag", "morgen", "abend",
   "привет", "здравствуйте", "добрый", "день", "你好", "您好", "こんにちは", "おはよう",
@@ -308,9 +308,21 @@ export function isTopicless(normalized: string): boolean {
   return tokens.length <= 2 && content.length <= 1;
 }
 
+/** Diminutive/affectionate suffixes: "oiki", "oizinho", "oikinha", "oiequinho". */
+const GREETING_SUFFIXES = [
+  "quinho", "quinha", "kinho", "kinha", "zinho", "zinha", "kii", "ki", "k", "zito", "zin",
+];
+
 function isGreetingToken(token: string): boolean {
   if (GREETING_TOKENS.has(token)) return true;
-  return COLLAPSED_GREETINGS.has(collapseAllRepeats(token));
+  const collapsed = collapseAllRepeats(token);
+  if (COLLAPSED_GREETINGS.has(collapsed)) return true;
+  for (const suffix of GREETING_SUFFIXES) {
+    if (!collapsed.endsWith(suffix) || collapsed.length <= suffix.length + 1) continue;
+    const base = collapsed.slice(0, collapsed.length - suffix.length);
+    if (GREETING_TOKENS.has(base) || COLLAPSED_GREETINGS.has(base)) return true;
+  }
+  return false;
 }
 
 /** Words that decorate a greeting across languages ("hola, ¿cómo estás?"). */
