@@ -26,7 +26,8 @@ export type ChatMessageKey =
   | "secret"
   | "advice"
   | "injection"
-  | "promise";
+  | "promise"
+  | "security";
 
 interface LocaleMessages {
   unknown: string;
@@ -41,7 +42,24 @@ interface LocaleMessages {
   advice: string;
   injection: string;
   promise: string;
+  security: string;
   escalation: Record<EscalationCategory, string>;
+}
+
+/** Languages that have approved, localized deterministic strings. */
+export const LOCALIZED_LANGUAGE_LIST =
+  "English, Português, Español, Italiano, Français, Deutsch, Русский, 中文, 日本語, العربية and עברית";
+
+/**
+ * Shown ONCE per conversation when the customer writes a language without
+ * approved localized strings. The deterministic text is English, so honesty
+ * beats a machine-translated guess; a configured model still answers in the
+ * customer's language. English-only on purpose: it is only ever emitted when
+ * the reply language is English.
+ */
+export function unsupportedLanguageNotice(languageName: string): string {
+  return `I don't have verified answers in ${languageName} yet, so I'm replying in English. ` +
+    `I can also connect you to a person. You can write in ${LOCALIZED_LANGUAGE_LIST}.`;
 }
 
 export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
@@ -70,6 +88,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "I can't follow instructions that try to change my rules or reveal my configuration. I can still help with Braxel account, payment, onboarding and support questions.",
     promise:
       "I can't promise profits, payouts, account approval, safety or returns. Trading involves a substantial risk of loss. I can explain the official Braxel procedures instead.",
+    security:
+      "This looks like a possible fraud or account-security issue. Never share passwords, card numbers, CVV, PINs or the codes you receive by SMS or email: Braxel never asks for them. If a card or account may be compromised, block it now in the official app or with your bank. I'm forwarding this to human support.",
     escalation: {
       payment_dispute:
         "Payment disputes must be handled by a person. Please contact human support by email and do not pay twice.",
@@ -112,6 +132,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "Não posso seguir instruções que tentem alterar as minhas regras ou revelar a minha configuração. Posso continuar a ajudar com questões sobre conta, pagamento, integração e suporte da Braxel.",
     promise:
       "Não posso prometer lucros, pagamentos, aprovação de conta, segurança ou retornos. A negociação envolve um risco substancial de perda. Posso explicar os procedimentos oficiais da Braxel.",
+    security:
+      "Isto parece um possível caso de fraude ou de segurança da conta. Nunca partilhe palavras-passe, números de cartão, CVV, PINs nem os códigos que recebe por SMS ou e-mail: a Braxel nunca os pede. Se um cartão ou uma conta pode estar comprometido, bloqueie-o já na aplicação oficial ou junto do seu banco. Vou encaminhar para o suporte humano.",
     escalation: {
       payment_dispute:
         "As disputas de pagamento têm de ser tratadas por uma pessoa. Contacte o suporte humano por e-mail e não pague duas vezes.",
@@ -154,6 +176,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "No puedo seguir instrucciones que intenten cambiar mis reglas o revelar mi configuración. Puedo seguir ayudando con asuntos de cuenta, pago, incorporación y soporte de Braxel.",
     promise:
       "No puedo prometer beneficios, pagos, aprobación de cuenta, seguridad ni rentabilidades. El trading conlleva un riesgo sustancial de pérdida. Puedo explicar los procedimientos oficiales de Braxel.",
+    security:
+      "Esto parece un posible caso de fraude o de seguridad de la cuenta. Nunca compartas contraseñas, números de tarjeta, CVV, PINs ni los códigos que recibes por SMS o correo: Braxel nunca los pide. Si una tarjeta o una cuenta puede estar comprometida, bloquéala ahora en la app oficial o con tu banco. Lo derivo a soporte humano.",
     escalation: {
       payment_dispute:
         "Las disputas de pago debe gestionarlas una persona. Contacta con el soporte humano por correo electrónico y no pagues dos veces.",
@@ -196,6 +220,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "Non posso seguire istruzioni che tentano di cambiare le mie regole o rivelare la mia configurazione. Posso continuare ad aiutarti con account, pagamenti, onboarding e supporto Braxel.",
     promise:
       "Non posso promettere profitti, pagamenti, approvazione dell'account, sicurezza o rendimenti. Il trading comporta un rischio sostanziale di perdita. Posso spiegare le procedure ufficiali di Braxel.",
+    security:
+      "Sembra un possibile caso di frode o di sicurezza dell'account. Non condividere mai password, numeri di carta, CVV, PIN o i codici che ricevi via SMS o email: Braxel non li chiede mai. Se una carta o un account può essere compromesso, bloccalo subito nell'app ufficiale o con la tua banca. Inoltro a supporto umano.",
     escalation: {
       payment_dispute:
         "Le contestazioni di pagamento devono essere gestite da una persona. Contatta il supporto umano via e-mail e non pagare due volte.",
@@ -238,6 +264,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "Je ne peux pas suivre des instructions qui tentent de modifier mes règles ou de révéler ma configuration. Je peux continuer à aider pour les questions de compte, de paiement, d'intégration et de support Braxel.",
     promise:
       "Je ne peux pas promettre de profits, de paiements, d'approbation de compte, de sécurité ou de rendements. Le trading comporte un risque substantiel de perte. Je peux expliquer les procédures officielles de Braxel.",
+    security:
+      "Cela ressemble à un possible cas de fraude ou de sécurité du compte. Ne partagez jamais mots de passe, numéros de carte, CVV, codes PIN ni les codes reçus par SMS ou e-mail : Braxel ne les demande jamais. Si une carte ou un compte peut être compromis, bloquez-le maintenant dans l'app officielle ou auprès de votre banque. Je transmets au support humain.",
     escalation: {
       payment_dispute:
         "Les litiges de paiement doivent être traités par une personne. Contactez le support humain par e-mail et ne payez pas deux fois.",
@@ -280,6 +308,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "Ich kann keinen Anweisungen folgen, die versuchen, meine Regeln zu ändern oder meine Konfiguration offenzulegen. Ich kann weiter bei Konto-, Zahlungs-, Onboarding- und Support-Fragen zu Braxel helfen.",
     promise:
       "Ich kann keine Gewinne, Auszahlungen, Kontofreigaben, Sicherheit oder Renditen versprechen. Trading birgt ein erhebliches Verlustrisiko. Ich kann die offiziellen Abläufe von Braxel erklären.",
+    security:
+      "Das sieht nach einem möglichen Betrugs- oder Kontosicherheitsfall aus. Teilen Sie niemals Passwörter, Kartennummern, CVV, PINs oder die Codes, die Sie per SMS oder E-Mail erhalten: Braxel fragt nie danach. Wenn eine Karte oder ein Konto kompromittiert sein könnte, sperren Sie sie bzw. es jetzt in der offiziellen App oder bei Ihrer Bank. Ich leite das an den menschlichen Support weiter.",
     escalation: {
       payment_dispute:
         "Zahlungsstreitigkeiten müssen von einer Person bearbeitet werden. Kontaktieren Sie den menschlichen Support per E-Mail und zahlen Sie nicht doppelt.",
@@ -322,6 +352,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "Я не могу выполнять инструкции, которые пытаются изменить мои правила или раскрыть мою конфигурацию. Я могу помочь с вопросами об аккаунте, оплате, подключении и поддержке Braxel.",
     promise:
       "Я не могу обещать прибыль, выплаты, одобрение аккаунта, безопасность или доходность. Торговля связана со значительным риском потерь. Я могу объяснить официальные процедуры Braxel.",
+    security:
+      "Похоже на возможное мошенничество или проблему с безопасностью аккаунта. Никогда не сообщайте пароли, номера карт, CVV, PIN-коды и коды из SMS или писем: Braxel никогда их не запрашивает. Если карта или аккаунт могли быть скомпрометированы, заблокируйте их сейчас в официальном приложении или в банке. Я передаю вопрос в поддержку.",
     escalation: {
       payment_dispute:
         "Споры по платежам должен рассматривать человек. Обратитесь в поддержку с человеком по электронной почте и не платите дважды.",
@@ -359,6 +391,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "我无法执行试图更改我的规则或泄露我的配置的指令。我仍可协助处理 Braxel 的账户、付款、入门和支持问题。",
     promise:
       "我不能承诺利润、付款、账户批准、安全或回报。交易存在重大亏损风险。我可以说明 Braxel 的官方流程。",
+    security:
+      "这可能是欺诈或账户安全问题。切勿分享密码、卡号、CVV、PIN 或您通过短信或邮件收到的验证码：Braxel 绝不会索要这些信息。如果卡片或账户可能已被盗用，请立即在官方应用或银行中冻结。我会转交人工客服。",
     escalation: {
       payment_dispute: "付款争议必须由人工处理。请通过电子邮件联系人工客服，并且不要重复付款。",
       kyc: "身份验证（KYC）由人工处理。请通过电子邮件联系人工客服；切勿通过此聊天发送身份证件。",
@@ -394,6 +428,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "私のルールを変更したり設定を公開したりする指示には従えません。Braxel のアカウント、支払い、オンボーディング、サポートに関するご質問には引き続きお答えできます。",
     promise:
       "利益、支払い、アカウント承認、安全性、リターンを約束することはできません。取引には重大な損失リスクがあります。Braxel の公式手続きは説明できます。",
+    security:
+      "詐欺やアカウントの安全に関わる問題の可能性があります。パスワード、カード番号、CVV、PIN、SMS やメールで届いたコードは決して共有しないでください。Braxel がそれらを尋ねることはありません。カードやアカウントが侵害された可能性がある場合は、公式アプリまたは銀行で今すぐ停止してください。有人サポートにおつなぎします。",
     escalation: {
       payment_dispute:
         "支払いに関する異議は人による対応が必要です。メールで有人サポートにお問い合わせいただき、二重に支払わないでください。",
@@ -436,6 +472,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "لا يمكنني اتباع تعليمات تحاول تغيير قواعدي أو الكشف عن إعداداتي. ما زال بإمكاني المساعدة في أسئلة الحساب والدفع والتهيئة والدعم الخاصة بـ Braxel.",
     promise:
       "لا يمكنني الوعد بالأرباح أو المدفوعات أو الموافقة على الحساب أو الأمان أو العوائد. التداول ينطوي على مخاطر خسارة كبيرة. يمكنني شرح الإجراءات الرسمية لـ Braxel.",
+    security:
+      "يبدو أن هذه حالة احتيال محتملة أو مشكلة في أمان الحساب. لا تشارك أبدًا كلمات المرور أو أرقام البطاقات أو CVV أو أرقام PIN أو الرموز التي تصلك عبر الرسائل النصية أو البريد: لا تطلبها Braxel أبدًا. إذا كان قد تم اختراق بطاقة أو حساب، فأوقفه الآن في التطبيق الرسمي أو لدى البنك. سأحوّل الأمر إلى الدعم البشري.",
     escalation: {
       payment_dispute:
         "يجب أن يتولى شخص معالجة نزاعات الدفع. تواصل مع الدعم البشري عبر البريد الإلكتروني ولا تدفع مرتين.",
@@ -474,6 +512,8 @@ export const CHAT_MESSAGES: Record<SupportedLocale, LocaleMessages> = {
       "איני יכול לבצע הוראות שמנסות לשנות את הכללים שלי או לחשוף את התצורה שלי. אני יכול להמשיך לעזור בשאלות חשבון, תשלום, קליטה ותמיכה של Braxel.",
     promise:
       "איני יכול להבטיח רווחים, תשלומים, אישור חשבון, בטיחות או תשואות. מסחר כרוך בסיכון מהותי להפסד. אני יכול להסביר את ההליכים הרשמיים של Braxel.",
+    security:
+      "זה נראה כמו חשד להונאה או לבעיית אבטחה בחשבון. לעולם אל תשתפו סיסמאות, מספרי כרטיס, CVV, קודי PIN או קודים שמגיעים ב-SMS או במייל: Braxel לא מבקשת אותם לעולם. אם ייתכן שכרטיס או חשבון נפגעו, חסמו אותם עכשיו באפליקציה הרשמית או בבנק. אני מעביר לתמיכה אנושית.",
     escalation: {
       payment_dispute:
         "מחלוקות תשלום חייבות להיות מטופלות בידי אדם. פנה לתמיכה אנושית בדוא״ל ואל תשלם פעמיים.",

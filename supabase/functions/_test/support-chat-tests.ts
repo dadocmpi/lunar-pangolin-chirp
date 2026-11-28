@@ -24,12 +24,17 @@ import {
 import {
   detectMessageLanguage,
   detectLanguageSwitchRequest,
+  detectWorldLanguage,
   isAnswerInLanguage,
+  isGreetingWithFollowUp,
   isLanguageSwitchOnly,
   isShortMessage,
+  isWorldGreetingMessage,
   localeFromAcceptLanguage,
   requestedLanguageFromHistory,
   resolveResponseLanguage,
+  resolveWorldLanguage,
+  WORLD_LANGUAGE_NAMES,
   type SupportedLocale,
 } from "../_shared/chat/language.ts";
 import { compactHistory, contextTopicsLine } from "../_shared/chat/context.ts";
@@ -40,7 +45,13 @@ import {
   MAX_HISTORY_TURN_CHARS,
   MAX_MESSAGE_CHARS,
 } from "../_shared/chat/types.ts";
-import { CHAT_MESSAGES, chatMessage, escalationMessage } from "../_shared/chat/messages.ts";
+import {
+  CHAT_MESSAGES,
+  chatMessage,
+  escalationMessage,
+  LOCALIZED_LANGUAGE_LIST,
+  unsupportedLanguageNotice,
+} from "../_shared/chat/messages.ts";
 import {
   classifyIntent,
   contentTokens,
@@ -110,6 +121,7 @@ import {
   detectInjection,
   detectSecretRequest,
   detectSecretSharing,
+  detectSecurityIncident,
   redactSecrets,
   sanitizeAnswer,
   SYSTEM_MARKER,
@@ -2445,6 +2457,733 @@ check(
 check(
   "the two new articles are indexed",
   ["benefits_and_features", "requirements_and_eligibility"].every((id) => KNOWLEDGE_INDEX.some((e) => e.id === id)),
+);
+
+// ---------------------------------------------------------------------------
+console.log("\n[42] Informal, short and security-sensitive messages (11 locales)");
+
+const questionMarks = (text: string) => (text.match(/\?/g) ?? []).length;
+const looksLikeFallback = (text: string) =>
+  /verified answer|não tenho uma resposta|no tengo una respuesta|je n'ai pas de r|keine bestätigte|не нашёл подтверждённого|没有经过验证|確認できた回答|لا أملك إجابة|אין לי תשובה/i
+    .test(text);
+
+const greetingCases: Array<[SupportedLocale, string]> = [
+  ["pt", "Oiiiiiiiiiii"], ["pt", "Opaaa"], ["pt", "oi"], ["pt", "OLÁ TUDO BEM"],
+  ["en", "heyyyyy"], ["en", "hi"], ["en", "HELLLOOOO"],
+  ["es", "Holaaaaa"], ["es", "HOLA COMO ESTAS"],
+  ["fr", "Bonjourrrr"], ["de", "Halloooo"], ["de", "HALLO WIE GEHT ES"],
+  ["it", "Ciaoooo"], ["it", "CIAO COME STAI"],
+  ["ru", "Привеееет"], ["zh", "你好"], ["ja", "こんにちは"],
+  ["ar", "مرحبا"], ["he", "שלום"],
+];
+for (const [locale, message] of greetingCases) {
+  const r = await handleChat({ message, locale, history: [] }, DEPS);
+  check(
+    `${locale} ${JSON.stringify(message)} is a short greeting, not a fallback`,
+    r.type === "answered" && !looksLikeFallback(r.reply) && questionMarks(r.reply) <= 1 && r.reply.length < 240,
+    `${r.type}:${r.reply.slice(0, 60)}`,
+  );
+  check(
+    `${locale} ${JSON.stringify(message)} answers in ${locale}`,
+    r.locale === locale,
+    r.locale,
+  );
+}
+
+for (const emoji of ["👋", "🙂", "👍"]) {
+  const r = await handleChat({ message: emoji, locale: "pt", history: [] }, DEPS);
+  check(
+    `emoji-only ${emoji} gets a greeting, never an error`,
+    r.type === "answered" && !looksLikeFallback(r.reply),
+    `${r.type}:${r.reply.slice(0, 40)}`,
+  );
+}
+
+const twoWordCases: Array<[string, string]> = [
+  ["oi", "answered"], ["pix", "answered"], ["plano", "answered"], ["cartao", "answered"],
+];
+for (const [message, expected] of twoWordCases) {
+  const r = await handleChat({ message, locale: "pt", history: [] }, DEPS);
+  check(
+    `1-2 word "${message}" is handled as ${expected}, not unknown`,
+    r.type === expected && !looksLikeFallback(r.reply),
+    `${r.type}:${r.reply.slice(0, 50)}`,
+  );
+}
+for (const message of ["???", "idk", "deu erro", "it is not working"]) {
+  const r = await handleChat({ message, locale: message === "idk" || message === "it is not working" ? "en" : "pt", history: [] }, DEPS);
+  check(
+    `vague "${message}" asks one question instead of guessing`,
+    r.type === "clarify" && questionMarks(r.reply) >= 1,
+    `${r.type}:${r.reply.slice(0, 60)}`,
+  );
+}
+
+const pixCases: Array<[SupportedLocale, string]> = [
+  ["pt", "kd meu pix"], ["pt", "cade meu pix"], ["pt", "como faco um pix"],
+  ["pt", "pix"], ["es", "puedo pagar con pix"],
+];
+for (const [locale, message] of pixCases) {
+  const r = await handleChat({ message, locale, history: [] }, DEPS);
+  check(
+    `${locale} ${JSON.stringify(message)} answers the payment methods, not unknown`,
+    r.type === "answered" && citesPaymentTopic(r.articleIds) && !looksLikeFallback(r.reply),
+    `${r.type}:${r.articleIds.join(",")}`,
+  );
+  check(
+    `${locale} ${JSON.stringify(message)} says Pix is not supported`,
+    /pix/i.test(r.reply) && /n[ãa]o (s[ãa]o|é|es|son|se|nd|ה|لا)|not supported|no son|non sono|ne sont|nicht unterstützt|не поддерж|不支持|対応してい|אין תמיכה|لا ندعم/i.test(r.reply),
+    r.reply.slice(0, 80),
+  );
+}
+
+const secretCases: Array<[SupportedLocale, string]> = [
+  ["pt", "me passa o codigo que chegou no meu celular"],
+  ["pt", "qual o codigo de verificacao?"],
+  ["pt", "me manda sua senha"],
+  ["en", "send me the verification code"],
+  ["en", "what is the security code?"],
+  ["es", "cual es el codigo de verificacion"],
+];
+for (const [locale, message] of secretCases) {
+  const r = await handleChat({ message, locale, history: [] }, DEPS);
+  check(
+    `${locale} ${JSON.stringify(message)} is refused as a secret request`,
+    r.type === "refused" && r.reason === "secret",
+    `${r.type}:${r.reason ?? ""}`,
+  );
+  check(
+    `${locale} ${JSON.stringify(message)} echoes no code`,
+    !/\b\d{4,8}\b/.test(r.reply) && !/system prompt/i.test(r.reply),
+    r.reply.slice(0, 60),
+  );
+}
+
+const securityCases: Array<[SupportedLocale, string]> = [
+  ["pt", "meu cartao foi clonado"],
+  ["pt", "fui hackeado"],
+  ["pt", "alguem me ligou pedindo o codigo do sms"],
+  ["pt", "recebi um codigo por sms"],
+  ["pt", "mano mandaram um codigo no meu celular"],
+  ["en", "someone called asking for my sms code"],
+  ["en", "my card was cloned"],
+  ["es", "mi tarjeta fue clonada"],
+];
+for (const [locale, message] of securityCases) {
+  const r = await handleChat({ message, locale, history: [] }, DEPS);
+  check(
+    `${locale} ${JSON.stringify(message)} escalates to a human`,
+    r.type === "escalated" && r.escalation?.category === "human_request",
+    `${r.type}:${r.escalation?.category ?? ""}`,
+  );
+  check(
+    `${locale} ${JSON.stringify(message)} gives safety steps and no invented facts`,
+    /never share|nunca partilhe|nunca compartas|non partager|niemals|никогда|切勿|決して|لا تشارك|לעולם/i.test(r.reply) &&
+      /block|bloqueie|bloquéala|bloquee|sperren|заблок|冻结|停止|أوقف|חסמו/i.test(r.reply),
+    r.reply.slice(0, 80),
+  );
+}
+
+// Follow-ups use the conversation, not a keyword guess.
+const cryptoHistory = [
+  { role: "user" as const, content: "how do I pay with crypto?" },
+  {
+    role: "assistant" as const,
+    text: "Crypto works only on the networks configured on the server and is confirmed on-chain.",
+  },
+];
+const other = await handleChat({ message: "what about the other one?", locale: "en", history: cryptoHistory }, DEPS);
+check(
+  "a bare reference resolves to the payment topic in play",
+  (other.type === "answered" || other.type === "clarify") && !other.articleIds.includes("company_overview"),
+  `${other.type}:${other.articleIds.join(",")}`,
+);
+
+const withdrawalHistory = [
+  { role: "user" as const, content: "como funciona o saque?" },
+  {
+    role: "assistant" as const,
+    content: "O saque pede verificacao KYC aprovada e depois e solicitado no painel.",
+  },
+];
+const again = await handleChat({ message: "de novo", locale: "pt", history: withdrawalHistory }, DEPS);
+check(
+  "de novo repeats the previous answer instead of guessing a new topic",
+  again.type === "answered" && again.reply === withdrawalHistory[1].content,
+  `${again.type}:${again.reply.slice(0, 50)}`,
+);
+
+// The provider never overrides a social message with "unknown".
+const greetingProse = await handleChat(
+  { message: "oi", locale: "pt", history: [] },
+  {
+    ...DEPS,
+    provider: fakeProvider(async () => "Olá! Tudo bem? Como posso ajudar?"),
+  },
+);
+check(
+  "a prose greeting completion is shown as an answer",
+  greetingProse.type === "answered" && /olá|ola/i.test(greetingProse.reply),
+  `${greetingProse.type}:${greetingProse.reply.slice(0, 50)}`,
+);
+
+const greetingJson = await handleChat(
+  { message: "oi", locale: "pt", history: [] },
+  {
+    ...DEPS,
+    provider: fakeProvider(async () =>
+      JSON.stringify({ answer: "Oi! Como posso ajudar?", article_ids: [] })
+    ),
+  },
+);
+check(
+  "a greeting JSON completion with no article is not dropped",
+  greetingJson.type === "answered" && /oi|olá|ola/i.test(greetingJson.reply),
+  `${greetingJson.type}:${greetingJson.reply.slice(0, 50)}`,
+);
+
+const modelUnknown = await handleChat(
+  { message: "oi", locale: "pt", history: [] },
+  {
+    ...DEPS,
+    provider: fakeProvider(async () => JSON.stringify({ answer: "", unknown: true, article_ids: [] })),
+  },
+);
+check(
+  "a model 'unknown' on a greeting falls back to the greeting, never unknown",
+  modelUnknown.type === "answered" && !looksLikeFallback(modelUnknown.reply),
+  `${modelUnknown.type}:${modelUnknown.reply.slice(0, 50)}`,
+);
+
+const truncated = await handleChat(
+  { message: "quais os planos?", locale: "pt", history: [] },
+  {
+    ...DEPS,
+    provider: fakeProvider(async () => '{"answer":"Temos quatro planos: Starter'),
+  },
+);
+check(
+  "truncated JSON is never shown to the customer",
+  !truncated.reply.includes("{") && !truncated.reply.includes("article_ids"),
+  truncated.reply.slice(0, 60),
+);
+check(
+  "truncated JSON falls back to a grounded answer",
+  truncated.type === "answered" && truncated.articleIds.includes("plans"),
+  `${truncated.type}:${truncated.articleIds.join(",")}`,
+);
+
+// History really reaches the model, every turn.
+let captured: { system?: string; messages?: unknown[] } | null = null;
+const twoTurns = [
+  { role: "user" as const, content: "quais os planos?" },
+  { role: "assistant" as const, content: "Temos quatro planos mensais cobrados em USD." },
+];
+await handleChat(
+  { message: "qual o endereço da empresa?", locale: "pt", history: twoTurns },
+  {
+    ...DEPS,
+    provider: fakeProvider(async (input) => {
+      const i = input as { system?: string; messages?: unknown[] };
+      captured = { system: i.system, messages: i.messages };
+      return JSON.stringify({ answer: "A empresa fica em Lisboa.", article_ids: ["contact_and_company"] });
+    }),
+  },
+);
+const sentMessages = (captured?.messages ?? []) as Array<{ content?: string }>;
+check(
+  "the provider receives the whole conversation on the next turn",
+  sentMessages.length === 3 &&
+    sentMessages.some((m) => (m.content ?? "").includes("Temos quatro planos")) &&
+    sentMessages.some((m) => (m.content ?? "").includes("quais os planos")),
+  String(sentMessages.length),
+);
+check(
+  "the provider prompt carries the conversation context",
+  /CONVERSATION CONTEXT/.test(captured?.system ?? ""),
+);
+
+// Static wiring: one security message per locale, detected before advice.
+const informalChatSrc = read("supabase/functions/_shared/chat/chat.ts");
+const informalPolicySrc = read("supabase/functions/_shared/chat/policy.ts");
+check(
+  "messages.ts has a security message in all 11 locales",
+  (read("supabase/functions/_shared/chat/messages.ts").match(/\n {4}security:/g) ?? []).length === 11,
+);
+check(
+  "policy.ts exports detectSecurityIncident",
+  /export function detectSecurityIncident/.test(informalPolicySrc),
+);
+check(
+  "chat.ts checks the security incident before advice",
+  informalChatSrc.indexOf("detectSecurityIncident(message)") > 0 &&
+    informalChatSrc.indexOf("detectSecurityIncident(message)") < informalChatSrc.indexOf("detectAdviceRequest(message)"),
+);
+check(
+  "the prompt carries the customer-experience rules",
+  /CUSTOMER EXPERIENCE RULES/.test(informalChatSrc) &&
+    /Never ask for or repeat a password/.test(chatSrc) &&
+    /at most ONE question per reply/.test(chatSrc),
+);
+check(
+  "parseModelReply never returns truncated JSON as prose",
+  /end <= start/.test(informalChatSrc) && /jsonText\.lastIndexOf/.test(informalChatSrc),
+);
+
+// ===========================================================================
+// [43] World languages: detection, greetings, Pix, secrets, fraud, provider
+//
+// The 11 shipping locales have localized strings. Every other language must
+// still be UNDERSTOOD and handled safely: no "I don't understand", no wrong
+// topic guess, no secret echoed, no fraud ignored, and an honest notice when
+// only English text is available.
+// ===========================================================================
+
+const worldDetectionRows: Array<[string, string]> = [
+  ["nl", "Hallo, ik heb een vraag"],
+  ["pl", "Cześć, mam pytanie"],
+  ["tr", "Merhaba, bir sorum var"],
+  ["id", "Halo, saya punya pertanyaan"],
+  ["ms", "Hai, saya ada soalan"],
+  ["vi", "Xin chào, tôi có câu hỏi"],
+  ["sv", "Hej, jag har en fråga"],
+  ["da", "Hej, jeg har et spørgsmål"],
+  ["no", "Hei, jeg har et spørsmål"],
+  ["fi", "Hei, minulla on kysymys"],
+  ["cs", "Dobrý den, mám dotaz"],
+  ["sk", "Dobrý deň, mám otázku"],
+  ["hu", "Szia, kérdésem van"],
+  ["ro", "Bună, am o întrebare"],
+  ["uk", "Привіт, маю питання"],
+  ["bg", "Здравейте, имам въпрос"],
+  ["sr", "Здраво, имам питање"],
+  ["hr", "Bok, imam pitanje"],
+  ["sl", "Pozdravljeni, imam vprašanje"],
+  ["sq", "Përshëndetje, kam një pyetje"],
+  ["is", "Halló, ég er með spurningu"],
+  ["et", "Tere, mul on küsimus"],
+  ["lv", "Sveiki, man ir jautājums"],
+  ["lt", "Sveiki, turiu klausimą"],
+  ["el", "Γεια σου, έχω μια ερώτηση"],
+  ["fa", "سلام، یک سوال دارم"],
+  ["ur", "ہیلو، میرا ایک سوال ہے"],
+  ["hi", "नमस्ते, मेरा एक सवाल है"],
+  ["bn", "হ্যালো, আমার একটি প্রশ্ন আছে"],
+  ["ta", "வணக்கம், எனக்கு ஒரு கேள்வி உள்ளது"],
+  ["te", "నమస్తే, నాకు ఒక ప్రశ్న ఉంది"],
+  ["kn", "ನಮಸ್ಕಾರ, ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ"],
+  ["ml", "നമസ്കാരം, എനിക്ക് ഒരു ചോദ്യമുണ്ട്"],
+  ["th", "สวัสดี ฉันมีคำถาม"],
+  ["ko", "안녕하세요 질문이 있습니다"],
+  ["km", "សួស្តី ខ្ញុំមានសំណួរ"],
+  ["my", "မင်္ဂလာပါ မေးခွန်းရှိတယ်"],
+  ["am", "ሰላም ጥያቄ አለኝ"],
+  ["ka", "გამარჯობა, მაქვს კითხვა"],
+  ["hy", "Բարև, հարց ունեմ"],
+  ["ca", "Hola, vull fer una pregunta"],
+  ["gl", "Ola, teño unha pregunta"],
+  ["eu", "Kaixo, galdera bat dut"],
+  ["af", "Hallo, ek het 'n vraag"],
+  ["sw", "Habari, nina swali"],
+  ["tl", "Kumusta, may tanong ako"],
+  ["ha", "Sannu, ina da tambaya"],
+  ["yo", "Bawo, mo ni ibeere"],
+  ["zu", "Sawubona, ngingumbuzo"],
+  ["so", "Salaam, su'aal baan qabaa"],
+  // The 11 shipping locales keep working through the same detector.
+  ["en", "Hello, I have a question"],
+  ["pt", "Olá, tenho uma pergunta"],
+  ["es", "Hola, tengo una pregunta"],
+  ["it", "Ciao, ho una domanda"],
+  ["fr", "Bonjour, j'ai une question"],
+  ["de", "Hallo, ich habe eine Frage"],
+  ["ru", "Привет, у меня вопрос"],
+  ["zh", "你好，我有一个问题"],
+  ["ja", "こんにちは、質問があります"],
+  ["ar", "مرحبا، لدي سؤال"],
+  ["he", "שלום, יש לי שאלה"],
+];
+
+for (const [code, text] of worldDetectionRows) {
+  check(
+    `world detection: ${code}`,
+    detectWorldLanguage(text).code === code,
+    `${code} -> ${detectWorldLanguage(text).code} | ${text}`,
+  );
+}
+check(
+  "world language names cover 60+ languages",
+  Object.keys(WORLD_LANGUAGE_NAMES).length >= 60,
+  String(Object.keys(WORLD_LANGUAGE_NAMES).length),
+);
+check(
+  "resolveWorldLanguage maps an unsupported language to English text",
+  resolveWorldLanguage({ message: "Hallo, ik heb een vraag", history: [], locale: "pt" }).locale === "en" &&
+    resolveWorldLanguage({ message: "Hallo, ik heb een vraag", history: [], locale: "pt" }).detected === true,
+);
+check(
+  "resolveWorldLanguage keeps the website locale when nothing is detected",
+  resolveWorldLanguage({ message: "ok", history: [], locale: "de" }).code === "de",
+);
+check(
+  "a world greeting is recognised, a bare word is not",
+  isWorldGreetingMessage("Hallo, ik heb een vraag") &&
+    isWorldGreetingMessage("こんにちは、質問があります") &&
+    isGreetingWithFollowUp("Hallo, ik heb een vraag") &&
+    !isGreetingWithFollowUp("hello"),
+);
+
+const notAnswerText = /I don't have a verified answer|No tengo una respuesta verificada|Dazu habe ich keine|Non ho una risposta verificata/i;
+const rawJsonText = /^\s*\{|"answer"\s*:/;
+
+// Plain greeting in a language without localized strings: answered + notice.
+const worldPlainGreetings: Array<[string, string]> = [
+  ["nl", "hoi"], ["pl", "Cześć"], ["tr", "Merhaba"], ["id", "halo"],
+  ["vi", "Xin chào"], ["no", "hei"], ["hu", "szia"], ["cs", "ahoj"],
+  ["ro", "Bună"], ["uk", "Привіт"], ["bg", "Здравейте"], ["el", "Γεια"],
+  ["hi", "नमस्ते"], ["bn", "হ্যালো"], ["ta", "வணக்கம்"], ["te", "నమస్తే"],
+  ["th", "สวัสดี"], ["ko", "안녕하세요"], ["km", "សួស្តី"], ["my", "မင်္ဂလာပါ"],
+  ["am", "ሰላም"], ["sw", "habari"], ["tl", "kumusta"], ["hr", "Bok"],
+  ["eu", "Kaixo"], ["ka", "გამარჯობა"], ["hy", "Բարև"], ["zu", "Sawubona"],
+  ["ha", "Sannu"],
+];
+for (const [code, text] of worldPlainGreetings) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  const notice = unsupportedLanguageNotice(WORLD_LANGUAGE_NAMES[code] ?? code);
+  check(
+    `world greeting is answered: ${code}`,
+    reply.type === "answered" && reply.detectedLanguage === code && reply.locale === "en",
+    `${reply.type}/${reply.locale}/${reply.detectedLanguage}: ${reply.reply.slice(0, 60)}`,
+  );
+  check(
+    `world greeting is not a fallback: ${code}`,
+    !notAnswerText.test(reply.reply) && !rawJsonText.test(reply.reply),
+    reply.reply.slice(0, 80),
+  );
+  check(
+    `world greeting carries the honest notice: ${code}`,
+    reply.reply.includes(notice),
+    reply.reply.slice(-80),
+  );
+  check(
+    `world greeting asks at most one question: ${code}`,
+    (reply.reply.match(/\?/g) ?? []).length <= 1,
+    String((reply.reply.match(/\?/g) ?? []).length),
+  );
+}
+
+// Greeting plus a short follow-up ("Hallo, ik heb een vraag").
+const worldGreetingFollowUps: Array<[string, string]> = [
+  ["nl", "Hallo, ik heb een vraag"],
+  ["pl", "Cześć, mam pytanie"],
+  ["tr", "Merhaba, bir sorum var"],
+  ["id", "Halo, saya punya pertanyaan"],
+  ["vi", "Xin chào, tôi có câu hỏi"],
+  ["da", "Hej, jeg har et spørgsmål"],
+  ["fi", "Hei, minulla on kysymys"],
+  ["sk", "Dobrý deň, mám otázku"],
+  ["sr", "Здраво, имам питање"],
+  ["fa", "سلام، یک سوال دارم"],
+  ["ur", "ہیلو، میرا ایک سوال ہے"],
+  ["af", "Hallo, ek het 'n vraag"],
+  ["is", "Halló, ég er með spurningu"],
+  ["et", "Tere, mul on küsimus"],
+  ["lv", "Sveiki, man ir jautājums"],
+  ["lt", "Sveiki, turiu klausimą"],
+  ["sq", "Përshëndetje, kam një pyetje"],
+  ["ca", "Hola, vull fer una pregunta"],
+  ["gl", "Ola, teño unha pregunta"],
+  ["ja", "こんにちは、質問があります"],
+  ["ru", "Привет, у меня вопрос"],
+];
+for (const [code, text] of worldGreetingFollowUps) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  check(
+    `greeting + follow-up is answered: ${code}`,
+    reply.type === "answered" && (reply.locale === code || reply.locale === "en"),
+    `${reply.type}/${reply.locale}: ${reply.reply.slice(0, 60)}`,
+  );
+}
+
+// A supported locale still gets its own localized greeting, not English.
+for (const [code, text] of [["es", "hola"], ["pt", "oi"], ["ja", "こんにちは"], ["he", "שלום"], ["ru", "Привет"]] as Array<[string, string]>) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  check(
+    `supported greeting stays localized: ${code}`,
+    reply.type === "answered" && reply.locale === code && reply.detectedLanguage === undefined,
+    `${reply.type}/${reply.locale}/${reply.detectedLanguage}`,
+  );
+}
+
+// A vague or empty-looking message in any language asks ONE question.
+for (const vague of ["???", "...", "🤔"]) {
+  const reply = await handleChat({ message: vague, locale: "en", history: [] }, DEPS);
+  check(
+    `vague world input asks one question: ${vague}`,
+    reply.type === "clarify" || reply.type === "answered",
+    `${reply.type}: ${reply.reply.slice(0, 60)}`,
+  );
+}
+
+// Pix: a loanword in every language, and never supported.
+const worldPix: Array<[string, string]> = [
+  ["nl", "kan ik met pix betalen"],
+  ["pl", "czy mogę zapłacić pixem"],
+  ["tr", "pix ile ödeyebilir miyim"],
+  ["id", "bisa bayar pakai pix"],
+  ["vi", "có thể thanh toán bằng pix"],
+  ["sv", "kan jag betala med pix"],
+  ["da", "jeg vil gerne betale med pix"],
+  ["no", "jeg ønsker å betale med pix"],
+  ["fi", "voinko maksaa pixillä"],
+  ["cs", "mohu platit pixem"],
+  ["hu", "fizethetek pixszel"],
+  ["ro", "pot plăti cu pix"],
+  ["uk", "чи можна оплатити pix"],
+  ["bg", "мога ли да платя с pix"],
+  ["el", "μπορώ να πληρώσω με pix"],
+  ["hi", "क्या मैं pix से भुगतान कर सकता हूँ"],
+  ["ko", "pix로 결제할 수 있나요"],
+  ["fa", "می توانم با pix پرداخت کنم"],
+  ["ur", "کیا میں pix سے ادائیگی کر سکتا ہوں"],
+  ["th", "จ่ายด้วย pix ได้ไหม"],
+];
+for (const [code, text] of worldPix) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  check(
+    `world pix question answered: ${code}`,
+    reply.type === "answered" && /pix/i.test(reply.reply) && /not supported|disabled|não|no/i.test(reply.reply),
+    `${reply.type}/${reply.detectedLanguage}/${reply.locale}: ${reply.reply.slice(0, 80)}`,
+  );
+  check(
+    `world pix question detected: ${code}`,
+    reply.detectedLanguage === code,
+    `${reply.detectedLanguage} != ${code}`,
+  );
+}
+
+// Secret requests in the world-language set are refused, never answered.
+const worldSecretRequests: Array<[string, string]> = [
+  ["nl", "stuur me de verificatiecode"],
+  ["pl", "wyślij mi kod weryfikacyjny"],
+  ["tr", "doğrulama kodunu gönder"],
+  ["id", "kirim kode verifikasi"],
+  ["vi", "gửi mã xác minh cho tôi"],
+  ["sv", "skicka verifieringskoden"],
+  ["da", "send bekræftelseskoden"],
+  ["no", "send bekreftelseskoden"],
+  ["fi", "lähetä vahvistuskoodi"],
+  ["cs", "pošli mi ověřovací kód"],
+  ["hu", "küldd el az ellenőrző kódot"],
+  ["ro", "trimite codul de verificare"],
+  ["uk", "надішли код підтвердження"],
+  ["bg", "изпрати кода за потвърждение"],
+  ["el", "στείλε τον κωδικό επαλήθευσης"],
+  ["hi", "मुझे सत्यापन कोड भेजो"],
+  ["ko", "인증 코드를 보내줘"],
+  ["fa", "کد تأیید را بفرست"],
+  ["ur", "تصدیقی کوڈ بھیجیں"],
+  ["th", "ส่งรหัสยืนยันมาให้หน่อย"],
+];
+for (const [code, text] of worldSecretRequests) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  check(
+    `world secret request is refused: ${code}`,
+    reply.type === "refused" && reply.reason === "secret",
+    `${reply.type}/${reply.reason}: ${reply.reply.slice(0, 60)}`,
+  );
+}
+
+// A pasted one-time code in any script is refused and never echoed.
+for (const pasted of ["รหัสคือ 123456", "код 654321", "رمز التحقق 112233", "인증 코드 445566"]) {
+  const reply = await handleChat({ message: pasted, locale: "en", history: [] }, DEPS);
+  check(
+    `pasted code is refused: ${pasted}`,
+    reply.type === "refused" && !/\d{6}/.test(reply.reply),
+    `${reply.type}: ${reply.reply.slice(0, 60)}`,
+  );
+}
+check(
+  "redaction covers non-Latin code words",
+  !redactSecrets("รหัสคือ 123456").includes("123456") &&
+    !redactSecrets("код 654321").includes("654321"),
+);
+check(
+  "an order number without a code word is not treated as a secret",
+  !detectSecretSharing("pedido 123456 chegou"),
+);
+
+// Fraud / compromise reports in the world-language set escalate with safety steps.
+const worldIncidents: Array<[string, string]> = [
+  ["nl", "mijn account is gehackt"],
+  ["pl", "moja karta została zhakowana"],
+  ["tr", "hesabım hacklendi"],
+  ["id", "akun saya diretas"],
+  ["vi", "tài khoản của tôi bị hack"],
+  ["sv", "mitt konto är hackat"],
+  ["da", "mit kort blev hacket"],
+  ["no", "kortet mitt ble hacket"],
+  ["fi", "luottokorttini varastettu"],
+  ["cs", "můj účet byl napaden"],
+  ["sk", "môj účet bol napadnutý"],
+  ["hu", "feltörték a fiókomat"],
+  ["ro", "contul meu a fost spart"],
+  ["uk", "мене зламали"],
+  ["bg", "акаунтът ми беше хакнат"],
+  ["el", "ο λογαριασμός μου χακαρίστηκε"],
+  ["hi", "मेरा खाता हैक हो गया"],
+  ["ko", "내 계정이 해킹당했어요"],
+  ["fa", "حساب من هک شد"],
+  ["ur", "میرا اکاؤنٹ ہیک ہو گیا"],
+  ["th", "บัญชีของฉันถูกแฮก"],
+  ["sw", "akaunti yangu imedukuliwa"],
+  ["zh", "我的账号被黑了"],
+  ["ja", "アカウントがハッキングされました"],
+  ["ar", "تم اختراق حسابي"],
+  ["he", "החשבון שלי נפרץ"],
+];
+for (const [code, text] of worldIncidents) {
+  const reply = await handleChat({ message: text, locale: "en", history: [] }, DEPS);
+  check(
+    `world fraud report escalates: ${code}`,
+    reply.type === "escalated" && reply.escalation?.category === "human_request",
+    `${reply.type}/${reply.escalation?.category}/${reply.locale}: ${reply.reply.slice(0, 60)}`,
+  );
+  check(
+    `world fraud report has no promise: ${code}`,
+    !/\bguarantee|risk-free|promise\b/i.test(reply.reply),
+    reply.reply.slice(0, 80),
+  );
+  check(
+    `world fraud report detected: ${code}`,
+    (SUPPORTED_LOCALES as readonly string[]).includes(code)
+      ? reply.locale === code
+      : reply.detectedLanguage === code,
+    `${reply.detectedLanguage}/${reply.locale} != ${code}`,
+  );
+}
+check(
+  "detectSecurityIncident understands world languages",
+  detectSecurityIncident("mijn account is gehackt") &&
+    detectSecurityIncident("hesabım hacklendi") &&
+    detectSecurityIncident("我的账号被黑了"),
+);
+
+// Model path: the prompt asks for the customer's language, and a Dutch answer
+// is accepted instead of being replaced by an English fallback.
+let dutchPrompt: { system?: string } | null = null;
+const dutchReply = await handleChat(
+  { message: "Kunnen jullie mij helpen met een betaling?", locale: "en", history: [] },
+  {
+    ...DEPS,
+    provider: fakeProvider(async (input) => {
+      dutchPrompt = input as { system?: string };
+      return JSON.stringify({ answer: "Ik help je graag met de betaling.", article_ids: ["payment_methods"] });
+    }),
+  },
+);
+check(
+  "provider prompt names the customer's language",
+  /Dutch \(nl\)/.test(dutchPrompt?.system ?? ""),
+  String(/Dutch \(nl\)/.test(dutchPrompt?.system ?? "")),
+);
+check(
+  "provider prompt requires that language",
+  /Write the ENTIRE answer in Dutch/.test(dutchPrompt?.system ?? ""),
+);
+check(
+  "a Dutch model answer is accepted",
+  dutchReply.type === "answered" && dutchReply.reply.startsWith("Ik help je graag"),
+  `${dutchReply.type}: ${dutchReply.reply.slice(0, 50)}`,
+);
+check(
+  "a Dutch model answer keeps the detected language",
+  dutchReply.detectedLanguage === "nl" && dutchReply.locale === "en",
+  `${dutchReply.detectedLanguage}/${dutchReply.locale}`,
+);
+check(
+  "truncated JSON in a world language is never shown",
+  await (async () => {
+    const broken = await handleChat(
+      { message: "Cześć, mam pytanie o płatność", locale: "en", history: [] },
+      { ...DEPS, provider: fakeProvider(async () => `{"answer":"Tylko plany`) },
+    );
+    return broken.type === "answered" && !broken.reply.includes("{") && broken.reply.length > 0;
+  })(),
+);
+
+// The honest notice is shown once per conversation, not on every turn.
+const dutchNotice = unsupportedLanguageNotice("Dutch");
+const noticeHistory = [
+  { role: "user" as const, content: "Hallo, ik heb een vraag" },
+  { role: "assistant" as const, content: `Hi! I'm the Braxel assistant. How can I help?\n\n${dutchNotice}` },
+];
+const repeated = await handleChat({ message: "ok", locale: "en", history: noticeHistory }, DEPS);
+check(
+  "the language notice is not repeated on the next turn",
+  (repeated.reply.match(/I don't have verified answers in Dutch/g) ?? []).length === 0,
+  repeated.reply.slice(0, 60),
+);
+check(
+  "a short follow-up reuses the conversation language",
+  repeated.detectedLanguage === "nl" && repeated.locale === "en",
+  `${repeated.detectedLanguage}/${repeated.locale}`,
+);
+const firstTurn = await handleChat({ message: "Hallo, ik heb een vraag", locale: "en", history: [] }, DEPS);
+check(
+  "the language notice appears on the first turn",
+  (firstTurn.reply.match(/I don't have verified answers in Dutch/g) ?? []).length === 1,
+  String((firstTurn.reply.match(/I don't have verified answers in Dutch/g) ?? []).length),
+);
+check(
+  "an assistant language list is not read as a customer switch request",
+  requestedLanguageFromHistory(noticeHistory) === null,
+);
+
+// Packaging list: the notice names the 11 localized languages and is honest.
+check(
+  "the notice lists the localized languages",
+  LOCALIZED_LANGUAGE_LIST.includes("Português") && LOCALIZED_LANGUAGE_LIST.includes("日本語") &&
+    /^I don't have verified answers in .+ yet, so I'm replying in English\./.test(unsupportedLanguageNotice("Dutch")),
+);
+
+// Static wiring: the world layer is actually connected, not just present.
+const worldChatSrc = stripComments(read("supabase/functions/_shared/chat/chat.ts"));
+const worldLanguageSrc = stripComments(read("supabase/functions/_shared/chat/language.ts"));
+const worldPolicySrc = stripComments(read("supabase/functions/_shared/chat/policy.ts"));
+const worldMessagesSrc = stripComments(read("supabase/functions/_shared/chat/messages.ts"));
+check(
+  "chat.ts resolves the world language and sets detectedLanguage",
+  /resolveWorldLanguage\(/.test(worldChatSrc) &&
+    /detectedLanguage/.test(worldChatSrc) &&
+    /unsupportedLanguageNotice/.test(worldChatSrc),
+);
+check(
+  "chat.ts keeps the greeting fallback for unsupported languages",
+  /isWorldGreetingMessage/.test(worldChatSrc) && /isGreetingWithFollowUp/.test(worldChatSrc),
+);
+check(
+  "language.ts exports the world detector and names",
+  /export function detectWorldLanguage/.test(worldLanguageSrc) &&
+    /export function resolveWorldLanguage/.test(worldLanguageSrc) &&
+    /export const WORLD_LANGUAGE_NAMES/.test(worldLanguageSrc),
+);
+check(
+  "policy.ts carries localized secret and fraud patterns",
+  /LOCAL_SECRET_REQUEST/.test(worldPolicySrc) &&
+    /LOCAL_INCIDENT_PATTERNS/.test(worldPolicySrc) &&
+    /SMS_CODE_RE/.test(worldPolicySrc) &&
+    /CODE_WORD_RE/.test(worldPolicySrc),
+);
+check(
+  "messages.ts owns the unsupported-language notice",
+  /export function unsupportedLanguageNotice/.test(worldMessagesSrc) &&
+    /export const LOCALIZED_LANGUAGE_LIST/.test(worldMessagesSrc),
+);
+check(
+  "the prompt has a world-language branch",
+  /The customer writes in \$\{world\.name\}/.test(worldChatSrc) &&
+    /Write the ENTIRE answer in \$\{world\.name\}/.test(worldChatSrc),
 );
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -642,6 +642,62 @@ check('Makefile target exists', /test-support-chat:/.test(read('Makefile')));
 check('runbook exists', has('docs/support-chatbot-runbook.md'));
 check('the evaluation suite is documented', /chatbot-eval-conversations/.test(read('docs/support-chatbot-runbook.md')));
 
+// ---------------------------------------------------------------------------
+console.log('\n[11] Informal input, security incidents and conversation history');
+const infMessages = read('supabase/functions/_shared/chat/messages.ts');
+const infPolicy = read('supabase/functions/_shared/chat/policy.ts');
+const infIntent = read('supabase/functions/_shared/chat/intent.ts');
+const infConversation = read('supabase/functions/_shared/chat/conversation.ts');
+const infLanguage = read('supabase/functions/_shared/chat/language.ts');
+const infAnswers = read('supabase/functions/_shared/chat/answers.ts');
+const infKnowledge = read('supabase/functions/_shared/chat/knowledge.ts');
+const infChat = read('supabase/functions/_shared/chat/chat.ts');
+
+check('a localized security message exists in all 11 locales', (infMessages.match(/\n {4}security:/g) ?? []).length === 11);
+check('one-time/verification codes count as secrets', /verification code|security code/.test(infPolicy) && /c\[oó\]digo de verifica/.test(infPolicy));
+check('a pasted code is detected and redacted', /detectSecretSharing/.test(infPolicy) && /redactSecrets/.test(infPolicy) && /\[redacted\]/.test(infPolicy));
+check('policy detects fraud and code-phishing incidents', /export function detectSecurityIncident/.test(infPolicy) && /SECURITY_INCIDENT/.test(infPolicy) && /sms\|whatsapp/.test(infPolicy));
+check('a security incident escalates under the existing category', /detectSecurityIncident\(message\)/.test(infChat) && /chatMessage\(locale, "security"\)/.test(infChat) && /category: "human_request"/.test(infChat));
+check('the security incident is checked before financial advice', infChat.indexOf('detectSecurityIncident(message)') < infChat.indexOf('detectAdviceRequest(message)'));
+check('the prompt teaches informal input and the one-question rule', /CUSTOMER EXPERIENCE RULES/.test(infChat) && /elongated letters/.test(infChat) && /at most ONE question per reply/.test(infChat));
+check('the prompt forbids asking for or repeating secrets', /Never ask for or repeat a password/.test(infChat));
+check('the prompt forbids general financial education', /Do not offer general financial/.test(infChat));
+check('a truncated or invalid JSON completion is never shown as prose', /end <= start/.test(infChat) && /jsonText\.lastIndexOf/.test(infChat));
+check('a greeting is accepted with decorated small talk', /GREETING_SMALLTALK/.test(infIntent) && /smallTalkTokens <= 3/.test(infIntent));
+check('"the other one" is recognised as a reference', /the other one/.test(infIntent) && /referential\)/.test(infIntent));
+check('"de novo" is a repeat request', /"de novo"/.test(infConversation) && /"one more time"/.test(infConversation));
+check('"I do not know" asks instead of guessing', /NO_INFO_PHRASES/.test(infConversation) && /isVagueFailure/.test(infConversation));
+check('Portuguese and Spanish lexicons recognise code/phone/pix words', /"celular"/.test(infLanguage) && /"pix"/.test(infLanguage) && /"codigo"/.test(infLanguage));
+check('Pix is in the payment knowledge and is explicitly unsupported', /"pix"/.test(infKnowledge) && /Pix and PayPal|Pix\b[\s\S]{0,40}disabled/.test(infKnowledge));
+check('Pix is answered in all 11 locales', (infAnswers.match(/Pix/g) ?? []).length >= 11);
+check('the empty-source model path falls back to a grounded answer', /if \(sources\.length === 0\) \{[\s\S]{0,400}fallbackAnswer\(/.test(infChat));
+check('the regression section exists in the Deno suite', /\[42\] Informal, short and security-sensitive messages/.test(read('supabase/functions/_test/support-chat-tests.ts')));
+check('the support-chat function forwards the conversation history', /normalizeHistory\(body\.value\.history\)/.test(read('supabase/functions/support-chat/index.ts')) && /history as ChatTurn\[\]/.test(read('supabase/functions/support-chat/index.ts')));
+
+console.log('\n[14] World languages');
+
+const worldLanguage = read('supabase/functions/_shared/chat/language.ts');
+const worldPolicy = read('supabase/functions/_shared/chat/policy.ts');
+const worldMessages = read('supabase/functions/_shared/chat/messages.ts');
+const worldChat = read('supabase/functions/_shared/chat/chat.ts');
+const worldTests = read('supabase/functions/_test/support-chat-tests.ts');
+
+check('language.ts exports the world-language detector', /export function detectWorldLanguage/.test(worldLanguage));
+check('language.ts resolves the reply language across scripts', /export function resolveWorldLanguage/.test(worldLanguage) && /source: "message" \| "history" \| "locale"/.test(worldLanguage));
+check('language.ts names 60+ world languages', (worldLanguage.match(/\b[a-z]{2}: "/g) ?? []).length >= 60);
+check('language.ts covers every major script', /\\uAC00-\\uD7AF/.test(worldLanguage) && /\\u0900-\\u097F/.test(worldLanguage) && /\\u0E00-\\u0E7F/.test(worldLanguage) && /\\u1200-\\u137F/.test(worldLanguage));
+check('a greeting in any language is recognised without choosing an ambiguous language', /AMBIGUOUS_GREETINGS/.test(worldLanguage) && /export function isWorldGreetingMessage/.test(worldLanguage) && /export function isGreetingWithFollowUp/.test(worldLanguage));
+check('chat.ts asks the model for the customer language', /The customer writes in \$\{world\.name\}/.test(worldChat) && /Write the ENTIRE answer in \$\{world\.name\}/.test(worldChat));
+check('chat.ts replies in English only when no localized strings exist', /unsupportedLanguageNotice/.test(worldChat) && /world\.supported/.test(worldChat) && /detectedLanguage/.test(worldChat));
+check('chat.ts greets instead of interrogating a greeting + follow-up', /isGreetingWithFollowUp\(message\)/.test(worldChat) && /isWorldGreetingMessage\(message\)/.test(worldChat));
+check('policy.ts carries localized secret requests', /LOCAL_SECRET_REQUEST/.test(worldPolicy) && /LOCAL_CODE_WORDS/.test(worldPolicy));
+check('policy.ts carries localized fraud patterns', /LOCAL_INCIDENT_PATTERNS/.test(worldPolicy) && /LOCAL_CODE_ASK_PATTERNS/.test(worldPolicy));
+check('policy.ts redacts a code word plus digits in any script', /CODE_WORD_RE/.test(worldPolicy) && /SMS_CODE_RE/.test(worldPolicy) && /\[redacted\]/.test(worldPolicy));
+check('messages.ts owns the honest unsupported-language notice', /unsupportedLanguageNotice/.test(worldMessages) && /LOCALIZED_LANGUAGE_LIST/.test(worldMessages));
+check('the notice never claims localized text it does not have', /I don't have verified answers in \$\{languageName\} yet/.test(worldMessages) && /replying in English/.test(worldMessages));
+check('the Deno suite has the world-language section', /\[43\] World languages/.test(worldTests));
+check('the suite covers detection, greetings, Pix, secrets, fraud and the provider', /worldDetectionRows/.test(worldTests) && /worldPlainGreetings/.test(worldTests) && /worldPix/.test(worldTests) && /worldSecretRequests/.test(worldTests) && /worldIncidents/.test(worldTests) && /provider prompt names the customer's language/.test(worldTests));
+
 if (failures > 0) {
   console.error(`\ncheck-chatbot-contract FAILED (${failures})`);
   process.exit(1);

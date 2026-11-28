@@ -203,6 +203,7 @@ serve(async (req) => {
     authenticated: identity.authenticated,
     locale,
     languageSource: language.source,
+    detectedLanguage: reply.detectedLanguage ?? null,
     // Counts and approved article ids only (no message text, no user data).
     historyTurns: history.length,
     intent: reply.articleIds[0] ?? null,
@@ -218,5 +219,6 @@ serve(async (req) => {
     escalation: reply.escalation,
     disclaimer: reply.disclaimer,
     locale: reply.locale ?? locale,
+    detectedLanguage: reply.detectedLanguage,
   }, status);
 });

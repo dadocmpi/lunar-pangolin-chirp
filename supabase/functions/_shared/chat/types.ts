@@ -54,6 +54,11 @@ export interface ChatReply {
   reply: string;
   /** Language the reply is written in (detected, not the website locale). */
   locale?: string;
+  /**
+   * Full world-language detection (may be a language without localized
+   * strings, e.g. "nl"). `locale` stays the language the text is written in.
+   */
+  detectedLanguage?: string;
   /** For `refused`, why the request was refused (the UI picks localized copy). */
   reason?: ChatRefusalReason;
   sources: ChatSource[];
