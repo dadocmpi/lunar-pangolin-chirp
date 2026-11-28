@@ -473,3 +473,28 @@ The assistant is not limited to the 11 localized languages. It detects every maj
 - Danish/Norwegian (`hej`/`hei`) and Czech/Slovak (`ahoj`) greetings can be ambiguous without a distinctive word; the detector prefers no decision over a wrong one.
 - Explicit language-switch requests ("fala português") are recognized for the 11 localized languages only.
 - "Where is my balance" is still a knowledge gap; the dashboard reads live balance only through a read-only provider.
+
+## Social intents and pending clarification (2026-11-28)
+
+The reported conversation (UI in Spanish, customer writing Portuguese) is now a fixed regression test: `oikiiiiiiiiiii` → `oiiiiiiiiiii` → `aloooooooooooo` → `Q TALLLLLLLLLLL???` → `howare you?`.
+
+| Message | Reply |
+| --- | --- |
+| `oikiiiiiiiiiii`, `oiiiiiiiiiii`, `aloooooooooooo` | short Portuguese greeting, no sources |
+| `Q TALLLLLLLLLLL???` | short Portuguese small talk ("Tudo ótimo, obrigado! Como posso ajudar?"), no sources, no prices |
+| `howare you?` | short English small talk, no sources |
+
+The same result is asserted with UI locales `es, pt, en, fr, de`.
+
+### Rules
+
+1. Small talk and greetings are answered before knowledge retrieval, pricing, the model and clarify. `_shared/chat/smalltalk.ts` matches compact text (missing spaces and 3+ repeats are fine) in pt/en/es/fr/de/it. A phrase shared by two languages uses the conversation language, then the UI locale.
+2. Greetings accept diminutives (`oiki`, `oikinha`, `oizinho`) and variants (`alo/alô`, `eae/e aí`, `opa`, `fala`, `salve`, `bom dia/boa tarde/boa noite`, repeated letters).
+3. A pending clarification is resolved only by a number, ordinal or a real topic label. Anything else is a new message: the previous options are dropped. "Q TAL" must never return the pricing list.
+4. No sources on social or clarify replies: not from `clarifyReply`, not from the model's clarify, not from `conversationReply`, not from `baseReply`.
+
+### Verification
+
+- `make test-support-chat` → section [44], 3149 checks total.
+- `npm run check:chatbot` → section [15].
+- `make test-chatbot-eval` → 1295 checks, 100% language/topic/context/safety.

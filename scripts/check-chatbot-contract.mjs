@@ -698,6 +698,26 @@ check('the notice never claims localized text it does not have', /I don't have v
 check('the Deno suite has the world-language section', /\[43\] World languages/.test(worldTests));
 check('the suite covers detection, greetings, Pix, secrets, fraud and the provider', /worldDetectionRows/.test(worldTests) && /worldPlainGreetings/.test(worldTests) && /worldPix/.test(worldTests) && /worldSecretRequests/.test(worldTests) && /worldIncidents/.test(worldTests) && /provider prompt names the customer's language/.test(worldTests));
 
+console.log('\n[15] Greetings, small talk and pending clarification');
+
+const socialSmallTalk = read('supabase/functions/_shared/chat/smalltalk.ts');
+const socialAnswers = read('supabase/functions/_shared/chat/answers.ts');
+const socialIntent = read('supabase/functions/_shared/chat/intent.ts');
+const socialChat = read('supabase/functions/_shared/chat/chat.ts');
+const socialTests = read('supabase/functions/_test/support-chat-tests.ts');
+
+check('smalltalk.ts is pure and compact-matched', /export function detectSmallTalk/.test(socialSmallTalk) && /function compact\(/.test(socialSmallTalk) && !/fetch\(|Deno\.env|localStorage/.test(socialSmallTalk));
+check('small talk covers pt/en/es/fr/de/it', /\["q tal", "pt"\]/.test(socialSmallTalk) && /\["how are you", "en"\]/.test(socialSmallTalk) && /\["qué tal", "es"\]/.test(socialSmallTalk) && /\["ça va", "fr"\]/.test(socialSmallTalk) && /\["wie gehts", "de"\]/.test(socialSmallTalk) && /\["come stai", "it"\]/.test(socialSmallTalk));
+check('small talk ignores missing spaces and repeated letters', /howareyou/.test(socialSmallTalk) && /collapseAllRepeats/.test(socialSmallTalk) && /stripDiacritics/.test(socialSmallTalk));
+check('greetings carry diminutives and Portuguese variants', /GREETING_SUFFIXES/.test(socialIntent) && /"alo", "oi"/.test(socialIntent) && /"kinha"/.test(socialIntent));
+check('small talk has a reply in all 11 locales', (socialAnswers.match(/^\s{2}[a-z]{2}: "/gm) ?? []).length >= 11);
+check('chat handles small talk and greetings before any retrieval', socialChat.indexOf('detectSmallTalk(message).matched') < socialChat.indexOf('classifyIntent(message') && socialChat.indexOf('isGreeting(normalizeQuery(message), message)') < socialChat.indexOf('classifyIntent(message'));
+check('clarify replies never carry sources', !/function clarifyReply[\s\S]{0,400}sourcesFor/.test(socialChat) && !/type: "clarify"[\s\S]{0,160}sources: sourcesFromIds/.test(socialChat));
+check('conversationReply strips sources from social answers', /const social = conv\.intent === "greeting"/.test(socialChat) && /if \(social\) \{[\s\S]{0,160}sources: \[\]/.test(socialChat) === false && /return baseReply\(\{ type: "answered", reply, locale, provider \}\)/.test(socialChat));
+check('pending clarification helpers are exported', /export function isClarifyQuestion/.test(socialAnswers) && /export function isClarifyChoice/.test(socialAnswers));
+check('pending clarification is dropped unless the message is a choice', /pendingClarification/.test(socialChat) && /isClarifyChoice\(message\)/.test(socialChat) && /intent\.contextUsed = false/.test(socialChat));
+check('the reported conversation is a regression test in five locales', /\[44\] The reported conversation/.test(socialTests) && /oikiiiiiiiiiii/.test(socialTests) && /Q TALLLLLLLLLLL\?\?\?/.test(socialTests) && /howare you\?/.test(socialTests) && /for \(const uiLocale of \["es", "pt", "en", "fr", "de"\]\)/.test(socialTests));
+
 if (failures > 0) {
   console.error(`\ncheck-chatbot-contract FAILED (${failures})`);
   process.exit(1);

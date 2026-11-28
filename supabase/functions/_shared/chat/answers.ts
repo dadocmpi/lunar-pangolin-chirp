@@ -122,6 +122,53 @@ export function clarifyQuestion(
   return table.clarifyOpen;
 }
 
+/** Small talk ("how are you?", "q tal?") — one friendly line, never an article. */
+const SMALL_TALK: Record<SupportedLocale, string> = {
+  en: "I'm doing well, thanks! How can I help?",
+  pt: "Tudo ótimo, obrigado! Como posso ajudar?",
+  es: "¡Todo bien, gracias! ¿En qué puedo ayudarte?",
+  it: "Tutto bene, grazie! Come posso aiutarti?",
+  fr: "Ça va bien, merci ! Comment puis-je aider ?",
+  de: "Mir geht es gut, danke! Wie kann ich helfen?",
+  ru: "Всё хорошо, спасибо! Чем могу помочь?",
+  zh: "我很好，谢谢！有什么可以帮您？",
+  ja: "元気です、ありがとう！どのようにお手伝いできますか？",
+  ar: "أنا بخير، شكراً! كيف يمكنني مساعدتك؟",
+  he: "הכל טוב, תודה! איך אפשר לעזור?",
+};
+
+export function smallTalkReply(locale: SupportedLocale): string {
+  return SMALL_TALK[locale] ?? SMALL_TALK.en;
+}
+
+/**
+ * Stems of the localized clarifying questions. A pending clarification is only
+ * resolved by a message that chooses one of its options; anything else starts
+ * a new turn and drops the pending state.
+ */
+const CLARIFY_STEMS = [
+  "just to be sure", "só para confirmar", "so para confirmar", "para confirmar",
+  "solo para confirmar", "sólo para confirmar", "giusto per confermare",
+  "pour être sûr", "pour etre sur", "nur zur sicherheit", "уточню",
+  "确认一下", "念のため", "للتوضيح", "רק כדי לוודא",
+];
+
+export function isClarifyQuestion(text: string): boolean {
+  const lower = (text ?? "").toLowerCase().normalize("NFC");
+  return CLARIFY_STEMS.some((stem) => lower.includes(stem));
+}
+
+/**
+ * True when a turn is a real choice for a pending clarification: a number, an
+ * ordinal, or a plan/topic label ("planos", "getting started", "2").
+ */
+export function isClarifyChoice(message: string): boolean {
+  const text = (message ?? "").toLowerCase().normalize("NFC").trim();
+  if (!text) return false;
+  if (/^(?:[1-9]|10)\b/.test(text)) return true;
+  return /\b(?:primeir[oa]|segund[oa]|terceir[oa]|first|second|third|1st|2nd|3rd|planos?|plan|pre[çc]os?|precios?|come[çc]ar|comecar|getting started|start|checkout|pagamento|payment|dashboard|onboarding|kyc|suporte|support)\b/.test(text);
+}
+
 export function greetingReply(locale: SupportedLocale): string {
   return (LOCALIZED_ANSWERS[locale] ?? LOCALIZED_ANSWERS.en).greeting;
 }

@@ -32,12 +32,16 @@ import {
 import {
   clarifyQuestion,
   greetingReply,
+  isClarifyChoice,
+  isClarifyQuestion,
   languageSwitchReply,
   localizedAnswer,
+  smallTalkReply,
   thanksReply,
 } from "./answers.ts";
 import {
   classifyIntent,
+  isGreeting,
   shouldClarify,
   type IntentResult,
 } from "./intent.ts";
@@ -49,6 +53,7 @@ import {
 } from "./conversation.ts";
 import { conversationalReply } from "./responses.ts";
 import { compactHistory, type CompactedHistory } from "./context.ts";
+import { detectSmallTalk } from "./smalltalk.ts";
 import { buildConversationState, statePromptLines, type ConversationState } from "./state.ts";
 import { strategyAnswer, type StrategyAnswer } from "./strategy.ts";
 import {
@@ -77,6 +82,7 @@ import {
   sanitizeAnswer,
   SYSTEM_MARKER,
 } from "./policy.ts";
+import { normalizeQuery } from "./normalize.ts";
 import { isChatProviderTimeout, type ChatProvider } from "./provider.ts";
 import {
   MAX_HISTORY_INPUT_TURNS,
@@ -509,22 +515,12 @@ function expandedLocalizedAnswer(
 }
 
 /** One short clarifying question, with links to the candidate topics. */
-function clarifyReply(
-  locale: SupportedLocale,
-  intent: IntentResult,
-  articles: KnowledgeArticle[],
-  appUrl: string,
-): ChatReply {
-  const topicIds = intent.clarifyTopics.slice(0, 2);
-  const topics = topicIds
-    .map((id) => articleById(id, articles))
-    .filter((a): a is KnowledgeArticle => Boolean(a));
+function clarifyReply(locale: SupportedLocale, intent: IntentResult): ChatReply {
+  // A clarifying question is not an answer: no sources, no article ids.
   return baseReply({
     type: "clarify",
-    reply: clarifyQuestion(locale, topicIds),
+    reply: clarifyQuestion(locale, intent.clarifyTopics.slice(0, 2)),
     locale,
-    sources: sourcesFor(topics, appUrl),
-    articleIds: topics.map((a) => a.id),
   });
 }
 
@@ -554,6 +550,13 @@ function conversationReply(
       locale,
       provider,
     });
+  }
+  // Greetings, thanks and acknowledgements are social, not answers: no
+  // sources, no article ids, even if a topic was in play.
+  const social = conv.intent === "greeting" || conv.intent === "thanks" ||
+    conv.intent === "acknowledgement" || conv.intent === "farewell";
+  if (social) {
+    return baseReply({ type: "answered", reply, locale, provider });
   }
   const primary = conv.topic ? articleById(conv.topic, articles) : null;
   const related = conv.topic ? relatedArticles(conv.topic, articles, 3) : [];
@@ -638,7 +641,7 @@ function fallbackAnswer(
   }
   if (conv.intent === "off_topic") return offTopicReply(locale, provider);
   if (conv.intent === "unclear") {
-    return clarifyReply(locale, intent, articles, appUrl);
+    return clarifyReply(locale, intent);
   }
   return baseReply({ type: "unknown", reply: chatMessage(locale, "unknown"), locale, provider });
 }
@@ -660,6 +663,12 @@ async function handleChatCore(
   );
   const compacted: CompactedHistory = compactHistory(parsedHistory);
   const history = compacted.turns;
+  // A clarification asked on the previous turn is pending only until the
+  // customer chooses one of its options.
+  const lastAssistantTurn = [...history].reverse().find((turn) => turn.role === "assistant");
+  const pendingClarification = Boolean(
+    lastAssistantTurn && isClarifyQuestion(lastAssistantTurn.content),
+  );
   // An explicit "fala português" / "speak english" sets the reply language
   // from this message on, even before the provider is consulted.
   const switchTarget = detectLanguageSwitchRequest(message);
@@ -760,6 +769,16 @@ async function handleChatCore(
     });
   }
 
+  // 6b. Small talk and greetings are social, never knowledge questions. They
+  //     must not reach retrieval, pricing, the model or a clarify path, and
+  //     they never carry sources.
+  if (detectSmallTalk(message).matched) {
+    return baseReply({ type: "answered", reply: smallTalkReply(locale), locale });
+  }
+  if (isGreeting(normalizeQuery(message), message)) {
+    return baseReply({ type: "answered", reply: greetingReply(locale), locale });
+  }
+
   // 7. Classify the intent against the approved knowledge base. This is what
   //    understands informal, abbreviated, misspelled and conversational
   //    messages, and what resolves references to earlier turns.
@@ -786,6 +805,17 @@ async function handleChatCore(
   }
   if (conv.followUp === "explain") {
     intent.explain = true;
+  }
+
+  // A pending clarification is resolved ONLY by an option, number or label.
+  // Any other message is a new turn: drop the old context instead of answering
+  // an option the customer never chose.
+  const clarifyChoice = pendingClarification && isClarifyChoice(message);
+  if (pendingClarification && !clarifyChoice) {
+    intent.contextUsed = false;
+    intent.contextIntent = null;
+    conv.contextUsed = false;
+    if (!intent.primary) conv.topic = null;
   }
 
   // A greeting plus a short follow-up ("Hallo, ik heb een vraag") in any
@@ -824,7 +854,7 @@ async function handleChatCore(
   const social = conv.intent === "greeting" || conv.intent === "farewell" ||
     conv.intent === "thanks" || conv.intent === "acknowledgement";
   if (!social && shouldClarify(intent)) {
-    return clarifyReply(locale, intent, articles, deps.appUrl);
+    return clarifyReply(locale, intent);
   }
 
   // 10. Grounding candidates for this message.
@@ -914,8 +944,6 @@ async function handleChatCore(
           type: "clarify",
           reply: sanitized.text,
           locale,
-          sources: sourcesFromIds(parsed.articleIds, articles, deps.appUrl),
-          articleIds: parsed.articleIds.filter((id) => articles.some((a) => a.id === id)),
           provider: deps.provider.name,
         });
       }
