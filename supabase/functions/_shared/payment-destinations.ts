@@ -134,6 +134,9 @@ function parseCsv(value: string | null): string[] | null {
   return parts.length ? parts : null;
 }
 
+/** Asset symbols that operators commonly use as aliases. */
+const ASSET_ALIASES: Record<string, string> = { ETHEREUM: "ETH" };
+
 function isHttpsUrl(value: string): boolean {
   try {
     const url = new URL(value);
@@ -381,12 +384,22 @@ export function cryptoDestinationCheck(
     required_confirmations: null,
   };
   const allowedNetworks = parseCsv(read("CRYPTO_ALLOWED_NETWORKS"));
-  if (allowedNetworks && !allowedNetworks.includes(network.id)) {
-    return { ...base, status: "unsupported", reason: "network_not_allowed" };
+  if (allowedNetworks) {
+    const normalized = new Set(
+      allowedNetworks.map((value) => findCryptoNetwork(value)?.id ?? value),
+    );
+    if (!normalized.has(network.id)) {
+      return { ...base, status: "unsupported", reason: "network_not_allowed" };
+    }
   }
   const allowedAssets = parseCsv(read("CRYPTO_ALLOWED_ASSETS"));
-  if (allowedAssets && !allowedAssets.includes(network.asset)) {
-    return { ...base, status: "unsupported", reason: "asset_not_allowed" };
+  if (allowedAssets) {
+    const normalized = new Set(
+      allowedAssets.map((value) => ASSET_ALIASES[value] ?? value),
+    );
+    if (!normalized.has(network.asset)) {
+      return { ...base, status: "unsupported", reason: "asset_not_allowed" };
+    }
   }
 
   // The most specific variable wins. A value that is set but invalid is a
