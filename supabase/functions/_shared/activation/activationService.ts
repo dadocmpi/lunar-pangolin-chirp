@@ -124,12 +124,26 @@ export interface ActivateArgs {
   actor: "system" | "operator" | "user";
   actorId?: string | null;
   reason: string;
+  /**
+   * When false, a verified payment only ensures the activation record exists
+   * in `activation_pending`; it never sets `active`, never writes the
+   * `services` entitlement and never sends the "account active" email.
+   *
+   * Manual payment approval MUST pass `activate: false`: payment confirmation
+   * and account activation are separate steps, and account activation requires
+   * the dedicated activation review. Defaults to true so the existing Stripe
+   * verified-payment contract and the explicit operator "activate" action keep
+   * their behaviour.
+   */
+  activate?: boolean;
 }
 
 export interface ActivateResult {
   ok: boolean;
   error?: string;
   alreadyActive?: boolean;
+  /** True when the activation row exists but is not active yet. */
+  activationPending?: boolean;
   activation?: PlanActivationRow;
 }
 
@@ -280,6 +294,7 @@ export async function activatePlanFromVerifiedPayment(
   args: ActivateArgs,
 ): Promise<ActivateResult> {
   const { admin, payment } = args;
+  const activate = args.activate !== false;
   const status = normalizePaymentStatus({
     status_enum: payment.status_enum,
     status: payment.status,
@@ -302,6 +317,15 @@ export async function activatePlanFromVerifiedPayment(
     if (existing.status === "suspended" || existing.status === "disconnected") {
       // An operator decision wins over a repeated provider event.
       return { ok: true, activation: existing };
+    }
+    if (!activate) {
+      // Payment confirmed, account not activated. Keep the row in
+      // activation_pending; activation requires the separate review step.
+      return {
+        ok: true,
+        activation: existing,
+        activationPending: existing.status === "activation_pending",
+      };
     }
     const { data, error } = await admin
       .from("plan_activations")
@@ -355,8 +379,8 @@ export async function activatePlanFromVerifiedPayment(
       currency: payment.currency ?? "USD",
       method: payment.method ?? null,
       account_id: accountId,
-      status: "active",
-      activated_at: now,
+      status: activate ? "active" : "activation_pending",
+      activated_at: activate ? now : null,
       source: args.source,
       updated_at: now,
     })
@@ -376,9 +400,9 @@ export async function activatePlanFromVerifiedPayment(
   await logPlanActivationEvent(admin, {
     activationId: inserted.id,
     userId: payment.user_id,
-    event: "activated",
+    event: activate ? "activated" : "activation_pending",
     from: null,
-    to: "active",
+    to: activate ? "active" : "activation_pending",
     actor: args.actor,
     actorId: args.actorId ?? null,
     source: args.source,
@@ -386,15 +410,23 @@ export async function activatePlanFromVerifiedPayment(
     stable: true,
     at: now,
   });
-  await upsertEntitlement(admin, {
-    userId: payment.user_id,
-    planKey: payment.plan_id,
-    planName: plan.name,
-    accountId,
-    paymentId: payment.id,
-  });
+  // The entitlement is granted only when the activation is actually approved.
+  // A confirmed payment alone must never flip services.activated.
+  if (activate) {
+    await upsertEntitlement(admin, {
+      userId: payment.user_id,
+      planKey: payment.plan_id,
+      planName: plan.name,
+      accountId,
+      paymentId: payment.id,
+    });
+  }
 
-  return { ok: true, activation: inserted as PlanActivationRow };
+  return {
+    ok: true,
+    activation: inserted as PlanActivationRow,
+    activationPending: !activate,
+  };
 }
 
 /** Record a lifecycle transition for an existing activation (operator path). */
