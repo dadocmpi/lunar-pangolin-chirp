@@ -40,7 +40,10 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
                 {/* "LIVE ACCOUNT" only appears once an account is actually
                     connected — never on the empty state. */}
                 {connected && (
-                  <span className="px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-[8px] font-bold uppercase tracking-widest">
+                  <span
+                    data-tradovate-badge
+                    className="px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-[8px] font-bold uppercase tracking-widest"
+                  >
                     {t('tradovate.liveAccountBadge')}
                   </span>
                 )}

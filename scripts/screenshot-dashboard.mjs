@@ -156,7 +156,7 @@ console.log("inventedFiguresShown:", hasInventedProfit);
 await page.screenshot({ path: `${OUT_DIR}/dashboard-no-data-empty-state.png`, fullPage: true });
 
 // ---------------------------------------------------------------------------
-// LIVE ACCOUNT badge: it must appear ONLY after an account is connected.
+// Connection badge: it must appear ONLY after an account is connected.
 // Re-run the dashboard with a mocked connected integration.
 // ---------------------------------------------------------------------------
 const page2 = await browser.newPage();
@@ -205,9 +205,9 @@ page2.on("request", async (req) => {
 await page2.goto(`${BASE}/dashboard`, { waitUntil: "networkidle2", timeout: 60000 });
 await new Promise((r) => setTimeout(r, 2500));
 const text2 = await page2.evaluate(() => document.body.innerText);
-const liveBadgeOnConnected = /LIVE ACCOUNT/.test(text2);
+const liveBadgeOnConnected = await page2.evaluate(() => !!document.querySelector("[data-tradovate-badge]"));
 // On the empty (first) page there must be NO live badge.
-const liveBadgeOnEmpty = /LIVE ACCOUNT/.test(text);
+const liveBadgeOnEmpty = await page.evaluate(() => !!document.querySelector("[data-tradovate-badge]"));
 console.log("liveBadgeOnConnected:", liveBadgeOnConnected);
 console.log("liveBadgeOnEmpty:", liveBadgeOnEmpty);
 await page2.screenshot({ path: `${OUT_DIR}/tradovate-live-account-badge.png`, fullPage: true });

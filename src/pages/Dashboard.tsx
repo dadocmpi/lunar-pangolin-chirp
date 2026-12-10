@@ -11,6 +11,13 @@ import TradovateWelcome from '@/components/TradovateWelcome';
 import ActivateAccountView from '@/components/ActivateAccountView';
 import ProfileEditor from '@/components/profile/ProfileEditor';
 import PaymentLifecycleCard from '@/components/dashboard/PaymentLifecycleCard';
+import ProfileHeader from '@/components/dashboard/ProfileHeader';
+import OverviewSummary from '@/components/dashboard/OverviewSummary';
+import MyAccountsSection from '@/components/dashboard/MyAccountsSection';
+import PaymentActivitySection from '@/components/dashboard/PaymentActivitySection';
+import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
+import SupportSection from '@/components/dashboard/SupportSection';
+import AccountDetailsPanel from '@/components/dashboard/AccountDetailsPanel';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
 import KycReminderBanner from '@/components/KycReminderBanner';
@@ -45,7 +52,9 @@ import {
   Globe,
   CreditCard,
   Plug,
-  BadgeCheck
+  BadgeCheck,
+  Layers,
+  LifeBuoy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -57,9 +66,12 @@ import { useTranslation } from 'react-i18next';
 import { useCurrency } from '@/hooks/useCurrency';
 import { useTradovateConnection } from '@/hooks/useTradovateConnection';
 import { useLatestPaymentStatus } from '@/hooks/usePaymentStatus';
+import { useCustomerAccounts } from '@/hooks/useCustomerAccounts';
+import { useExecutionCapability } from '@/hooks/useExecutionCapability';
 import { useActivationConfig } from '@/lib/activationConfig';
 import { useLanguageLocale } from '@/hooks/useLanguageLocale';
 import { computePerformance } from '@/lib/tradovate/performance';
+import type { CustomerAccount } from '@/lib/accounts';
 import {
   resolvePerformanceSummary,
   resolveTransactions,
@@ -85,7 +97,7 @@ function formatDateTime(iso: string | null | undefined): string {
 }
 
 const Dashboard = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { convertPrice, currency } = useCurrency();
   const locale = useLanguageLocale();
   const [activeView, setActiveView] = useState('services');
@@ -95,6 +107,23 @@ const Dashboard = () => {
   const activation = useActivationConfig();
   // Server-authoritative payment lifecycle for the dashboard payment card.
   const paymentStatus = useLatestPaymentStatus(15000);
+  // The customer's own account/payment rows, merged for the "My Accounts" view.
+  const accounts = useCustomerAccounts({
+    enabled: tradovate.enabled,
+    loading: tradovate.loading,
+    error: Boolean(tradovate.error),
+    integrations: tradovate.integrations,
+  });
+  // Execution capability is server-reported and fail-closed.
+  const execution = useExecutionCapability(activation.config.enabled);
+  const [selectedAccount, setSelectedAccount] = useState<CustomerAccount | null>(null);
+  // Keep an open details dialog bound to the refreshed server view-model.
+  useEffect(() => {
+    setSelectedAccount((current) => {
+      if (!current) return current;
+      return accounts.accounts.find((account) => account.key === current.key) ?? null;
+    });
+  }, [accounts.accounts]);
   const [settingsTab, setSettingsTab] = useState('profile');
   const [loading, setLoading] = useState(true);
   interface ServiceRecord {
@@ -112,6 +141,8 @@ const Dashboard = () => {
     id: string;
     first_name?: string | null;
     last_name?: string | null;
+    full_name?: string | null;
+    profile_completed?: boolean | null;
     email?: string | null;
     kyc_status?: "pending" | "submitted" | "approved" | "rejected" | null;
     kyc_country?: string | null;
@@ -295,6 +326,25 @@ const Dashboard = () => {
     navigate('/login');
   };
 
+  const profileName = (
+    profile?.full_name ||
+    [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    (user?.user_metadata?.full_name as string | undefined) ||
+    ""
+  ).trim();
+
+  const refreshAll = () => {
+    void accounts.refresh();
+    tradovate.refresh();
+    paymentStatus.reload();
+  };
+
+  // The details panel always reads the latest server-derived record for the
+  // same stable key; a refresh cannot leave a stale status on screen.
+  const activeAccount = selectedAccount
+    ? accounts.accounts.find((item) => item.key === selectedAccount.key) ?? selectedAccount
+    : null;
+
   const handleSaveProfile = async () => {
     setSavingProfile(true);
     try {
@@ -412,52 +462,36 @@ const Dashboard = () => {
       <Navbar />
 
       <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
+        <ProfileHeader
+          name={profileName}
+          email={user?.email ?? ''}
+          profileComplete={profile?.profile_completed === true}
+          language={i18n.language || 'en'}
+          kycStatus={kycStatus}
+          onAccounts={() => setActiveView('accounts')}
+          onPayments={() => setActiveView('payments')}
+          onEdit={() => setActiveView('myprofile')}
+          onSecurity={() => { setActiveView('settings'); setSettingsTab('security'); }}
+          onLogout={handleLogout}
+        />
+
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar */}
           <aside className="w-full lg:w-64 shrink-0 space-y-2">
-            <div className="p-6 bg-[#1A1A1A] border border-white/10 mb-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-[#D4AF37] rounded-full flex items-center justify-center text-black font-bold text-sm">
-                  {profile?.first_name?.[0] || user?.email?.[0].toUpperCase()}
-                </div>
-                <div className="overflow-hidden">
-                  <p className="text-[11px] font-bold uppercase tracking-widest truncate">{profile?.first_name || t('dashboard.investor')}</p>
-                  <p className="text-[9px] text-slate-500 truncate">{user?.email}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-[8px] font-bold uppercase tracking-widest">
-                {kycStatus === 'approved' ? (
-                  <><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" /> <span className="text-emerald-500">{t('dashboard.verifiedAccount')}</span></>
-                ) : kycStatus === 'submitted' ? (
-                  <><div className="w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse" /> <span className="text-yellow-500">{t('dashboard.kycUnderReview')}</span></>
-                ) : (
-                  <><div className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full" /> <span className="text-[#D4AF37]">{t('dashboard.kycBadgeRequired')}</span></>
-                )}
-              </div>
-            </div>
-
             {[
-              { id: 'services', label: t('nav.dashboard'), icon: <LayoutDashboard size={18} /> },
-              { id: 'payments', label: t('paymentCard.navLabel'), icon: <CreditCard size={18} /> },
-              // The Tradovate terminal view is hidden entirely when the feature
-              // is off at runtime, so the customer never sees a broken screen.
-              ...(tradovate.enabled
-                ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={18} /> }]
-                : []),
-              ...(activation.config.enabled
-                ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={18} /> }]
-                : []),
-              { id: 'myprofile', label: t('profile.navLabel'), icon: <User size={18} /> },
-              { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={18} /> },
-              { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={18} /> },
-              { id: 'auditlog', label: t('dashboard.navAuditLog'), icon: <Activity size={18} /> },
-              { id: 'settings', label: t('dashboard.settings'), icon: <Settings size={18} /> },
+              { id: 'services', label: t('accountsPage.nav.overview'), icon: <LayoutDashboard size={18} /> },
+              { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={18} /> },
+              { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={18} /> },
+              { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={18} /> },
+              { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={18} /> },
+              { id: 'myprofile', label: t('accountsPage.nav.profile'), icon: <User size={18} /> },
             ].map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveView(item.id)}
+                aria-current={activeView === item.id ? 'page' : undefined}
                 className={cn(
-                  "w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] transition-all border-l-2",
+                  "w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] transition-all border-l-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]",
                   activeView === item.id ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-500 hover:text-white"
                 )}
               >
@@ -466,7 +500,42 @@ const Dashboard = () => {
               </button>
             ))}
 
-            <button onClick={handleLogout} className="w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] text-red-500 hover:bg-red-500/5 mt-8">
+            <div className="pt-4">
+              <p className="px-6 pb-2 text-[8px] font-black uppercase tracking-[0.25em] text-slate-600">
+                {t('accountsPage.nav.more')}
+              </p>
+              {[
+                { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={18} /> },
+                { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={18} /> },
+                { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={18} /> },
+                // The Tradovate terminal view is hidden entirely when the feature
+                // is off at runtime, so the customer never sees a broken screen.
+                ...(tradovate.enabled
+                  ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={18} /> }]
+                  : []),
+                ...(activation.config.enabled
+                  ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={18} /> }]
+                  : []),
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveView(item.id)}
+                  aria-current={activeView === item.id ? 'page' : undefined}
+                  className={cn(
+                    "w-full flex items-center gap-4 px-6 py-3 text-[10px] font-bold uppercase tracking-[2px] transition-all border-l-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]",
+                    activeView === item.id ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-500 hover:text-white"
+                  )}
+                >
+                  {item.icon}
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={handleLogout}
+              className="w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] text-red-500 hover:bg-red-500/5 mt-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            >
               <LogOut size={18} /> {t('nav.logout')}
             </button>
           </aside>
@@ -474,7 +543,9 @@ const Dashboard = () => {
           {/* Main Content */}
           <main className="flex-1 min-w-0 relative">
 
-            {/* Dashboard Overview */}
+            {/* Dashboard Overview — the profile header is rendered above the
+                dashboard shell, then the account summary, then My Accounts as
+                the primary section. */}
             {activeView === 'services' && (
               tradovate.enabled && tradovate.welcomeShow ? (
                 /* First-run SOFT gate: full-content welcome/connect screen
@@ -486,21 +557,15 @@ const Dashboard = () => {
                   onSkip={tradovate.skipWelcome}
                 />
               ) : (
-              <div className="space-y-8">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
-                  <div>
-                    <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.portfolio')}</span>
-                    <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.activeServices')}</h2>
-                  </div>
-                  <Button onClick={() => navigate('/pricing')} className="bg-[#D4AF37] text-black hover:bg-[#B08D48] rounded-none h-12 text-[10px] font-black uppercase tracking-widest">
-                    {t('dashboard.newAllocation')} <ArrowUpRight size={16} className="ms-2" />
-                  </Button>
-                </div>
-
-                {/* Prominent Tradovate connect entry point — the first thing
-                    on the terminal. Username + password, no gate. Hidden when
-                    the feature is off so nothing looks broken. */}
-                {tradovate.enabled && <TradovateConnectCard />}
+              <div className="space-y-10">
+                <OverviewSummary
+                  summary={accounts.summary}
+                  loading={accounts.loading}
+                  error={accounts.error}
+                  onAccounts={() => setActiveView('accounts')}
+                  onPayments={() => setActiveView('payments')}
+                  onIntegrations={() => setActiveView('integrations')}
+                />
 
                 {/* Non-blocking KYC reminder. The terminal is fully usable
                     without it; only withdrawals require verification. */}
@@ -509,78 +574,70 @@ const Dashboard = () => {
                   onOpen={() => { setActiveView('settings'); setSettingsTab('kyc'); }}
                 />
 
-                {/* Metrics Cards — every value is real or an explicit empty state. */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-[#1A1A1A] border border-white/10 p-6">
-                    <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{t('dashboard.balance')}</p>
-                    <p className="text-xl md:text-2xl font-serif font-bold text-white">
-                      {convertPrice(performance.totalBalance)}
-                    </p>
-                  </div>
-                  <div className="bg-[#1A1A1A] border border-white/10 p-6">
-                    <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{t('dashboard.totalProfit')}</p>
-                    {performance.hasData ? (
-                      <p className={cn("text-xl md:text-2xl font-serif font-bold", performance.totalProfit >= 0 ? "text-emerald-500" : "text-red-500")}>
-                        {performance.totalProfit >= 0 ? '+' : ''}{convertPrice(performance.totalProfit)}
-                      </p>
-                    ) : (
-                      <p className="text-sm font-bold text-slate-500 mt-1">{t('dashboard.noPerformanceData')}</p>
-                    )}
-                  </div>
-                  <div className="bg-[#1A1A1A] border border-white/10 p-6">
-                    <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{t('dashboard.drawdown')}</p>
-                    {performance.hasData && performance.maxDrawdown !== null ? (
-                      <p className="text-xl md:text-2xl font-serif font-bold text-yellow-500">
-                        {convertPrice(performance.maxDrawdown)}
-                      </p>
-                    ) : (
-                      <p className="text-sm font-bold text-slate-500 mt-1">{t('dashboard.noPerformanceData')}</p>
-                    )}
-                  </div>
-                  <div className="bg-[#1A1A1A] border border-white/10 p-6">
-                    <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{t('dashboard.activeAlgos')}</p>
-                    <p className="text-xl md:text-2xl font-serif font-bold text-white">{services.length}</p>
-                  </div>
-                </div>
+                <MyAccountsSection
+                  accounts={accounts.accounts}
+                  loading={accounts.loading}
+                  refreshing={accounts.refreshing}
+                  error={accounts.error}
+                  onRefresh={refreshAll}
+                  onDetails={setSelectedAccount}
+                  onSupport={() => setActiveView('support')}
+                />
 
-                <PerformancePanel stats={tradeStats} locale={locale} />
+                <PaymentActivitySection
+                  payments={accounts.payments}
+                  loading={accounts.loading}
+                  refreshing={accounts.refreshing}
+                  error={accounts.error}
+                  limit={3}
+                  onRefresh={refreshAll}
+                />
 
-                {services.length === 0 ? (
-                  <div className="p-16 border border-dashed border-white/10 bg-[#1A1A1A] text-center">
-                    <AlertCircle className="mx-auto text-slate-700 mb-4" size={48} />
-                    <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t('dashboard.noServices')}</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {services.map((service) => (
-                      <div key={service.id} className="bg-[#1A1A1A] border border-white/10 p-8 group hover:border-[#D4AF37]/30 transition-all">
-                        <div className="flex justify-between items-start mb-6">
-                          <div>
-                            <h3 className="text-lg font-bold uppercase tracking-tight mb-1">{service.plan_name}</h3>
-                            <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.serviceId', { id: service.account_id })}</p>
-                          </div>
-                          <div className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[8px] font-bold uppercase tracking-widest">
-                            {service.status}
-                          </div>
-                        </div>
-                        <div className="space-y-1">
-                          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.balance')}</p>
-                          <p className="text-2xl font-serif font-bold text-[#D4AF37]">{convertPrice(parseFloat(String(service.balance ?? 0)))}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <IntegrationsSection tradovate={tradovate} execution={execution} />
+
+                <SupportSection />
               </div>
               )
             )}
 
-            {/* Payments — server-authoritative payment + activation lifecycle */}
+            {/* My Accounts — dedicated primary view */}
+            {activeView === 'accounts' && (
+              <MyAccountsSection
+                accounts={accounts.accounts}
+                loading={accounts.loading}
+                refreshing={accounts.refreshing}
+                error={accounts.error}
+                onRefresh={refreshAll}
+                onDetails={setSelectedAccount}
+                onSupport={() => setActiveView('support')}
+              />
+            )}
+
+            {/* Payment activity — server-authoritative lifecycle + history */}
             {activeView === 'payments' && (
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <PaymentLifecycleCard response={paymentStatus.response} error={paymentStatus.error} />
+                <PaymentActivitySection
+                  payments={accounts.payments}
+                  loading={accounts.loading}
+                  refreshing={accounts.refreshing}
+                  error={accounts.error}
+                  onRefresh={refreshAll}
+                />
               </div>
             )}
+
+            {/* Integrations — read-only provider connections + execution status */}
+            {activeView === 'integrations' && (
+              <div className="space-y-8">
+                {/* Prominent connect entry point; hidden when the feature is off. */}
+                {tradovate.enabled && <TradovateConnectCard />}
+                <IntegrationsSection tradovate={tradovate} execution={execution} />
+              </div>
+            )}
+
+            {/* Support — assistant, contact and onboarding guide */}
+            {activeView === 'support' && <SupportSection />}
 
             {/* Tradovate trading terminal — real data from the user's linked
                 account (balance, positions, orders, journal, performance).
@@ -1110,6 +1167,17 @@ const Dashboard = () => {
           </main>
         </div>
       </div>
+
+      <AccountDetailsPanel
+        account={activeAccount}
+        open={selectedAccount !== null}
+        refreshing={accounts.refreshing}
+        onOpenChange={(open) => { if (!open) setSelectedAccount(null); }}
+        onSupport={() => { setSelectedAccount(null); setActiveView('support'); }}
+        onPayments={() => { setSelectedAccount(null); setActiveView('payments'); }}
+        onIntegrations={() => { setSelectedAccount(null); setActiveView('integrations'); }}
+        onRefresh={refreshAll}
+      />
 
       <SupportChatbotBoundary>
         <SupportChatbot />

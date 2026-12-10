@@ -18,6 +18,165 @@ export const supportedLanguages = [
 
 // Base translations (English)
 const enTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Overview",
+      "accounts": "My Accounts",
+      "payments": "Payment activity",
+      "integrations": "Integrations",
+      "support": "Support",
+      "profile": "Profile",
+      "more": "More"
+    },
+    "profile": {
+      "fallbackName": "Customer",
+      "complete": "Profile complete",
+      "incomplete": "Profile incomplete",
+      "language": "Language",
+      "edit": "Edit profile",
+      "kyc": {
+        "pending": "Verification not submitted",
+        "submitted": "Verification in review",
+        "approved": "Verified",
+        "rejected": "Verification rejected"
+      }
+    },
+    "overview": {
+      "eyebrow": "ACCOUNT OVERVIEW",
+      "title": "Your accounts",
+      "subtitle": "Every Braxel account you purchased, with its payment, activation and integration status.",
+      "total": "Total accounts",
+      "active": "Active",
+      "pending": "In progress",
+      "attention": "Needs attention",
+      "totalPaid": "Total paid",
+      "viewAccounts": "View all accounts",
+      "viewPayments": "Payment activity",
+      "viewIntegrations": "Integrations"
+    },
+    "section": {
+      "eyebrow": "MY ACCOUNTS",
+      "title": "My Accounts",
+      "subtitle": "Each card is one Braxel account. Payment, activation and integration are shown separately.",
+      "emptyTitle": "No accounts yet",
+      "emptyBody": "Choose a plan to create your first Braxel account. Your account will appear here as soon as the payment is recorded.",
+      "browsePlans": "View plans",
+      "loading": "Loading your accounts",
+      "retry": "Try again",
+      "refresh": "Refresh status",
+      "details": "Details",
+      "support": "Support",
+      "noAccountId": "Account ID pending",
+      "integrationStatus": "Integration"
+    },
+    "timeline": {
+      "title": "Account lifecycle",
+      "plan_selected": "Plan selected",
+      "payment_submitted": "Payment submitted",
+      "payment_reviewed": "Payment reviewed",
+      "payment_confirmed": "Payment confirmed",
+      "activation_pending": "Activation pending",
+      "activation_in_review": "Activation in review",
+      "account_activated": "Account activated",
+      "integration_connected": "Integration connected"
+    },
+    "accountStatus": {
+      "onboarding": "Onboarding"
+    },
+    "activationStatus": {
+      "not_started": "Not started",
+      "pending": "Pending activation",
+      "in_review": "In review",
+      "activated": "Activated",
+      "rejected": "Rejected",
+      "suspended": "Suspended",
+      "disconnected": "Disconnected"
+    },
+    "integrationStatus": {
+      "not_connected": "Not connected",
+      "pending": "Connection pending",
+      "connected": "Connected",
+      "read_only": "Read-only",
+      "unavailable": "Unavailable",
+      "error": "Error"
+    },
+    "details": {
+      "subtitle": "Safe account details. Payment, activation and integration are separate facts.",
+      "accountStatus": "Account status",
+      "links": "Links",
+      "pricing": "Pricing",
+      "payments": "Payment activity",
+      "integrations": "Integrations",
+      "support": "Contact support",
+      "refresh": "Refresh status",
+      "serverTruthNote": "Status is confirmed by our server. A browser action never changes your account."
+    },
+    "payments": {
+      "eyebrow": "BILLING ACTIVITY",
+      "title": "Payment activity",
+      "subtitle": "Every payment you made, with its safe reference and related account.",
+      "emptyTitle": "No payments yet",
+      "emptyBody": "Your payments will appear here after you start a checkout.",
+      "noAccount": "No account linked yet",
+      "loading": "Loading payments"
+    },
+    "integrations": {
+      "eyebrow": "CONNECTIONS",
+      "title": "Integrations",
+      "subtitle": "Read-only connections to external providers. Braxel never receives your broker password.",
+      "tradovate": "Tradovate",
+      "status": "Status",
+      "environment": "Environment",
+      "connect": "Connect Tradovate",
+      "manage": "Manage connection",
+      "notConnected": "No provider is connected.",
+      "disabled": "Integrations are disabled at the moment.",
+      "loading": "Loading integration status",
+      "readOnlyNote": "This connection is read-only. Braxel cannot place, modify or close orders."
+    },
+    "support": {
+      "eyebrow": "SUPPORT",
+      "title": "Support",
+      "subtitle": "Use the assistant for quick answers, or contact our team for account-specific help.",
+      "chatTitle": "Virtual assistant",
+      "chatBody": "The assistant is available in the corner of every page. It can explain plans, payments and account status.",
+      "contactTitle": "Contact",
+      "contactBody": "For account-specific decisions, contact our support team.",
+      "contact": "Open contact page",
+      "guideTitle": "How it works",
+      "guideBody": "Read how packages, checkout and account activation work.",
+      "guide": "Open guide",
+      "note": "Support never asks for your password, API key or verification code."
+    },
+    "states": {
+      "pendingTitle": "Account pending",
+      "pendingBody": "Your account is being prepared. We will show the next step here when it is ready.",
+      "reviewTitle": "Under review",
+      "reviewBody": "A review is in progress. No action is needed from you right now.",
+      "activeTitle": "Account active",
+      "activeBody": "Your account is active. Review the integration status below.",
+      "suspendedTitle": "Account suspended",
+      "suspendedBody": "This account is suspended. Contact support for details.",
+      "rejectedTitle": "Account rejected",
+      "rejectedBody": "This account was not approved. Contact support if you need help.",
+      "paymentPendingTitle": "Payment pending",
+      "paymentPendingBody": "Your payment is still pending. Complete the checkout or wait for confirmation.",
+      "paymentManualTitle": "Payment received — verification pending",
+      "paymentManualBody": "We received your payment submission. Verification is pending; no review deadline is promised. The next safe action is to wait or contact support.",
+      "paymentFailedTitle": "Payment failed",
+      "paymentFailedBody": "The payment did not complete. Start a new checkout or contact support.",
+      "paymentRefundedTitle": "Payment refunded",
+      "paymentRefundedBody": "This payment was refunded. The related account is not active.",
+      "integrationUnavailableTitle": "Integration unavailable",
+      "integrationUnavailableBody": "We cannot read the provider status right now. This does not change your payment or activation status.",
+      "serverErrorTitle": "Temporary server error",
+      "serverErrorBody": "We could not refresh your data. Your saved status is unchanged."
+    },
+    "values": {
+      "unknown": "Not recorded"
+    }
+  },
+
     profileFields: {
       phone: "Phone",
       country: "Country",
@@ -185,7 +344,7 @@ const enTranslation = {
     connectCta: "Log in on Tradovate",
     emptyHint: "Your credentials are encrypted and can be disconnected at any time.",
     cardConnectedTitle: "Tradovate account connected",
-    liveAccountBadge: "LIVE ACCOUNT",
+    liveAccountBadge: "CONNECTED",
     cardConnectedBody: "Braxel is reading your fills and reconstructing your performance. Manage or disconnect at any time.",
     eyebrow: "Tradovate connection",
     title: "TRADES & PnL",
@@ -1927,6 +2086,165 @@ usernameLabel: "Tradovate username",
 };
 
 const ptTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Visão geral",
+      "accounts": "Minhas contas",
+      "payments": "Atividade de pagamentos",
+      "integrations": "Integrações",
+      "support": "Suporte",
+      "profile": "Perfil",
+      "more": "Mais"
+    },
+    "profile": {
+      "fallbackName": "Cliente",
+      "complete": "Perfil completo",
+      "incomplete": "Perfil incompleto",
+      "language": "Idioma",
+      "edit": "Editar perfil",
+      "kyc": {
+        "pending": "Verificação não enviada",
+        "submitted": "Verificação em análise",
+        "approved": "Verificado",
+        "rejected": "Verificação rejeitada"
+      }
+    },
+    "overview": {
+      "eyebrow": "VISÃO GERAL DA CONTA",
+      "title": "Suas contas",
+      "subtitle": "Todas as contas Braxel que você comprou, com status de pagamento, ativação e integração.",
+      "total": "Total de contas",
+      "active": "Ativas",
+      "pending": "Em andamento",
+      "attention": "Precisa de atenção",
+      "totalPaid": "Total pago",
+      "viewAccounts": "Ver todas as contas",
+      "viewPayments": "Atividade de pagamentos",
+      "viewIntegrations": "Integrações"
+    },
+    "section": {
+      "eyebrow": "MINHAS CONTAS",
+      "title": "Minhas contas",
+      "subtitle": "Cada cartão é uma conta Braxel. Pagamento, ativação e integração aparecem separados.",
+      "emptyTitle": "Nenhuma conta ainda",
+      "emptyBody": "Escolha um plano para criar sua primeira conta Braxel. Sua conta aparecerá aqui assim que o pagamento for registrado.",
+      "browsePlans": "Ver planos",
+      "loading": "Carregando suas contas",
+      "retry": "Tentar novamente",
+      "refresh": "Atualizar status",
+      "details": "Detalhes",
+      "support": "Suporte",
+      "noAccountId": "ID da conta pendente",
+      "integrationStatus": "Integração"
+    },
+    "timeline": {
+      "title": "Ciclo de vida da conta",
+      "plan_selected": "Plano selecionado",
+      "payment_submitted": "Pagamento enviado",
+      "payment_reviewed": "Pagamento revisado",
+      "payment_confirmed": "Pagamento confirmado",
+      "activation_pending": "Ativação pendente",
+      "activation_in_review": "Ativação em análise",
+      "account_activated": "Conta ativada",
+      "integration_connected": "Integração conectada"
+    },
+    "accountStatus": {
+      "onboarding": "Integração inicial"
+    },
+    "activationStatus": {
+      "not_started": "Não iniciada",
+      "pending": "Ativação pendente",
+      "in_review": "Em análise",
+      "activated": "Ativada",
+      "rejected": "Rejeitada",
+      "suspended": "Suspensa",
+      "disconnected": "Desconectada"
+    },
+    "integrationStatus": {
+      "not_connected": "Não conectada",
+      "pending": "Conexão pendente",
+      "connected": "Conectada",
+      "read_only": "Somente leitura",
+      "unavailable": "Indisponível",
+      "error": "Erro"
+    },
+    "details": {
+      "subtitle": "Detalhes seguros da conta. Pagamento, ativação e integração são fatos separados.",
+      "accountStatus": "Status da conta",
+      "links": "Links",
+      "pricing": "Planos",
+      "payments": "Atividade de pagamentos",
+      "integrations": "Integrações",
+      "support": "Falar com o suporte",
+      "refresh": "Atualizar status",
+      "serverTruthNote": "O status é confirmado pelo nosso servidor. Uma ação no navegador nunca altera sua conta."
+    },
+    "payments": {
+      "eyebrow": "ATIVIDADE DE COBRANÇA",
+      "title": "Atividade de pagamentos",
+      "subtitle": "Todos os pagamentos que você fez, com referência segura e conta relacionada.",
+      "emptyTitle": "Nenhum pagamento ainda",
+      "emptyBody": "Seus pagamentos aparecerão aqui depois que você iniciar um checkout.",
+      "noAccount": "Nenhuma conta vinculada ainda",
+      "loading": "Carregando pagamentos"
+    },
+    "integrations": {
+      "eyebrow": "CONEXÕES",
+      "title": "Integrações",
+      "subtitle": "Conexões somente leitura com provedores externos. A Braxel nunca recebe sua senha da corretora.",
+      "tradovate": "Tradovate",
+      "status": "Status",
+      "environment": "Ambiente",
+      "connect": "Conectar Tradovate",
+      "manage": "Gerenciar conexão",
+      "notConnected": "Nenhum provedor conectado.",
+      "disabled": "As integrações estão desativadas no momento.",
+      "loading": "Carregando status da integração",
+      "readOnlyNote": "Esta conexão é somente leitura. A Braxel não pode enviar, modificar ou fechar ordens."
+    },
+    "support": {
+      "eyebrow": "SUPORTE",
+      "title": "Suporte",
+      "subtitle": "Use o assistente para respostas rápidas ou fale com nossa equipe para ajuda específica da conta.",
+      "chatTitle": "Assistente virtual",
+      "chatBody": "O assistente está disponível no canto de todas as páginas. Ele explica planos, pagamentos e status da conta.",
+      "contactTitle": "Contato",
+      "contactBody": "Para decisões específicas da conta, fale com nossa equipe de suporte.",
+      "contact": "Abrir página de contato",
+      "guideTitle": "Como funciona",
+      "guideBody": "Leia como funcionam os pacotes, o checkout e a ativação da conta.",
+      "guide": "Abrir guia",
+      "note": "O suporte nunca pede sua senha, chave de API ou código de verificação."
+    },
+    "states": {
+      "pendingTitle": "Conta pendente",
+      "pendingBody": "Sua conta está sendo preparada. Mostraremos o próximo passo aqui quando estiver pronto.",
+      "reviewTitle": "Em análise",
+      "reviewBody": "Uma análise está em andamento. Nenhuma ação é necessária agora.",
+      "activeTitle": "Conta ativa",
+      "activeBody": "Sua conta está ativa. Revise o status da integração abaixo.",
+      "suspendedTitle": "Conta suspensa",
+      "suspendedBody": "Esta conta está suspensa. Fale com o suporte para detalhes.",
+      "rejectedTitle": "Conta rejeitada",
+      "rejectedBody": "Esta conta não foi aprovada. Fale com o suporte se precisar de ajuda.",
+      "paymentPendingTitle": "Pagamento pendente",
+      "paymentPendingBody": "Seu pagamento ainda está pendente. Conclua o checkout ou aguarde a confirmação.",
+      "paymentManualTitle": "Pagamento recebido — verificação pendente",
+      "paymentManualBody": "Recebemos o envio do seu pagamento. A verificação está pendente; não prometemos prazo de análise. A próxima ação segura é aguardar ou falar com o suporte.",
+      "paymentFailedTitle": "Falha no pagamento",
+      "paymentFailedBody": "O pagamento não foi concluído. Inicie um novo checkout ou fale com o suporte.",
+      "paymentRefundedTitle": "Pagamento reembolsado",
+      "paymentRefundedBody": "Este pagamento foi reembolsado. A conta relacionada não está ativa.",
+      "integrationUnavailableTitle": "Integração indisponível",
+      "integrationUnavailableBody": "Não conseguimos ler o status do provedor agora. Isso não altera seu pagamento ou ativação.",
+      "serverErrorTitle": "Erro temporário do servidor",
+      "serverErrorBody": "Não conseguimos atualizar seus dados. O status salvo não foi alterado."
+    },
+    "values": {
+      "unknown": "Não registrado"
+    }
+  },
+
     profileFields: {
       phone: "Telefone",
       country: "País",
@@ -2094,7 +2412,7 @@ const ptTranslation = {
     connectCta: "Entrar na Tradovate",
     emptyHint: "As suas credenciais são encriptadas e podem ser desligadas a qualquer momento.",
     cardConnectedTitle: "Conta Tradovate ligada",
-    liveAccountBadge: "CONTA REAL",
+    liveAccountBadge: "CONECTADA",
     cardConnectedBody: "A Braxel está a ler as suas execuções e a reconstruir o seu desempenho. Faça a gestão ou desligue a qualquer momento.",
     eyebrow: "Ligação Tradovate",
     title: "OPERAÇÕES E P&L",
@@ -3838,6 +4156,165 @@ usernameLabel: "Utilizador Tradovate",
 };
 
 const itTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Panoramica",
+      "accounts": "I miei conti",
+      "payments": "Attività di pagamento",
+      "integrations": "Integrazioni",
+      "support": "Supporto",
+      "profile": "Profilo",
+      "more": "Altro"
+    },
+    "profile": {
+      "fallbackName": "Cliente",
+      "complete": "Profilo completo",
+      "incomplete": "Profilo incompleto",
+      "language": "Lingua",
+      "edit": "Modifica profilo",
+      "kyc": {
+        "pending": "Verifica non inviata",
+        "submitted": "Verifica in revisione",
+        "approved": "Verificato",
+        "rejected": "Verifica rifiutata"
+      }
+    },
+    "overview": {
+      "eyebrow": "PANORAMICA ACCOUNT",
+      "title": "I tuoi conti",
+      "subtitle": "Tutti i conti Braxel acquistati, con stato di pagamento, attivazione e integrazione.",
+      "total": "Conti totali",
+      "active": "Attivi",
+      "pending": "In corso",
+      "attention": "Richiede attenzione",
+      "totalPaid": "Totale pagato",
+      "viewAccounts": "Vedi tutti i conti",
+      "viewPayments": "Attività di pagamento",
+      "viewIntegrations": "Integrazioni"
+    },
+    "section": {
+      "eyebrow": "I MIEI CONTI",
+      "title": "I miei conti",
+      "subtitle": "Ogni scheda è un conto Braxel. Pagamento, attivazione e integrazione sono mostrati separatamente.",
+      "emptyTitle": "Nessun conto ancora",
+      "emptyBody": "Scegli un piano per creare il tuo primo conto Braxel. Il conto apparirà qui quando il pagamento sarà registrato.",
+      "browsePlans": "Vedi i piani",
+      "loading": "Caricamento dei conti",
+      "retry": "Riprova",
+      "refresh": "Aggiorna stato",
+      "details": "Dettagli",
+      "support": "Supporto",
+      "noAccountId": "ID conto in attesa",
+      "integrationStatus": "Integrazione"
+    },
+    "timeline": {
+      "title": "Ciclo di vita del conto",
+      "plan_selected": "Piano selezionato",
+      "payment_submitted": "Pagamento inviato",
+      "payment_reviewed": "Pagamento revisionato",
+      "payment_confirmed": "Pagamento confermato",
+      "activation_pending": "Attivazione in attesa",
+      "activation_in_review": "Attivazione in revisione",
+      "account_activated": "Conto attivato",
+      "integration_connected": "Integrazione connessa"
+    },
+    "accountStatus": {
+      "onboarding": "Onboarding"
+    },
+    "activationStatus": {
+      "not_started": "Non avviata",
+      "pending": "Attivazione in attesa",
+      "in_review": "In revisione",
+      "activated": "Attivata",
+      "rejected": "Rifiutata",
+      "suspended": "Sospesa",
+      "disconnected": "Disconnessa"
+    },
+    "integrationStatus": {
+      "not_connected": "Non connessa",
+      "pending": "Connessione in attesa",
+      "connected": "Connessa",
+      "read_only": "Sola lettura",
+      "unavailable": "Non disponibile",
+      "error": "Errore"
+    },
+    "details": {
+      "subtitle": "Dettagli sicuri del conto. Pagamento, attivazione e integrazione sono fatti separati.",
+      "accountStatus": "Stato del conto",
+      "links": "Link",
+      "pricing": "Piani",
+      "payments": "Attività di pagamento",
+      "integrations": "Integrazioni",
+      "support": "Contatta il supporto",
+      "refresh": "Aggiorna stato",
+      "serverTruthNote": "Lo stato è confermato dal nostro server. Un'azione del browser non cambia mai il conto."
+    },
+    "payments": {
+      "eyebrow": "ATTIVITÀ DI FATTURAZIONE",
+      "title": "Attività di pagamento",
+      "subtitle": "Tutti i pagamenti effettuati, con riferimento sicuro e conto collegato.",
+      "emptyTitle": "Nessun pagamento ancora",
+      "emptyBody": "I pagamenti appariranno qui dopo aver avviato un checkout.",
+      "noAccount": "Nessun conto collegato",
+      "loading": "Caricamento pagamenti"
+    },
+    "integrations": {
+      "eyebrow": "CONNESSIONI",
+      "title": "Integrazioni",
+      "subtitle": "Connessioni in sola lettura a provider esterni. Braxel non riceve mai la password del broker.",
+      "tradovate": "Tradovate",
+      "status": "Stato",
+      "environment": "Ambiente",
+      "connect": "Connetti Tradovate",
+      "manage": "Gestisci connessione",
+      "notConnected": "Nessun provider connesso.",
+      "disabled": "Le integrazioni sono disattivate al momento.",
+      "loading": "Caricamento stato integrazione",
+      "readOnlyNote": "Questa connessione è in sola lettura. Braxel non può inviare, modificare o chiudere ordini."
+    },
+    "support": {
+      "eyebrow": "SUPPORTO",
+      "title": "Supporto",
+      "subtitle": "Usa l'assistente per risposte rapide o contatta il team per assistenza specifica sul conto.",
+      "chatTitle": "Assistente virtuale",
+      "chatBody": "L'assistente è disponibile nell'angolo di ogni pagina. Spiega piani, pagamenti e stato del conto.",
+      "contactTitle": "Contatto",
+      "contactBody": "Per decisioni specifiche sul conto, contatta il team di supporto.",
+      "contact": "Apri pagina contatti",
+      "guideTitle": "Come funziona",
+      "guideBody": "Leggi come funzionano pacchetti, checkout e attivazione del conto.",
+      "guide": "Apri guida",
+      "note": "Il supporto non chiede mai password, chiave API o codice di verifica."
+    },
+    "states": {
+      "pendingTitle": "Conto in attesa",
+      "pendingBody": "Il conto è in preparazione. Mostreremo qui il prossimo passo quando sarà pronto.",
+      "reviewTitle": "In revisione",
+      "reviewBody": "Una revisione è in corso. Non devi fare nulla ora.",
+      "activeTitle": "Conto attivo",
+      "activeBody": "Il conto è attivo. Controlla lo stato dell'integrazione sotto.",
+      "suspendedTitle": "Conto sospeso",
+      "suspendedBody": "Questo conto è sospeso. Contatta il supporto per i dettagli.",
+      "rejectedTitle": "Conto rifiutato",
+      "rejectedBody": "Questo conto non è stato approvato. Contatta il supporto se serve aiuto.",
+      "paymentPendingTitle": "Pagamento in attesa",
+      "paymentPendingBody": "Il pagamento è ancora in attesa. Completa il checkout o attendi la conferma.",
+      "paymentManualTitle": "Pagamento ricevuto — verifica in attesa",
+      "paymentManualBody": "Abbiamo ricevuto l'invio del pagamento. La verifica è in attesa; non promettiamo tempi di revisione. Il prossimo passo sicuro è attendere o contattare il supporto.",
+      "paymentFailedTitle": "Pagamento non riuscito",
+      "paymentFailedBody": "Il pagamento non è stato completato. Avvia un nuovo checkout o contatta il supporto.",
+      "paymentRefundedTitle": "Pagamento rimborsato",
+      "paymentRefundedBody": "Questo pagamento è stato rimborsato. Il conto collegato non è attivo.",
+      "integrationUnavailableTitle": "Integrazione non disponibile",
+      "integrationUnavailableBody": "Non possiamo leggere lo stato del provider ora. Questo non cambia pagamento o attivazione.",
+      "serverErrorTitle": "Errore temporaneo del server",
+      "serverErrorBody": "Non abbiamo potuto aggiornare i dati. Lo stato salvato non è cambiato."
+    },
+    "values": {
+      "unknown": "Non registrato"
+    }
+  },
+
     profileFields: {
       phone: "Telefono",
       country: "Paese",
@@ -4005,7 +4482,7 @@ const itTranslation = {
     connectCta: "Accedi a Tradovate",
     emptyHint: "Le tue credenziali sono crittografate e possono essere disconnesse in qualsiasi momento.",
     cardConnectedTitle: "Account Tradovate collegato",
-    liveAccountBadge: "CONTO LIVE",
+    liveAccountBadge: "CONNESSO",
     cardConnectedBody: "Braxel sta leggendo le tue esecuzioni e ricostruendo le tue performance. Gestisci o scollega in qualsiasi momento.",
     eyebrow: "Connessione Tradovate",
     title: "OPERAZIONI E P&L",
@@ -5749,6 +6226,165 @@ usernameLabel: "Nome utente Tradovate",
 };
 
 const esTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Resumen",
+      "accounts": "Mis cuentas",
+      "payments": "Actividad de pagos",
+      "integrations": "Integraciones",
+      "support": "Soporte",
+      "profile": "Perfil",
+      "more": "Más"
+    },
+    "profile": {
+      "fallbackName": "Cliente",
+      "complete": "Perfil completo",
+      "incomplete": "Perfil incompleto",
+      "language": "Idioma",
+      "edit": "Editar perfil",
+      "kyc": {
+        "pending": "Verificación no enviada",
+        "submitted": "Verificación en revisión",
+        "approved": "Verificado",
+        "rejected": "Verificación rechazada"
+      }
+    },
+    "overview": {
+      "eyebrow": "RESUMEN DE CUENTAS",
+      "title": "Tus cuentas",
+      "subtitle": "Todas las cuentas Braxel que compraste, con el estado de pago, activación e integración.",
+      "total": "Total de cuentas",
+      "active": "Activas",
+      "pending": "En curso",
+      "attention": "Requiere atención",
+      "totalPaid": "Total pagado",
+      "viewAccounts": "Ver todas las cuentas",
+      "viewPayments": "Actividad de pagos",
+      "viewIntegrations": "Integraciones"
+    },
+    "section": {
+      "eyebrow": "MIS CUENTAS",
+      "title": "Mis cuentas",
+      "subtitle": "Cada tarjeta es una cuenta Braxel. Pago, activación e integración se muestran por separado.",
+      "emptyTitle": "Aún no hay cuentas",
+      "emptyBody": "Elige un plan para crear tu primera cuenta Braxel. Tu cuenta aparecerá aquí cuando se registre el pago.",
+      "browsePlans": "Ver planes",
+      "loading": "Cargando tus cuentas",
+      "retry": "Intentar de nuevo",
+      "refresh": "Actualizar estado",
+      "details": "Detalles",
+      "support": "Soporte",
+      "noAccountId": "ID de cuenta pendiente",
+      "integrationStatus": "Integración"
+    },
+    "timeline": {
+      "title": "Ciclo de vida de la cuenta",
+      "plan_selected": "Plan seleccionado",
+      "payment_submitted": "Pago enviado",
+      "payment_reviewed": "Pago revisado",
+      "payment_confirmed": "Pago confirmado",
+      "activation_pending": "Activación pendiente",
+      "activation_in_review": "Activación en revisión",
+      "account_activated": "Cuenta activada",
+      "integration_connected": "Integración conectada"
+    },
+    "accountStatus": {
+      "onboarding": "Incorporación"
+    },
+    "activationStatus": {
+      "not_started": "No iniciada",
+      "pending": "Activación pendiente",
+      "in_review": "En revisión",
+      "activated": "Activada",
+      "rejected": "Rechazada",
+      "suspended": "Suspendida",
+      "disconnected": "Desconectada"
+    },
+    "integrationStatus": {
+      "not_connected": "No conectada",
+      "pending": "Conexión pendiente",
+      "connected": "Conectada",
+      "read_only": "Solo lectura",
+      "unavailable": "No disponible",
+      "error": "Error"
+    },
+    "details": {
+      "subtitle": "Detalles seguros de la cuenta. Pago, activación e integración son hechos separados.",
+      "accountStatus": "Estado de la cuenta",
+      "links": "Enlaces",
+      "pricing": "Planes",
+      "payments": "Actividad de pagos",
+      "integrations": "Integraciones",
+      "support": "Contactar soporte",
+      "refresh": "Actualizar estado",
+      "serverTruthNote": "El estado lo confirma nuestro servidor. Una acción del navegador nunca cambia tu cuenta."
+    },
+    "payments": {
+      "eyebrow": "ACTIVIDAD DE FACTURACIÓN",
+      "title": "Actividad de pagos",
+      "subtitle": "Todos los pagos que realizaste, con su referencia segura y la cuenta relacionada.",
+      "emptyTitle": "Aún no hay pagos",
+      "emptyBody": "Tus pagos aparecerán aquí después de iniciar un checkout.",
+      "noAccount": "Aún no hay una cuenta vinculada",
+      "loading": "Cargando pagos"
+    },
+    "integrations": {
+      "eyebrow": "CONEXIONES",
+      "title": "Integraciones",
+      "subtitle": "Conexiones de solo lectura con proveedores externos. Braxel nunca recibe tu contraseña del bróker.",
+      "tradovate": "Tradovate",
+      "status": "Estado",
+      "environment": "Entorno",
+      "connect": "Conectar Tradovate",
+      "manage": "Gestionar conexión",
+      "notConnected": "No hay ningún proveedor conectado.",
+      "disabled": "Las integraciones están desactivadas en este momento.",
+      "loading": "Cargando estado de la integración",
+      "readOnlyNote": "Esta conexión es de solo lectura. Braxel no puede enviar, modificar ni cerrar órdenes."
+    },
+    "support": {
+      "eyebrow": "SOPORTE",
+      "title": "Soporte",
+      "subtitle": "Usa el asistente para respuestas rápidas o contacta a nuestro equipo para ayuda específica de la cuenta.",
+      "chatTitle": "Asistente virtual",
+      "chatBody": "El asistente está disponible en la esquina de cada página. Puede explicar planes, pagos y estado de la cuenta.",
+      "contactTitle": "Contacto",
+      "contactBody": "Para decisiones específicas de la cuenta, contacta a nuestro equipo de soporte.",
+      "contact": "Abrir página de contacto",
+      "guideTitle": "Cómo funciona",
+      "guideBody": "Lee cómo funcionan los paquetes, el checkout y la activación de la cuenta.",
+      "guide": "Abrir guía",
+      "note": "El soporte nunca pide tu contraseña, clave de API o código de verificación."
+    },
+    "states": {
+      "pendingTitle": "Cuenta pendiente",
+      "pendingBody": "Tu cuenta se está preparando. Mostraremos el siguiente paso aquí cuando esté listo.",
+      "reviewTitle": "En revisión",
+      "reviewBody": "Hay una revisión en curso. No necesitas hacer nada ahora.",
+      "activeTitle": "Cuenta activa",
+      "activeBody": "Tu cuenta está activa. Revisa el estado de la integración abajo.",
+      "suspendedTitle": "Cuenta suspendida",
+      "suspendedBody": "Esta cuenta está suspendida. Contacta al soporte para más detalles.",
+      "rejectedTitle": "Cuenta rechazada",
+      "rejectedBody": "Esta cuenta no fue aprobada. Contacta al soporte si necesitas ayuda.",
+      "paymentPendingTitle": "Pago pendiente",
+      "paymentPendingBody": "Tu pago sigue pendiente. Completa el checkout o espera la confirmación.",
+      "paymentManualTitle": "Pago recibido — verificación pendiente",
+      "paymentManualBody": "Recibimos el envío de tu pago. La verificación está pendiente; no prometemos un plazo de revisión. La siguiente acción segura es esperar o contactar al soporte.",
+      "paymentFailedTitle": "Pago fallido",
+      "paymentFailedBody": "El pago no se completó. Inicia un nuevo checkout o contacta al soporte.",
+      "paymentRefundedTitle": "Pago reembolsado",
+      "paymentRefundedBody": "Este pago fue reembolsado. La cuenta relacionada no está activa.",
+      "integrationUnavailableTitle": "Integración no disponible",
+      "integrationUnavailableBody": "No podemos leer el estado del proveedor ahora. Esto no cambia tu pago ni tu activación.",
+      "serverErrorTitle": "Error temporal del servidor",
+      "serverErrorBody": "No pudimos actualizar tus datos. El estado guardado no cambió."
+    },
+    "values": {
+      "unknown": "No registrado"
+    }
+  },
+
     profileFields: {
       phone: "Teléfono",
       country: "País",
@@ -5916,7 +6552,7 @@ const esTranslation = {
     connectCta: "Iniciar sesión en Tradovate",
     emptyHint: "Tus credenciales están cifradas y puedes desconectarlas en cualquier momento.",
     cardConnectedTitle: "Cuenta de Tradovate conectada",
-    liveAccountBadge: "CUENTA LIVE",
+    liveAccountBadge: "CONECTADA",
     cardConnectedBody: "Braxel está leyendo tus ejecuciones y reconstruyendo tu rendimiento. Gestiona o desconecta en cualquier momento.",
     eyebrow: "Conexión Tradovate",
     title: "OPERACIONES Y P&L",
@@ -7660,6 +8296,165 @@ usernameLabel: "Usuario de Tradovate",
 };
 
 const frTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Aperçu",
+      "accounts": "Mes comptes",
+      "payments": "Activité de paiement",
+      "integrations": "Intégrations",
+      "support": "Assistance",
+      "profile": "Profil",
+      "more": "Plus"
+    },
+    "profile": {
+      "fallbackName": "Client",
+      "complete": "Profil complet",
+      "incomplete": "Profil incomplet",
+      "language": "Langue",
+      "edit": "Modifier le profil",
+      "kyc": {
+        "pending": "Vérification non envoyée",
+        "submitted": "Vérification en cours",
+        "approved": "Vérifié",
+        "rejected": "Vérification refusée"
+      }
+    },
+    "overview": {
+      "eyebrow": "APERÇU DES COMPTES",
+      "title": "Vos comptes",
+      "subtitle": "Tous les comptes Braxel achetés, avec le statut de paiement, d'activation et d'intégration.",
+      "total": "Total des comptes",
+      "active": "Actifs",
+      "pending": "En cours",
+      "attention": "Nécessite une attention",
+      "totalPaid": "Total payé",
+      "viewAccounts": "Voir tous les comptes",
+      "viewPayments": "Activité de paiement",
+      "viewIntegrations": "Intégrations"
+    },
+    "section": {
+      "eyebrow": "MES COMPTES",
+      "title": "Mes comptes",
+      "subtitle": "Chaque carte est un compte Braxel. Paiement, activation et intégration sont affichés séparément.",
+      "emptyTitle": "Aucun compte pour le moment",
+      "emptyBody": "Choisissez un forfait pour créer votre premier compte Braxel. Votre compte apparaîtra ici dès que le paiement sera enregistré.",
+      "browsePlans": "Voir les forfaits",
+      "loading": "Chargement de vos comptes",
+      "retry": "Réessayer",
+      "refresh": "Actualiser le statut",
+      "details": "Détails",
+      "support": "Assistance",
+      "noAccountId": "ID de compte en attente",
+      "integrationStatus": "Intégration"
+    },
+    "timeline": {
+      "title": "Cycle de vie du compte",
+      "plan_selected": "Forfait sélectionné",
+      "payment_submitted": "Paiement soumis",
+      "payment_reviewed": "Paiement examiné",
+      "payment_confirmed": "Paiement confirmé",
+      "activation_pending": "Activation en attente",
+      "activation_in_review": "Activation en cours d'examen",
+      "account_activated": "Compte activé",
+      "integration_connected": "Intégration connectée"
+    },
+    "accountStatus": {
+      "onboarding": "Mise en service"
+    },
+    "activationStatus": {
+      "not_started": "Non commencée",
+      "pending": "Activation en attente",
+      "in_review": "En cours d'examen",
+      "activated": "Activée",
+      "rejected": "Refusée",
+      "suspended": "Suspendue",
+      "disconnected": "Déconnectée"
+    },
+    "integrationStatus": {
+      "not_connected": "Non connectée",
+      "pending": "Connexion en attente",
+      "connected": "Connectée",
+      "read_only": "Lecture seule",
+      "unavailable": "Indisponible",
+      "error": "Erreur"
+    },
+    "details": {
+      "subtitle": "Détails sécurisés du compte. Paiement, activation et intégration sont des faits distincts.",
+      "accountStatus": "Statut du compte",
+      "links": "Liens",
+      "pricing": "Forfaits",
+      "payments": "Activité de paiement",
+      "integrations": "Intégrations",
+      "support": "Contacter l'assistance",
+      "refresh": "Actualiser le statut",
+      "serverTruthNote": "Le statut est confirmé par notre serveur. Une action du navigateur ne modifie jamais votre compte."
+    },
+    "payments": {
+      "eyebrow": "ACTIVITÉ DE FACTURATION",
+      "title": "Activité de paiement",
+      "subtitle": "Tous les paiements effectués, avec leur référence sûre et le compte associé.",
+      "emptyTitle": "Aucun paiement pour le moment",
+      "emptyBody": "Vos paiements apparaîtront ici après le lancement d'un checkout.",
+      "noAccount": "Aucun compte lié pour le moment",
+      "loading": "Chargement des paiements"
+    },
+    "integrations": {
+      "eyebrow": "CONNEXIONS",
+      "title": "Intégrations",
+      "subtitle": "Connexions en lecture seule à des fournisseurs externes. Braxel ne reçoit jamais votre mot de passe courtier.",
+      "tradovate": "Tradovate",
+      "status": "Statut",
+      "environment": "Environnement",
+      "connect": "Connecter Tradovate",
+      "manage": "Gérer la connexion",
+      "notConnected": "Aucun fournisseur connecté.",
+      "disabled": "Les intégrations sont désactivées pour le moment.",
+      "loading": "Chargement du statut d'intégration",
+      "readOnlyNote": "Cette connexion est en lecture seule. Braxel ne peut pas passer, modifier ou fermer d'ordres."
+    },
+    "support": {
+      "eyebrow": "ASSISTANCE",
+      "title": "Assistance",
+      "subtitle": "Utilisez l'assistant pour des réponses rapides ou contactez notre équipe pour une aide spécifique au compte.",
+      "chatTitle": "Assistant virtuel",
+      "chatBody": "L'assistant est disponible dans le coin de chaque page. Il explique les forfaits, les paiements et le statut du compte.",
+      "contactTitle": "Contact",
+      "contactBody": "Pour les décisions spécifiques au compte, contactez notre équipe d'assistance.",
+      "contact": "Ouvrir la page de contact",
+      "guideTitle": "Comment ça marche",
+      "guideBody": "Découvrez le fonctionnement des forfaits, du checkout et de l'activation du compte.",
+      "guide": "Ouvrir le guide",
+      "note": "L'assistance ne demande jamais votre mot de passe, clé API ou code de vérification."
+    },
+    "states": {
+      "pendingTitle": "Compte en attente",
+      "pendingBody": "Votre compte est en préparation. La prochaine étape apparaîtra ici lorsqu'elle sera prête.",
+      "reviewTitle": "En cours d'examen",
+      "reviewBody": "Un examen est en cours. Aucune action n'est nécessaire pour le moment.",
+      "activeTitle": "Compte actif",
+      "activeBody": "Votre compte est actif. Consultez le statut de l'intégration ci-dessous.",
+      "suspendedTitle": "Compte suspendu",
+      "suspendedBody": "Ce compte est suspendu. Contactez l'assistance pour les détails.",
+      "rejectedTitle": "Compte refusé",
+      "rejectedBody": "Ce compte n'a pas été approuvé. Contactez l'assistance si besoin.",
+      "paymentPendingTitle": "Paiement en attente",
+      "paymentPendingBody": "Votre paiement est encore en attente. Terminez le checkout ou attendez la confirmation.",
+      "paymentManualTitle": "Paiement reçu — vérification en attente",
+      "paymentManualBody": "Nous avons reçu votre paiement. La vérification est en attente ; aucun délai d'examen n'est promis. La prochaine action sûre est d'attendre ou de contacter l'assistance.",
+      "paymentFailedTitle": "Paiement échoué",
+      "paymentFailedBody": "Le paiement n'a pas abouti. Lancez un nouveau checkout ou contactez l'assistance.",
+      "paymentRefundedTitle": "Paiement remboursé",
+      "paymentRefundedBody": "Ce paiement a été remboursé. Le compte associé n'est pas actif.",
+      "integrationUnavailableTitle": "Intégration indisponible",
+      "integrationUnavailableBody": "Nous ne pouvons pas lire le statut du fournisseur pour le moment. Cela ne change pas votre paiement ni votre activation.",
+      "serverErrorTitle": "Erreur temporaire du serveur",
+      "serverErrorBody": "Nous n'avons pas pu actualiser vos données. Votre statut enregistré est inchangé."
+    },
+    "values": {
+      "unknown": "Non enregistré"
+    }
+  },
+
     profileFields: {
       phone: "Téléphone",
       country: "Pays",
@@ -7827,7 +8622,7 @@ const frTranslation = {
     connectCta: "Se connecter à Tradovate",
     emptyHint: "Vos identifiants sont chiffrés et peuvent être déconnectés à tout moment.",
     cardConnectedTitle: "Compte Tradovate connecté",
-    liveAccountBadge: "COMPTE LIVE",
+    liveAccountBadge: "CONNECTÉ",
     cardConnectedBody: "Braxel lit vos exécutions et reconstitue vos performances. Gérez ou déconnectez à tout moment.",
     eyebrow: "Connexion Tradovate",
     title: "OPÉRATIONS ET P&L",
@@ -9571,6 +10366,165 @@ usernameLabel: "Identifiant Tradovate",
 };
 
 const deTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Übersicht",
+      "accounts": "Meine Konten",
+      "payments": "Zahlungsaktivität",
+      "integrations": "Integrationen",
+      "support": "Support",
+      "profile": "Profil",
+      "more": "Mehr"
+    },
+    "profile": {
+      "fallbackName": "Kunde",
+      "complete": "Profil vollständig",
+      "incomplete": "Profil unvollständig",
+      "language": "Sprache",
+      "edit": "Profil bearbeiten",
+      "kyc": {
+        "pending": "Verifizierung nicht eingereicht",
+        "submitted": "Verifizierung in Prüfung",
+        "approved": "Verifiziert",
+        "rejected": "Verifizierung abgelehnt"
+      }
+    },
+    "overview": {
+      "eyebrow": "KONTOÜBERSICHT",
+      "title": "Ihre Konten",
+      "subtitle": "Alle gekauften Braxel-Konten mit Zahlungs-, Aktivierungs- und Integrationsstatus.",
+      "total": "Konten gesamt",
+      "active": "Aktiv",
+      "pending": "In Bearbeitung",
+      "attention": "Benötigt Aufmerksamkeit",
+      "totalPaid": "Gesamt bezahlt",
+      "viewAccounts": "Alle Konten ansehen",
+      "viewPayments": "Zahlungsaktivität",
+      "viewIntegrations": "Integrationen"
+    },
+    "section": {
+      "eyebrow": "MEINE KONTEN",
+      "title": "Meine Konten",
+      "subtitle": "Jede Karte ist ein Braxel-Konto. Zahlung, Aktivierung und Integration werden getrennt angezeigt.",
+      "emptyTitle": "Noch keine Konten",
+      "emptyBody": "Wählen Sie einen Tarif, um Ihr erstes Braxel-Konto zu erstellen. Ihr Konto erscheint hier, sobald die Zahlung erfasst ist.",
+      "browsePlans": "Tarife ansehen",
+      "loading": "Konten werden geladen",
+      "retry": "Erneut versuchen",
+      "refresh": "Status aktualisieren",
+      "details": "Details",
+      "support": "Support",
+      "noAccountId": "Konto-ID ausstehend",
+      "integrationStatus": "Integration"
+    },
+    "timeline": {
+      "title": "Kontolebenszyklus",
+      "plan_selected": "Tarif ausgewählt",
+      "payment_submitted": "Zahlung eingereicht",
+      "payment_reviewed": "Zahlung geprüft",
+      "payment_confirmed": "Zahlung bestätigt",
+      "activation_pending": "Aktivierung ausstehend",
+      "activation_in_review": "Aktivierung in Prüfung",
+      "account_activated": "Konto aktiviert",
+      "integration_connected": "Integration verbunden"
+    },
+    "accountStatus": {
+      "onboarding": "Onboarding"
+    },
+    "activationStatus": {
+      "not_started": "Nicht begonnen",
+      "pending": "Aktivierung ausstehend",
+      "in_review": "In Prüfung",
+      "activated": "Aktiviert",
+      "rejected": "Abgelehnt",
+      "suspended": "Gesperrt",
+      "disconnected": "Getrennt"
+    },
+    "integrationStatus": {
+      "not_connected": "Nicht verbunden",
+      "pending": "Verbindung ausstehend",
+      "connected": "Verbunden",
+      "read_only": "Nur lesen",
+      "unavailable": "Nicht verfügbar",
+      "error": "Fehler"
+    },
+    "details": {
+      "subtitle": "Sichere Kontodetails. Zahlung, Aktivierung und Integration sind getrennte Fakten.",
+      "accountStatus": "Kontostatus",
+      "links": "Links",
+      "pricing": "Tarife",
+      "payments": "Zahlungsaktivität",
+      "integrations": "Integrationen",
+      "support": "Support kontaktieren",
+      "refresh": "Status aktualisieren",
+      "serverTruthNote": "Der Status wird von unserem Server bestätigt. Eine Browseraktion ändert Ihr Konto nie."
+    },
+    "payments": {
+      "eyebrow": "ABRECHNUNGSAKTIVITÄT",
+      "title": "Zahlungsaktivität",
+      "subtitle": "Alle Zahlungen mit sicherer Referenz und zugehörigem Konto.",
+      "emptyTitle": "Noch keine Zahlungen",
+      "emptyBody": "Ihre Zahlungen erscheinen hier, nachdem Sie einen Checkout gestartet haben.",
+      "noAccount": "Noch kein Konto verknüpft",
+      "loading": "Zahlungen werden geladen"
+    },
+    "integrations": {
+      "eyebrow": "VERBINDUNGEN",
+      "title": "Integrationen",
+      "subtitle": "Nur-Lese-Verbindungen zu externen Anbietern. Braxel erhält nie Ihr Broker-Passwort.",
+      "tradovate": "Tradovate",
+      "status": "Status",
+      "environment": "Umgebung",
+      "connect": "Tradovate verbinden",
+      "manage": "Verbindung verwalten",
+      "notConnected": "Kein Anbieter verbunden.",
+      "disabled": "Integrationen sind derzeit deaktiviert.",
+      "loading": "Integrationsstatus wird geladen",
+      "readOnlyNote": "Diese Verbindung ist schreibgeschützt. Braxel kann keine Orders platzieren, ändern oder schließen."
+    },
+    "support": {
+      "eyebrow": "SUPPORT",
+      "title": "Support",
+      "subtitle": "Nutzen Sie den Assistenten für schnelle Antworten oder kontaktieren Sie unser Team für kontospezifische Hilfe.",
+      "chatTitle": "Virtueller Assistent",
+      "chatBody": "Der Assistent ist in jeder Seite verfügbar. Er erklärt Tarife, Zahlungen und Kontostatus.",
+      "contactTitle": "Kontakt",
+      "contactBody": "Für kontospezifische Entscheidungen kontaktieren Sie unser Support-Team.",
+      "contact": "Kontaktseite öffnen",
+      "guideTitle": "So funktioniert es",
+      "guideBody": "Lesen Sie, wie Tarife, Checkout und Kontoaktivierung funktionieren.",
+      "guide": "Anleitung öffnen",
+      "note": "Der Support fragt nie nach Passwort, API-Schlüssel oder Bestätigungscode."
+    },
+    "states": {
+      "pendingTitle": "Konto ausstehend",
+      "pendingBody": "Ihr Konto wird vorbereitet. Der nächste Schritt erscheint hier, sobald er bereit ist.",
+      "reviewTitle": "In Prüfung",
+      "reviewBody": "Eine Prüfung läuft. Sie müssen jetzt nichts tun.",
+      "activeTitle": "Konto aktiv",
+      "activeBody": "Ihr Konto ist aktiv. Prüfen Sie unten den Integrationsstatus.",
+      "suspendedTitle": "Konto gesperrt",
+      "suspendedBody": "Dieses Konto ist gesperrt. Kontaktieren Sie den Support für Details.",
+      "rejectedTitle": "Konto abgelehnt",
+      "rejectedBody": "Dieses Konto wurde nicht genehmigt. Kontaktieren Sie den Support bei Bedarf.",
+      "paymentPendingTitle": "Zahlung ausstehend",
+      "paymentPendingBody": "Ihre Zahlung ist noch ausstehend. Schließen Sie den Checkout ab oder warten Sie auf die Bestätigung.",
+      "paymentManualTitle": "Zahlung erhalten — Verifizierung ausstehend",
+      "paymentManualBody": "Wir haben Ihre Zahlung erhalten. Die Verifizierung ist ausstehend; es wird keine Prüfrist versprochen. Der nächste sichere Schritt ist warten oder den Support kontaktieren.",
+      "paymentFailedTitle": "Zahlung fehlgeschlagen",
+      "paymentFailedBody": "Die Zahlung wurde nicht abgeschlossen. Starten Sie einen neuen Checkout oder kontaktieren Sie den Support.",
+      "paymentRefundedTitle": "Zahlung erstattet",
+      "paymentRefundedBody": "Diese Zahlung wurde erstattet. Das zugehörige Konto ist nicht aktiv.",
+      "integrationUnavailableTitle": "Integration nicht verfügbar",
+      "integrationUnavailableBody": "Der Anbieterstatus kann gerade nicht gelesen werden. Das ändert Zahlung oder Aktivierung nicht.",
+      "serverErrorTitle": "Temporärer Serverfehler",
+      "serverErrorBody": "Ihre Daten konnten nicht aktualisiert werden. Der gespeicherte Status ist unverändert."
+    },
+    "values": {
+      "unknown": "Nicht erfasst"
+    }
+  },
+
     profileFields: {
       phone: "Telefon",
       country: "Land",
@@ -9738,7 +10692,7 @@ const deTranslation = {
     connectCta: "Bei Tradovate anmelden",
     emptyHint: "Deine Zugangsdaten sind verschlüsselt und können jederzeit getrennt werden.",
     cardConnectedTitle: "Tradovate-Konto verbunden",
-    liveAccountBadge: "LIVE-KONTO",
+    liveAccountBadge: "VERBUNDEN",
     cardConnectedBody: "Braxel liest deine Ausführungen und rekonstruiert deine Performance. Jederzeit verwalten oder trennen.",
     eyebrow: "Tradovate-Verbindung",
     title: "TRADES & P&L",
@@ -11480,6 +12434,165 @@ usernameLabel: "Tradovate-Benutzername",
 };
 
 const ruTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "Обзор",
+      "accounts": "Мои счета",
+      "payments": "Платёжная активность",
+      "integrations": "Интеграции",
+      "support": "Поддержка",
+      "profile": "Профиль",
+      "more": "Ещё"
+    },
+    "profile": {
+      "fallbackName": "Клиент",
+      "complete": "Профиль заполнен",
+      "incomplete": "Профиль не заполнен",
+      "language": "Язык",
+      "edit": "Редактировать профиль",
+      "kyc": {
+        "pending": "Проверка не отправлена",
+        "submitted": "Проверка на рассмотрении",
+        "approved": "Подтверждён",
+        "rejected": "Проверка отклонена"
+      }
+    },
+    "overview": {
+      "eyebrow": "ОБЗОР СЧЕТОВ",
+      "title": "Ваши счета",
+      "subtitle": "Все купленные счета Braxel со статусом платежа, активации и интеграции.",
+      "total": "Всего счетов",
+      "active": "Активные",
+      "pending": "В процессе",
+      "attention": "Требует внимания",
+      "totalPaid": "Всего оплачено",
+      "viewAccounts": "Все счета",
+      "viewPayments": "Платёжная активность",
+      "viewIntegrations": "Интеграции"
+    },
+    "section": {
+      "eyebrow": "МОИ СЧЕТА",
+      "title": "Мои счета",
+      "subtitle": "Каждая карточка — один счёт Braxel. Платёж, активация и интеграция показаны отдельно.",
+      "emptyTitle": "Пока нет счетов",
+      "emptyBody": "Выберите план, чтобы создать первый счёт Braxel. Счёт появится здесь после регистрации платежа.",
+      "browsePlans": "Смотреть планы",
+      "loading": "Загрузка счетов",
+      "retry": "Повторить",
+      "refresh": "Обновить статус",
+      "details": "Подробнее",
+      "support": "Поддержка",
+      "noAccountId": "ID счёта ожидается",
+      "integrationStatus": "Интеграция"
+    },
+    "timeline": {
+      "title": "Жизненный цикл счёта",
+      "plan_selected": "План выбран",
+      "payment_submitted": "Платёж отправлен",
+      "payment_reviewed": "Платёж проверен",
+      "payment_confirmed": "Платёж подтверждён",
+      "activation_pending": "Активация ожидается",
+      "activation_in_review": "Активация на рассмотрении",
+      "account_activated": "Счёт активирован",
+      "integration_connected": "Интеграция подключена"
+    },
+    "accountStatus": {
+      "onboarding": "Онбординг"
+    },
+    "activationStatus": {
+      "not_started": "Не начата",
+      "pending": "Активация ожидается",
+      "in_review": "На рассмотрении",
+      "activated": "Активирована",
+      "rejected": "Отклонена",
+      "suspended": "Приостановлена",
+      "disconnected": "Отключена"
+    },
+    "integrationStatus": {
+      "not_connected": "Не подключено",
+      "pending": "Подключение ожидается",
+      "connected": "Подключено",
+      "read_only": "Только чтение",
+      "unavailable": "Недоступно",
+      "error": "Ошибка"
+    },
+    "details": {
+      "subtitle": "Безопасные данные счёта. Платёж, активация и интеграция — отдельные факты.",
+      "accountStatus": "Статус счёта",
+      "links": "Ссылки",
+      "pricing": "Тарифы",
+      "payments": "Платёжная активность",
+      "integrations": "Интеграции",
+      "support": "Связаться с поддержкой",
+      "refresh": "Обновить статус",
+      "serverTruthNote": "Статус подтверждается нашим сервером. Действие в браузере никогда не меняет ваш счёт."
+    },
+    "payments": {
+      "eyebrow": "ПЛАТЁЖНАЯ АКТИВНОСТЬ",
+      "title": "Платёжная активность",
+      "subtitle": "Все ваши платежи с безопасной ссылкой и связанным счётом.",
+      "emptyTitle": "Пока нет платежей",
+      "emptyBody": "Платежи появятся здесь после начала оформления.",
+      "noAccount": "Счёт пока не привязан",
+      "loading": "Загрузка платежей"
+    },
+    "integrations": {
+      "eyebrow": "ПОДКЛЮЧЕНИЯ",
+      "title": "Интеграции",
+      "subtitle": "Подключения только для чтения к внешним провайдерам. Braxel никогда не получает пароль брокера.",
+      "tradovate": "Tradovate",
+      "status": "Статус",
+      "environment": "Среда",
+      "connect": "Подключить Tradovate",
+      "manage": "Управлять подключением",
+      "notConnected": "Провайдер не подключён.",
+      "disabled": "Интеграции сейчас отключены.",
+      "loading": "Загрузка статуса интеграции",
+      "readOnlyNote": "Это подключение только для чтения. Braxel не может размещать, изменять или закрывать ордера."
+    },
+    "support": {
+      "eyebrow": "ПОДДЕРЖКА",
+      "title": "Поддержка",
+      "subtitle": "Используйте ассистента для быстрых ответов или свяжитесь с командой по вопросам счёта.",
+      "chatTitle": "Виртуальный ассистент",
+      "chatBody": "Ассистент доступен в углу каждой страницы. Он объясняет тарифы, платежи и статус счёта.",
+      "contactTitle": "Контакт",
+      "contactBody": "Для решений по счёту свяжитесь с поддержкой.",
+      "contact": "Открыть страницу контактов",
+      "guideTitle": "Как это работает",
+      "guideBody": "Узнайте, как работают тарифы, оформление и активация счёта.",
+      "guide": "Открыть руководство",
+      "note": "Поддержка никогда не запрашивает пароль, API-ключ или код подтверждения."
+    },
+    "states": {
+      "pendingTitle": "Счёт ожидает",
+      "pendingBody": "Счёт готовится. Следующий шаг появится здесь, когда будет готов.",
+      "reviewTitle": "На рассмотрении",
+      "reviewBody": "Идёт проверка. Действий с вашей стороны не требуется.",
+      "activeTitle": "Счёт активен",
+      "activeBody": "Счёт активен. Проверьте статус интеграции ниже.",
+      "suspendedTitle": "Счёт приостановлен",
+      "suspendedBody": "Этот счёт приостановлен. Свяжитесь с поддержкой.",
+      "rejectedTitle": "Счёт отклонён",
+      "rejectedBody": "Этот счёт не одобрен. Свяжитесь с поддержкой при необходимости.",
+      "paymentPendingTitle": "Платёж ожидает",
+      "paymentPendingBody": "Платёж всё ещё ожидает. Завершите оформление или дождитесь подтверждения.",
+      "paymentManualTitle": "Платёж получен — проверка ожидается",
+      "paymentManualBody": "Мы получили ваш платёж. Проверка ожидается; срок проверки не обещается. Следующий безопасный шаг — подождать или связаться с поддержкой.",
+      "paymentFailedTitle": "Платёж не прошёл",
+      "paymentFailedBody": "Платёж не завершён. Начните новое оформление или свяжитесь с поддержкой.",
+      "paymentRefundedTitle": "Платёж возвращён",
+      "paymentRefundedBody": "Этот платёж возвращён. Связанный счёт не активен.",
+      "integrationUnavailableTitle": "Интеграция недоступна",
+      "integrationUnavailableBody": "Мы не можем прочитать статус провайдера сейчас. Это не меняет статус платежа или активации.",
+      "serverErrorTitle": "Временная ошибка сервера",
+      "serverErrorBody": "Не удалось обновить данные. Сохранённый статус не изменён."
+    },
+    "values": {
+      "unknown": "Не записано"
+    }
+  },
+
     profileFields: {
       phone: "Телефон",
       country: "Страна",
@@ -11647,7 +12760,7 @@ const ruTranslation = {
     connectCta: "Войти в Tradovate",
     emptyHint: "Ваши учётные данные зашифрованы, и их можно отключить в любое время.",
     cardConnectedTitle: "Аккаунт Tradovate подключён",
-    liveAccountBadge: "РЕАЛЬНЫЙ СЧЁТ",
+    liveAccountBadge: "ПОДКЛЮЧЕН",
     cardConnectedBody: "Braxel читает ваши сделки и восстанавливает результаты. Управляйте подключением или отключайте в любое время.",
     eyebrow: "Подключение Tradovate",
     title: "СДЕЛКИ И P&L",
@@ -13393,6 +14506,165 @@ usernameLabel: "Имя пользователя Tradovate",
 };
 
 const zhTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "概览",
+      "accounts": "我的账户",
+      "payments": "付款活动",
+      "integrations": "集成",
+      "support": "支持",
+      "profile": "个人资料",
+      "more": "更多"
+    },
+    "profile": {
+      "fallbackName": "客户",
+      "complete": "资料完整",
+      "incomplete": "资料不完整",
+      "language": "语言",
+      "edit": "编辑资料",
+      "kyc": {
+        "pending": "未提交验证",
+        "submitted": "验证审核中",
+        "approved": "已验证",
+        "rejected": "验证被拒绝"
+      }
+    },
+    "overview": {
+      "eyebrow": "账户概览",
+      "title": "您的账户",
+      "subtitle": "您购买的每个 Braxel 账户及其付款、激活和集成状态。",
+      "total": "账户总数",
+      "active": "活跃",
+      "pending": "进行中",
+      "attention": "需要关注",
+      "totalPaid": "已付总额",
+      "viewAccounts": "查看所有账户",
+      "viewPayments": "付款活动",
+      "viewIntegrations": "集成"
+    },
+    "section": {
+      "eyebrow": "我的账户",
+      "title": "我的账户",
+      "subtitle": "每张卡片代表一个 Braxel 账户。付款、激活和集成分别显示。",
+      "emptyTitle": "暂无账户",
+      "emptyBody": "选择计划以创建您的第一个 Braxel 账户。付款记录后，账户将显示在此处。",
+      "browsePlans": "查看计划",
+      "loading": "正在加载账户",
+      "retry": "重试",
+      "refresh": "刷新状态",
+      "details": "详情",
+      "support": "支持",
+      "noAccountId": "账户 ID 待定",
+      "integrationStatus": "集成"
+    },
+    "timeline": {
+      "title": "账户生命周期",
+      "plan_selected": "已选择计划",
+      "payment_submitted": "已提交付款",
+      "payment_reviewed": "付款已审核",
+      "payment_confirmed": "付款已确认",
+      "activation_pending": "激活待处理",
+      "activation_in_review": "激活审核中",
+      "account_activated": "账户已激活",
+      "integration_connected": "集成已连接"
+    },
+    "accountStatus": {
+      "onboarding": "引导中"
+    },
+    "activationStatus": {
+      "not_started": "未开始",
+      "pending": "激活待处理",
+      "in_review": "审核中",
+      "activated": "已激活",
+      "rejected": "已拒绝",
+      "suspended": "已暂停",
+      "disconnected": "已断开"
+    },
+    "integrationStatus": {
+      "not_connected": "未连接",
+      "pending": "连接待处理",
+      "connected": "已连接",
+      "read_only": "只读",
+      "unavailable": "不可用",
+      "error": "错误"
+    },
+    "details": {
+      "subtitle": "安全的账户详情。付款、激活和集成是独立的事实。",
+      "accountStatus": "账户状态",
+      "links": "链接",
+      "pricing": "定价",
+      "payments": "付款活动",
+      "integrations": "集成",
+      "support": "联系支持",
+      "refresh": "刷新状态",
+      "serverTruthNote": "状态由我们的服务器确认。浏览器操作不会更改您的账户。"
+    },
+    "payments": {
+      "eyebrow": "账单活动",
+      "title": "付款活动",
+      "subtitle": "您的所有付款，包含安全参考号和关联账户。",
+      "emptyTitle": "暂无付款",
+      "emptyBody": "开始结账后，您的付款将显示在此处。",
+      "noAccount": "尚未关联账户",
+      "loading": "正在加载付款"
+    },
+    "integrations": {
+      "eyebrow": "连接",
+      "title": "集成",
+      "subtitle": "与外部提供商的只读连接。Braxel 永远不会收到您的经纪商密码。",
+      "tradovate": "Tradovate",
+      "status": "状态",
+      "environment": "环境",
+      "connect": "连接 Tradovate",
+      "manage": "管理连接",
+      "notConnected": "未连接任何提供商。",
+      "disabled": "集成当前已禁用。",
+      "loading": "正在加载集成状态",
+      "readOnlyNote": "此连接为只读。Braxel 无法下单、修改或关闭订单。"
+    },
+    "support": {
+      "eyebrow": "支持",
+      "title": "支持",
+      "subtitle": "使用助手快速获取答案，或联系我们的团队获取账户相关帮助。",
+      "chatTitle": "虚拟助手",
+      "chatBody": "助手位于每个页面的角落。它可以解释计划、付款和账户状态。",
+      "contactTitle": "联系",
+      "contactBody": "有关账户的具体决定，请联系我们的支持团队。",
+      "contact": "打开联系页面",
+      "guideTitle": "工作原理",
+      "guideBody": "了解套餐、结账和账户激活的工作方式。",
+      "guide": "打开指南",
+      "note": "支持绝不会索取您的密码、API 密钥或验证码。"
+    },
+    "states": {
+      "pendingTitle": "账户待处理",
+      "pendingBody": "您的账户正在准备中。准备就绪后将在此显示下一步。",
+      "reviewTitle": "审核中",
+      "reviewBody": "审核正在进行。您目前无需操作。",
+      "activeTitle": "账户已激活",
+      "activeBody": "您的账户已激活。请查看下方的集成状态。",
+      "suspendedTitle": "账户已暂停",
+      "suspendedBody": "此账户已暂停。请联系支持了解详情。",
+      "rejectedTitle": "账户被拒绝",
+      "rejectedBody": "此账户未获批准。如需帮助请联系支持。",
+      "paymentPendingTitle": "付款待处理",
+      "paymentPendingBody": "您的付款仍在处理中。请完成结账或等待确认。",
+      "paymentManualTitle": "已收到付款 — 验证待处理",
+      "paymentManualBody": "我们已收到您的付款提交。验证正在等待中；我们不承诺审核时限。下一步安全操作是等待或联系支持。",
+      "paymentFailedTitle": "付款失败",
+      "paymentFailedBody": "付款未完成。请重新结账或联系支持。",
+      "paymentRefundedTitle": "付款已退款",
+      "paymentRefundedBody": "此付款已退款。关联账户未激活。",
+      "integrationUnavailableTitle": "集成不可用",
+      "integrationUnavailableBody": "我们目前无法读取提供商状态。这不会改变您的付款或激活状态。",
+      "serverErrorTitle": "临时服务器错误",
+      "serverErrorBody": "我们无法刷新您的数据。已保存的状态未更改。"
+    },
+    "values": {
+      "unknown": "未记录"
+    }
+  },
+
     profileFields: {
       phone: "电话",
       country: "国家",
@@ -13560,7 +14832,7 @@ const zhTranslation = {
     connectCta: "登录 Tradovate",
     emptyHint: "您的凭据已加密，可随时断开连接。",
     cardConnectedTitle: "Tradovate 账户已连接",
-    liveAccountBadge: "实盘账户",
+    liveAccountBadge: "已连接",
     cardConnectedBody: "Braxel 正在读取您的成交并重建业绩。可随时管理或断开连接。",
     eyebrow: "Tradovate 连接",
     title: "交易与盈亏",
@@ -15300,6 +16572,165 @@ usernameLabel: "Tradovate 用户名",
 };
 
 const jaTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "概要",
+      "accounts": "マイアカウント",
+      "payments": "支払い履歴",
+      "integrations": "連携",
+      "support": "サポート",
+      "profile": "プロフィール",
+      "more": "その他"
+    },
+    "profile": {
+      "fallbackName": "お客様",
+      "complete": "プロフィール完了",
+      "incomplete": "プロフィール未完了",
+      "language": "言語",
+      "edit": "プロフィール編集",
+      "kyc": {
+        "pending": "本人確認未提出",
+        "submitted": "本人確認審査中",
+        "approved": "確認済み",
+        "rejected": "本人確認却下"
+      }
+    },
+    "overview": {
+      "eyebrow": "アカウント概要",
+      "title": "あなたのアカウント",
+      "subtitle": "購入したすべての Braxel アカウントと、支払い・有効化・連携の状況。",
+      "total": "アカウント数",
+      "active": "有効",
+      "pending": "進行中",
+      "attention": "対応が必要",
+      "totalPaid": "支払い合計",
+      "viewAccounts": "すべてのアカウント",
+      "viewPayments": "支払い履歴",
+      "viewIntegrations": "連携"
+    },
+    "section": {
+      "eyebrow": "マイアカウント",
+      "title": "マイアカウント",
+      "subtitle": "各カードは 1 つの Braxel アカウントです。支払い・有効化・連携は別々に表示されます。",
+      "emptyTitle": "アカウントはまだありません",
+      "emptyBody": "プランを選択して最初の Braxel アカウントを作成してください。支払いが記録されるとここに表示されます。",
+      "browsePlans": "プランを見る",
+      "loading": "アカウントを読み込み中",
+      "retry": "再試行",
+      "refresh": "ステータスを更新",
+      "details": "詳細",
+      "support": "サポート",
+      "noAccountId": "アカウント ID 保留中",
+      "integrationStatus": "連携"
+    },
+    "timeline": {
+      "title": "アカウントのライフサイクル",
+      "plan_selected": "プラン選択",
+      "payment_submitted": "支払い送信",
+      "payment_reviewed": "支払い確認",
+      "payment_confirmed": "支払い確定",
+      "activation_pending": "有効化待ち",
+      "activation_in_review": "有効化審査中",
+      "account_activated": "アカウント有効化",
+      "integration_connected": "連携接続済み"
+    },
+    "accountStatus": {
+      "onboarding": "オンボーディング"
+    },
+    "activationStatus": {
+      "not_started": "未開始",
+      "pending": "有効化待ち",
+      "in_review": "審査中",
+      "activated": "有効化済み",
+      "rejected": "却下",
+      "suspended": "停止中",
+      "disconnected": "切断済み"
+    },
+    "integrationStatus": {
+      "not_connected": "未接続",
+      "pending": "接続待ち",
+      "connected": "接続済み",
+      "read_only": "読み取り専用",
+      "unavailable": "利用不可",
+      "error": "エラー"
+    },
+    "details": {
+      "subtitle": "安全なアカウント詳細。支払い・有効化・連携は別々の事実です。",
+      "accountStatus": "アカウント状況",
+      "links": "リンク",
+      "pricing": "料金",
+      "payments": "支払い履歴",
+      "integrations": "連携",
+      "support": "サポートに連絡",
+      "refresh": "ステータスを更新",
+      "serverTruthNote": "ステータスはサーバーで確認されます。ブラウザの操作でアカウントが変わることはありません。"
+    },
+    "payments": {
+      "eyebrow": "請求履歴",
+      "title": "支払い履歴",
+      "subtitle": "すべての支払いと安全な参照番号、関連アカウント。",
+      "emptyTitle": "支払いはまだありません",
+      "emptyBody": "チェックアウトを開始すると支払いがここに表示されます。",
+      "noAccount": "アカウント未連携",
+      "loading": "支払いを読み込み中"
+    },
+    "integrations": {
+      "eyebrow": "接続",
+      "title": "連携",
+      "subtitle": "外部プロバイダーへの読み取り専用接続。Braxel がブローカーのパスワードを受け取ることはありません。",
+      "tradovate": "Tradovate",
+      "status": "ステータス",
+      "environment": "環境",
+      "connect": "Tradovate を接続",
+      "manage": "接続を管理",
+      "notConnected": "プロバイダーが接続されていません。",
+      "disabled": "現在、連携は無効です。",
+      "loading": "連携ステータスを読み込み中",
+      "readOnlyNote": "この接続は読み取り専用です。Braxel は注文の発注・変更・決済を行えません。"
+    },
+    "support": {
+      "eyebrow": "サポート",
+      "title": "サポート",
+      "subtitle": "簡単な回答にはアシスタントを、アカウント固有の支援にはチームへご連絡ください。",
+      "chatTitle": "バーチャルアシスタント",
+      "chatBody": "アシスタントは各ページの隅にあります。プラン、支払い、アカウント状況を説明できます。",
+      "contactTitle": "お問い合わせ",
+      "contactBody": "アカウント固有の判断についてはサポートチームへご連絡ください。",
+      "contact": "お問い合わせページを開く",
+      "guideTitle": "仕組み",
+      "guideBody": "パッケージ、チェックアウト、アカウント有効化の仕組みをご覧ください。",
+      "guide": "ガイドを開く",
+      "note": "サポートがパスワード、API キー、確認コードを求めることはありません。"
+    },
+    "states": {
+      "pendingTitle": "アカウント保留中",
+      "pendingBody": "アカウントを準備しています。準備ができ次第、次のステップをここに表示します。",
+      "reviewTitle": "審査中",
+      "reviewBody": "審査が進行中です。現在お客様の操作は不要です。",
+      "activeTitle": "アカウント有効",
+      "activeBody": "アカウントは有効です。下の連携ステータスをご確認ください。",
+      "suspendedTitle": "アカウント停止中",
+      "suspendedBody": "このアカウントは停止されています。詳細はサポートへお問い合わせください。",
+      "rejectedTitle": "アカウント却下",
+      "rejectedBody": "このアカウントは承認されませんでした。必要ならサポートへご連絡ください。",
+      "paymentPendingTitle": "支払い保留中",
+      "paymentPendingBody": "支払いはまだ保留中です。チェックアウトを完了するか確認をお待ちください。",
+      "paymentManualTitle": "支払い受領 — 確認待ち",
+      "paymentManualBody": "支払いの提出を受け取りました。確認は保留中です。審査期限は約束しません。次の安全な操作は待機またはサポートへの連絡です。",
+      "paymentFailedTitle": "支払い失敗",
+      "paymentFailedBody": "支払いは完了しませんでした。新しいチェックアウトを開始するかサポートへご連絡ください。",
+      "paymentRefundedTitle": "支払い返金済み",
+      "paymentRefundedBody": "この支払いは返金されました。関連アカウントは有効ではありません。",
+      "integrationUnavailableTitle": "連携利用不可",
+      "integrationUnavailableBody": "現在プロバイダーのステータスを読み取れません。支払いや有効化の状態は変わりません。",
+      "serverErrorTitle": "一時的なサーバーエラー",
+      "serverErrorBody": "データを更新できませんでした。保存されたステータスは変更されていません。"
+    },
+    "values": {
+      "unknown": "未記録"
+    }
+  },
+
     profileFields: {
       phone: "電話番号",
       country: "国",
@@ -15467,7 +16898,7 @@ const jaTranslation = {
     connectCta: "Tradovate にログイン",
     emptyHint: "認証情報は暗号化されており、いつでも切断できます。",
     cardConnectedTitle: "Tradovateアカウントを接続しました",
-    liveAccountBadge: "リアル口座",
+    liveAccountBadge: "接続済み",
     cardConnectedBody: "Braxelが約定を読み取り、パフォーマンスを再構築しています。いつでも管理または切断できます。",
     eyebrow: "Tradovate 接続",
     title: "取引と損益",
@@ -17207,6 +18638,165 @@ usernameLabel: "Tradovate ユーザー名",
 };
 
 const arTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "نظرة عامة",
+      "accounts": "حساباتي",
+      "payments": "نشاط الدفع",
+      "integrations": "التكاملات",
+      "support": "الدعم",
+      "profile": "الملف الشخصي",
+      "more": "المزيد"
+    },
+    "profile": {
+      "fallbackName": "العميل",
+      "complete": "الملف مكتمل",
+      "incomplete": "الملف غير مكتمل",
+      "language": "اللغة",
+      "edit": "تعديل الملف",
+      "kyc": {
+        "pending": "لم يتم إرسال التحقق",
+        "submitted": "التحقق قيد المراجعة",
+        "approved": "تم التحقق",
+        "rejected": "تم رفض التحقق"
+      }
+    },
+    "overview": {
+      "eyebrow": "نظرة عامة على الحسابات",
+      "title": "حساباتك",
+      "subtitle": "كل حساب Braxel اشتريته مع حالة الدفع والتفعيل والتكامل.",
+      "total": "إجمالي الحسابات",
+      "active": "نشط",
+      "pending": "قيد التنفيذ",
+      "attention": "يحتاج إلى انتباه",
+      "totalPaid": "إجمالي المدفوع",
+      "viewAccounts": "عرض كل الحسابات",
+      "viewPayments": "نشاط الدفع",
+      "viewIntegrations": "التكاملات"
+    },
+    "section": {
+      "eyebrow": "حساباتي",
+      "title": "حساباتي",
+      "subtitle": "كل بطاقة تمثل حساب Braxel واحدًا. الدفع والتفعيل والتكامل تظهر بشكل منفصل.",
+      "emptyTitle": "لا توجد حسابات بعد",
+      "emptyBody": "اختر خطة لإنشاء أول حساب Braxel. سيظهر حسابك هنا بمجرد تسجيل الدفع.",
+      "browsePlans": "عرض الخطط",
+      "loading": "جارٍ تحميل حساباتك",
+      "retry": "إعادة المحاولة",
+      "refresh": "تحديث الحالة",
+      "details": "التفاصيل",
+      "support": "الدعم",
+      "noAccountId": "معرف الحساب معلّق",
+      "integrationStatus": "التكامل"
+    },
+    "timeline": {
+      "title": "دورة حياة الحساب",
+      "plan_selected": "تم اختيار الخطة",
+      "payment_submitted": "تم إرسال الدفع",
+      "payment_reviewed": "تمت مراجعة الدفع",
+      "payment_confirmed": "تم تأكيد الدفع",
+      "activation_pending": "التفعيل معلّق",
+      "activation_in_review": "التفعيل قيد المراجعة",
+      "account_activated": "تم تفعيل الحساب",
+      "integration_connected": "تم توصيل التكامل"
+    },
+    "accountStatus": {
+      "onboarding": "التهيئة"
+    },
+    "activationStatus": {
+      "not_started": "لم تبدأ",
+      "pending": "التفعيل معلّق",
+      "in_review": "قيد المراجعة",
+      "activated": "مفعّل",
+      "rejected": "مرفوض",
+      "suspended": "موقوف",
+      "disconnected": "منقطع"
+    },
+    "integrationStatus": {
+      "not_connected": "غير متصل",
+      "pending": "الاتصال معلّق",
+      "connected": "متصل",
+      "read_only": "للقراءة فقط",
+      "unavailable": "غير متاح",
+      "error": "خطأ"
+    },
+    "details": {
+      "subtitle": "تفاصيل آمنة للحساب. الدفع والتفعيل والتكامل حقائق منفصلة.",
+      "accountStatus": "حالة الحساب",
+      "links": "الروابط",
+      "pricing": "الأسعار",
+      "payments": "نشاط الدفع",
+      "integrations": "التكاملات",
+      "support": "التواصل مع الدعم",
+      "refresh": "تحديث الحالة",
+      "serverTruthNote": "يتم تأكيد الحالة من خادمنا. إجراء المتصفح لا يغيّر حسابك أبدًا."
+    },
+    "payments": {
+      "eyebrow": "نشاط الفوترة",
+      "title": "نشاط الدفع",
+      "subtitle": "كل مدفوعاتك مع مرجع آمن والحساب المرتبط.",
+      "emptyTitle": "لا توجد مدفوعات بعد",
+      "emptyBody": "ستظهر مدفوعاتك هنا بعد بدء الدفع.",
+      "noAccount": "لا يوجد حساب مرتبط بعد",
+      "loading": "جارٍ تحميل المدفوعات"
+    },
+    "integrations": {
+      "eyebrow": "الاتصالات",
+      "title": "التكاملات",
+      "subtitle": "اتصالات للقراءة فقط بمزودين خارجيين. Braxel لا يتلقى كلمة مرور الوسيط أبدًا.",
+      "tradovate": "Tradovate",
+      "status": "الحالة",
+      "environment": "البيئة",
+      "connect": "توصيل Tradovate",
+      "manage": "إدارة الاتصال",
+      "notConnected": "لا يوجد مزود متصل.",
+      "disabled": "التكاملات معطلة حاليًا.",
+      "loading": "جارٍ تحميل حالة التكامل",
+      "readOnlyNote": "هذا الاتصال للقراءة فقط. لا يمكن لـ Braxel تقديم أو تعديل أو إغلاق الأوامر."
+    },
+    "support": {
+      "eyebrow": "الدعم",
+      "title": "الدعم",
+      "subtitle": "استخدم المساعد لإجابات سريعة أو تواصل مع فريقنا لمساعدة خاصة بالحساب.",
+      "chatTitle": "المساعد الافتراضي",
+      "chatBody": "المساعد متاح في زاوية كل صفحة. يمكنه شرح الخطط والمدفوعات وحالة الحساب.",
+      "contactTitle": "التواصل",
+      "contactBody": "للقرارات الخاصة بالحساب، تواصل مع فريق الدعم.",
+      "contact": "فتح صفحة التواصل",
+      "guideTitle": "كيف يعمل",
+      "guideBody": "اقرأ كيف تعمل الحزم والدفع وتفعيل الحساب.",
+      "guide": "فتح الدليل",
+      "note": "الدعم لا يطلب كلمة المرور أو مفتاح API أو رمز التحقق أبدًا."
+    },
+    "states": {
+      "pendingTitle": "الحساب معلّق",
+      "pendingBody": "يتم إعداد حسابك. سنعرض الخطوة التالية هنا عندما تصبح جاهزة.",
+      "reviewTitle": "قيد المراجعة",
+      "reviewBody": "المراجعة جارية. لا يلزمك أي إجراء الآن.",
+      "activeTitle": "الحساب نشط",
+      "activeBody": "حسابك نشط. راجع حالة التكامل أدناه.",
+      "suspendedTitle": "الحساب موقوف",
+      "suspendedBody": "هذا الحساب موقوف. تواصل مع الدعم للتفاصيل.",
+      "rejectedTitle": "تم رفض الحساب",
+      "rejectedBody": "لم تتم الموافقة على هذا الحساب. تواصل مع الدعم إذا احتجت مساعدة.",
+      "paymentPendingTitle": "الدفع معلّق",
+      "paymentPendingBody": "دفعتك لا تزال معلّقة. أكمل الدفع أو انتظر التأكيد.",
+      "paymentManualTitle": "تم استلام الدفع — التحقق معلّق",
+      "paymentManualBody": "استلمنا إرسال دفعتك. التحقق معلّق؛ لا نعد بموعد مراجعة. الإجراء الآمن التالي هو الانتظار أو التواصل مع الدعم.",
+      "paymentFailedTitle": "فشل الدفع",
+      "paymentFailedBody": "لم يكتمل الدفع. ابدأ عملية دفع جديدة أو تواصل مع الدعم.",
+      "paymentRefundedTitle": "تم رد الدفع",
+      "paymentRefundedBody": "تم رد هذا الدفع. الحساب المرتبط غير نشط.",
+      "integrationUnavailableTitle": "التكامل غير متاح",
+      "integrationUnavailableBody": "لا يمكننا قراءة حالة المزود الآن. هذا لا يغيّر حالة الدفع أو التفعيل.",
+      "serverErrorTitle": "خطأ مؤقت في الخادم",
+      "serverErrorBody": "لم نتمكن من تحديث بياناتك. حالتك المحفوظة لم تتغير."
+    },
+    "values": {
+      "unknown": "غير مسجل"
+    }
+  },
+
     profileFields: {
       phone: "الهاتف",
       country: "الدولة",
@@ -17374,7 +18964,7 @@ const arTranslation = {
     connectCta: "تسجيل الدخول إلى Tradovate",
     emptyHint: "بيانات اعتمادك مشفّرة ويمكن فصلها في أي وقت.",
     cardConnectedTitle: "تم ربط حساب Tradovate",
-    liveAccountBadge: "حساب حقيقي",
+    liveAccountBadge: "متصل",
     cardConnectedBody: "يقوم Braxel بقراءة تنفيذاتك وإعادة بناء أدائك. يمكنك الإدارة أو الفصل في أي وقت.",
     eyebrow: "اتصال Tradovate",
     title: "الصفقات والأرباح والخسائر",
@@ -19124,6 +20714,165 @@ usernameLabel: "اسم مستخدم Tradovate",
 };
 
 const heTranslation = {
+  accountsPage: {
+    "nav": {
+      "overview": "סקירה",
+      "accounts": "החשבונות שלי",
+      "payments": "פעילות תשלומים",
+      "integrations": "אינטגרציות",
+      "support": "תמיכה",
+      "profile": "פרופיל",
+      "more": "עוד"
+    },
+    "profile": {
+      "fallbackName": "לקוח",
+      "complete": "הפרופיל מלא",
+      "incomplete": "הפרופיל לא מלא",
+      "language": "שפה",
+      "edit": "עריכת פרופיל",
+      "kyc": {
+        "pending": "אימות לא נשלח",
+        "submitted": "אימות בבדיקה",
+        "approved": "מאומת",
+        "rejected": "האימות נדחה"
+      }
+    },
+    "overview": {
+      "eyebrow": "סקירת חשבונות",
+      "title": "החשבונות שלך",
+      "subtitle": "כל חשבון Braxel שרכשת עם מצב תשלום, הפעלה ואינטגרציה.",
+      "total": "סך החשבונות",
+      "active": "פעיל",
+      "pending": "בתהליך",
+      "attention": "דורש תשומת לב",
+      "totalPaid": "סך ששולם",
+      "viewAccounts": "הצג את כל החשבונות",
+      "viewPayments": "פעילות תשלומים",
+      "viewIntegrations": "אינטגרציות"
+    },
+    "section": {
+      "eyebrow": "החשבונות שלי",
+      "title": "החשבונות שלי",
+      "subtitle": "כל כרטיס הוא חשבון Braxel אחד. תשלום, הפעלה ואינטגרציה מוצגים בנפרד.",
+      "emptyTitle": "אין חשבונות עדיין",
+      "emptyBody": "בחר תוכנית כדי ליצור את חשבון Braxel הראשון שלך. החשבון יופיע כאן לאחר רישום התשלום.",
+      "browsePlans": "הצג תוכניות",
+      "loading": "טוען את החשבונות",
+      "retry": "נסה שוב",
+      "refresh": "רענן מצב",
+      "details": "פרטים",
+      "support": "תמיכה",
+      "noAccountId": "מזהה חשבון ממתין",
+      "integrationStatus": "אינטגרציה"
+    },
+    "timeline": {
+      "title": "מחזור חיי החשבון",
+      "plan_selected": "תוכנית נבחרה",
+      "payment_submitted": "תשלום נשלח",
+      "payment_reviewed": "תשלום נבדק",
+      "payment_confirmed": "תשלום אושר",
+      "activation_pending": "הפעלה ממתינה",
+      "activation_in_review": "הפעלה בבדיקה",
+      "account_activated": "החשבון הופעל",
+      "integration_connected": "אינטגרציה מחוברת"
+    },
+    "accountStatus": {
+      "onboarding": "קליטה"
+    },
+    "activationStatus": {
+      "not_started": "לא התחילה",
+      "pending": "הפעלה ממתינה",
+      "in_review": "בבדיקה",
+      "activated": "מופעל",
+      "rejected": "נדחה",
+      "suspended": "מושהה",
+      "disconnected": "מנותק"
+    },
+    "integrationStatus": {
+      "not_connected": "לא מחובר",
+      "pending": "חיבור ממתין",
+      "connected": "מחובר",
+      "read_only": "קריאה בלבד",
+      "unavailable": "לא זמין",
+      "error": "שגיאה"
+    },
+    "details": {
+      "subtitle": "פרטי חשבון בטוחים. תשלום, הפעלה ואינטגרציה הם עובדות נפרדות.",
+      "accountStatus": "מצב החשבון",
+      "links": "קישורים",
+      "pricing": "תמחור",
+      "payments": "פעילות תשלומים",
+      "integrations": "אינטגרציות",
+      "support": "צור קשר עם התמיכה",
+      "refresh": "רענן מצב",
+      "serverTruthNote": "המצב מאושר על ידי השרת שלנו. פעולה בדפדפן לעולם לא משנה את החשבון."
+    },
+    "payments": {
+      "eyebrow": "פעילות חיוב",
+      "title": "פעילות תשלומים",
+      "subtitle": "כל התשלומים שלך עם אסמכתא בטוחה והחשבון המקושר.",
+      "emptyTitle": "אין תשלומים עדיין",
+      "emptyBody": "התשלומים יופיעו כאן לאחר שתתחיל checkout.",
+      "noAccount": "אין חשבון מקושר עדיין",
+      "loading": "טוען תשלומים"
+    },
+    "integrations": {
+      "eyebrow": "חיבורים",
+      "title": "אינטגרציות",
+      "subtitle": "חיבורים לקריאה בלבד לספקים חיצוניים. Braxel לעולם לא מקבל את סיסמת הברוקר שלך.",
+      "tradovate": "Tradovate",
+      "status": "מצב",
+      "environment": "סביבה",
+      "connect": "חבר Tradovate",
+      "manage": "נהל חיבור",
+      "notConnected": "אין ספק מחובר.",
+      "disabled": "האינטגרציות מושבתות כרגע.",
+      "loading": "טוען מצב אינטגרציה",
+      "readOnlyNote": "החיבור הזה לקריאה בלבד. Braxel לא יכול לשלוח, לשנות או לסגור פקודות."
+    },
+    "support": {
+      "eyebrow": "תמיכה",
+      "title": "תמיכה",
+      "subtitle": "השתמש בעוזר לתשובות מהירות או צור קשר עם הצוות לעזרה ספציפית לחשבון.",
+      "chatTitle": "עוזר וירטואלי",
+      "chatBody": "העוזר זמין בפינת כל עמוד. הוא מסביר תוכניות, תשלומים ומצב חשבון.",
+      "contactTitle": "יצירת קשר",
+      "contactBody": "להחלטות ספציפיות לחשבון, צור קשר עם צוות התמיכה.",
+      "contact": "פתח עמוד יצירת קשר",
+      "guideTitle": "איך זה עובד",
+      "guideBody": "קרא כיצד חבילות, checkout והפעלת חשבון עובדים.",
+      "guide": "פתח מדריך",
+      "note": "התמיכה לעולם לא מבקשת סיסמה, מפתח API או קוד אימות."
+    },
+    "states": {
+      "pendingTitle": "חשבון ממתין",
+      "pendingBody": "החשבון שלך בהכנה. נציג כאן את הצעד הבא כשיהיה מוכן.",
+      "reviewTitle": "בבדיקה",
+      "reviewBody": "בדיקה בתהליך. אין צורך בפעולה מצדך כרגע.",
+      "activeTitle": "חשבון פעיל",
+      "activeBody": "החשבון שלך פעיל. בדוק את מצב האינטגרציה למטה.",
+      "suspendedTitle": "חשבון מושהה",
+      "suspendedBody": "החשבון הזה מושהה. צור קשר עם התמיכה לפרטים.",
+      "rejectedTitle": "חשבון נדחה",
+      "rejectedBody": "החשבון הזה לא אושר. צור קשר עם התמיכה אם צריך עזרה.",
+      "paymentPendingTitle": "תשלום ממתין",
+      "paymentPendingBody": "התשלום שלך עדיין ממתין. השלם את ה-checkout או המתן לאישור.",
+      "paymentManualTitle": "תשלום התקבל — אימות ממתין",
+      "paymentManualBody": "קיבלנו את שליחת התשלום. האימות ממתין; אין הבטחה לזמן בדיקה. הצעד הבטוח הבא הוא להמתין או לפנות לתמיכה.",
+      "paymentFailedTitle": "התשלום נכשל",
+      "paymentFailedBody": "התשלום לא הושלם. התחל checkout חדש או צור קשר עם התמיכה.",
+      "paymentRefundedTitle": "התשלום הוחזר",
+      "paymentRefundedBody": "התשלום הזה הוחזר. החשבון המקושר אינו פעיל.",
+      "integrationUnavailableTitle": "אינטגרציה לא זמינה",
+      "integrationUnavailableBody": "איננו יכולים לקרוא את מצב הספק כרגע. זה לא משנה את מצב התשלום או ההפעלה.",
+      "serverErrorTitle": "שגיאת שרת זמנית",
+      "serverErrorBody": "לא הצלחנו לרענן את הנתונים. המצב השמור לא השתנה."
+    },
+    "values": {
+      "unknown": "לא נרשם"
+    }
+  },
+
     profileFields: {
       phone: "טלפון",
       country: "מדינה",
@@ -19291,7 +21040,7 @@ const heTranslation = {
     connectCta: "התחבר ל-Tradovate",
     emptyHint: "פרטי הכניסה שלך מוצפנים וניתן לנתקם בכל עת.",
     cardConnectedTitle: "חשבון Tradovate מחובר",
-    liveAccountBadge: "חשבון לייב",
+    liveAccountBadge: "מחובר",
     cardConnectedBody: "Braxel קורא את הביצועים שלך ומשחזר את הביצועים. ניתן לנהל או לנתק בכל עת.",
     eyebrow: "חיבור Tradovate",
     title: "עסקאות ורווח/הפסד",

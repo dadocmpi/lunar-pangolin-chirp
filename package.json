@@ -21,7 +21,8 @@
     "bundle:functions": "node scripts/bundle-edge-functions.mjs",
     "check:security": "node scripts/check-security-contract.mjs",
     "check:checkout": "node scripts/check-checkout-contract.mjs",
-    "check:chatbot": "node scripts/check-chatbot-contract.mjs"
+    "check:chatbot": "node scripts/check-chatbot-contract.mjs",
+    "check:accounts": "node scripts/check-accounts-dashboard.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

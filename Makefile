@@ -1,8 +1,13 @@
-.PHONY: test test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-crypto-wise test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build check-payment-config
+.PHONY: test test-accounts test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-crypto-wise test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build check-payment-config
 
 # ---------------------------------------------------------------------------
 # Local validation only. No deploy. No migration. No secrets.
 # ---------------------------------------------------------------------------
+
+# Accounts dashboard contract (My Accounts primary, lifecycle separation,
+# read-only integration, execution disabled, ownership, 11 locales).
+test-accounts:
+	node scripts/check-accounts-dashboard.mjs
 
 # Deno test harness for the Option A payment foundation.
 # Run:    make test
