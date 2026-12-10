@@ -61,6 +61,23 @@ interface PaymentItem {
   updated_at: string | null;
   confirmed_at: string | null;
   activation: ActivationSummary | null;
+  metadata?: Record<string, unknown> | null;
+}
+
+function manualReviewInfo(metadata?: Record<string, unknown> | null): {
+  reference: string | null;
+  note: string | null;
+  submittedAt: string | null;
+} | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const raw = metadata.manual_review;
+  if (!raw || typeof raw !== "object") return null;
+  const mr = raw as Record<string, unknown>;
+  const reference = typeof mr.reference === "string" ? mr.reference : null;
+  const note = typeof mr.note === "string" ? mr.note : null;
+  const submittedAt = typeof mr.submitted_at === "string" ? mr.submitted_at : null;
+  if (!reference && !note) return null;
+  return { reference, note, submittedAt };
 }
 
 interface AuditEvent {
@@ -359,6 +376,28 @@ const OperatorPayments = () => {
               <Detail label={t("operatorPayments.method")} value={t(methodLabelKey(detail.payment.method))} />
               <Detail label={t("operatorPayments.amount")} value={formatPaymentAmount(detail.payment.amount_cents, detail.payment.currency)} />
               <Detail label={t("operatorPayments.reference")} value={detail.payment.id} />
+              {(() => {
+                const mr = manualReviewInfo(detail.payment.metadata);
+                if (!mr) return null;
+                return (
+                  <div className="space-y-1 border border-white/10 bg-white/[0.02] p-3">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-[#C5A059]">
+                      {t("operatorPayments.manualReviewSubmission")}
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      {t("operatorPayments.reference")}: {mr.reference ?? "—"}
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      {t("operatorPayments.note")}: {mr.note ?? "—"}
+                    </p>
+                    {mr.submittedAt && (
+                      <p className="text-[9px] uppercase tracking-widest text-slate-500">
+                        {formatDateTime(mr.submittedAt)}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
               <Detail label={t("operatorPayments.paymentStatus")} value={t(lifecycleLabelKey(detail.payment.lifecycle))} />
               <Detail label={t("operatorPayments.nextAction")} value={t(nextActionLabelKey(detail.payment.next_action))} />
               <Detail label={t("operatorPayments.activationStatus")} value={detail.payment.activation?.status ?? "—"} />

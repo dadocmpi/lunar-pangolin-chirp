@@ -162,9 +162,14 @@ function usePolling(
 export function usePaymentStatus(
   paymentId: string | null,
   intervalMs: number = 5000,
-): { view: PaymentStatusView | null; error: string | null; response: PaymentStatusResponse | null } {
-  const { response, error } = usePolling(paymentId, Boolean(paymentId), intervalMs);
-  return { view: response?.payment ?? null, error, response };
+): {
+  view: PaymentStatusView | null;
+  error: string | null;
+  response: PaymentStatusResponse | null;
+  reload: () => void;
+} {
+  const { response, error, reload } = usePolling(paymentId, Boolean(paymentId), intervalMs);
+  return { view: response?.payment ?? null, error, response, reload };
 }
 
 /** Polls the latest payment for the signed-in user (dashboard card). */

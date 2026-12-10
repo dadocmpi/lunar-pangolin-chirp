@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import CheckoutStatusBadge from "@/components/CheckoutStatusBadge";
 import CheckoutNotice from "@/components/checkout/CheckoutNotice";
 import CopyButton from "@/components/checkout/CopyButton";
+import ManualReviewAction from "@/components/checkout/ManualReviewAction";
 import { formatUsd } from "@/lib/plans";
 import type { CheckoutCryptoNetwork, CheckoutResponse } from "@/lib/checkout";
 import type { CheckoutPaymentStatus } from "@/hooks/usePaymentStatus";
@@ -17,6 +18,10 @@ interface Props {
   disabled: boolean;
   response: CheckoutResponse | null;
   status: CheckoutPaymentStatus | null;
+  onSubmitReview: (reference: string, note: string) => void;
+  reviewBusy: boolean;
+  reviewSubmitted: boolean;
+  reviewError: string | null;
 }
 
 /**
@@ -33,6 +38,10 @@ export default function CryptoPaymentPanel({
   disabled,
   response,
   status,
+  onSubmitReview,
+  reviewBusy,
+  reviewSubmitted,
+  reviewError,
 }: Props) {
   const { t } = useTranslation();
   const payment = response?.payment ?? null;
@@ -54,9 +63,10 @@ export default function CryptoPaymentPanel({
       </CheckoutNotice>
 
       {networks.length === 0 ? (
-        <p className="text-[11px] leading-relaxed text-slate-400">
-          {t("checkoutPage.crypto.noConfiguredAsset")}
-        </p>
+        <CheckoutNotice tone="warning">
+          <p>{t("checkoutPage.crypto.noConfiguredAsset")}</p>
+          <p className="mt-2">{t("checkoutPage.manualReviewAction.noDestination")}</p>
+        </CheckoutNotice>
       ) : (
         <div className="space-y-2">
           <label
@@ -144,6 +154,15 @@ export default function CryptoPaymentPanel({
             </p>
             <p>{t("checkoutPage.crypto.pendingDesc")}</p>
           </CheckoutNotice>
+
+          <ManualReviewAction
+            idPrefix="crypto"
+            submitLabelKey="checkoutPage.manualReviewAction.submitCrypto"
+            busy={reviewBusy}
+            submitted={reviewSubmitted}
+            error={reviewError}
+            onSubmit={onSubmitReview}
+          />
         </div>
       )}
     </div>

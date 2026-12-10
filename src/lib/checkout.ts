@@ -50,6 +50,52 @@ export interface CheckoutResponse {
   expires_at?: string | null;
 }
 
+/** Result of the customer's "I have sent the payment" manual-review action. */
+export interface ManualReviewResult {
+  ok: boolean;
+  /** Always a non-confirmed status: `pending_manual` (or the unchanged value). */
+  status: string;
+  lifecycle: string;
+  next_action: string;
+  test_mode?: boolean;
+  unchanged?: boolean;
+  payment: CheckoutPaymentSummary | null;
+}
+
+/**
+ * Declare that the customer has sent a crypto / Wise payment. The server moves
+ * the caller's OWN payment to `pending_manual` (manual review) and never
+ * confirms it. The request carries only an optional reference and note; the
+ * plan, amount, currency and method are read server-side from the payment row.
+ */
+export async function submitManualReview(args: {
+  paymentId: string;
+  reference?: string | null;
+  note?: string | null;
+}): Promise<ManualReviewResult> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) throw new Error("unauthorized");
+  const res = await fetch(functionsUrl("manual-payment-submit"), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify({
+      paymentId: args.paymentId,
+      reference: args.reference ?? undefined,
+      note: args.note ?? undefined,
+    }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      typeof json?.error === "string" ? json.error : `http_${res.status}`,
+    );
+  }
+  return json as ManualReviewResult;
+}
+
 /**
  * Read the server-side checkout configuration (which methods/assets are usable).
  *

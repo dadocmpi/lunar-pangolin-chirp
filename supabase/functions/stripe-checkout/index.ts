@@ -449,10 +449,20 @@ serve(async (req) => {
         .eq("id", pendingPayment.id);
     }
 
-    return new Response(JSON.stringify({ url: session.url }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    // Return the pending payment id so the checkout page can poll the
+    // server-authoritative status while the browser is redirected to Stripe.
+    // The id is the caller's own row; it carries no secret.
+    return new Response(
+      JSON.stringify({
+        url: session.url,
+        pending_payment_id: pendingPayment.id,
+        status: "pending",
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   } catch (err) {
     console.error("Failed to create Stripe session:", err);
     return new Response(

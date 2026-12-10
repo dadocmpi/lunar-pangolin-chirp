@@ -72,6 +72,18 @@ const enTranslation = {
       detailsSaved: "Details saved successfully.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Manual review",
+        "notice": "This method is handled by manual review. After you send the payment, submit the reference below so our team can verify it. Submitting does not confirm the payment.",
+        "noDestination": "Crypto payment is currently handled by manual review. Contact support for the current payment instructions.",
+        "referenceLabel": "Transaction or reference ID (optional)",
+        "referencePlaceholder": "e.g. transaction hash or transfer reference",
+        "noteLabel": "Note (optional)",
+        "submitCrypto": "I have sent the payment",
+        "submitBank": "I have sent the transfer",
+        "submitting": "Submitting…",
+        "submitted": "Your payment was submitted for review. This does not confirm payment; our team will verify it."
+      },
       consentTitle: "Legal consent",
       "eyebrow": "Secure checkout",
       "title": "Complete your subscription",
@@ -1196,6 +1208,8 @@ usernameLabel: "Tradovate username",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Check payment again",
+    "checkAgainNote": "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
     verifying: "Verifying payment…",
     backToPricing: "Back to pricing",
     couldNotVerify: "We could not verify your payment yet",
@@ -1849,6 +1863,7 @@ usernameLabel: "Tradovate username",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Manual review submission",
       "title": "Payments & activations",
       "subtitle": "Review payments, confirm manual transfers and manage activations.",
       "refresh": "Refresh",
@@ -1946,6 +1961,18 @@ const ptTranslation = {
       detailsSaved: "Dados guardados com sucesso.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Revisão manual",
+        "notice": "Este método é tratado por revisão manual. Depois de enviar o pagamento, submeta a referência abaixo para a nossa equipa verificar. A submissão não confirma o pagamento.",
+        "noDestination": "O pagamento em criptomoedas é atualmente tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "referenceLabel": "ID da transação ou referência (opcional)",
+        "referencePlaceholder": "ex.: hash da transação ou referência da transferência",
+        "noteLabel": "Nota (opcional)",
+        "submitCrypto": "Já enviei o pagamento",
+        "submitBank": "Já enviei a transferência",
+        "submitting": "A submeter…",
+        "submitted": "O seu pagamento foi submetido para revisão. Isto não confirma o pagamento; a nossa equipa irá verificá-lo."
+      },
       consentTitle: "Consentimento legal",
       "eyebrow": "Checkout seguro",
       "title": "Conclua a sua assinatura",
@@ -3118,6 +3145,8 @@ usernameLabel: "Utilizador Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Verificar pagamento novamente",
+    "checkAgainNote": "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
     verifying: "Verificando pagamento…",
     backToPricing: "Voltar para os planos",
     couldNotVerify: "Ainda não foi possível verificar o seu pagamento",
@@ -3725,6 +3754,7 @@ usernameLabel: "Utilizador Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Submissão para revisão manual",
       "title": "Pagamentos e ativações",
       "subtitle": "Reveja pagamentos, confirme transferências manuais e gerencie ativações.",
       "refresh": "Atualizar",
@@ -3822,6 +3852,18 @@ const itTranslation = {
       detailsSaved: "Dati salvati correttamente.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Revisione manuale",
+        "notice": "Questo metodo è gestito tramite revisione manuale. Dopo aver inviato il pagamento, invia il riferimento qui sotto così che il nostro team possa verificarlo. L'invio non conferma il pagamento.",
+        "noDestination": "Il pagamento in criptovaluta è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "referenceLabel": "ID transazione o riferimento (facoltativo)",
+        "referencePlaceholder": "es. hash della transazione o riferimento del bonifico",
+        "noteLabel": "Nota (facoltativa)",
+        "submitCrypto": "Ho inviato il pagamento",
+        "submitBank": "Ho inviato il bonifico",
+        "submitting": "Invio in corso…",
+        "submitted": "Il tuo pagamento è stato inviato per la revisione. Questo non conferma il pagamento; il nostro team lo verificherà."
+      },
       consentTitle: "Consenso legale",
       "eyebrow": "Checkout sicuro",
       "title": "Completa l'abbonamento",
@@ -4994,6 +5036,8 @@ usernameLabel: "Nome utente Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Controlla di nuovo il pagamento",
+    "checkAgainNote": "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
     verifying: "Verifica del pagamento…",
     backToPricing: "Torna ai piani",
     couldNotVerify: "Non è ancora stato possibile verificare il tuo pagamento",
@@ -5601,6 +5645,7 @@ usernameLabel: "Nome utente Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Invio per revisione manuale",
       "title": "Pagamenti e attivazioni",
       "subtitle": "Esamina i pagamenti, conferma i bonifici manuali e gestisci le attivazioni.",
       "refresh": "Aggiorna",
@@ -5698,6 +5743,18 @@ const esTranslation = {
       detailsSaved: "Datos guardados correctamente.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Revisión manual",
+        "notice": "Este método se gestiona mediante revisión manual. Después de enviar el pago, envía la referencia a continuación para que nuestro equipo pueda verificarlo. El envío no confirma el pago.",
+        "noDestination": "El pago con criptomonedas se gestiona actualmente mediante revisión manual. Contacta con soporte para obtener las instrucciones de pago actuales.",
+        "referenceLabel": "ID de transacción o referencia (opcional)",
+        "referencePlaceholder": "p. ej. hash de la transacción o referencia de la transferencia",
+        "noteLabel": "Nota (opcional)",
+        "submitCrypto": "He enviado el pago",
+        "submitBank": "He enviado la transferencia",
+        "submitting": "Enviando…",
+        "submitted": "Tu pago se ha enviado para revisión. Esto no confirma el pago; nuestro equipo lo verificará."
+      },
       consentTitle: "Consentimiento legal",
       "eyebrow": "Pago seguro",
       "title": "Completa tu suscripción",
@@ -6870,6 +6927,8 @@ usernameLabel: "Usuario de Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Comprobar el pago de nuevo",
+    "checkAgainNote": "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
     verifying: "Verificando el pago…",
     backToPricing: "Volver a los planes",
     couldNotVerify: "Aún no hemos podido verificar su pago",
@@ -7477,6 +7536,7 @@ usernameLabel: "Usuario de Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Envío para revisión manual",
       "title": "Pagos y activaciones",
       "subtitle": "Revisa pagos, confirma transferencias manuales y gestiona activaciones.",
       "refresh": "Actualizar",
@@ -7574,6 +7634,18 @@ const frTranslation = {
       detailsSaved: "Informations enregistrées avec succès.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Vérification manuelle",
+        "notice": "Ce moyen est traité par vérification manuelle. Après avoir envoyé le paiement, soumettez la référence ci-dessous afin que notre équipe puisse la vérifier. La soumission ne confirme pas le paiement.",
+        "noDestination": "Le paiement en cryptomonnaie est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "referenceLabel": "ID de transaction ou référence (facultatif)",
+        "referencePlaceholder": "ex. hash de transaction ou référence du virement",
+        "noteLabel": "Remarque (facultatif)",
+        "submitCrypto": "J'ai envoyé le paiement",
+        "submitBank": "J'ai envoyé le virement",
+        "submitting": "Envoi…",
+        "submitted": "Votre paiement a été soumis pour vérification. Cela ne confirme pas le paiement ; notre équipe le vérifiera."
+      },
       consentTitle: "Consentement légal",
       "eyebrow": "Paiement sécurisé",
       "title": "Finalisez votre abonnement",
@@ -8746,6 +8818,8 @@ usernameLabel: "Identifiant Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Vérifier à nouveau le paiement",
+    "checkAgainNote": "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
     verifying: "Vérification du paiement…",
     backToPricing: "Retour aux formules",
     couldNotVerify: "Nous n'avons pas encore pu vérifier votre paiement",
@@ -9353,6 +9427,7 @@ usernameLabel: "Identifiant Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Soumission pour vérification manuelle",
       "title": "Paiements et activations",
       "subtitle": "Examinez les paiements, confirmez les virements manuels et gérez les activations.",
       "refresh": "Actualiser",
@@ -9450,6 +9525,18 @@ const deTranslation = {
       detailsSaved: "Daten erfolgreich gespeichert.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Manuelle Prüfung",
+        "notice": "Diese Methode wird manuell geprüft. Senden Sie nach der Zahlung die unten stehende Referenz, damit unser Team sie prüfen kann. Das Absenden bestätigt die Zahlung nicht.",
+        "noDestination": "Krypto-Zahlungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "referenceLabel": "Transaktions- oder Referenz-ID (optional)",
+        "referencePlaceholder": "z. B. Transaktions-Hash oder Überweisungsreferenz",
+        "noteLabel": "Hinweis (optional)",
+        "submitCrypto": "Ich habe die Zahlung gesendet",
+        "submitBank": "Ich habe die Überweisung gesendet",
+        "submitting": "Wird gesendet…",
+        "submitted": "Ihre Zahlung wurde zur Prüfung übermittelt. Dies bestätigt die Zahlung nicht; unser Team wird sie prüfen."
+      },
       consentTitle: "Rechtliche Einwilligung",
       "eyebrow": "Sichere Kasse",
       "title": "Abonnement abschließen",
@@ -10620,6 +10707,8 @@ usernameLabel: "Tradovate-Benutzername",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Zahlung erneut prüfen",
+    "checkAgainNote": "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
     verifying: "Zahlung wird geprüft…",
     backToPricing: "Zurück zu den Plänen",
     couldNotVerify: "Ihre Zahlung konnte noch nicht verifiziert werden",
@@ -11227,6 +11316,7 @@ usernameLabel: "Tradovate-Benutzername",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Übermittlung zur manuellen Prüfung",
       "title": "Zahlungen & Aktivierungen",
       "subtitle": "Prüfen Sie Zahlungen, bestätigen Sie manuelle Überweisungen und verwalten Sie Aktivierungen.",
       "refresh": "Aktualisieren",
@@ -11324,6 +11414,18 @@ const ruTranslation = {
       detailsSaved: "Данные успешно сохранены.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "Ручная проверка",
+        "notice": "Этот способ обрабатывается вручную. После отправки платежа укажите ссылку ниже, чтобы наша команда могла его проверить. Отправка не подтверждает платёж.",
+        "noDestination": "Криптоплатежи в настоящее время обрабатываются вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "referenceLabel": "ID транзакции или референс (необязательно)",
+        "referencePlaceholder": "напр. хеш транзакции или референс перевода",
+        "noteLabel": "Примечание (необязательно)",
+        "submitCrypto": "Я отправил(а) платёж",
+        "submitBank": "Я отправил(а) перевод",
+        "submitting": "Отправка…",
+        "submitted": "Ваш платёж отправлен на проверку. Это не подтверждает оплату; наша команда проверит его."
+      },
       consentTitle: "Правовое согласие",
       "eyebrow": "Безопасная оплата",
       "title": "Завершите оформление подписки",
@@ -12498,6 +12600,8 @@ usernameLabel: "Имя пользователя Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "Проверить платёж снова",
+    "checkAgainNote": "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
     verifying: "Проверка платежа…",
     backToPricing: "Вернуться к планам",
     couldNotVerify: "Нам пока не удалось подтвердить ваш платёж",
@@ -13105,6 +13209,7 @@ usernameLabel: "Имя пользователя Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "Отправка на ручную проверку",
       "title": "Платежи и активации",
       "subtitle": "Проверяйте платежи, подтверждайте ручные переводы и управляйте активациями.",
       "refresh": "Обновить",
@@ -13202,6 +13307,18 @@ const zhTranslation = {
       detailsSaved: "资料保存成功。",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "人工审核",
+        "notice": "此方式通过人工审核处理。付款后，请提交下方参考信息，以便我们的团队核实。提交并不会确认付款。",
+        "noDestination": "加密货币付款目前通过人工审核处理。请联系客服获取当前付款说明。",
+        "referenceLabel": "交易或参考 ID（可选）",
+        "referencePlaceholder": "例如交易哈希或转账参考号",
+        "noteLabel": "备注（可选）",
+        "submitCrypto": "我已付款",
+        "submitBank": "我已转账",
+        "submitting": "提交中…",
+        "submitted": "您的付款已提交审核。这并不表示付款已确认；我们的团队将进行核实。"
+      },
       consentTitle: "法律同意",
       "eyebrow": "安全结账",
       "title": "完成订阅",
@@ -14370,6 +14487,8 @@ usernameLabel: "Tradovate 用户名",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "再次检查付款",
+    "checkAgainNote": "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
     verifying: "正在验证付款…",
     backToPricing: "返回方案",
     couldNotVerify: "我们暂时无法验证您的付款",
@@ -14977,6 +15096,7 @@ usernameLabel: "Tradovate 用户名",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "人工审核提交",
       "title": "付款与激活",
       "subtitle": "审核付款、确认人工转账并管理激活。",
       "refresh": "刷新",
@@ -15074,6 +15194,18 @@ const jaTranslation = {
       detailsSaved: "情報を保存しました。",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "手動審査",
+        "notice": "この方法は手動審査で処理されます。お支払い後、下記の参照情報を送信してください。送信しても支払いは確定しません。",
+        "noDestination": "暗号資産でのお支払いは現在、手動審査で処理されています。最新の支払い方法についてはサポートにお問い合わせください。",
+        "referenceLabel": "取引IDまたは参照番号（任意）",
+        "referencePlaceholder": "例：取引ハッシュや振込参照番号",
+        "noteLabel": "メモ（任意）",
+        "submitCrypto": "支払いを送信しました",
+        "submitBank": "振込を送信しました",
+        "submitting": "送信中…",
+        "submitted": "お支払いが審査に送信されました。これは支払いを確定するものではありません。担当チームが確認します。"
+      },
       consentTitle: "法的同意",
       "eyebrow": "安全なチェックアウト",
       "title": "サブスクリプションを完了する",
@@ -16242,6 +16374,8 @@ usernameLabel: "Tradovate ユーザー名",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "支払いを再確認",
+    "checkAgainNote": "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
     verifying: "お支払いを確認中…",
     backToPricing: "プランに戻る",
     couldNotVerify: "お支払いをまだ確認できません",
@@ -16849,6 +16983,7 @@ usernameLabel: "Tradovate ユーザー名",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "手動審査の提出",
       "title": "支払いとアクティベーション",
       "subtitle": "支払いを確認し、手動振込を承認し、アクティベーションを管理します。",
       "refresh": "更新",
@@ -16946,6 +17081,18 @@ const arTranslation = {
       detailsSaved: "تم حفظ البيانات بنجاح.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "مراجعة يدوية",
+        "notice": "تتم معالجة هذه الطريقة عبر مراجعة يدوية. بعد إرسال الدفعة، قدّم المرجع أدناه ليتمكن فريقنا من التحقق منه. الإرسال لا يؤكد الدفع.",
+        "noDestination": "تُعالج مدفوعات العملات المشفرة حاليًا عبر مراجعة يدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "referenceLabel": "معرّف المعاملة أو المرجع (اختياري)",
+        "referencePlaceholder": "مثال: تجزئة المعاملة أو مرجع التحويل",
+        "noteLabel": "ملاحظة (اختياري)",
+        "submitCrypto": "لقد أرسلت الدفعة",
+        "submitBank": "لقد أرسلت التحويل",
+        "submitting": "جارٍ الإرسال…",
+        "submitted": "تم إرسال دفعتك للمراجعة. هذا لا يؤكد الدفع؛ سيتحقق فريقنا منه."
+      },
       consentTitle: "الموافقة القانونية",
       "eyebrow": "دفع آمن",
       "title": "أكمل اشتراكك",
@@ -18124,6 +18271,8 @@ usernameLabel: "اسم مستخدم Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "تحقق من الدفع مرة أخرى",
+    "checkAgainNote": "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
     verifying: "جارٍ التحقق من الدفع…",
     backToPricing: "العودة إلى الخطط",
     couldNotVerify: "لم نتمكن بعد من التحقق من دفعتك",
@@ -18731,6 +18880,7 @@ usernameLabel: "اسم مستخدم Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "إرسال للمراجعة اليدوية",
       "title": "المدفوعات والتنشيط",
       "subtitle": "راجع المدفوعات، وأكّد التحويلات اليدوية، وأدر عمليات التنشيط.",
       "refresh": "تحديث",
@@ -18828,6 +18978,18 @@ const heTranslation = {
       detailsSaved: "הפרטים נשמרו בהצלחה.",
     },
     checkoutPage: {
+      "manualReviewAction": {
+        "title": "סקירה ידנית",
+        "notice": "שיטה זו מטופלת בסקירה ידנית. לאחר שליחת התשלום, שלח את האסמכתה למטה כדי שהצוות שלנו יוכל לאמת אותה. השליחה אינה מאשרת את התשלום.",
+        "noDestination": "תשלומי קריפטו מטופלים כיום בסקירה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום העדכניות.",
+        "referenceLabel": "מזהה עסקה או אסמכתה (אופציונלי)",
+        "referencePlaceholder": "למשל hash של העסקה או אסמכתת העברה",
+        "noteLabel": "הערה (אופציונלי)",
+        "submitCrypto": "שלחתי את התשלום",
+        "submitBank": "שלחתי את ההעברה",
+        "submitting": "שולח…",
+        "submitted": "התשלום שלך נשלח לסקירה. זה אינו מאשר את התשלום; הצוות שלנו יאמת אותו."
+      },
       consentTitle: "הסכמה משפטית",
       "eyebrow": "תשלום מאובטח",
       "title": "השלמת המנוי",
@@ -20000,6 +20162,8 @@ usernameLabel: "שם משתמש Tradovate",
     }
   },
   checkoutSuccess: {
+    "checkAgain": "בדוק את התשלום שוב",
+    "checkAgainNote": "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
     verifying: "מאמת תשלום…",
     backToPricing: "חזרה לתוכניות",
     couldNotVerify: "טרם ניתן היה לאמת את התשלום שלך",
@@ -20607,6 +20771,7 @@ usernameLabel: "שם משתמש Tradovate",
       }
     },
   operatorPayments: {
+    "manualReviewSubmission": "הגשה לסקירה ידנית",
       "title": "תשלומים והפעלות",
       "subtitle": "סקור תשלומים, אשר העברות ידניות ונהל הפעלות.",
       "refresh": "רענן",

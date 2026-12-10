@@ -147,6 +147,18 @@ check('checkoutPage namespace exists in all 11', (S.i18n.match(/checkoutPage: \{
 check('wrong-network warning is translated', (S.i18n.match(/"wrongNetworkWarning"/g) ?? []).length === 11);
 check('duplicate checkout error is translated', (S.i18n.match(/"duplicateCheckout"/g) ?? []).length === 11);
 
+console.log('\n[11] Manual-review submission (crypto/Wise)');
+const manualReviewSrc = read('src/components/checkout/ManualReviewAction.tsx');
+check('crypto panel wires the manual-review action', S.crypto.includes('ManualReviewAction'));
+check('bank panel wires the manual-review action', S.bank.includes('ManualReviewAction'));
+check('checkout calls the manual-review submit helper', S.page.includes('submitManualReview'));
+check('manual-review helper calls manual-payment-submit', read('src/lib/checkout.ts').includes('"manual-payment-submit"'));
+check('manual-review UI never writes a confirmed status', !/status:\s*["']confirmed["']/.test(manualReviewSrc));
+check('manual-review action states submission is not confirmation', manualReviewSrc.includes('checkoutPage.manualReviewAction.notice'));
+check('manual-payment-submit is JWT protected', read('supabase/config.toml').includes('[functions.manual-payment-submit]'));
+check('manual-review labels are translated in all 11', (S.i18n.match(/"submitCrypto"/g) ?? []).length === 11 && (S.i18n.match(/"submitBank"/g) ?? []).length === 11);
+check('success page offers a check-again action', S.success.includes('checkoutSuccess.checkAgain'));
+
 if (failures > 0) {
   console.error(`\ncheckout contract check FAILED (${failures} failure(s))`);
   process.exit(1);

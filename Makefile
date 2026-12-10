@@ -1,4 +1,4 @@
-.PHONY: test test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build
+.PHONY: test test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build
 
 # ---------------------------------------------------------------------------
 # Local validation only. No deploy. No migration. No secrets.
@@ -56,6 +56,13 @@ test-security:
 test-checkout:
 	deno run -A supabase/functions/_test/checkout-redesign-tests.ts
 	deno run -A supabase/functions/_test/plan-selection-prefill-tests.ts
+	deno run -A supabase/functions/_test/manual-review-tests.ts
+
+# Crypto/Wise manual-review submission: only ever pending_manual, never a
+# confirmed status; only the caller's own payment; final states refused;
+# reference/note bounded; endpoint JWT/rate-limit/body-bound wiring; 11 locales.
+test-manual-review:
+	deno run -A supabase/functions/_test/manual-review-tests.ts
 
 # Authenticated plan selection -> /checkout: four plans, profile prefill,
 # missing fields, edits, login round-trip, no duplicate application, locales.

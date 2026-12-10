@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import CheckoutStatusBadge from "@/components/CheckoutStatusBadge";
 import CheckoutNotice from "@/components/checkout/CheckoutNotice";
 import CopyButton from "@/components/checkout/CopyButton";
+import ManualReviewAction from "@/components/checkout/ManualReviewAction";
 import { formatUsd } from "@/lib/plans";
 import type { CheckoutResponse } from "@/lib/checkout";
 import type { CheckoutPaymentStatus } from "@/hooks/usePaymentStatus";
@@ -14,6 +15,10 @@ interface Props {
   disabled: boolean;
   response: CheckoutResponse | null;
   status: CheckoutPaymentStatus | null;
+  onSubmitReview: (reference: string, note: string) => void;
+  reviewBusy: boolean;
+  reviewSubmitted: boolean;
+  reviewError: string | null;
 }
 
 /**
@@ -21,7 +26,17 @@ interface Props {
  * customer never marks the payment as paid. Confirmation is a manual operator
  * action (or a verified provider event) and the UI says so.
  */
-export default function BankTransferPanel({ onCreate, busy, disabled, response, status }: Props) {
+export default function BankTransferPanel({
+  onCreate,
+  busy,
+  disabled,
+  response,
+  status,
+  onSubmitReview,
+  reviewBusy,
+  reviewSubmitted,
+  reviewError,
+}: Props) {
   const { t } = useTranslation();
   const payment = response?.payment ?? null;
   const bank = response?.bank_details ?? null;
@@ -108,9 +123,24 @@ export default function BankTransferPanel({ onCreate, busy, disabled, response, 
             <p>{t("checkoutPage.bank.pendingDesc")}</p>
           </CheckoutNotice>
 
+          {!bank && (
+            <CheckoutNotice tone="warning">
+              {t("checkoutPage.manualReviewAction.noDestination")}
+            </CheckoutNotice>
+          )}
+
           <p className="text-[9px] uppercase tracking-widest text-slate-600">
             {t("checkoutPage.bank.notPaidNotice")}
           </p>
+
+          <ManualReviewAction
+            idPrefix="bank"
+            submitLabelKey="checkoutPage.manualReviewAction.submitBank"
+            busy={reviewBusy}
+            submitted={reviewSubmitted}
+            error={reviewError}
+            onSubmit={onSubmitReview}
+          />
         </div>
       )}
     </div>
