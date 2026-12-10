@@ -6,6 +6,7 @@ import CheckoutNotice from "@/components/checkout/CheckoutNotice";
 import CopyButton from "@/components/checkout/CopyButton";
 import ManualReviewAction from "@/components/checkout/ManualReviewAction";
 import { formatUsd } from "@/lib/plans";
+import { SUPPORT_EMAIL } from "@/lib/support";
 import type { CheckoutResponse } from "@/lib/checkout";
 import type { CheckoutPaymentStatus } from "@/hooks/usePaymentStatus";
 
@@ -49,17 +50,20 @@ export default function BankTransferPanel({
   const bank = response?.bank_details ?? null;
   const wise = response?.wise ?? null;
 
-  const row = (labelKey: string, value: string, copyable = false) => (
-    <div className="flex flex-col gap-1 border-b border-white/5 py-2 last:border-0">
-      <dt className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
-        {t(labelKey)}
-      </dt>
-      <dd className="flex flex-wrap items-center justify-between gap-2">
-        <span className="break-all font-mono text-[11px] text-slate-200">{value}</span>
-        {copyable && value ? <CopyButton value={value} /> : null}
-      </dd>
-    </div>
-  );
+  const row = (labelKey: string, value: string | null | undefined, copyable = false) => {
+    if (!value) return null;
+    return (
+      <div className="flex flex-col gap-1 border-b border-white/5 py-2 last:border-0">
+        <dt className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+          {t(labelKey)}
+        </dt>
+        <dd className="flex flex-wrap items-center justify-between gap-2">
+          <span className="break-all font-mono text-[11px] text-slate-200">{value}</span>
+          {copyable ? <CopyButton value={value} /> : null}
+        </dd>
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4 border border-white/10 bg-white/[0.02] p-5">
@@ -85,15 +89,23 @@ export default function BankTransferPanel({
       {!configLoading && disabled && !payment && (
         <CheckoutNotice tone="warning">
           <p>{t("checkoutPage.bank.destinationMissing")}</p>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onRetry}
-            className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+          <a
+            href={`mailto:${SUPPORT_EMAIL}`}
+            className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
-            <RotateCw size={14} aria-hidden="true" />
-            {t("checkoutPage.retry")}
-          </Button>
+            {t("checkoutPage.contactSupport")}
+          </a>
+          <div>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onRetry}
+              className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+            >
+              <RotateCw size={14} aria-hidden="true" />
+              {t("checkoutPage.retry")}
+            </Button>
+          </div>
         </CheckoutNotice>
       )}
 
@@ -151,8 +163,8 @@ export default function BankTransferPanel({
               {row("checkout.accountHolder", bank.holder_name)}
               {row("checkout.bankName", bank.bank_name)}
               {row("checkout.accountNumber", bank.account_number, true)}
-              {bank.routing_number ? row("checkout.routingNumber", bank.routing_number) : null}
-              {bank.swift ? row("checkout.swiftLabel", bank.swift) : null}
+              {row("checkout.routingNumber", bank.routing_number)}
+              {row("checkout.swiftLabel", bank.swift)}
               {row("checkout.referenceLabel", bank.reference, true)}
             </dl>
           )}
@@ -168,10 +180,19 @@ export default function BankTransferPanel({
             </div>
           )}
 
+          <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
+            <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              {t("checkoutPage.bank.verificationLabel")}
+            </p>
+            <p className="text-[11px] leading-relaxed text-slate-200">
+              {wise?.verification_instructions ?? t("checkoutPage.bank.verificationDefault")}
+            </p>
+          </div>
+
           <dl className="grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-2">
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
-                {t("checkout.amountToPay")}
+                {t("checkoutPage.bank.amountToSendLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{formatUsd(payment.amount_cents / 100)}</dd>
             </div>
@@ -192,7 +213,13 @@ export default function BankTransferPanel({
 
           {!bank && !wise?.payment_link && (
             <CheckoutNotice tone="warning">
-              {t("checkoutPage.bank.destinationMissing")}
+              <p>{t("checkoutPage.bank.destinationMissing")}</p>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+              >
+                {t("checkoutPage.contactSupport")}
+              </a>
             </CheckoutNotice>
           )}
 

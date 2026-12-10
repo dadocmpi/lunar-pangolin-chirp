@@ -35,17 +35,25 @@ export interface CheckoutBankDetails {
 /** Crypto destination returned by crypto-checkout. Only configured values. */
 export interface CheckoutCryptoDestination {
   asset: string;
+  /** Canonical network id (e.g. BTC, TRC20). */
   network: string;
+  /** Human-readable network label (e.g. Bitcoin). */
+  network_label: string;
   label: string | null;
-  min_confirmations: number;
+  memo: string | null;
+  /** Required confirmations from an approved policy, or null when unset. */
+  min_confirmations: number | null;
+  currency: string;
+  verification_instructions: string | null;
 }
 
 /** Wise destination returned by wise-checkout. Only configured values. */
 export interface CheckoutWiseDetails {
   payment_link: string | null;
   recipient_name: string | null;
-  reference_instructions: string;
+  reference_instructions: string | null;
   currency: string;
+  verification_instructions: string | null;
 }
 
 /**

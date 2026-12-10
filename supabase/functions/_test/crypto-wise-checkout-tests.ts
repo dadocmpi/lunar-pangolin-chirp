@@ -31,6 +31,11 @@ import {
   type DestinationEnvReader,
 } from "../_shared/payment-destinations.ts";
 import {
+  CRYPTO_NETWORKS,
+  TEST_PLACEHOLDER_WALLET,
+  validateCryptoAddress,
+} from "../_shared/crypto/networks.ts";
+import {
   PaymentError,
   toPublicPaymentSummary,
   validateCheckoutInput,
@@ -51,6 +56,7 @@ import {
 } from "../_shared/payments/manualReview.ts";
 import {
   checkoutErrorKey,
+  cryptoNetworkLabel,
   destinationMissingKey,
   isManualReviewCode,
 } from "../_shared/checkout/logic.ts";
@@ -109,7 +115,7 @@ section("[2] Configured crypto destination (asset_network and network forms)");
 const usdtEnv = envFrom({
   CRYPTO_DESTINATION_USDT_TRC20: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
   CRYPTO_DESTINATION_USDT_TRC20_LABEL: "USDT on Tron (TRC20)",
-  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+  CRYPTO_DESTINATION_BTC: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
 });
 const usdt = resolveCryptoDestination("TRC20", usdtEnv);
 check("asset_network variable resolves", usdt?.address === "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE");
@@ -118,7 +124,7 @@ check("network is TRC20", usdt?.network === "TRC20");
 check("label is returned", usdt?.label === "USDT on Tron (TRC20)");
 check("env_var is the name, not the value", usdt?.env_var === "CRYPTO_DESTINATION_USDT_TRC20");
 const btc = resolveCryptoDestination("BTC", usdtEnv);
-check("legacy network variable resolves", btc?.address === "bc1qexampleexampleexampleexampleexample");
+check("legacy network variable resolves", btc?.address === "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh");
 check("legacy label is null when unset", btc?.label === null);
 const readyReport = describePaymentConfiguration(usdtEnv, false);
 check("crypto configuration status is ready", readyReport.crypto.status === "ready");
@@ -134,7 +140,7 @@ check(
 // ---------------------------------------------------------------------------
 section("[3] Invalid asset / network / address");
 const badNetwork = cryptoDestinationCheck("DOGE", emptyEnv);
-check("unknown network is invalid", badNetwork.status === "invalid");
+check("unknown network is unsupported", badNetwork.status === "unsupported");
 check("unknown network reason", badNetwork.reason === "unknown_network");
 const badAddressEnv = envFrom({ CRYPTO_DESTINATION_BTC: "not a real address" });
 const badAddress = cryptoDestinationCheck("BTC", badAddressEnv);
@@ -144,19 +150,19 @@ check("invalid address resolves to null", resolveCryptoDestination("BTC", badAdd
 const shortEnv = envFrom({ CRYPTO_DESTINATION_ETH: "0x123" });
 check("truncated address is invalid", cryptoDestinationCheck("ETH", shortEnv).status === "invalid");
 const allowEnv = envFrom({
-  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+  CRYPTO_DESTINATION_BTC: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
   CRYPTO_ALLOWED_NETWORKS: "ETH,TRC20",
 });
-check("allowlist excludes BTC", cryptoDestinationCheck("BTC", allowEnv).status === "missing");
+check("allowlist excludes BTC", cryptoDestinationCheck("BTC", allowEnv).status === "unsupported");
 check(
   "allowlist reason",
   cryptoDestinationCheck("BTC", allowEnv).reason === "network_not_allowed",
 );
 const assetEnv = envFrom({
-  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+  CRYPTO_DESTINATION_BTC: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
   CRYPTO_ALLOWED_ASSETS: "USDT",
 });
-check("asset allowlist excludes BTC", cryptoDestinationCheck("BTC", assetEnv).status === "missing");
+check("asset allowlist excludes BTC", cryptoDestinationCheck("BTC", assetEnv).status === "unsupported");
 check("plausible address accepts a Tron address", isPlausibleCryptoAddress("TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"));
 check("plausible address rejects short", !isPlausibleCryptoAddress("abc"));
 check(
@@ -316,7 +322,7 @@ const badCurrencyEnv = envFrom({
   WISE_PAYMENT_LINK: "https://wise.com/pay/me/braxelmarkets",
   WISE_CURRENCY: "EUR",
 });
-check("unapproved currency is invalid", wiseDestinationCheck(badCurrencyEnv).status === "invalid");
+check("unapproved currency is unsupported", wiseDestinationCheck(badCurrencyEnv).status === "unsupported");
 check("unapproved currency reason", wiseDestinationCheck(badCurrencyEnv).reason === "wise_currency_unsupported");
 check("wise handler returns a stable destination code", WISE_FN.includes('"wise_destination_unconfigured"'));
 check("wise handler passes planId to the store", /planId:\s*validated\.planId/.test(WISE_FN));
@@ -385,6 +391,12 @@ for (const loc of LOCALES) {
   check(`${loc}: bank.paymentLinkLabel`, block.includes('"paymentLinkLabel":'));
   check(`${loc}: bank.recipientLabel`, block.includes('"recipientLabel":'));
   check(`${loc}: bank.referenceInstructionsLabel`, block.includes('"referenceInstructionsLabel":'));
+  check(`${loc}: contactSupport`, block.includes('"contactSupport":'));
+  check(`${loc}: crypto.amountToSendLabel`, block.includes('"amountToSendLabel":'));
+  check(`${loc}: crypto.requiredConfirmationsLabel`, block.includes('"requiredConfirmationsLabel":'));
+  check(`${loc}: crypto.memoLabel`, block.includes('"memoLabel":'));
+  check(`${loc}: crypto.verificationLabel`, block.includes('"verificationLabel":'));
+  check(`${loc}: crypto.verificationDefault`, block.includes('"verificationDefault":'));
 }
 
 // ---------------------------------------------------------------------------
@@ -408,6 +420,193 @@ check("checkout-config reports no destination value", !/deposit_address|bank_det
   read("supabase/functions/checkout-config/index.ts"),
 ));
 check("config module exposes the configuration report", CONFIG_SHARED.includes("describePaymentConfiguration"));
+
+// ---------------------------------------------------------------------------
+section("[13b] Canonical labels, per-network validation and honest policies");
+
+const btcLabel = cryptoNetworkLabel({
+  id: "BTC",
+  symbol: "BTC",
+  asset: "BTC",
+  network: "Bitcoin",
+  networkLabel: "Bitcoin",
+  configured: true,
+});
+check("BTC displays as BTC · Bitcoin", btcLabel === "BTC · Bitcoin");
+const usdtLabel = cryptoNetworkLabel({
+  id: "TRC20",
+  symbol: "USDT",
+  asset: "USDT",
+  network: "TRC20",
+  networkLabel: "TRC20",
+  configured: true,
+});
+check("USDT TRC20 displays as USDT · TRC20", usdtLabel === "USDT · TRC20");
+const ethLabel = cryptoNetworkLabel({
+  id: "ETH",
+  symbol: "ETH",
+  asset: "ETH",
+  network: "Ethereum",
+  networkLabel: "Ethereum",
+  configured: true,
+});
+check("ETH displays as ETH · Ethereum", ethLabel === "ETH · Ethereum");
+const usdtEthLabel = cryptoNetworkLabel({
+  id: "USDT_ETH",
+  symbol: "USDT",
+  asset: "USDT",
+  network: "Ethereum",
+  networkLabel: "Ethereum",
+  configured: true,
+});
+check("USDT Ethereum displays as USDT · Ethereum", usdtEthLabel === "USDT · Ethereum");
+const usdcPolygonLabel = cryptoNetworkLabel({
+  id: "POLYGON",
+  symbol: "USDC",
+  asset: "USDC",
+  network: "Polygon",
+  networkLabel: "Polygon",
+  configured: true,
+});
+check("USDC Polygon displays as USDC · Polygon", usdcPolygonLabel === "USDC · Polygon");
+check(
+  "no canonical pair repeats the network id as the label",
+  !CRYPTO_NETWORKS.some((n) => n.asset === n.network),
+);
+
+const BTC_ADDR = "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh";
+const TRON_ADDR = "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE";
+const EVM_ADDR = "0x52908400098527886E0F7030069857D2E4169EE7";
+const SOL_ADDR = "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM";
+
+const placeholderEnv = envFrom({ CRYPTO_DESTINATION_BTC_BITCOIN: TEST_PLACEHOLDER_WALLET });
+check("placeholder address is invalid", cryptoDestinationCheck("BTC", placeholderEnv).status === "invalid");
+check(
+  "placeholder reason is stable",
+  cryptoDestinationCheck("BTC", placeholderEnv).reason === "crypto_address_placeholder",
+);
+check("placeholder never resolves", resolveCryptoDestination("BTC", placeholderEnv) === null);
+
+const testnetEnv = envFrom({
+  CRYPTO_DESTINATION_BTC_BITCOIN: "tb1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+});
+check("testnet address is rejected", cryptoDestinationCheck("BTC", testnetEnv).status === "invalid");
+
+const mismatchEnv = envFrom({ CRYPTO_DESTINATION_USDT_TRC20: EVM_ADDR });
+check("EVM address on Tron is rejected", cryptoDestinationCheck("TRC20", mismatchEnv).status === "invalid");
+const tronOnEvmEnv = envFrom({ CRYPTO_DESTINATION_ETH_ETHEREUM: TRON_ADDR });
+check("Tron address on Ethereum is rejected", cryptoDestinationCheck("ETH", tronOnEvmEnv).status === "invalid");
+
+const btcEnv = envFrom({ CRYPTO_DESTINATION_BTC_BITCOIN: BTC_ADDR });
+const btcDest = resolveCryptoDestination("BTC", btcEnv);
+check("BTC Bitcoin address resolves", btcDest?.address === BTC_ADDR);
+check("BTC network label is Bitcoin", btcDest?.network_label === "Bitcoin");
+const tronEnv = envFrom({ CRYPTO_DESTINATION_USDT_TRC20: TRON_ADDR });
+check("USDT TRC20 address resolves", resolveCryptoDestination("TRC20", tronEnv)?.asset === "USDT");
+const ethEnv = envFrom({ CRYPTO_DESTINATION_ETH_ETHEREUM: EVM_ADDR });
+const eth = resolveCryptoDestination("ETH", ethEnv);
+check("ETH Ethereum address resolves", eth?.address === EVM_ADDR);
+check("ETH network label is Ethereum", eth?.network_label === "Ethereum");
+const usdtEthEnv = envFrom({ CRYPTO_DESTINATION_USDT_ETHEREUM: EVM_ADDR });
+check(
+  "USDT Ethereum address resolves",
+  resolveCryptoDestination("USDT_ETH", usdtEthEnv)?.asset === "USDT",
+);
+const polygonEnv = envFrom({ CRYPTO_DESTINATION_USDC_POLYGON: EVM_ADDR });
+check("USDC Polygon address resolves", resolveCryptoDestination("POLYGON", polygonEnv)?.asset === "USDC");
+const solEnv = envFrom({ CRYPTO_DESTINATION_SOL_SOLANA: SOL_ADDR });
+check("Solana address resolves", resolveCryptoDestination("SOL", solEnv)?.asset === "SOL");
+
+const policyEnv = envFrom({
+  CRYPTO_DESTINATION_USDT_TRC20: TRON_ADDR,
+  CRYPTO_DESTINATION_USDT_TRC20_MEMO: "INV-123",
+  CRYPTO_REQUIRED_CONFIRMATIONS_USDT_TRC20: "3",
+  CRYPTO_DESTINATION_USDT_TRC20_VERIFICATION: "Operator verifies the TRC20 hash",
+});
+const policy = resolveCryptoDestination("TRC20", policyEnv);
+check("memo/tag resolves", policy?.memo === "INV-123");
+check("required confirmations resolve from policy", policy?.min_confirmations === 3);
+check(
+  "verification instructions resolve",
+  policy?.verification_instructions === "Operator verifies the TRC20 hash",
+);
+check("order currency is canonical USD", policy?.currency === "USD");
+const noPolicy = resolveCryptoDestination("TRC20", tronEnv);
+check("confirmations are null without an approved policy", noPolicy?.min_confirmations === null);
+const badConfirmEnv = envFrom({
+  CRYPTO_DESTINATION_USDT_TRC20: TRON_ADDR,
+  CRYPTO_REQUIRED_CONFIRMATIONS_USDT_TRC20: "zero",
+});
+check(
+  "invalid confirmations policy fails closed",
+  cryptoDestinationCheck("TRC20", badConfirmEnv).status === "invalid",
+);
+const badMemoEnv = envFrom({
+  CRYPTO_DESTINATION_USDT_TRC20: TRON_ADDR,
+  CRYPTO_DESTINATION_USDT_TRC20_MEMO: "x".repeat(129),
+});
+check("invalid memo fails closed", cryptoDestinationCheck("TRC20", badMemoEnv).status === "invalid");
+
+check("validateCryptoAddress accepts BTC", validateCryptoAddress("BTC", BTC_ADDR).ok);
+check(
+  "validateCryptoAddress rejects a placeholder",
+  !validateCryptoAddress("BTC", TEST_PLACEHOLDER_WALLET).ok,
+);
+check(
+  "validateCryptoAddress rejects an asset/network mismatch",
+  !validateCryptoAddress("TRC20", EVM_ADDR).ok,
+);
+
+const bankPlaceholderEnv = envFrom({
+  WISE_HOLDER_NAME: "TEST HOLDER",
+  WISE_BANK_NAME: "TEST BANK",
+  WISE_ACCOUNT_NUMBER: "TEST-ACCOUNT-0000",
+});
+check("placeholder bank details are invalid", wiseDestinationCheck(bankPlaceholderEnv).status === "invalid");
+const incompleteBankEnv = envFrom({ WISE_HOLDER_NAME: "Braxel Markets Ltd" });
+check("partial bank details are invalid", wiseDestinationCheck(incompleteBankEnv).status === "invalid");
+check("partial bank reason", wiseDestinationCheck(incompleteBankEnv).reason === "wise_bank_incomplete");
+const placeholderLinkEnv = envFrom({ WISE_PAYMENT_LINK: "https://example.com/pay" });
+check("placeholder Wise link is invalid", wiseDestinationCheck(placeholderLinkEnv).status === "invalid");
+check("invalid Wise config never resolves", resolveWiseDestination(placeholderLinkEnv) === null);
+const placeholderRecipientEnv = envFrom({
+  WISE_PAYMENT_LINK: "https://wise.com/pay/me/braxelmarkets",
+  WISE_RECIPIENT_NAME: "TEST HOLDER",
+});
+check(
+  "placeholder Wise recipient is invalid",
+  wiseDestinationCheck(placeholderRecipientEnv).status === "invalid",
+);
+const badWisePolicyEnv = envFrom({
+  WISE_PAYMENT_LINK: "https://wise.com/pay/me/braxelmarkets",
+  WISE_RECIPIENT_NAME: "Braxel Markets Ltd",
+  WISE_REFERENCE_INSTRUCTIONS: "bad\u0000reference",
+});
+check(
+  "malformed Wise reference copy fails closed",
+  wiseDestinationCheck(badWisePolicyEnv).status === "invalid",
+);
+
+check("crypto handler never imports the test placeholder destination", !CRYPTO_FN.includes("testCryptoDestination"));
+check("wise handler never imports the test placeholder destination", !WISE_FN.includes("testWiseDestination"));
+check(
+  "crypto handler always resolves the real destination",
+  CRYPTO_FN.includes("resolveCryptoDestination(networkId)"),
+);
+check("wise handler always resolves the real destination", WISE_FN.includes("resolveWiseDestination()"));
+check("crypto panel uses the canonical label helper", CRYPTO_PANEL.includes("cryptoNetworkLabel"));
+check("crypto panel never repeats the network id as the label", !CRYPTO_PANEL.includes("${n.asset} · ${n.id}"));
+check("crypto panel shows the network_label from the server", CRYPTO_PANEL.includes("destination.network_label"));
+check(
+  "crypto panel shows required confirmations only under policy",
+  CRYPTO_PANEL.includes("typeof destination.min_confirmations"),
+);
+check("crypto panel shows the memo only when returned", CRYPTO_PANEL.includes("destination?.memo"));
+check("crypto panel shows payment verification", CRYPTO_PANEL.includes("verification_instructions"));
+check("crypto panel offers human support", CRYPTO_PANEL.includes("checkoutPage.contactSupport"));
+check("bank panel shows payment verification", BANK_PANEL.includes("verification_instructions"));
+check("bank panel offers human support", BANK_PANEL.includes("checkoutPage.contactSupport"));
+check("bank panel hides empty fields", BANK_PANEL.includes("if (!value) return null"));
 
 // ---------------------------------------------------------------------------
 section("[Z] Payment approval and account activation stay separate");

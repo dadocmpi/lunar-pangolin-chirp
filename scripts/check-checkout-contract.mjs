@@ -137,8 +137,8 @@ check('checkout-config is JWT-protected', read('supabase/config.toml').includes(
 check('checkout-config is rate limited', S.configFn.includes('createRateLimiter('));
 check('checkout-config returns no destination', !/deposit_address|bank_details|account_number/.test(S.configFn));
 check('card availability checks every price id', S.config.includes('STRIPE_PRICE_ENV_VARS.every'));
-check('crypto availability is per network', S.config.includes('resolveCryptoAddress(network.id, env)'));
-check('bank availability uses Wise secrets', S.config.includes('resolveBankDetails(env)'));
+check('crypto availability is per network', S.config.includes('cryptoDestinationCheck(network.id, env)'));
+check('bank availability uses Wise secrets', S.config.includes('wiseDestinationCheck(env)'));
 
 console.log('\n[10] All 11 locales');
 const LOCALES = ['en', 'pt', 'it', 'es', 'fr', 'de', 'ru', 'zh', 'ja', 'ar', 'he'];

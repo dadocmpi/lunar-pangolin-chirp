@@ -104,9 +104,10 @@ serve(async (req) => {
 
     const network = getCryptoNetwork(observedNetwork);
     const minConfirmations = network.minConfirmations;
+    const paymentNetwork = getCryptoNetwork(p.network);
 
     // 1. Network must match the canonical network the payment was created on.
-    if (p.network !== network.id) {
+    if (paymentNetwork.id !== network.id) {
       await transitionPayment(admin, {
         paymentId: p.id,
         previousStatus: p.status,

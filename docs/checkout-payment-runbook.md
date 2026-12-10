@@ -122,20 +122,29 @@ There is no crypto provider, QR provider, Wise API or banking integration in the
 repository. Both methods are manual-review only.
 
 1. The customer requests instructions:
-   - `crypto-checkout` returns only the assets/networks/addresses configured in
-     `CRYPTO_DESTINATION_<ASSET>_<NETWORK>` (preferred) or
-     `CRYPTO_DESTINATION_<NETWORK>` (legacy), with an optional `_LABEL` and the
-     optional `CRYPTO_ALLOWED_NETWORKS` / `CRYPTO_ALLOWED_ASSETS` allowlists
-     (test mode returns the safe placeholders) and creates a `pending` payment
-     row. A malformed address is treated as unconfigured, never sent.
+   - `crypto-checkout` returns only the asset/network pairs whose real
+     destination is configured, well-formed and allowed by the canonical
+     registry (`supabase/functions/_shared/crypto/networks.ts`). The registry
+     uses unambiguous labels (`BTC · Bitcoin`, `USDT · TRC20`,
+     `USDT · Ethereum`, `ETH · Ethereum`, `USDC · Polygon`) and never renders
+     `BTC · BTC`. Test mode does **not** substitute a placeholder: a missing,
+     placeholder, testnet or malformed address is unconfigured, never sent.
+   - Optional per-destination policy: `_LABEL`, `_MEMO`,
+     `_VERIFICATION` and `CRYPTO_REQUIRED_CONFIRMATIONS_<ASSET>_<NETWORK>`
+     (legacy `CRYPTO_REQUIRED_CONFIRMATIONS_<NETWORK>` also accepted). A
+     malformed policy value fails closed.
    - `wise-checkout` returns only the real destination configured in `WISE_*` —
      `WISE_PAYMENT_LINK` and/or the bank fields, plus `WISE_RECIPIENT_NAME`,
-     `WISE_REFERENCE_INSTRUCTIONS` and the approved `WISE_CURRENCY` (test mode
-     returns the safe placeholders) and creates a `pending_manual` row.
+     `WISE_REFERENCE_INSTRUCTIONS`, `WISE_VERIFICATION_INSTRUCTIONS` and the
+     approved `WISE_CURRENCY`. Test mode does **not** substitute a placeholder.
    - If nothing usable is configured, both fail closed with a stable code
      (`crypto_destination_unconfigured` / `wise_destination_unconfigured`, HTTP
-     503). No wallet, IBAN, SWIFT, link, network, QR or expiry is ever
-     fabricated. The UI shows the manual-review message, not a generic error.
+     503). No wallet, IBAN, SWIFT, link, network, QR, confirmation count or
+     expiry is ever fabricated. The UI shows the manual-review message and a
+     support contact, not a generic error.
+   - The configuration check reports `missing`, `invalid`, `unsupported` or
+     `ready` per network and for Wise. Only `ready` produces a payment
+     instruction.
    - The server logs only a value-free reason (`network`, `status`, `reason`,
      the env variable NAME) — never an address, IBAN, link or provider body.
 2. The customer clicks "I have sent the payment/transfer", which calls
@@ -274,15 +283,26 @@ UI: `/operator/payments`.
 | `WISE_*` | Wise/bank destination (unset → manual review only) |
 | `WISE_PAYMENT_LINK` / `WISE_RECIPIENT_NAME` / `WISE_REFERENCE_INSTRUCTIONS` / `WISE_CURRENCY` | Approved Wise link, recipient, reference copy and currency |
 | `WISE_HOLDER_NAME` / `WISE_BANK_NAME` / `WISE_ACCOUNT_NUMBER` or `WISE_IBAN` (+ optional `WISE_ROUTING_NUMBER`, `WISE_SWIFT`) | Direct bank details |
-| `CRYPTO_DESTINATION_<ASSET>_<NETWORK>` (e.g. `CRYPTO_DESTINATION_USDT_TRC20`) or `CRYPTO_DESTINATION_<NETWORK>` | Crypto destination address |
-| `CRYPTO_DESTINATION_<...>_LABEL` | Optional human label for a destination |
+| `WISE_VERIFICATION_INSTRUCTIONS` | Optional operator verification copy shown to the customer |
+| `CRYPTO_DESTINATION_BTC_BITCOIN` | Real BTC Bitcoin address (never a testnet address) |
+| `CRYPTO_DESTINATION_USDT_TRC20` | Real USDT TRC20 address |
+| `CRYPTO_DESTINATION_USDT_ETHEREUM` | Real USDT Ethereum address |
+| `CRYPTO_DESTINATION_ETH_ETHEREUM` | Real ETH Ethereum address |
+| `CRYPTO_DESTINATION_USDC_POLYGON` | Real USDC Polygon address |
+| `CRYPTO_DESTINATION_BNB_BSC` | Real BNB Smart Chain address |
+| `CRYPTO_DESTINATION_SOL_SOLANA` | Real Solana address |
+| `CRYPTO_DESTINATION_<...>_LABEL` / `_MEMO` / `_VERIFICATION` | Optional human label, memo/tag and operator verification copy |
+| `CRYPTO_REQUIRED_CONFIRMATIONS_<ASSET>_<NETWORK>` | Optional approved confirmation policy (legacy `CRYPTO_REQUIRED_CONFIRMATIONS_<NETWORK>` accepted) |
 | `CRYPTO_ALLOWED_NETWORKS` / `CRYPTO_ALLOWED_ASSETS` | Optional CSV allowlists (dropped networks never appear) |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` | Email delivery |
 | `APP_URL` | Dashboard link in emails |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` | Platform |
 
 Leave `WISE_*` and `CRYPTO_DESTINATION_*` unset unless real destinations exist;
-the manual-review message is the correct production state until then.
+the manual-review message is the correct production state until then. Never use
+a test, testnet, example or placeholder value: the server rejects those and the
+UI never displays them. Keep these values in Supabase Edge Function secrets —
+never in `VITE_*`, the bundle, commits, logs or documentation.
 
 ### 11.1 Configuration check
 

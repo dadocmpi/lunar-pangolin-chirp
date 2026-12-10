@@ -15,10 +15,9 @@ import { CRYPTO_NETWORKS, SUPPORTED_CURRENCIES } from "../option_a/plans.ts";
 import {
   cryptoDestinationCheck,
   describePaymentConfiguration,
-  resolveBankDetails,
-  resolveCryptoAddress,
   resolveCryptoDestination,
   resolveWiseDestination,
+  wiseDestinationCheck,
 } from "../payment-destinations.ts";
 import type {
   CheckoutConfig,
@@ -58,22 +57,25 @@ export function cardAvailability(env: EnvReader): CheckoutMethodAvailability {
 }
 
 /**
- * In test mode every network resolves to the safe placeholder wallet, so all
- * are selectable. In live mode only networks with a real, well-formed
- * destination are offered; the rest are reported as unconfigured and never
- * shown.
+ * Only networks with a real, well-formed destination are offered. Test mode
+ * does not change this: a placeholder or testnet address is never a payment
+ * instruction, even in test mode. The rest are reported as unconfigured and
+ * never shown.
  */
-export function cryptoNetworks(env: EnvReader, testMode: boolean): CheckoutCryptoNetwork[] {
+export function cryptoNetworks(env: EnvReader, _testMode: boolean): CheckoutCryptoNetwork[] {
   return CRYPTO_NETWORKS.map((network) => {
     const check = cryptoDestinationCheck(network.id, env);
-    const configured = testMode ? true : Boolean(resolveCryptoAddress(network.id, env));
+    const configured = check.status === "ready";
     return {
       id: network.id,
-      symbol: network.symbol,
-      asset: network.symbol.toUpperCase(),
+      symbol: network.asset,
+      asset: network.asset,
+      network: network.network,
+      networkLabel: network.network,
+      memoSupported: network.memoSupported,
       configured,
-      status: testMode ? "ready" : check.status,
-      label: !testMode && configured
+      status: check.status,
+      label: configured
         ? resolveCryptoDestination(network.id, env)?.label ?? null
         : null,
     };
@@ -91,8 +93,8 @@ export function cryptoAvailability(
 
 export function bankAvailability(env: EnvReader, testMode: boolean): CheckoutMethodAvailability {
   const available = testMode
-    ? true
-    : resolveWiseDestination(env) !== null || resolveBankDetails(env) !== null;
+    ? wiseDestinationCheck(env).status === "ready"
+    : resolveWiseDestination(env) !== null;
   return { available, reason: available ? null : "bank_not_configured" };
 }
 

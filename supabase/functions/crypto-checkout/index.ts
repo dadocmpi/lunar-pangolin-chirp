@@ -16,7 +16,6 @@ import {
 import {
   cryptoDestinationCheck,
   resolveCryptoDestination,
-  testCryptoDestination,
 } from "../_shared/payment-destinations.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
@@ -29,11 +28,12 @@ const limiter = createRateLimiter({ windowMs: 60_000, max: 15 });
  *
  * Behavior:
  *  1. Gate: PAYMENTS_ENABLED || TEST_PAYMENT_MODE must be on, else 503.
- *  2. Destination: in TEST mode returns the safe placeholder wallet; in LIVE
- *     mode resolves the real address from CRYPTO_DESTINATION_<ASSET>_<NETWORK>
- *     or CRYPTO_DESTINATION_<NETWORK> and fails closed when it is missing or
- *     malformed. The customer-facing error is a stable code the UI maps to the
- *     manual-review message; the log carries a value-free reason only.
+ *  2. Destination: always resolves the real, validated address from
+ *     CRYPTO_DESTINATION_<ASSET>_<NETWORK> (or the legacy
+ *     CRYPTO_DESTINATION_<NETWORK>). Test mode does not fabricate a destination:
+ *     a missing, placeholder, testnet or malformed value fails closed. The
+ *     customer-facing error is a stable code the UI maps to the manual-review
+ *     message; the log carries a value-free reason only.
  *  3. Inserts (or reuses) one idempotent pending_payments row with the canonical
  *     plan_id/name, amount, currency, network and method.
  *  4. Writes one audit row via the shared helper and notifies the owner.
@@ -117,16 +117,13 @@ serve(async (req) => {
   if (!networkId) return json({ error: "network_required" }, 400);
 
   // -------------------------------------------------------------------------
-  // Destination — fail closed when the network has no real address. Never hand
-  // a live payer the test placeholder wallet.
+  // Destination — fail closed when the network has no real, valid address.
+  // A placeholder or testnet value is never a payment instruction, even in
+  // test mode.
   // -------------------------------------------------------------------------
-  const destination = testMode
-    ? testCryptoDestination(networkId)
-    : resolveCryptoDestination(networkId);
+  const destination = resolveCryptoDestination(networkId);
   if (!destination) {
-    const check = testMode
-      ? { status: "missing" as const, reason: "crypto_destination_missing" }
-      : cryptoDestinationCheck(networkId);
+    const check = cryptoDestinationCheck(networkId);
     // Value-free diagnostic: the network, the status and the env variable NAME.
     console.error("[crypto-checkout] destination unavailable", {
       network: networkId,
@@ -201,13 +198,17 @@ serve(async (req) => {
     destination: {
       asset: destination.asset,
       network: destination.network,
+      network_label: destination.network_label,
       label: destination.label,
+      memo: destination.memo,
       min_confirmations: destination.min_confirmations,
+      currency: destination.currency,
+      verification_instructions: destination.verification_instructions,
     },
     warnings: testMode
       ? [
-        "TEST MODE. No real wallet is configured.",
-        "Sending real funds to this address will not result in service activation.",
+        "TEST MODE. This payment is recorded for testing only.",
+        "Do not send real funds for a test payment.",
         "Confirmation requires an operator to verify the transfer.",
       ]
       : [],

@@ -75,55 +75,15 @@ export const PLAN_IDS = Object.keys(PLANS) as PlanId[];
 export const SUPPORTED_CURRENCIES = ["USD"] as const;
 export type SupportedCurrency = (typeof SUPPORTED_CURRENCIES)[number];
 
-export const CRYPTO_NETWORKS = [
-  {
-    id: "BTC",
-    symbol: "BTC",
-    minConfirmations: 1,
-    addressEnv: "TEST_WALLET_BTC",
-  },
-  {
-    id: "TRC20",
-    symbol: "USDT",
-    minConfirmations: 1,
-    addressEnv: "TEST_WALLET_TRC20",
-  },
-  {
-    id: "ETH",
-    symbol: "ETH",
-    minConfirmations: 12,
-    addressEnv: "TEST_WALLET_ETH",
-  },
-  {
-    id: "BNB",
-    symbol: "BNB",
-    minConfirmations: 15,
-    addressEnv: "TEST_WALLET_BNB",
-  },
-  {
-    id: "POLYGON",
-    symbol: "MATIC",
-    minConfirmations: 64,
-    addressEnv: "TEST_WALLET_POLYGON",
-  },
-  {
-    id: "SOL",
-    symbol: "SOL",
-    minConfirmations: 32,
-    addressEnv: "TEST_WALLET_SOL",
-  },
-] as const;
+export {
+  CRYPTO_NETWORKS,
+  getCryptoNetwork,
+  findCryptoNetwork,
+  TEST_PLACEHOLDER_WALLET,
+  TEST_PLACEHOLDER_BANK,
+} from "./crypto/networks.ts";
+export type { CryptoNetworkId } from "./crypto/networks.ts";
 
-export type CryptoNetworkId = (typeof CRYPTO_NETWORKS)[number]["id"];
-
-/**
- * Test-only placeholder addresses. These are intentionally not real,
- * production-style addresses. The real addresses must be configured later
- * via Deno env, never in the browser bundle.
- */
-export const TEST_PLACEHOLDER_WALLET =
-  "tb1qtesttesttesttesttesttesttesttesttesttest";
-export const TEST_PLACEHOLDER_BANK = "TEST-BANK-ROUTING-NOT-CONFIGURED";
 
 export function getPlan(id: unknown): PlanConfig {
   if (typeof id !== "string") throw new Error("invalid_plan_id");
@@ -131,12 +91,6 @@ export function getPlan(id: unknown): PlanConfig {
   return PLANS[id as PlanId];
 }
 
-export function getCryptoNetwork(id: unknown) {
-  if (typeof id !== "string") throw new Error("invalid_network");
-  const found = CRYPTO_NETWORKS.find((n) => n.id === id);
-  if (!found) throw new Error("invalid_network");
-  return found;
-}
 
 export function isSupportedCurrency(c: unknown): c is SupportedCurrency {
   return typeof c === "string" &&

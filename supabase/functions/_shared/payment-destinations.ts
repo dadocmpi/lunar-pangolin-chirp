@@ -1,37 +1,50 @@
 // ============================================================================
 // Payment destinations (Wise bank details + crypto deposit addresses).
 //
-// TEST mode  : returns the literal placeholders from plans.ts. No real money
-//              can be sent to them.
-// LIVE mode  : resolves the real destination from Edge Function secrets. When a
-//              destination is not configured (or is malformed) the resolver
-//              returns null and the calling function fails closed — it never
-//              falls back to the test placeholder while live, because that
-//              would collect real funds into an account nobody controls.
+// There are no fake destinations in the customer path. Every value returned
+// here comes from an Edge Function secret, is validated for its network and is
+// rejected when it is a placeholder, testnet address or malformed value. When
+// nothing usable is configured the resolver returns null and the calling
+// function fails closed with the manual-review state.
 //
 // Secrets are server-only. They are never returned to the browser except as the
 // single destination the payer must send funds to. A configuration *status*
-// (missing / invalid / ready) is safe to expose; a value never is.
+// (missing / invalid / unsupported / ready) is safe to expose; a value never is.
 //
 // Crypto env precedence for a network (e.g. USDT on TRC20):
 //   1. CRYPTO_DESTINATION_<ASSET>_<NETWORK>   e.g. CRYPTO_DESTINATION_USDT_TRC20
 //   2. CRYPTO_DESTINATION_<NETWORK>           e.g. CRYPTO_DESTINATION_TRC20
-//   Optional label: <chosen variable>_LABEL   e.g. CRYPTO_DESTINATION_USDT_TRC20_LABEL
-//   Optional allowlists: CRYPTO_ALLOWED_NETWORKS / CRYPTO_ALLOWED_ASSETS (CSV)
+//   Optional label:         CRYPTO_DESTINATION_<ASSET>_<NETWORK>_LABEL
+//   Optional memo/tag:      CRYPTO_DESTINATION_<ASSET>_<NETWORK>_MEMO
+//   Optional verification:  CRYPTO_DESTINATION_<ASSET>_<NETWORK>_VERIFICATION
+//   Optional confirmations: CRYPTO_REQUIRED_CONFIRMATIONS_<ASSET>_<NETWORK>
+//   Optional allowlists:    CRYPTO_ALLOWED_NETWORKS / CRYPTO_ALLOWED_ASSETS (CSV)
 //
-// Wise env (all optional, at least one destination form required):
+// Wise env (at least one destination form required):
 //   WISE_PAYMENT_LINK            real Wise payment/request link (https)
 //   WISE_RECIPIENT_NAME          approved recipient name
-//   WISE_REFERENCE_INSTRUCTIONS  instructions shown next to the reference
+//   WISE_REFERENCE_INSTRUCTIONS  approved reference instructions
 //   WISE_CURRENCY                approved transfer currency (USD only today)
+//   WISE_VERIFICATION_INSTRUCTIONS  approved verification note (optional)
 //   plus the bank fields below for a direct bank transfer.
 // ============================================================================
 
 import {
   CRYPTO_NETWORKS,
+  cryptoAddressEnvCandidates,
+  destinationLabelEnv,
+  destinationMemoEnv,
+  destinationVerificationEnvCandidates,
+  findCryptoNetwork,
+  isPlaceholderCryptoAddress,
+  requiredConfirmationsEnvCandidates,
+  validateCryptoAddress,
   TEST_PLACEHOLDER_BANK,
   TEST_PLACEHOLDER_WALLET,
-} from "./option_a/plans.ts";
+  type CryptoNetworkDefinition,
+} from "./crypto/networks.ts";
+
+export { cryptoAddressEnvCandidates };
 
 export interface BankDetails {
   holder_name: string;
@@ -46,23 +59,31 @@ export interface BankDetails {
 export interface WiseDestination {
   payment_link: string | null;
   recipient_name: string | null;
-  reference_instructions: string;
+  reference_instructions: string | null;
   currency: string;
   bank: BankDetails | null;
+  verification_instructions: string | null;
 }
 
 /** A crypto destination resolved from real configuration. */
 export interface CryptoDestination {
   asset: string;
+  /** Canonical network id stored on the payment row. */
   network: string;
+  /** Human-readable network label shown to the customer (e.g. Bitcoin). */
+  network_label: string;
   address: string;
+  memo: string | null;
   label: string | null;
-  min_confirmations: number;
+  /** Required confirmations from an approved policy, or null when unset. */
+  min_confirmations: number | null;
+  currency: string;
+  verification_instructions: string | null;
   /** Env variable NAME that supplied the address. Never the value. */
   env_var: string;
 }
 
-export type DestinationStatus = "missing" | "invalid" | "ready";
+export type DestinationStatus = "missing" | "invalid" | "unsupported" | "ready";
 
 export interface DestinationCheck {
   status: DestinationStatus;
@@ -72,22 +93,22 @@ export interface DestinationCheck {
 
 export interface CryptoDestinationCheck extends DestinationCheck {
   network: string;
+  network_label: string;
   asset: string;
   /** Env variable NAME checked for this network. Never the value. */
   env_var: string;
+  required_confirmations: number | null;
 }
 
 export interface CryptoNetworkConfiguration {
   id: string;
   asset: string;
+  network_label: string;
   status: DestinationStatus;
 }
 
 /** The only transfer currencies we are configured to accept today. */
 export const APPROVED_TRANSFER_CURRENCIES = ["USD"] as const;
-
-const DEFAULT_TRANSFER_REFERENCE =
-  "Include your user email in the transfer reference";
 
 export type DestinationEnvReader = (name: string) => string | null;
 
@@ -96,22 +117,21 @@ function denoEnv(name: string): string | null {
   return value && value.trim().length > 0 ? value.trim() : null;
 }
 
+function readFirst(
+  names: readonly string[],
+  read: DestinationEnvReader,
+): string | null {
+  for (const name of names) {
+    const value = read(name);
+    if (value) return value;
+  }
+  return null;
+}
+
 function parseCsv(value: string | null): string[] | null {
   if (!value) return null;
   const parts = value.split(",").map((v) => v.trim().toUpperCase()).filter(Boolean);
   return parts.length ? parts : null;
-}
-
-/**
- * Plausible destination address shape. Deliberately permissive but rejects
- * whitespace and obviously truncated/garbage values. No chain-specific
- * checksum is invented here.
- */
-export function isPlausibleCryptoAddress(address: string): boolean {
-  const value = address.trim();
-  if (value.length < 20 || value.length > 128) return false;
-  if (/\s/.test(value)) return false;
-  return /^[A-Za-z0-9:+._-]+$/.test(value);
 }
 
 function isHttpsUrl(value: string): boolean {
@@ -123,64 +143,139 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Crypto
-// ---------------------------------------------------------------------------
+/** Obvious documentation/placeholder markers. Never a real destination. */
+function hasPlaceholderMarker(value: string): boolean {
+  return /(example|placeholder|sample|dummy|fake|changeme|change-me|yourwallet|wallethere|notconfigured|not-configured)/i
+    .test(value);
+}
 
-/** Env variable names to try for a network, most specific first. */
-export function cryptoAddressEnvCandidates(networkId: string): string[] {
-  const network = CRYPTO_NETWORKS.find((n) => n.id === networkId);
-  if (!network) return [];
-  const specific = `CRYPTO_DESTINATION_${network.symbol.toUpperCase()}_${network.id}`;
-  const legacy = network.addressEnv;
-  return specific === legacy ? [specific] : [specific, legacy];
+/** Bank/holder names additionally reject an explicit TEST marker. */
+function hasBankPlaceholderMarker(value: string): boolean {
+  if (hasPlaceholderMarker(value)) return true;
+  return /(^|[\s_-])test([\s_-]|$)/i.test(value);
+}
+
+function isValidPolicyText(value: string, maxLength: number): boolean {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > maxLength) return false;
+  for (let i = 0; i < trimmed.length; i++) {
+    const code = trimmed.charCodeAt(i);
+    const allowedWhitespace = code === 0x09 || code === 0x0a || code === 0x0d;
+    if ((code < 0x20 && !allowedWhitespace) || code === 0x7f) return false;
+  }
+  return true;
 }
 
 /**
- * Real Wise/bank details from secrets, or null when under-configured.
- * Requires at least a holder, a bank name, and an account number or IBAN.
- * The env reader is injectable so configuration can be tested without
- * touching the process environment.
+ * Plausible destination address shape. Deliberately permissive but rejects
+ * whitespace, placeholders and obviously truncated/garbage values. Network
+ * specific validation is in `validateCryptoAddress`.
  */
-export function resolveBankDetails(
-  read: DestinationEnvReader = denoEnv,
-): BankDetails | null {
+export function isPlausibleCryptoAddress(address: string): boolean {
+  const value = address.trim();
+  if (value.length < 20 || value.length > 128) return false;
+  if (/\s/.test(value)) return false;
+  if (isPlaceholderCryptoAddress(value)) return false;
+  return /^[A-Za-z0-9:+._-]+$/.test(value);
+}
+
+function readRequiredConfirmations(
+  network: CryptoNetworkDefinition,
+  read: DestinationEnvReader,
+): { value: number | null; error: boolean } {
+  for (const name of requiredConfirmationsEnvCandidates(network.id)) {
+    const raw = read(name);
+    if (raw === null) continue;
+    const trimmed = raw.trim();
+    if (!/^\d+$/.test(trimmed)) return { value: null, error: true };
+    const parsed = Number(trimmed);
+    if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > 1_000_000) {
+      return { value: null, error: true };
+    }
+    return { value: parsed, error: false };
+  }
+  return { value: null, error: false };
+}
+
+// ---------------------------------------------------------------------------
+// Wise / bank
+// ---------------------------------------------------------------------------
+
+interface BankInspection {
+  bank: BankDetails | null;
+  anyField: boolean;
+  placeholder: boolean;
+}
+
+const WISE_BANK_FIELDS = [
+  "WISE_HOLDER_NAME",
+  "WISE_BANK_NAME",
+  "WISE_ACCOUNT_NUMBER",
+  "WISE_IBAN",
+  "WISE_ROUTING_NUMBER",
+  "WISE_SWIFT",
+] as const;
+
+function inspectBankDetails(read: DestinationEnvReader): BankInspection {
   const holder = read("WISE_HOLDER_NAME");
   const bankName = read("WISE_BANK_NAME");
   const account = read("WISE_ACCOUNT_NUMBER");
   const iban = read("WISE_IBAN");
-  if (!holder || !bankName || (!account && !iban)) return null;
+  const routing = read("WISE_ROUTING_NUMBER");
+  const swift = read("WISE_SWIFT");
+  const anyField = WISE_BANK_FIELDS.some((name) => Boolean(read(name)));
+  const values = [holder, bankName, account, iban, routing, swift].filter(
+    (value): value is string => Boolean(value),
+  );
+  const placeholder = values.some(hasBankPlaceholderMarker);
+  if (!holder || !bankName || (!account && !iban) || placeholder) {
+    return { bank: null, anyField, placeholder };
+  }
   return {
-    holder_name: holder,
-    bank_name: bankName,
-    account_number: account ?? iban ?? "",
-    routing_number: read("WISE_ROUTING_NUMBER") ?? "",
-    swift: read("WISE_SWIFT") ?? "",
-    reference: read("WISE_REFERENCE_INSTRUCTIONS") ?? DEFAULT_TRANSFER_REFERENCE,
+    bank: {
+      holder_name: holder,
+      bank_name: bankName,
+      account_number: account ?? iban ?? "",
+      routing_number: routing ?? "",
+      swift: swift ?? "",
+      reference: read("WISE_REFERENCE_INSTRUCTIONS") ?? "",
+    },
+    anyField,
+    placeholder,
   };
+}
+
+/**
+ * Real Wise/bank details from secrets, or null when under-configured.
+ * Requires at least a holder, a bank name, and an account number or IBAN, and
+ * rejects placeholder values.
+ */
+export function resolveBankDetails(
+  read: DestinationEnvReader = denoEnv,
+): BankDetails | null {
+  return inspectBankDetails(read).bank;
 }
 
 /**
  * Full Wise destination: a payment link and/or bank details, plus the approved
  * recipient name, reference instructions and currency. Returns null when
- * nothing usable is configured.
+ * nothing usable is configured or the configuration is invalid.
  */
 export function resolveWiseDestination(
   read: DestinationEnvReader = denoEnv,
 ): WiseDestination | null {
+  if (wiseDestinationCheck(read).status !== "ready") return null;
   const link = read("WISE_PAYMENT_LINK");
   const bank = resolveBankDetails(read);
-  if (!link && !bank) return null;
   const recipient = read("WISE_RECIPIENT_NAME") ?? read("WISE_HOLDER_NAME") ?? null;
   const currency = (read("WISE_CURRENCY") ?? "USD").toUpperCase();
-  const referenceInstructions = read("WISE_REFERENCE_INSTRUCTIONS") ??
-    DEFAULT_TRANSFER_REFERENCE;
   return {
     payment_link: link,
     recipient_name: recipient,
-    reference_instructions: referenceInstructions,
+    reference_instructions: read("WISE_REFERENCE_INSTRUCTIONS"),
     currency,
     bank,
+    verification_instructions: read("WISE_VERIFICATION_INSTRUCTIONS"),
   };
 }
 
@@ -191,18 +286,40 @@ export function wiseDestinationCheck(
   const link = read("WISE_PAYMENT_LINK");
   const currency = (read("WISE_CURRENCY") ?? "USD").toUpperCase();
   if (!(APPROVED_TRANSFER_CURRENCIES as readonly string[]).includes(currency)) {
-    return { status: "invalid", reason: "wise_currency_unsupported" };
+    return { status: "unsupported", reason: "wise_currency_unsupported" };
   }
   if (link && !isHttpsUrl(link)) {
     return { status: "invalid", reason: "wise_payment_link_invalid" };
   }
-  if (!link && !resolveBankDetails(read)) {
-    return { status: "missing", reason: "wise_not_configured" };
+  if (link && hasPlaceholderMarker(link)) {
+    return { status: "invalid", reason: "wise_payment_link_placeholder" };
+  }
+  const recipient = read("WISE_RECIPIENT_NAME") ?? read("WISE_HOLDER_NAME");
+  if (recipient && (hasBankPlaceholderMarker(recipient) || !isValidPolicyText(recipient, 120))) {
+    return { status: "invalid", reason: "wise_recipient_invalid" };
+  }
+  for (const name of ["WISE_REFERENCE_INSTRUCTIONS", "WISE_VERIFICATION_INSTRUCTIONS"]) {
+    const value = read(name);
+    if (value && !isValidPolicyText(value, 500)) {
+      return { status: "invalid", reason: "wise_policy_text_invalid" };
+    }
+  }
+  const bank = inspectBankDetails(read);
+  if (!link) {
+    if (bank.placeholder) return { status: "invalid", reason: "wise_bank_placeholder" };
+    if (bank.anyField && !bank.bank) {
+      return { status: "invalid", reason: "wise_bank_incomplete" };
+    }
+    if (!bank.bank) return { status: "missing", reason: "wise_not_configured" };
   }
   return { status: "ready", reason: null };
 }
 
-/** The real deposit address for a network, or null when unset. */
+// ---------------------------------------------------------------------------
+// Crypto
+// ---------------------------------------------------------------------------
+
+/** The real deposit address for a network, or null when unset/invalid. */
 export function resolveCryptoAddress(
   networkId: string,
   read: DestinationEnvReader = denoEnv,
@@ -217,22 +334,25 @@ export function resolveCryptoDestination(
 ): CryptoDestination | null {
   const check = cryptoDestinationCheck(networkId, read);
   if (check.status !== "ready") return null;
-  const network = CRYPTO_NETWORKS.find((n) => n.id === networkId);
+  const network = findCryptoNetwork(check.network);
   if (!network) return null;
-  for (const envVar of cryptoAddressEnvCandidates(networkId)) {
-    const address = read(envVar);
-    if (address && isPlausibleCryptoAddress(address)) {
-      return {
-        asset: network.symbol.toUpperCase(),
-        network: network.id,
-        address,
-        label: read(`${envVar}_LABEL`),
-        min_confirmations: network.minConfirmations,
-        env_var: envVar,
-      };
-    }
-  }
-  return null;
+  const address = read(check.env_var);
+  if (!address) return null;
+  const memo = read(destinationMemoEnv(network.id) ?? "");
+  const label = read(destinationLabelEnv(network.id) ?? "");
+  const verification = readFirst(destinationVerificationEnvCandidates(network.id), read);
+  return {
+    asset: network.asset,
+    network: network.id,
+    network_label: network.network,
+    address,
+    memo: memo ? memo.trim() : null,
+    label: label ? label.trim() : null,
+    min_confirmations: check.required_confirmations,
+    currency: APPROVED_TRANSFER_CURRENCIES[0],
+    verification_instructions: verification,
+    env_var: check.env_var,
+  };
 }
 
 /** Configuration status for one crypto network. Statuses only, never values. */
@@ -240,59 +360,89 @@ export function cryptoDestinationCheck(
   networkId: string,
   read: DestinationEnvReader = denoEnv,
 ): CryptoDestinationCheck {
-  const network = CRYPTO_NETWORKS.find((n) => n.id === networkId);
+  const network = findCryptoNetwork(networkId);
   const envVar = cryptoAddressEnvCandidates(networkId)[0] ?? "";
   if (!network) {
     return {
-      status: "invalid",
+      status: "unsupported",
       reason: "unknown_network",
       network: networkId,
+      network_label: "",
       asset: "",
       env_var: envVar,
+      required_confirmations: null,
     };
   }
+  const base = {
+    network: network.id,
+    network_label: network.network,
+    asset: network.asset,
+    env_var: envVar,
+    required_confirmations: null,
+  };
   const allowedNetworks = parseCsv(read("CRYPTO_ALLOWED_NETWORKS"));
   if (allowedNetworks && !allowedNetworks.includes(network.id)) {
-    return {
-      status: "missing",
-      reason: "network_not_allowed",
-      network: network.id,
-      asset: network.symbol.toUpperCase(),
-      env_var: envVar,
-    };
+    return { ...base, status: "unsupported", reason: "network_not_allowed" };
   }
   const allowedAssets = parseCsv(read("CRYPTO_ALLOWED_ASSETS"));
-  if (allowedAssets && !allowedAssets.includes(network.symbol.toUpperCase())) {
+  if (allowedAssets && !allowedAssets.includes(network.asset)) {
+    return { ...base, status: "unsupported", reason: "asset_not_allowed" };
+  }
+
+  // The most specific variable wins. A value that is set but invalid is a
+  // misconfiguration: it never falls back to the legacy variable.
+  let chosen: string | null = null;
+  for (const candidate of cryptoAddressEnvCandidates(network.id)) {
+    if (read(candidate)) {
+      chosen = candidate;
+      break;
+    }
+  }
+  if (!chosen) {
+    return { ...base, status: "missing", reason: "crypto_destination_missing" };
+  }
+  const address = read(chosen);
+  if (!address) {
+    return { ...base, status: "missing", reason: "crypto_destination_missing", env_var: chosen };
+  }
+  const validation = validateCryptoAddress(network.id, address);
+  if (!validation.ok) {
+    return { ...base, status: "invalid", reason: validation.reason, env_var: chosen };
+  }
+
+  const confirmations = readRequiredConfirmations(network, read);
+  if (confirmations.error) {
     return {
-      status: "missing",
-      reason: "asset_not_allowed",
-      network: network.id,
-      asset: network.symbol.toUpperCase(),
-      env_var: envVar,
+      ...base,
+      status: "invalid",
+      reason: "confirmations_invalid",
+      env_var: chosen,
+    };
+  }
+  const label = read(destinationLabelEnv(network.id) ?? "");
+  if (label && !isValidPolicyText(label, 80)) {
+    return { ...base, status: "invalid", reason: "label_invalid", env_var: chosen };
+  }
+  const memo = read(destinationMemoEnv(network.id) ?? "");
+  if (memo && !isValidPolicyText(memo, 128)) {
+    return { ...base, status: "invalid", reason: "memo_invalid", env_var: chosen };
+  }
+  const verification = readFirst(destinationVerificationEnvCandidates(network.id), read);
+  if (verification && !isValidPolicyText(verification, 500)) {
+    return {
+      ...base,
+      status: "invalid",
+      reason: "verification_instructions_invalid",
+      env_var: chosen,
     };
   }
 
-  let sawValue = false;
-  for (const candidate of cryptoAddressEnvCandidates(networkId)) {
-    const value = read(candidate);
-    if (!value) continue;
-    sawValue = true;
-    if (isPlausibleCryptoAddress(value)) {
-      return {
-        status: "ready",
-        reason: null,
-        network: network.id,
-        asset: network.symbol.toUpperCase(),
-        env_var: candidate,
-      };
-    }
-  }
   return {
-    status: sawValue ? "invalid" : "missing",
-    reason: sawValue ? "crypto_address_invalid" : "crypto_destination_missing",
-    network: network.id,
-    asset: network.symbol.toUpperCase(),
-    env_var: envVar,
+    ...base,
+    status: "ready",
+    reason: null,
+    env_var: chosen,
+    required_confirmations: confirmations.value,
   };
 }
 
@@ -307,31 +457,32 @@ export interface PaymentConfigurationReport {
 
 export function describePaymentConfiguration(
   read: DestinationEnvReader = denoEnv,
-  testMode = false,
+  _testMode = false,
 ): PaymentConfigurationReport {
   const networks: CryptoNetworkConfiguration[] = CRYPTO_NETWORKS.map((network) => {
     const check = cryptoDestinationCheck(network.id, read);
     return {
       id: network.id,
-      asset: network.symbol.toUpperCase(),
-      status: testMode ? "ready" : check.status,
+      asset: network.asset,
+      network_label: network.network,
+      status: check.status,
     };
   });
   const anyReady = networks.some((n) => n.status === "ready");
   const anyInvalid = networks.some((n) => n.status === "invalid");
+  const anyUnsupported = networks.some((n) => n.status === "unsupported");
   const cryptoStatus: DestinationStatus = anyReady
     ? "ready"
     : anyInvalid
     ? "invalid"
+    : anyUnsupported
+    ? "unsupported"
     : "missing";
-  const wise = testMode
-    ? { status: "ready" as DestinationStatus, reason: null }
-    : wiseDestinationCheck(read);
-  return { crypto: { status: cryptoStatus, networks }, wise };
+  return { crypto: { status: cryptoStatus, networks }, wise: wiseDestinationCheck(read) };
 }
 
 // ---------------------------------------------------------------------------
-// Test placeholders (never real money)
+// Test placeholders (never real money, never returned by an Edge Function)
 // ---------------------------------------------------------------------------
 
 export function testBankDetails(): BankDetails {
@@ -341,32 +492,10 @@ export function testBankDetails(): BankDetails {
     account_number: "TEST-ACCOUNT-0000",
     routing_number: "TEST-ROUTING-0000",
     swift: "TESTSWIFTXX",
-    reference: DEFAULT_TRANSFER_REFERENCE,
+    reference: "",
   };
 }
 
 export function testCryptoAddress(): string {
   return TEST_PLACEHOLDER_WALLET;
-}
-
-export function testWiseDestination(): WiseDestination {
-  return {
-    payment_link: null,
-    recipient_name: "TEST HOLDER — DO NOT TRANSFER REAL FUNDS",
-    reference_instructions: DEFAULT_TRANSFER_REFERENCE,
-    currency: "USD",
-    bank: testBankDetails(),
-  };
-}
-
-export function testCryptoDestination(networkId: string): CryptoDestination {
-  const network = CRYPTO_NETWORKS.find((n) => n.id === networkId);
-  return {
-    asset: network?.symbol.toUpperCase() ?? "TEST",
-    network: networkId,
-    address: TEST_PLACEHOLDER_WALLET,
-    label: "TEST MODE — NO REAL WALLET CONFIGURED",
-    min_confirmations: network?.minConfirmations ?? 1,
-    env_var: "TEST_PLACEHOLDER",
-  };
 }
