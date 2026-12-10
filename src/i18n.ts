@@ -103,6 +103,7 @@ const enTranslation = {
       "copy": "Copy",
       "confirmedCta": "Continue to onboarding",
       "retry": "Try again",
+      "contactSupport": "Contact support",
       "configUnavailable": "Payment availability could not be loaded. The provider will confirm availability when you continue.",
       "serverTruthNote": "Plan, price, currency and payment status are confirmed by the server. A browser redirect never grants access.",
       "methods": {
@@ -127,7 +128,12 @@ const enTranslation = {
         "networkLabel": "Network",
         "destinationLabel": "Destination address",
         "confirmationsLabel": "Confirmations",
-        "expiryLabel": "Expires at"
+        "expiryLabel": "Expires at",
+        "amountToSendLabel": "Amount to send",
+        "requiredConfirmationsLabel": "Required confirmations",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated.",
       },
       "bank": {
         "settlementNote": "Bank transfers can take one to three business days to settle. Access is granted only after the transfer is verified.",
@@ -139,7 +145,10 @@ const enTranslation = {
         "pendingTitle": "Awaiting your transfer",
         "pendingDesc": "Send the amount shown with the reference above. Each transfer is verified manually, so access may take a little longer.",
         "notPaidNotice": "Generating these instructions does not mark the payment as paid.",
-        "expiryLabel": "Expires at"
+        "expiryLabel": "Expires at",
+        "amountToSendLabel": "Amount to send",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated.",
       },
       "notices": {
         "confirmed": "Payment confirmed by the server. You can continue to onboarding.",
@@ -2003,6 +2012,7 @@ const ptTranslation = {
       "copy": "Copiar",
       "confirmedCta": "Continuar para a integração",
       "retry": "Tentar novamente",
+      "contactSupport": "Contactar o suporte",
       "configUnavailable": "Não foi possível carregar a disponibilidade dos pagamentos. O prestador confirmará a disponibilidade quando continuar.",
       "serverTruthNote": "Plano, preço, moeda e estado do pagamento são confirmados pelo servidor. Um redirecionamento no navegador nunca concede acesso.",
       "methods": {
@@ -2027,7 +2037,12 @@ const ptTranslation = {
         "networkLabel": "Rede",
         "destinationLabel": "Endereço de destino",
         "confirmationsLabel": "Confirmações",
-        "expiryLabel": "Expira em"
+        "expiryLabel": "Expira em",
+        "amountToSendLabel": "Valor a enviar",
+        "requiredConfirmationsLabel": "Confirmações necessárias",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano.",
       },
       "bank": {
         "settlementNote": "As transferências bancárias podem demorar um a três dias úteis a compensar. O acesso só é concedido após a verificação da transferência.",
@@ -2039,7 +2054,10 @@ const ptTranslation = {
         "pendingTitle": "A aguardar a sua transferência",
         "pendingDesc": "Envie o valor indicado com a referência acima. Cada transferência é verificada manualmente, pelo que o acesso pode demorar um pouco mais.",
         "notPaidNotice": "Gerar estas instruções não marca o pagamento como pago.",
-        "expiryLabel": "Expira em"
+        "expiryLabel": "Expira em",
+        "amountToSendLabel": "Valor a enviar",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano.",
       },
       "notices": {
         "confirmed": "Pagamento confirmado pelo servidor. Pode continuar para a integração.",
@@ -3905,6 +3923,7 @@ const itTranslation = {
       "copy": "Copia",
       "confirmedCta": "Prosegui all'onboarding",
       "retry": "Riprova",
+      "contactSupport": "Contatta il supporto",
       "configUnavailable": "Impossibile caricare la disponibilità dei pagamenti. Il fornitore confermerà la disponibilità quando continui.",
       "serverTruthNote": "Piano, prezzo, valuta e stato del pagamento sono confermati dal server. Un reindirizzamento del browser non concede mai l'accesso.",
       "methods": {
@@ -3929,7 +3948,12 @@ const itTranslation = {
         "networkLabel": "Rete",
         "destinationLabel": "Indirizzo di destinazione",
         "confirmationsLabel": "Conferme",
-        "expiryLabel": "Scade il"
+        "expiryLabel": "Scade il",
+        "amountToSendLabel": "Importo da inviare",
+        "requiredConfirmationsLabel": "Conferme richieste",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano.",
       },
       "bank": {
         "settlementNote": "I bonifici bancari possono richiedere da uno a tre giorni lavorativi. L'accesso viene concesso solo dopo la verifica del bonifico.",
@@ -3941,7 +3965,10 @@ const itTranslation = {
         "pendingTitle": "In attesa del tuo bonifico",
         "pendingDesc": "Invia l'importo indicato con il riferimento sopra. Ogni bonifico viene verificato manualmente, quindi l'accesso può richiedere più tempo.",
         "notPaidNotice": "Generare queste istruzioni non segna il pagamento come pagato.",
-        "expiryLabel": "Scade il"
+        "expiryLabel": "Scade il",
+        "amountToSendLabel": "Importo da inviare",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano.",
       },
       "notices": {
         "confirmed": "Pagamento confermato dal server. Puoi procedere all'onboarding.",
@@ -5807,6 +5834,7 @@ const esTranslation = {
       "copy": "Copiar",
       "confirmedCta": "Continuar con la incorporación",
       "retry": "Intentar de nuevo",
+      "contactSupport": "Contactar soporte",
       "configUnavailable": "No se pudo cargar la disponibilidad de los pagos. El proveedor confirmará la disponibilidad al continuar.",
       "serverTruthNote": "El plan, el precio, la moneda y el estado del pago los confirma el servidor. Una redirección del navegador nunca concede acceso.",
       "methods": {
@@ -5831,7 +5859,12 @@ const esTranslation = {
         "networkLabel": "Red",
         "destinationLabel": "Dirección de destino",
         "confirmationsLabel": "Confirmaciones",
-        "expiryLabel": "Caduca el"
+        "expiryLabel": "Caduca el",
+        "amountToSendLabel": "Importe a enviar",
+        "requiredConfirmationsLabel": "Confirmaciones requeridas",
+        "memoLabel": "Memo / etiqueta",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan.",
       },
       "bank": {
         "settlementNote": "Las transferencias bancarias pueden tardar de uno a tres días hábiles en liquidarse. El acceso solo se concede tras verificar la transferencia.",
@@ -5843,7 +5876,10 @@ const esTranslation = {
         "pendingTitle": "Esperando tu transferencia",
         "pendingDesc": "Envía el importe indicado con la referencia anterior. Cada transferencia se verifica manualmente, por lo que el acceso puede tardar algo más.",
         "notPaidNotice": "Generar estas instrucciones no marca el pago como pagado.",
-        "expiryLabel": "Caduca el"
+        "expiryLabel": "Caduca el",
+        "amountToSendLabel": "Importe a enviar",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan.",
       },
       "notices": {
         "confirmed": "Pago confirmado por el servidor. Puedes continuar con la incorporación.",
@@ -7709,6 +7745,7 @@ const frTranslation = {
       "copy": "Copier",
       "confirmedCta": "Passer à l'intégration",
       "retry": "Réessayer",
+      "contactSupport": "Contacter le support",
       "configUnavailable": "La disponibilité des paiements n'a pas pu être chargée. Le prestataire confirmera la disponibilité lorsque vous continuerez.",
       "serverTruthNote": "Le forfait, le prix, la devise et le statut du paiement sont confirmés par le serveur. Une redirection du navigateur n'accorde jamais l'accès.",
       "methods": {
@@ -7733,7 +7770,12 @@ const frTranslation = {
         "networkLabel": "Réseau",
         "destinationLabel": "Adresse de destination",
         "confirmationsLabel": "Confirmations",
-        "expiryLabel": "Expire le"
+        "expiryLabel": "Expire le",
+        "amountToSendLabel": "Montant à envoyer",
+        "requiredConfirmationsLabel": "Confirmations requises",
+        "memoLabel": "Mémo / tag",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan.",
       },
       "bank": {
         "settlementNote": "Les virements bancaires peuvent prendre un à trois jours ouvrés. L'accès n'est accordé qu'après vérification du virement.",
@@ -7745,7 +7787,10 @@ const frTranslation = {
         "pendingTitle": "En attente de votre virement",
         "pendingDesc": "Envoyez le montant indiqué avec la référence ci-dessus. Chaque virement est vérifié manuellement, l'accès peut donc prendre un peu plus de temps.",
         "notPaidNotice": "Générer ces instructions ne marque pas le paiement comme payé.",
-        "expiryLabel": "Expire le"
+        "expiryLabel": "Expire le",
+        "amountToSendLabel": "Montant à envoyer",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan.",
       },
       "notices": {
         "confirmed": "Paiement confirmé par le serveur. Vous pouvez passer à l'intégration.",
@@ -9611,6 +9656,7 @@ const deTranslation = {
       "copy": "Kopieren",
       "confirmedCta": "Weiter zum Onboarding",
       "retry": "Erneut versuchen",
+      "contactSupport": "Support kontaktieren",
       "configUnavailable": "Die Zahlungsverfügbarkeit konnte nicht geladen werden. Der Anbieter bestätigt die Verfügbarkeit, wenn Sie fortfahren.",
       "serverTruthNote": "Tarif, Preis, Währung und Zahlungsstatus werden vom Server bestätigt. Eine Browser-Weiterleitung gewährt niemals Zugang.",
       "methods": {
@@ -9635,7 +9681,12 @@ const deTranslation = {
         "networkLabel": "Netzwerk",
         "destinationLabel": "Zieladresse",
         "confirmationsLabel": "Bestätigungen",
-        "expiryLabel": "Läuft ab am"
+        "expiryLabel": "Läuft ab am",
+        "amountToSendLabel": "Zu sendender Betrag",
+        "requiredConfirmationsLabel": "Erforderliche Bestätigungen",
+        "memoLabel": "Memo / Tag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird.",
       },
       "bank": {
         "settlementNote": "Banküberweisungen können ein bis drei Werktage dauern. Der Zugang wird erst nach Verifizierung der Überweisung gewährt.",
@@ -9647,7 +9698,10 @@ const deTranslation = {
         "pendingTitle": "Warten auf Ihre Überweisung",
         "pendingDesc": "Senden Sie den angezeigten Betrag mit der obigen Referenz. Jede Überweisung wird manuell geprüft, daher kann der Zugang etwas länger dauern.",
         "notPaidNotice": "Das Erzeugen dieser Anweisungen markiert die Zahlung nicht als bezahlt.",
-        "expiryLabel": "Läuft ab am"
+        "expiryLabel": "Läuft ab am",
+        "amountToSendLabel": "Zu sendender Betrag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird.",
       },
       "notices": {
         "confirmed": "Zahlung vom Server bestätigt. Sie können mit dem Onboarding fortfahren.",
@@ -11511,6 +11565,7 @@ const ruTranslation = {
       "copy": "Копировать",
       "confirmedCta": "Перейти к онбордингу",
       "retry": "Повторить",
+      "contactSupport": "Связаться с поддержкой",
       "configUnavailable": "Не удалось загрузить доступность платежей. Провайдер подтвердит доступность при продолжении.",
       "serverTruthNote": "Тариф, цена, валюта и статус платежа подтверждаются сервером. Перенаправление в браузере никогда не предоставляет доступ.",
       "methods": {
@@ -11535,7 +11590,12 @@ const ruTranslation = {
         "networkLabel": "Сеть",
         "destinationLabel": "Адрес получателя",
         "confirmationsLabel": "Подтверждения",
-        "expiryLabel": "Действует до"
+        "expiryLabel": "Действует до",
+        "amountToSendLabel": "Сумма к отправке",
+        "requiredConfirmationsLabel": "Требуемые подтверждения",
+        "memoLabel": "Мемо / тег",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана.",
       },
       "bank": {
         "settlementNote": "Банковские переводы могут занимать от одного до трёх рабочих дней. Доступ предоставляется только после проверки перевода.",
@@ -11547,7 +11607,10 @@ const ruTranslation = {
         "pendingTitle": "Ожидание вашего перевода",
         "pendingDesc": "Отправьте указанную сумму с указанным назначением. Каждый перевод проверяется вручную, поэтому доступ может занять немного больше времени.",
         "notPaidNotice": "Создание этих инструкций не отмечает платёж как оплаченный.",
-        "expiryLabel": "Действует до"
+        "expiryLabel": "Действует до",
+        "amountToSendLabel": "Сумма к отправке",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана.",
       },
       "notices": {
         "confirmed": "Платёж подтверждён сервером. Можно перейти к онбордингу.",
@@ -13415,6 +13478,7 @@ const zhTranslation = {
       "copy": "复制",
       "confirmedCta": "继续完成入门流程",
       "retry": "重试",
+      "contactSupport": "联系客服",
       "configUnavailable": "无法加载支付可用性。继续时服务商将确认可用性。",
       "serverTruthNote": "方案、价格、货币和付款状态均由服务器确认。浏览器重定向绝不会授予访问权限。",
       "methods": {
@@ -13439,7 +13503,12 @@ const zhTranslation = {
         "networkLabel": "网络",
         "destinationLabel": "收款地址",
         "confirmationsLabel": "确认数",
-        "expiryLabel": "有效期至"
+        "expiryLabel": "有效期至",
+        "amountToSendLabel": "发送金额",
+        "requiredConfirmationsLabel": "所需确认数",
+        "memoLabel": "备注 / 标签",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。",
       },
       "bank": {
         "settlementNote": "银行转账可能需要一至三个工作日结算。只有在验证转账后才会授予访问权限。",
@@ -13451,7 +13520,10 @@ const zhTranslation = {
         "pendingTitle": "等待您的转账",
         "pendingDesc": "请使用上述参考号发送所示金额。每笔转账均需人工核验，因此访问权限可能需要更长时间。",
         "notPaidNotice": "生成这些说明不会将付款标记为已支付。",
-        "expiryLabel": "有效期至"
+        "expiryLabel": "有效期至",
+        "amountToSendLabel": "发送金额",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。",
       },
       "notices": {
         "confirmed": "服务器已确认付款。您可以继续完成入门流程。",
@@ -15313,6 +15385,7 @@ const jaTranslation = {
       "copy": "コピー",
       "confirmedCta": "オンボーディングへ進む",
       "retry": "再試行",
+      "contactSupport": "サポートに連絡",
       "configUnavailable": "支払いの利用可否を読み込めませんでした。続行時にプロバイダーが確認します。",
       "serverTruthNote": "プラン、価格、通貨、支払い状況はサーバーが確認します。ブラウザのリダイレクトだけでアクセスが付与されることはありません。",
       "methods": {
@@ -15337,7 +15410,12 @@ const jaTranslation = {
         "networkLabel": "ネットワーク",
         "destinationLabel": "送金先アドレス",
         "confirmationsLabel": "承認数",
-        "expiryLabel": "有効期限"
+        "expiryLabel": "有効期限",
+        "amountToSendLabel": "送金額",
+        "requiredConfirmationsLabel": "必要な確認数",
+        "memoLabel": "メモ / タグ",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。",
       },
       "bank": {
         "settlementNote": "銀行振込の決済には1〜3営業日かかる場合があります。アクセスは振込確認後にのみ付与されます。",
@@ -15349,7 +15427,10 @@ const jaTranslation = {
         "pendingTitle": "振込をお待ちしています",
         "pendingDesc": "上記の参照番号を付けて表示された金額を送金してください。各振込は手動で確認されるため、アクセス付与に少し時間がかかる場合があります。",
         "notPaidNotice": "この手順を生成しても支払い済みにはなりません。",
-        "expiryLabel": "有効期限"
+        "expiryLabel": "有効期限",
+        "amountToSendLabel": "送金額",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。",
       },
       "notices": {
         "confirmed": "サーバーが支払いを確認しました。オンボーディングへ進めます。",
@@ -17211,6 +17292,7 @@ const arTranslation = {
       "copy": "نسخ",
       "confirmedCta": "المتابعة إلى الإعداد",
       "retry": "إعادة المحاولة",
+      "contactSupport": "تواصل مع الدعم",
       "configUnavailable": "تعذر تحميل توفر الدفع. سيؤكد المزود التوفر عند المتابعة.",
       "serverTruthNote": "يتم تأكيد الخطة والسعر والعملة وحالة الدفع من الخادم. إعادة التوجيه في المتصفح لا تمنح الوصول أبدًا.",
       "methods": {
@@ -17235,7 +17317,12 @@ const arTranslation = {
         "networkLabel": "الشبكة",
         "destinationLabel": "عنوان الوجهة",
         "confirmationsLabel": "التأكيدات",
-        "expiryLabel": "تنتهي في"
+        "expiryLabel": "تنتهي في",
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "requiredConfirmationsLabel": "التأكيدات المطلوبة",
+        "memoLabel": "ملاحظة / وسم",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك.",
       },
       "bank": {
         "settlementNote": "قد يستغرق التحويل البنكي من يوم إلى ثلاثة أيام عمل للتسوية. لا يُمنح الوصول إلا بعد التحقق من التحويل.",
@@ -17247,7 +17334,10 @@ const arTranslation = {
         "pendingTitle": "بانتظار تحويلك",
         "pendingDesc": "أرسل المبلغ الموضح مع المرجع أعلاه. يتم التحقق من كل تحويل يدويًا، لذا قد يستغرق الوصول وقتًا أطول قليلًا.",
         "notPaidNotice": "إنشاء هذه التعليمات لا يعني أن الدفع قد تم.",
-        "expiryLabel": "تنتهي في"
+        "expiryLabel": "تنتهي في",
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك.",
       },
       "notices": {
         "confirmed": "تم تأكيد الدفع من الخادم. يمكنك المتابعة إلى الإعداد.",
@@ -19119,6 +19209,7 @@ const heTranslation = {
       "copy": "העתקה",
       "confirmedCta": "המשך לתהליך ההצטרפות",
       "retry": "נסה שוב",
+      "contactSupport": "צור קשר עם התמיכה",
       "configUnavailable": "לא ניתן היה לטעון את זמינות התשלומים. הספק יאשר את הזמינות בהמשך.",
       "serverTruthNote": "התוכנית, המחיר, המטבע ומצב התשלום מאושרים על ידי השרת. הפניה בדפדפן לעולם אינה מעניקה גישה.",
       "methods": {
@@ -19143,7 +19234,12 @@ const heTranslation = {
         "networkLabel": "רשת",
         "destinationLabel": "כתובת היעד",
         "confirmationsLabel": "אישורים",
-        "expiryLabel": "בתוקף עד"
+        "expiryLabel": "בתוקף עד",
+        "amountToSendLabel": "סכום לשליחה",
+        "requiredConfirmationsLabel": "אישורים נדרשים",
+        "memoLabel": "הערה / תג",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך.",
       },
       "bank": {
         "settlementNote": "העברות בנקאיות עשויות להימשך בין יום לשלושה ימי עסקים. הגישה ניתנת רק לאחר אימות ההעברה.",
@@ -19155,7 +19251,10 @@ const heTranslation = {
         "pendingTitle": "ממתין להעברה שלכם",
         "pendingDesc": "שלחו את הסכום המוצג עם האסמכתה שלמעלה. כל העברה נבדקת ידנית, ולכן הגישה עשויה להימשך זמן רב יותר.",
         "notPaidNotice": "יצירת ההוראות הללו אינה מסמנת את התשלום כשולם.",
-        "expiryLabel": "בתוקף עד"
+        "expiryLabel": "בתוקף עד",
+        "amountToSendLabel": "סכום לשליחה",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך.",
       },
       "notices": {
         "confirmed": "התשלום אושר על ידי השרת. ניתן להמשיך לתהליך ההצטרפות.",

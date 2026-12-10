@@ -20,16 +20,22 @@ export interface CheckoutMethodAvailability {
   reason: string | null;
 }
 
-export type DestinationStatus = "missing" | "invalid" | "ready";
+export type DestinationStatus = "missing" | "invalid" | "unsupported" | "ready";
 
 export interface CheckoutCryptoNetwork {
   id: string;
   symbol: string;
   /** Canonical asset symbol (e.g. USDT). */
   asset?: string;
+  /** Human-readable network label (e.g. Bitcoin). */
+  network?: string;
+  /** Alias for `network`, used by the view models. */
+  networkLabel?: string;
+  /** True only when the network uses a memo/tag. */
+  memoSupported?: boolean;
   /** Human label from configuration, when present. Never a secret. */
   label?: string | null;
-  /** True when the server has a destination configured for this network. */
+  /** True when the server has a valid destination configured for this network. */
   configured: boolean;
   /** Value-free configuration status. */
   status?: DestinationStatus;
@@ -38,7 +44,12 @@ export interface CheckoutCryptoNetwork {
 export interface CheckoutConfigurationReport {
   crypto: {
     status: DestinationStatus;
-    networks: { id: string; asset: string; status: DestinationStatus }[];
+    networks: {
+      id: string;
+      asset: string;
+      network_label?: string;
+      status: DestinationStatus;
+    }[];
   };
   wise: { status: DestinationStatus; reason?: string | null };
 }
@@ -271,6 +282,16 @@ export function configuredCryptoNetworks(config: CheckoutConfig | null): Checkou
   return config.methods.crypto.networks.filter((n) => n.configured);
 }
 
+/**
+ * Canonical display label for an asset/network pair, e.g. "BTC · Bitcoin" or
+ * "USDT · TRC20". Never falls back to repeating the network id as the label.
+ */
+export function cryptoNetworkLabel(network: CheckoutCryptoNetwork): string {
+  const asset = network.asset ?? network.symbol ?? "";
+  const label = network.networkLabel ?? network.network ?? network.id;
+  return `${asset} · ${label}`;
+}
+
 /** First available method, in visual order, or null when none is available. */
 export function defaultMethod(config: CheckoutConfig | null): CheckoutMethodId | null {
   for (const id of CHECKOUT_METHOD_IDS) {
@@ -327,6 +348,17 @@ const ERROR_KEYS: Record<string, string> = {
   payment_destination_unconfigured: "manualReview",
   crypto_destination_unconfigured: "manualReview",
   wise_destination_unconfigured: "manualReview",
+  crypto_address_invalid: "manualReview",
+  crypto_address_placeholder: "manualReview",
+  unsupported_network: "manualReview",
+  confirmations_invalid: "manualReview",
+  memo_invalid: "manualReview",
+  verification_instructions_invalid: "manualReview",
+  wise_payment_link_invalid: "manualReview",
+  wise_payment_link_placeholder: "manualReview",
+  wise_bank_incomplete: "manualReview",
+  wise_bank_placeholder: "manualReview",
+  wise_currency_unsupported: "manualReview",
   feature_disabled: "providerUnavailable",
   payments_disabled: "providerUnavailable",
   provider_unavailable: "providerUnavailable",
@@ -362,6 +394,20 @@ const MANUAL_REVIEW_CODES = new Set([
   "payment_destination_unconfigured",
   "crypto_destination_unconfigured",
   "wise_destination_unconfigured",
+  "crypto_address_invalid",
+  "crypto_address_placeholder",
+  "unsupported_network",
+  "label_invalid",
+  "confirmations_invalid",
+  "memo_invalid",
+  "verification_instructions_invalid",
+  "wise_payment_link_invalid",
+  "wise_payment_link_placeholder",
+  "wise_recipient_invalid",
+  "wise_policy_text_invalid",
+  "wise_bank_incomplete",
+  "wise_bank_placeholder",
+  "wise_currency_unsupported",
 ]);
 
 export function isManualReviewCode(code: unknown): boolean {

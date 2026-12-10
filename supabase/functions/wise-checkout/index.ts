@@ -16,7 +16,6 @@ import {
 } from "../_shared/payments-flag.ts";
 import {
   resolveWiseDestination,
-  testWiseDestination,
   wiseDestinationCheck,
   type WiseDestination,
 } from "../_shared/payment-destinations.ts";
@@ -31,9 +30,9 @@ const limiter = createRateLimiter({ windowMs: 60_000, max: 15 });
  *
  * Behavior:
  *  1. Gate: PAYMENTS_ENABLED || TEST_PAYMENT_MODE must be on, else 503.
- *  2. Destination: in TEST mode returns the safe placeholder bank; in LIVE mode
- *     resolves only the real Wise link and/or bank details from WISE_* secrets
- *     and fails closed when nothing usable is configured.
+ *  2. Destination: always resolves the real Wise link and/or bank details from
+ *     WISE_* secrets. Test mode does not fabricate a destination: a missing,
+ *     placeholder, non-HTTPS or incomplete value fails closed.
  *  3. Inserts (or reuses) one idempotent pending_payments row with the canonical
  *     plan_id/name, amount, currency and method, then moves a new row to
  *     pending_manual — Wise can never auto-confirm.
@@ -80,15 +79,12 @@ serve(async (req) => {
   }
 
   // -------------------------------------------------------------------------
-  // Destination — fail closed when no real Wise destination is configured.
+  // Destination — fail closed when no real, valid Wise destination is
+  // configured. A placeholder is never a payment instruction, even in test mode.
   // -------------------------------------------------------------------------
-  const destination: WiseDestination | null = testMode
-    ? testWiseDestination()
-    : resolveWiseDestination();
+  const destination: WiseDestination | null = resolveWiseDestination();
   if (!destination) {
-    const check = testMode
-      ? { status: "missing" as const, reason: "wise_not_configured" }
-      : wiseDestinationCheck();
+    const check = wiseDestinationCheck();
     console.error("[wise-checkout] destination unavailable", {
       status: check.status,
       reason: check.reason,
@@ -207,11 +203,12 @@ serve(async (req) => {
       recipient_name: destination.recipient_name,
       reference_instructions: destination.reference_instructions,
       currency: destination.currency,
+      verification_instructions: destination.verification_instructions,
     },
     warnings: testMode
       ? [
-        "TEST MODE. No real bank account is configured.",
-        "Sending real funds will not result in service activation.",
+        "TEST MODE. This payment is recorded for testing only.",
+        "Do not send real funds for a test payment.",
         "Wise confirmation requires an operator to verify the transfer.",
       ]
       : [],

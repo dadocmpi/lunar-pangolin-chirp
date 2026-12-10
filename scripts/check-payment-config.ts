@@ -32,13 +32,16 @@ const report = describePaymentConfiguration(
 const label: Record<DestinationStatus, string> = {
   missing: "MISSING",
   invalid: "INVALID",
+  unsupported: "UNSUPPORTED",
   ready: "READY",
 };
 
 console.log(`Payment destination configuration (${testMode ? "TEST" : "LIVE"} mode)`);
 console.log(`  crypto: ${label[report.crypto.status]}`);
 for (const network of report.crypto.networks) {
-  console.log(`    ${network.asset.padEnd(6)} ${network.id.padEnd(8)} ${label[network.status]}`);
+  console.log(
+    `    ${network.asset.padEnd(6)} ${network.network_label.padEnd(16)} ${label[network.status]}`,
+  );
 }
 console.log(`  wise:   ${label[report.wise.status]}${report.wise.reason ? ` (${report.wise.reason})` : ""}`);
 

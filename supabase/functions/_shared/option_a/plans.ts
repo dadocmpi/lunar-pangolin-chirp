@@ -84,59 +84,15 @@ export type SupportedCurrency = (typeof SUPPORTED_CURRENCIES)[number];
 // Crypto networks
 // ---------------------------------------------------------------------------
 
-export const CRYPTO_NETWORKS = [
-  {
-    id: "BTC",
-    symbol: "BTC",
-    minConfirmations: 1,
-    addressEnv: "CRYPTO_DESTINATION_BTC",
-  },
-  {
-    id: "TRC20",
-    symbol: "USDT",
-    minConfirmations: 1,
-    addressEnv: "CRYPTO_DESTINATION_TRC20",
-  },
-  {
-    id: "ETH",
-    symbol: "ETH",
-    minConfirmations: 12,
-    addressEnv: "CRYPTO_DESTINATION_ETH",
-  },
-  {
-    id: "BNB",
-    symbol: "BNB",
-    minConfirmations: 15,
-    addressEnv: "CRYPTO_DESTINATION_BNB",
-  },
-  {
-    id: "POLYGON",
-    symbol: "MATIC",
-    minConfirmations: 64,
-    addressEnv: "CRYPTO_DESTINATION_POLYGON",
-  },
-  {
-    id: "SOL",
-    symbol: "SOL",
-    minConfirmations: 32,
-    addressEnv: "CRYPTO_DESTINATION_SOL",
-  },
-] as const;
+export {
+  CRYPTO_NETWORKS,
+  getCryptoNetwork,
+  findCryptoNetwork,
+  TEST_PLACEHOLDER_WALLET,
+  TEST_PLACEHOLDER_BANK,
+} from "../crypto/networks.ts";
+export type { CryptoNetworkId } from "../crypto/networks.ts";
 
-export type CryptoNetworkId = (typeof CRYPTO_NETWORKS)[number]["id"];
-
-/**
- * Test-only placeholder address. This is intentionally not a real wallet.
- * Production addresses must be set via Deno env, never in the browser bundle.
- */
-export const TEST_PLACEHOLDER_WALLET =
-  "tb1qtesttesttesttesttesttesttesttesttesttest";
-
-/**
- * Test-only placeholder bank. This is intentionally not a real bank account.
- * Production bank details must be configured via Deno env, never in the browser bundle.
- */
-export const TEST_PLACEHOLDER_BANK = "TEST-BANK-ROUTING-NOT-CONFIGURED";
 
 // ---------------------------------------------------------------------------
 // Lookup helpers
@@ -148,12 +104,6 @@ export function getPlan(id: unknown): PlanConfig {
   return PLANS[id as PlanId];
 }
 
-export function getCryptoNetwork(id: unknown) {
-  if (typeof id !== "string") throw new Error("invalid_network");
-  const found = CRYPTO_NETWORKS.find((n) => n.id === id);
-  if (!found) throw new Error("invalid_network");
-  return found;
-}
 
 export function isSupportedCurrency(c: unknown): c is SupportedCurrency {
   return typeof c === "string" &&

@@ -6,7 +6,8 @@ import CheckoutNotice from "@/components/checkout/CheckoutNotice";
 import CopyButton from "@/components/checkout/CopyButton";
 import ManualReviewAction from "@/components/checkout/ManualReviewAction";
 import { formatUsd } from "@/lib/plans";
-import type { CheckoutCryptoNetwork, CheckoutResponse } from "@/lib/checkout";
+import { SUPPORT_EMAIL } from "@/lib/support";
+import { cryptoNetworkLabel, type CheckoutCryptoNetwork, type CheckoutResponse } from "@/lib/checkout";
 import type { CheckoutPaymentStatus } from "@/hooks/usePaymentStatus";
 
 interface Props {
@@ -82,15 +83,23 @@ export default function CryptoPaymentPanel({
       {!configLoading && networks.length === 0 && (
         <CheckoutNotice tone="warning">
           <p>{t("checkoutPage.manualReviewAction.noDestination")}</p>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onRetry}
-            className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+          <a
+            href={`mailto:${SUPPORT_EMAIL}`}
+            className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
-            <RotateCw size={14} aria-hidden="true" />
-            {t("checkoutPage.retry")}
-          </Button>
+            {t("checkoutPage.contactSupport")}
+          </a>
+          <div>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onRetry}
+              className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+            >
+              <RotateCw size={14} aria-hidden="true" />
+              {t("checkoutPage.retry")}
+            </Button>
+          </div>
         </CheckoutNotice>
       )}
 
@@ -111,7 +120,7 @@ export default function CryptoPaymentPanel({
           >
             {networks.map((n) => (
               <option key={n.id} value={n.id}>
-                {n.asset ?? n.symbol} · {n.id}
+                {cryptoNetworkLabel(n)}
                 {n.label ? ` — ${n.label}` : ""}
               </option>
             ))}
@@ -166,13 +175,13 @@ export default function CryptoPaymentPanel({
               </dt>
               <dd className="mt-1 text-slate-200">
                 {destination
-                  ? `${destination.asset} · ${destination.network}`
+                  ? `${destination.asset} · ${destination.network_label}`
                   : payment.network ?? "—"}
               </dd>
             </div>
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
-                {t("checkout.amountToPay")}
+                {t("checkoutPage.crypto.amountToSendLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{formatUsd(payment.amount_cents / 100)}</dd>
             </div>
@@ -180,17 +189,36 @@ export default function CryptoPaymentPanel({
               <dt className="font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.currencyLabel")}
               </dt>
-              <dd className="mt-1 text-slate-200">{payment.currency ?? "USD"}</dd>
+              <dd className="mt-1 text-slate-200">{destination?.currency ?? payment.currency ?? "USD"}</dd>
             </div>
-            {destination && destination.min_confirmations > 0 && (
+            {destination && typeof destination.min_confirmations === "number" && destination.min_confirmations > 0 && (
               <div className="border border-white/10 p-3">
                 <dt className="font-bold uppercase tracking-widest text-slate-500">
-                  {t("checkoutPage.crypto.confirmationsLabel")}
+                  {t("checkoutPage.crypto.requiredConfirmationsLabel")}
                 </dt>
                 <dd className="mt-1 text-slate-200">{destination.min_confirmations}</dd>
               </div>
             )}
           </dl>
+
+          {destination?.memo && (
+            <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
+              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+                {t("checkoutPage.crypto.memoLabel")}
+              </p>
+              <p className="break-all font-mono text-[11px] text-slate-200">{destination.memo}</p>
+              <CopyButton value={destination.memo} labelKey="checkoutPage.copy" />
+            </div>
+          )}
+
+          <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
+            <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              {t("checkoutPage.crypto.verificationLabel")}
+            </p>
+            <p className="text-[11px] leading-relaxed text-slate-200">
+              {destination?.verification_instructions ?? t("checkoutPage.crypto.verificationDefault")}
+            </p>
+          </div>
 
           <CheckoutNotice tone="pending">
             <p className="font-bold uppercase tracking-widest">

@@ -280,7 +280,19 @@ check(
 check("every canonical network is reported", oneNetworkConfig.methods.crypto.networks.length === CRYPTO_NETWORKS.length);
 
 const testConfig = checkoutConfigFromEnv(emptyEnv, true);
-check("test mode offers every network", configuredCryptoNetworks(testConfig).length === CRYPTO_NETWORKS.length);
+check("test mode never invents a destination", configuredCryptoNetworks(testConfig).length === 0);
+check(
+  "test mode still offers a configured network",
+  configuredCryptoNetworks(checkoutConfigFromEnv(oneNetworkEnv, true)).map((n) => n.id).join(",") === "TRC20",
+);
+check(
+  "BTC uses the human network label Bitcoin",
+  oneNetworkConfig.methods.crypto.networks.find((n) => n.id === "BTC")?.networkLabel === "Bitcoin",
+);
+check(
+  "TRC20 keeps the canonical network label",
+  oneNetworkConfig.methods.crypto.networks.find((n) => n.id === "TRC20")?.networkLabel === "TRC20",
+);
 
 // ---------------------------------------------------------------------------
 section("[12] Crypto wrong-network warning");
@@ -415,7 +427,11 @@ check("currencies are USD-only", noStripeConfig.currencies.join(",") === "USD");
 check("defaultMethod falls back to card", defaultMethod(null) === "card");
 check("defaultMethod returns null when nothing is available", defaultMethod(noCryptoConfig) === null);
 check("resolveMethodAvailability is null-safe", resolveMethodAvailability(null, "bank").available === true);
-const allEnv: EnvReader = () => "configured";
+const allEnv: EnvReader = (name) => {
+  if (name === "WISE_PAYMENT_LINK") return "https://wise.com/pay/me/braxelmarkets";
+  if (name === "WISE_CURRENCY") return "USD";
+  return "configured";
+};
 const fullConfig = checkoutConfigFromEnv(allEnv, false);
 check("all methods available when configured", fullConfig.methods.card.available && fullConfig.methods.bank.available);
 check("checkout-config is JWT-protected", read("supabase/config.toml").includes("[functions.checkout-config]") && read("supabase/config.toml").includes("verify_jwt = true"));
