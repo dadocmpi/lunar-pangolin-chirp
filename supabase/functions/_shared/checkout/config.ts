@@ -3,15 +3,23 @@
 //
 // The browser must never claim a payment method or asset that the backend
 // cannot service. This module inspects the Edge Function secrets (presence
-// only, never values) and reports which methods are usable, plus which crypto
-// networks have a configured destination address.
+// only, never values) and reports which methods are usable, which crypto
+// networks have a configured destination address, and a value-free
+// configuration status (missing / invalid / ready).
 //
 // Pure: the env reader is injected, so the Deno tests can exercise every
 // configuration combination without Deno.env.
 // ============================================================================
 
 import { CRYPTO_NETWORKS, SUPPORTED_CURRENCIES } from "../option_a/plans.ts";
-import { resolveBankDetails, resolveCryptoAddress } from "../payment-destinations.ts";
+import {
+  cryptoDestinationCheck,
+  describePaymentConfiguration,
+  resolveBankDetails,
+  resolveCryptoAddress,
+  resolveCryptoDestination,
+  resolveWiseDestination,
+} from "../payment-destinations.ts";
 import type {
   CheckoutConfig,
   CheckoutCryptoNetwork,
@@ -51,15 +59,25 @@ export function cardAvailability(env: EnvReader): CheckoutMethodAvailability {
 
 /**
  * In test mode every network resolves to the safe placeholder wallet, so all
- * are selectable. In live mode only networks with a real destination secret are
- * offered; the rest are reported as unconfigured and never shown.
+ * are selectable. In live mode only networks with a real, well-formed
+ * destination are offered; the rest are reported as unconfigured and never
+ * shown.
  */
 export function cryptoNetworks(env: EnvReader, testMode: boolean): CheckoutCryptoNetwork[] {
-  return CRYPTO_NETWORKS.map((network) => ({
-    id: network.id,
-    symbol: network.symbol,
-    configured: testMode ? true : Boolean(resolveCryptoAddress(network.id, env)),
-  }));
+  return CRYPTO_NETWORKS.map((network) => {
+    const check = cryptoDestinationCheck(network.id, env);
+    const configured = testMode ? true : Boolean(resolveCryptoAddress(network.id, env));
+    return {
+      id: network.id,
+      symbol: network.symbol,
+      asset: network.symbol.toUpperCase(),
+      configured,
+      status: testMode ? "ready" : check.status,
+      label: !testMode && configured
+        ? resolveCryptoDestination(network.id, env)?.label ?? null
+        : null,
+    };
+  });
 }
 
 export function cryptoAvailability(
@@ -72,13 +90,16 @@ export function cryptoAvailability(
 }
 
 export function bankAvailability(env: EnvReader, testMode: boolean): CheckoutMethodAvailability {
-  const available = testMode ? true : resolveBankDetails(env) !== null;
+  const available = testMode
+    ? true
+    : resolveWiseDestination(env) !== null || resolveBankDetails(env) !== null;
   return { available, reason: available ? null : "bank_not_configured" };
 }
 
 /**
  * The single checkout configuration the browser reads. Contains no secret and
- * no user data — only which methods/currencies are usable right now.
+ * no user data — only which methods/currencies are usable right now plus a
+ * value-free configuration status.
  */
 export function checkoutConfigFromEnv(env: EnvReader, testMode: boolean): CheckoutConfig {
   return {
@@ -90,5 +111,6 @@ export function checkoutConfigFromEnv(env: EnvReader, testMode: boolean): Checko
       crypto: cryptoAvailability(env, testMode),
       bank: bankAvailability(env, testMode),
     },
+    configuration: describePaymentConfiguration(env, testMode),
   };
 }

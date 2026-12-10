@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import {
   makeServiceClient,
   PaymentError,
+  toPublicPaymentSummary,
   upsertPendingPayment,
   validateCheckoutInput,
 } from "../_shared/option_a/payments.ts";
@@ -13,8 +14,9 @@ import {
   paymentsDisabledBody,
 } from "../_shared/payments-flag.ts";
 import {
-  resolveCryptoAddress,
-  testCryptoAddress,
+  cryptoDestinationCheck,
+  resolveCryptoDestination,
+  testCryptoDestination,
 } from "../_shared/payment-destinations.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
@@ -28,72 +30,56 @@ const limiter = createRateLimiter({ windowMs: 60_000, max: 15 });
  * Behavior:
  *  1. Gate: PAYMENTS_ENABLED || TEST_PAYMENT_MODE must be on, else 503.
  *  2. Destination: in TEST mode returns the safe placeholder wallet; in LIVE
- *     mode resolves the real address from the network's CRYPTO_DESTINATION_*
- *     secret and fails closed with 503 if it is not configured.
- *  3. Inserts a pending_payments row with:
- *       - user_id        = authenticated user id
- *       - plan_id/name   = canonical from PLANS
- *       - amount_cents   = canonical from PLANS (browser value ignored)
- *       - network        = canonical from CRYPTO_NETWORKS
- *       - method         = "crypto"
- *       - status_enum    = "pending"
- *       - idempotency_key= from the browser, required, ≥8 chars
- *       - metadata.is_test = whether test mode is on
- *  4. Writes one row to the audit log via logPaymentEvent.
- *  5. NEVER sets status to "confirmed". NEVER creates a services row.
- *  6. Idempotent on (user_id, idempotency_key).
+ *     mode resolves the real address from CRYPTO_DESTINATION_<ASSET>_<NETWORK>
+ *     or CRYPTO_DESTINATION_<NETWORK> and fails closed when it is missing or
+ *     malformed. The customer-facing error is a stable code the UI maps to the
+ *     manual-review message; the log carries a value-free reason only.
+ *  3. Inserts (or reuses) one idempotent pending_payments row with the canonical
+ *     plan_id/name, amount, currency, network and method.
+ *  4. Writes one audit row via the shared helper and notifies the owner.
+ *  5. NEVER sets a confirmed status. NEVER creates a services row. Confirmation
+ *     happens only after an operator verifies the on-chain transfer.
  */
 serve(async (req) => {
   const corsHeaders = corsHeadersFor(req);
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
-      status: 405,
+  const json = (body: Record<string, unknown>, status = 200): Response =>
+    new Response(JSON.stringify(body), {
+      status,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
-  }
+
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   // -------------------------------------------------------------------------
   // Gate — single shared source of truth (PAYMENTS_ENABLED || TEST_PAYMENT_MODE)
   // -------------------------------------------------------------------------
-  if (!isPaymentsEnabled()) {
-    return new Response(JSON.stringify(paymentsDisabledBody()), {
-      status: 503,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
+  if (!isPaymentsEnabled()) return json(paymentsDisabledBody(), 503);
   const testMode = isTestPaymentMode();
 
   // -------------------------------------------------------------------------
   // Auth
   // -------------------------------------------------------------------------
   const auth = req.headers.get("Authorization");
-  if (!auth) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-  const token = auth.replace("Bearer ", "");
+  if (!auth?.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
 
-  const admin = makeServiceClient();
-  const { data: userData, error: authErr } = await admin.auth.getUser(token);
-  if (authErr || !userData?.user) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+  let admin;
+  try {
+    admin = makeServiceClient();
+  } catch {
+    console.error("[crypto-checkout] server_misconfigured");
+    return json({ error: "server_misconfigured" }, 500);
   }
+
+  const { data: userData, error: authErr } = await admin.auth.getUser(
+    auth.slice("Bearer ".length),
+  );
+  if (authErr || !userData?.user) return json({ error: "unauthorized" }, 401);
   const user = userData.user;
 
   const ip = clientIp(req);
   if (limiter.hit(`ip:${ip}`) || limiter.hit(`user:${user.id}`)) {
-    return new Response(JSON.stringify({ error: "rate_limited" }), {
-      status: 429,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "rate_limited" }, 429);
   }
 
   // -------------------------------------------------------------------------
@@ -101,10 +87,10 @@ serve(async (req) => {
   // -------------------------------------------------------------------------
   const parsedBody = await readJsonBody<Record<string, unknown>>(req);
   if (!parsedBody.ok) {
-    return new Response(JSON.stringify({ error: parsedBody.error }), {
-      status: parsedBody.error === "payload_too_large" ? 413 : 400,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json(
+      { error: parsedBody.error },
+      parsedBody.error === "payload_too_large" ? 413 : 400,
+    );
   }
   const b = parsedBody.value;
 
@@ -118,101 +104,113 @@ serve(async (req) => {
       clientCurrency: b.currency,
       network: b.network,
       idempotencyKey: b.idempotencyKey,
-      metadata: { method: "crypto", is_test: true },
+      metadata: { method: "crypto", is_test: testMode },
     });
     validated.userId = user.id;
     validated.userEmail = user.email ?? null;
   } catch (err) {
-    if (err instanceof PaymentError) {
-      return new Response(JSON.stringify({ error: err.code }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    if (err instanceof PaymentError) return json({ error: err.code }, 400);
     throw err;
   }
 
+  const networkId = validated.network?.id ?? null;
+  if (!networkId) return json({ error: "network_required" }, 400);
+
   // -------------------------------------------------------------------------
-  // Destination — fail closed in LIVE mode when the network address is unset.
-  // Never hand a live payer the test placeholder wallet.
+  // Destination — fail closed when the network has no real address. Never hand
+  // a live payer the test placeholder wallet.
   // -------------------------------------------------------------------------
-  const depositAddress = testMode
-    ? testCryptoAddress()
-    : resolveCryptoAddress(validated.network?.id ?? "");
-  if (!depositAddress) {
-    return new Response(
-      JSON.stringify({
+  const destination = testMode
+    ? testCryptoDestination(networkId)
+    : resolveCryptoDestination(networkId);
+  if (!destination) {
+    const check = testMode
+      ? { status: "missing" as const, reason: "crypto_destination_missing" }
+      : cryptoDestinationCheck(networkId);
+    // Value-free diagnostic: the network, the status and the env variable NAME.
+    console.error("[crypto-checkout] destination unavailable", {
+      network: networkId,
+      status: check.status,
+      reason: check.reason,
+    });
+    return json(
+      {
         ok: false,
-        error: "payment_destination_unconfigured",
-        mode: "production",
-        message:
-          `No deposit address is configured for network ${validated.network?.id ?? "unknown"}. Set ${validated.network?.addressEnv ?? "the matching CRYPTO_DESTINATION_* secret"}.`,
-      }),
-      { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        error: "crypto_destination_unconfigured",
+        mode: testMode ? "test" : "production",
+        manual_review: true,
+        configuration_status: check.status,
+      },
+      503,
     );
   }
 
   // -------------------------------------------------------------------------
-  // Insert (or return existing) pending_payments row.
-  // Status is "pending" on insert; this handler NEVER transitions to
-  // confirmed. Only test-confirm-payment (with TEST_CONFIRM_SECRET) does.
+  // Insert (or reuse) the pending_payments row. Status stays "pending"; this
+  // handler never transitions to confirmed.
   // -------------------------------------------------------------------------
   const plan = getPlan(validated.planId);
-  const networkId = validated.network?.id ?? null;
 
-  const { payment } = await upsertPendingPayment(admin, {
-    userId: validated.userId,
-    planId: validated.planId,
-    planName: plan.name,
-    amountCents: validated.amountCents,
-    currency: validated.currency,
-    network: networkId,
-    method: "crypto",
-    idempotencyKey: validated.idempotencyKey,
-    metadata: { ...validated.metadata, is_test: testMode },
-  });
+  let created = false;
+  let summary;
+  try {
+    const result = await upsertPendingPayment(admin, {
+      userId: validated.userId,
+      planId: validated.planId,
+      planName: plan.name,
+      amountCents: validated.amountCents,
+      currency: validated.currency,
+      network: networkId,
+      method: "crypto",
+      idempotencyKey: validated.idempotencyKey,
+      metadata: { ...validated.metadata, is_test: testMode },
+    });
+    created = result.created;
+    summary = toPublicPaymentSummary(result.payment, testMode);
+  } catch (err) {
+    // Never echo a database/provider message. Log only the stable code.
+    const code = err instanceof PaymentError ? err.code : "db_error";
+    console.error("[crypto-checkout] pending payment write failed", { code });
+    return json({ error: "db_error" }, 500);
+  }
 
-  notifyOwnerInBackground({
-    type: "compra",
-    subject: `Pedido criado (cripto) — plano ${plan.name}`,
-    replyTo: validated.userEmail,
-    data: {
-      plano: plan.name,
-      email: validated.userEmail,
-      metodo: "crypto",
-      rede: networkId,
-      valor: (validated.amountCents / 100).toFixed(2),
-      payment_id: payment.id,
-      status: "pending",
-      origem: "crypto-checkout",
-    },
-    idempotencyKey: `crypto-order:${payment.id}`,
-  });
+  if (created) {
+    notifyOwnerInBackground({
+      type: "compra",
+      subject: `Pedido criado (cripto) — plano ${plan.name}`,
+      replyTo: validated.userEmail,
+      data: {
+        plano: plan.name,
+        email: validated.userEmail,
+        metodo: "crypto",
+        rede: networkId,
+        valor: (validated.amountCents / 100).toFixed(2),
+        payment_id: summary.id,
+        status: "pending",
+        origem: "crypto-checkout",
+      },
+      idempotencyKey: `crypto-order:${summary.id}`,
+    });
+  }
 
-  return checkoutResponse(payment, depositAddress, testMode);
-});
-
-function checkoutResponse(
-  payment: unknown,
-  wallet: string,
-  testMode: boolean,
-) {
-  const body: Record<string, unknown> = {
+  return json({
     ok: true,
     mode: testMode ? "test" : "production",
     test_mode: testMode,
-    deposit_address: wallet,
+    deposit_address: destination.address,
+    destination: {
+      asset: destination.asset,
+      network: destination.network,
+      label: destination.label,
+      min_confirmations: destination.min_confirmations,
+    },
     warnings: testMode
       ? [
         "TEST MODE. No real wallet is configured.",
         "Sending real funds to this address will not result in service activation.",
-        "Confirmation requires the separate test-admin secret.",
+        "Confirmation requires an operator to verify the transfer.",
       ]
       : [],
-    payment: payment ?? null,
-  };
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    payment: summary,
   });
-}
+});

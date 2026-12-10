@@ -122,12 +122,21 @@ repository. Both methods are manual-review only.
 
 1. The customer requests instructions:
    - `crypto-checkout` returns only the assets/networks/addresses configured in
-     `CRYPTO_DESTINATION_*` (test mode returns the safe placeholders) and
-     creates a `pending` payment row.
-   - `wise-checkout` returns only the bank details configured in `WISE_*` (test
-     mode returns the safe placeholders) and creates a `pending_manual` row.
-   - If nothing is configured, both fail closed (`503`) — no wallet, IBAN,
-     SWIFT, link or network is ever fabricated.
+     `CRYPTO_DESTINATION_<ASSET>_<NETWORK>` (preferred) or
+     `CRYPTO_DESTINATION_<NETWORK>` (legacy), with an optional `_LABEL` and the
+     optional `CRYPTO_ALLOWED_NETWORKS` / `CRYPTO_ALLOWED_ASSETS` allowlists
+     (test mode returns the safe placeholders) and creates a `pending` payment
+     row. A malformed address is treated as unconfigured, never sent.
+   - `wise-checkout` returns only the real destination configured in `WISE_*` —
+     `WISE_PAYMENT_LINK` and/or the bank fields, plus `WISE_RECIPIENT_NAME`,
+     `WISE_REFERENCE_INSTRUCTIONS` and the approved `WISE_CURRENCY` (test mode
+     returns the safe placeholders) and creates a `pending_manual` row.
+   - If nothing usable is configured, both fail closed with a stable code
+     (`crypto_destination_unconfigured` / `wise_destination_unconfigured`, HTTP
+     503). No wallet, IBAN, SWIFT, link, network, QR or expiry is ever
+     fabricated. The UI shows the manual-review message, not a generic error.
+   - The server logs only a value-free reason (`network`, `status`, `reason`,
+     the env variable NAME) — never an address, IBAN, link or provider body.
 2. The customer clicks "I have sent the payment/transfer", which calls
    `manual-payment-submit`:
    - JWT required; the payment is loaded scoped to the JWT user (a foreign id
@@ -242,13 +251,27 @@ UI: `/operator/payments`.
 | `STRIPE_SUCCESS_URL` / `STRIPE_CANCEL_URL` | Hosted Checkout redirects |
 | `PAYMENTS_ENABLED` / `TEST_PAYMENT_MODE` | Server payments gate |
 | `WISE_*` | Wise/bank destination (unset → manual review only) |
-| `CRYPTO_DESTINATION_*` | Crypto asset/network/address (unset → manual review only) |
+| `WISE_PAYMENT_LINK` / `WISE_RECIPIENT_NAME` / `WISE_REFERENCE_INSTRUCTIONS` / `WISE_CURRENCY` | Approved Wise link, recipient, reference copy and currency |
+| `WISE_HOLDER_NAME` / `WISE_BANK_NAME` / `WISE_ACCOUNT_NUMBER` or `WISE_IBAN` (+ optional `WISE_ROUTING_NUMBER`, `WISE_SWIFT`) | Direct bank details |
+| `CRYPTO_DESTINATION_<ASSET>_<NETWORK>` (e.g. `CRYPTO_DESTINATION_USDT_TRC20`) or `CRYPTO_DESTINATION_<NETWORK>` | Crypto destination address |
+| `CRYPTO_DESTINATION_<...>_LABEL` | Optional human label for a destination |
+| `CRYPTO_ALLOWED_NETWORKS` / `CRYPTO_ALLOWED_ASSETS` | Optional CSV allowlists (dropped networks never appear) |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` | Email delivery |
 | `APP_URL` | Dashboard link in emails |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` | Platform |
 
 Leave `WISE_*` and `CRYPTO_DESTINATION_*` unset unless real destinations exist;
 the manual-review message is the correct production state until then.
+
+### 11.1 Configuration check
+
+`make check-payment-config` (or
+`deno run -A scripts/check-payment-config.ts`) prints, for every crypto network
+and for Wise, whether the destination is `MISSING`, `INVALID` or `READY`. It
+never prints a destination value. Add `--strict` to exit non-zero on `INVALID`
+(a malformed address or a non-https Wise link). `checkout-config` also returns a
+value-free `configuration` status so the checkout can tell a missing destination
+apart from an invalid one.
 
 ---
 

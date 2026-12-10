@@ -108,11 +108,14 @@ export function validateCheckoutInput(input: CheckoutInput): ValidatedRequest {
 export interface PendingPaymentRow {
   id: string;
   user_id: string;
+  plan_id: string | null;
   plan_name: string;
   status: string;
   status_enum: PaymentStatus | null;
   amount_cents: number | null;
+  currency: string | null;
   network: string | null;
+  method: string | null;
   idempotency_key: string | null;
   confirmed_at: string | null;
   tx_hash: string | null;
@@ -120,6 +123,42 @@ export interface PendingPaymentRow {
   created_at: string;
   updated_at: string;
 }
+
+/**
+ * Customer-facing payment shape. Excludes `user_id`, `metadata` and the
+ * idempotency key so an internal row is never echoed back wholesale.
+ */
+export interface PublicPaymentSummary {
+  id: string;
+  status: string;
+  plan_id: string | null;
+  plan_name: string | null;
+  amount_cents: number;
+  currency: string;
+  network: string | null;
+  method: string | null;
+  created_at: string;
+  is_test: boolean;
+}
+
+export function toPublicPaymentSummary(
+  row: PendingPaymentRow,
+  isTest: boolean,
+): PublicPaymentSummary {
+  return {
+    id: row.id,
+    status: row.status_enum ?? row.status,
+    plan_id: row.plan_id ?? null,
+    plan_name: row.plan_name ?? null,
+    amount_cents: row.amount_cents ?? 0,
+    currency: row.currency ?? "USD",
+    network: row.network ?? null,
+    method: row.method ?? null,
+    created_at: row.created_at,
+    is_test: isTest,
+  };
+}
+
 
 export async function upsertPendingPayment(
   client: SupabaseClient,
@@ -150,6 +189,7 @@ export async function upsertPendingPayment(
     .from("pending_payments")
     .insert({
       user_id: params.userId,
+      plan_id: params.planId,
       plan_name: params.planName,
       amount_cents: params.amountCents,
       currency: params.currency,

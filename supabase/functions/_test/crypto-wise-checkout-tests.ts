@@ -1,0 +1,412 @@
+// ============================================================================
+// crypto-wise-checkout-tests — the crypto and Wise/bank manual-review flows.
+//
+// Run: deno run -A supabase/functions/_test/crypto-wise-checkout-tests.ts
+//
+// Proves, without network or DB:
+//   * only configured, well-formed crypto destinations are offered;
+//   * both CRYPTO_DESTINATION_<ASSET>_<NETWORK> and CRYPTO_DESTINATION_<NETWORK>
+//     resolve, with an optional label and allowlists;
+//   * a missing/invalid destination is reported as such (never invented);
+//   * the canonical plan/amount/currency are derived server-side and a browser
+//     amount/currency/plan is ignored or rejected;
+//   * the customer action can only reach pending_manual, never confirmed;
+//   * duplicate submissions are idempotent;
+//   * Wise resolves a payment link and/or bank details, recipient, reference
+//     instructions and approved currency;
+//   * operator approval/rejection transitions and authorization rules;
+//   * audit events, ownership scoping and safe localized errors;
+//   * no destination secret appears in the browser bundle or in logs.
+// ============================================================================
+
+import {
+  cryptoAddressEnvCandidates,
+  cryptoDestinationCheck,
+  describePaymentConfiguration,
+  isPlausibleCryptoAddress,
+  resolveCryptoAddress,
+  resolveCryptoDestination,
+  resolveWiseDestination,
+  wiseDestinationCheck,
+  type DestinationEnvReader,
+} from "../_shared/payment-destinations.ts";
+import {
+  PaymentError,
+  toPublicPaymentSummary,
+  validateCheckoutInput,
+  type PendingPaymentRow,
+} from "../_shared/option_a/payments.ts";
+import {
+  canTransition,
+  getPlan,
+  PLANS,
+} from "../_shared/option_a/plans.ts";
+import {
+  canSubmitForManualReview,
+  isBlockedManualReviewStatus,
+  isManualReviewMethod,
+  MANUAL_REVIEW_LIFECYCLE,
+  MANUAL_REVIEW_TARGET_STATUS,
+  mergeManualReviewMetadata,
+} from "../_shared/payments/manualReview.ts";
+import {
+  checkoutErrorKey,
+  destinationMissingKey,
+  isManualReviewCode,
+} from "../_shared/checkout/logic.ts";
+import { isOperatorMeta } from "../_shared/activation/operator.ts";
+
+const ROOT = new URL("../../../", import.meta.url);
+const read = (p: string) => Deno.readTextFileSync(new URL(p, ROOT));
+
+let passed = 0;
+let failed = 0;
+function check(name: string, ok: boolean, detail = "") {
+  if (ok) {
+    passed++;
+    console.log(`  PASS  ${name}`);
+  } else {
+    failed++;
+    console.error(`  FAIL  ${name}${detail ? ` — ${detail}` : ""}`);
+  }
+}
+function section(name: string) {
+  console.log(`\n${name}`);
+}
+
+function envFrom(map: Record<string, string>): DestinationEnvReader {
+  return (name) => (name in map ? map[name] : null);
+}
+
+const CRYPTO_FN = read("supabase/functions/crypto-checkout/index.ts");
+const WISE_FN = read("supabase/functions/wise-checkout/index.ts");
+const MANUAL_FN = read("supabase/functions/manual-payment-submit/index.ts");
+const OPERATOR_FN = read("supabase/functions/operator-payments/index.ts");
+const PAYMENTS_SHARED = read("supabase/functions/_shared/option_a/payments.ts");
+const CONFIG_SHARED = read("supabase/functions/_shared/checkout/config.ts");
+const CRYPTO_PANEL = read("src/components/checkout/CryptoPaymentPanel.tsx");
+const BANK_PANEL = read("src/components/checkout/BankTransferPanel.tsx");
+const CHECKOUT_PAGE = read("src/pages/Checkout.tsx");
+const CLIENT_CHECKOUT = read("src/lib/checkout.ts");
+const I18N = read("src/i18n.ts");
+const LOCALES = ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar", "he"];
+
+// ---------------------------------------------------------------------------
+section("[1] Missing crypto destination");
+const emptyEnv = envFrom({});
+check("no secret -> null", resolveCryptoDestination("BTC", emptyEnv) === null);
+check("legacy resolver agrees", resolveCryptoAddress("BTC", emptyEnv) === null);
+const missingCheck = cryptoDestinationCheck("BTC", emptyEnv);
+check("status is missing", missingCheck.status === "missing");
+check("reason is value-free", missingCheck.reason === "crypto_destination_missing");
+const emptyReport = describePaymentConfiguration(emptyEnv, false);
+check("crypto configuration status is missing", emptyReport.crypto.status === "missing");
+check("wise configuration status is missing", emptyReport.wise.status === "missing");
+
+// ---------------------------------------------------------------------------
+section("[2] Configured crypto destination (asset_network and network forms)");
+const usdtEnv = envFrom({
+  CRYPTO_DESTINATION_USDT_TRC20: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+  CRYPTO_DESTINATION_USDT_TRC20_LABEL: "USDT on Tron (TRC20)",
+  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+});
+const usdt = resolveCryptoDestination("TRC20", usdtEnv);
+check("asset_network variable resolves", usdt?.address === "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE");
+check("asset is USDT", usdt?.asset === "USDT");
+check("network is TRC20", usdt?.network === "TRC20");
+check("label is returned", usdt?.label === "USDT on Tron (TRC20)");
+check("env_var is the name, not the value", usdt?.env_var === "CRYPTO_DESTINATION_USDT_TRC20");
+const btc = resolveCryptoDestination("BTC", usdtEnv);
+check("legacy network variable resolves", btc?.address === "bc1qexampleexampleexampleexampleexample");
+check("legacy label is null when unset", btc?.label === null);
+const readyReport = describePaymentConfiguration(usdtEnv, false);
+check("crypto configuration status is ready", readyReport.crypto.status === "ready");
+check(
+  "TRC20 reports ready",
+  readyReport.crypto.networks.find((n) => n.id === "TRC20")?.status === "ready",
+);
+check(
+  "ETH stays missing when unset",
+  readyReport.crypto.networks.find((n) => n.id === "ETH")?.status === "missing",
+);
+
+// ---------------------------------------------------------------------------
+section("[3] Invalid asset / network / address");
+const badNetwork = cryptoDestinationCheck("DOGE", emptyEnv);
+check("unknown network is invalid", badNetwork.status === "invalid");
+check("unknown network reason", badNetwork.reason === "unknown_network");
+const badAddressEnv = envFrom({ CRYPTO_DESTINATION_BTC: "not a real address" });
+const badAddress = cryptoDestinationCheck("BTC", badAddressEnv);
+check("whitespace address is invalid", badAddress.status === "invalid");
+check("invalid address reason", badAddress.reason === "crypto_address_invalid");
+check("invalid address resolves to null", resolveCryptoDestination("BTC", badAddressEnv) === null);
+const shortEnv = envFrom({ CRYPTO_DESTINATION_ETH: "0x123" });
+check("truncated address is invalid", cryptoDestinationCheck("ETH", shortEnv).status === "invalid");
+const allowEnv = envFrom({
+  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+  CRYPTO_ALLOWED_NETWORKS: "ETH,TRC20",
+});
+check("allowlist excludes BTC", cryptoDestinationCheck("BTC", allowEnv).status === "missing");
+check(
+  "allowlist reason",
+  cryptoDestinationCheck("BTC", allowEnv).reason === "network_not_allowed",
+);
+const assetEnv = envFrom({
+  CRYPTO_DESTINATION_BTC: "bc1qexampleexampleexampleexampleexample",
+  CRYPTO_ALLOWED_ASSETS: "USDT",
+});
+check("asset allowlist excludes BTC", cryptoDestinationCheck("BTC", assetEnv).status === "missing");
+check("plausible address accepts a Tron address", isPlausibleCryptoAddress("TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"));
+check("plausible address rejects short", !isPlausibleCryptoAddress("abc"));
+check(
+  "env candidates put asset_network first",
+  cryptoAddressEnvCandidates("TRC20")[0] === "CRYPTO_DESTINATION_USDT_TRC20",
+);
+check(
+  "env candidates include the legacy variable",
+  cryptoAddressEnvCandidates("TRC20").includes("CRYPTO_DESTINATION_TRC20"),
+);
+
+// ---------------------------------------------------------------------------
+section("[4] Canonical plan / amount / currency (browser values ignored)");
+const validated = validateCheckoutInput({
+  planId: "professional",
+  clientAmountCents: 1,
+  clientCurrency: "USD",
+  network: "TRC20",
+  idempotencyKey: "idem-12345678",
+});
+check("amount comes from the server plan", validated.amountCents === getPlan("professional").priceCents);
+check("client amount is ignored", validated.amountCents !== 1);
+check("currency is canonical USD", validated.currency === "USD");
+check("network is validated", validated.network?.id === "TRC20");
+let rejectedCurrency = false;
+try {
+  validateCheckoutInput({ planId: "starter", clientCurrency: "EUR", idempotencyKey: "idem-12345678" });
+} catch (e) {
+  rejectedCurrency = e instanceof PaymentError && e.code === "invalid_currency";
+}
+check("non-USD currency is rejected", rejectedCurrency);
+let rejectedPlan = false;
+try {
+  validateCheckoutInput({ planId: "free", clientCurrency: "USD", idempotencyKey: "idem-12345678" });
+} catch (e) {
+  rejectedPlan = e instanceof PaymentError && e.code === "invalid_plan_id";
+}
+check("unknown plan is rejected", rejectedPlan);
+let rejectedNetwork = false;
+try {
+  validateCheckoutInput({ planId: "starter", clientCurrency: "USD", network: "DOGE", idempotencyKey: "idem-12345678" });
+} catch (e) {
+  rejectedNetwork = e instanceof PaymentError && e.code === "invalid_network";
+}
+check("unknown network is rejected", rejectedNetwork);
+check("every plan resolves server-side", Object.keys(PLANS).every((p) => getPlan(p).priceCents > 0));
+
+// ---------------------------------------------------------------------------
+section("[5] Duplicate crypto submission is idempotent");
+check("upsert helper scopes on user_id", PAYMENTS_SHARED.includes('.eq("user_id", params.userId)'));
+check("upsert helper scopes on idempotency_key", PAYMENTS_SHARED.includes('.eq("idempotency_key", params.idempotencyKey)'));
+check("upsert helper handles the unique violation", PAYMENTS_SHARED.includes('"23505"'));
+check("upsert helper persists plan_id", /plan_id:\s*params\.planId/.test(PAYMENTS_SHARED));
+const metadataA = mergeManualReviewMetadata(null, {
+  reference: "0xabc",
+  note: "sent",
+  method: "crypto",
+  submittedAt: "2026-01-01T00:00:00.000Z",
+});
+const metadataB = mergeManualReviewMetadata(metadataA, {
+  reference: "0xabc",
+  note: "sent",
+  method: "crypto",
+  submittedAt: "2026-01-01T00:00:00.000Z",
+});
+check("re-submitting is idempotent", JSON.stringify(metadataA) === JSON.stringify(metadataB));
+check("reference is mirrored to the top level", metadataA.reference === "0xabc");
+
+// ---------------------------------------------------------------------------
+section("[6] 'I have sent the payment' stays in manual review");
+check("target status is pending_manual", MANUAL_REVIEW_TARGET_STATUS === "pending_manual");
+check("target status is not confirmed", (MANUAL_REVIEW_TARGET_STATUS as string) !== "confirmed");
+check("lifecycle is manual_review", MANUAL_REVIEW_LIFECYCLE === "manual_review");
+check("crypto is a manual-review method", isManualReviewMethod("crypto"));
+check("wise is a manual-review method", isManualReviewMethod("wise"));
+check("card is not a manual-review method", !isManualReviewMethod("card"));
+check("pending can be submitted", canSubmitForManualReview("pending"));
+check("pending_manual can be re-submitted", canSubmitForManualReview("pending_manual"));
+check("confirmed is blocked", isBlockedManualReviewStatus("confirmed"));
+check("refunded is blocked", isBlockedManualReviewStatus("refunded"));
+check("manual-payment-submit never writes confirmed", !/status_enum:\s*["']confirmed["']/.test(MANUAL_FN));
+check("manual-payment-submit scopes to the JWT user", MANUAL_FN.includes('.eq("user_id", user.id)'));
+check("manual-payment-submit requires a JWT", MANUAL_FN.includes('startsWith("Bearer ")'));
+check("manual-payment-submit is rate limited", MANUAL_FN.includes("createRateLimiter("));
+check("manual-payment-submit bounds the body", MANUAL_FN.includes("readJsonBody"));
+
+// ---------------------------------------------------------------------------
+section("[7] Crypto handler wiring (safe errors, safe response)");
+check("crypto handler requires a JWT", CRYPTO_FN.includes('startsWith("Bearer ")'));
+check("crypto handler is rate limited", CRYPTO_FN.includes("createRateLimiter("));
+check("crypto handler bounds the body", CRYPTO_FN.includes("readJsonBody"));
+check("crypto handler resolves CORS per request", CRYPTO_FN.includes("corsHeadersFor(req)"));
+check("crypto handler enforces the payments flag", CRYPTO_FN.includes("isPaymentsEnabled()"));
+check("crypto handler passes planId to the store", /planId:\s*validated\.planId/.test(CRYPTO_FN));
+check("crypto handler never writes a confirmed status", !/status_enum:\s*["']confirmed["']/.test(CRYPTO_FN));
+check("crypto handler returns a stable destination code", CRYPTO_FN.includes('"crypto_destination_unconfigured"'));
+check("crypto handler logs no raw error message", !/console\.error\([^)]*err\.message/.test(CRYPTO_FN));
+check("crypto handler returns a public summary", CRYPTO_FN.includes("toPublicPaymentSummary"));
+const cryptoRow = {
+  id: "p1",
+  user_id: "u1",
+  plan_id: "starter",
+  plan_name: "Starter",
+  status: "pending",
+  status_enum: "pending",
+  amount_cents: 20000,
+  currency: "USD",
+  network: "TRC20",
+  idempotency_key: "secret-key",
+  confirmed_at: null,
+  tx_hash: null,
+  account_id: null,
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+} as PendingPaymentRow;
+const summary = toPublicPaymentSummary(cryptoRow, false);
+const summaryJson = JSON.stringify(summary);
+check("summary has no user_id", !summaryJson.includes("u1"));
+check("summary has no idempotency key", !summaryJson.includes("secret-key"));
+check("summary keeps plan_id", summary.plan_id === "starter");
+
+// ---------------------------------------------------------------------------
+section("[8] Missing Wise configuration");
+check("no secret -> null", resolveWiseDestination(emptyEnv) === null);
+const wiseMissing = wiseDestinationCheck(emptyEnv);
+check("wise status is missing", wiseMissing.status === "missing");
+check("wise reason", wiseMissing.reason === "wise_not_configured");
+
+// ---------------------------------------------------------------------------
+section("[9] Configured Wise destination");
+const wiseEnv = envFrom({
+  WISE_PAYMENT_LINK: "https://wise.com/pay/me/braxelmarkets",
+  WISE_RECIPIENT_NAME: "Braxel Markets Ltd",
+  WISE_REFERENCE_INSTRUCTIONS: "Use your Braxel account e-mail as the reference",
+  WISE_CURRENCY: "USD",
+});
+const wise = resolveWiseDestination(wiseEnv);
+check("payment link resolves", wise?.payment_link === "https://wise.com/pay/me/braxelmarkets");
+check("recipient resolves", wise?.recipient_name === "Braxel Markets Ltd");
+check("reference instructions resolve", wise?.reference_instructions === "Use your Braxel account e-mail as the reference");
+check("approved currency resolves", wise?.currency === "USD");
+check("bank details may be absent with a link", wise?.bank === null);
+check("wise status is ready", wiseDestinationCheck(wiseEnv).status === "ready");
+const bankOnlyEnv = envFrom({
+  WISE_HOLDER_NAME: "Braxel Markets Ltd",
+  WISE_BANK_NAME: "Wise",
+  WISE_ACCOUNT_NUMBER: "12345678",
+  WISE_SWIFT: "TRWIGB2T",
+});
+const bankOnly = resolveWiseDestination(bankOnlyEnv);
+check("bank-only configuration resolves", bankOnly?.bank?.account_number === "12345678");
+check("bank-only recipient falls back to holder", bankOnly?.recipient_name === "Braxel Markets Ltd");
+const badLinkEnv = envFrom({ WISE_PAYMENT_LINK: "http://insecure.example.com/pay" });
+check("non-https link is invalid", wiseDestinationCheck(badLinkEnv).status === "invalid");
+check("invalid link reason", wiseDestinationCheck(badLinkEnv).reason === "wise_payment_link_invalid");
+const badCurrencyEnv = envFrom({
+  WISE_PAYMENT_LINK: "https://wise.com/pay/me/braxelmarkets",
+  WISE_CURRENCY: "EUR",
+});
+check("unapproved currency is invalid", wiseDestinationCheck(badCurrencyEnv).status === "invalid");
+check("unapproved currency reason", wiseDestinationCheck(badCurrencyEnv).reason === "wise_currency_unsupported");
+check("wise handler returns a stable destination code", WISE_FN.includes('"wise_destination_unconfigured"'));
+check("wise handler passes planId to the store", /planId:\s*validated\.planId/.test(WISE_FN));
+check("wise handler moves new rows to pending_manual", WISE_FN.includes('newStatus: "pending_manual"'));
+check("wise handler never writes a confirmed status", !/status_enum:\s*["']confirmed["']/.test(WISE_FN));
+check("wise handler logs no raw error message", !/console\.error\([^)]*err\.message/.test(WISE_FN));
+
+// ---------------------------------------------------------------------------
+section("[10] Duplicate Wise submission and manual-review status");
+check("wise duplicate submission is idempotent", JSON.stringify(
+  mergeManualReviewMetadata(metadataA, { reference: "r", note: null, method: "wise", submittedAt: "t" }),
+) === JSON.stringify(
+  mergeManualReviewMetadata(metadataA, { reference: "r", note: null, method: "wise", submittedAt: "t" }),
+));
+check("transfer target is pending_manual", MANUAL_REVIEW_TARGET_STATUS === "pending_manual");
+check("a transfer can never auto-confirm", !canTransition("pending_manual", "processing"));
+
+// ---------------------------------------------------------------------------
+section("[11] Operator authorization and transitions");
+check("operator flag true", isOperatorMeta({ operator: true }));
+check("operator flag string 'true' is rejected", !isOperatorMeta({ operator: "true" }));
+check("operator flag false", !isOperatorMeta({ operator: false }));
+check("operator flag missing", !isOperatorMeta({}));
+check("operator function reads app_metadata server-side", read("supabase/functions/_shared/activation/operator.ts").includes("admin.auth.admin"));
+check("operator-payments requires the operator predicate", OPERATOR_FN.includes("requireOperator(req)"));
+check("operator-payments is rate limited", OPERATOR_FN.includes("createRateLimiter("));
+check("approve transitions pending_manual -> confirmed", canTransition("pending_manual", "confirmed"));
+check("reject transitions pending_manual -> rejected", canTransition("pending_manual", "rejected"));
+check("pending_manual cannot jump to refunded", !canTransition("pending_manual", "refunded"));
+check("approve surfaces an activation result", OPERATOR_FN.includes("activation_error"));
+check("operator approve writes an audit event", OPERATOR_FN.includes("operator:approve_payment:"));
+check("operator reject writes an audit event", OPERATOR_FN.includes("operator:reject_payment:"));
+check("operator approve re-checks the plan server-side", read("supabase/functions/_shared/activation/activationService.ts").includes("isKnownPlanKey(payment.plan_id)"));
+
+// ---------------------------------------------------------------------------
+section("[12] Cross-user access is denied");
+check("manual submit scopes the read", /\.from\("pending_payments"\)[\s\S]*?\.eq\("id", paymentId\)[\s\S]*?\.eq\("user_id", user\.id\)/.test(MANUAL_FN));
+check("operator detail is a service-role read scoped by id only after auth", OPERATOR_FN.includes("requireOperator(req)"));
+check("crypto/wise derive the user from the JWT", CRYPTO_FN.includes("userData?.user") && WISE_FN.includes("userData?.user"));
+
+// ---------------------------------------------------------------------------
+section("[13] Safe, localized errors");
+check("missing destination maps to manual review", checkoutErrorKey("crypto_destination_unconfigured") === "checkoutPage.errors.manualReview");
+check("wise destination maps to manual review", checkoutErrorKey("wise_destination_unconfigured") === "checkoutPage.errors.manualReview");
+check("db_error maps to providerUnavailable", checkoutErrorKey("db_error") === "checkoutPage.errors.providerUnavailable");
+check("server_misconfigured maps to providerUnavailable", checkoutErrorKey("server_misconfigured") === "checkoutPage.errors.providerUnavailable");
+check("unknown code maps to generic", checkoutErrorKey("nonsense") === "checkoutPage.errors.generic");
+check("manual-review code detector", isManualReviewCode("crypto_destination_unconfigured"));
+check("non-manual code detector", !isManualReviewCode("rate_limited"));
+check("crypto destination key", destinationMissingKey("crypto") === "checkoutPage.manualReviewAction.noDestination");
+check("bank destination key", destinationMissingKey("bank") === "checkoutPage.bank.destinationMissing");
+check("checkout page uses the manual-review mapping", CHECKOUT_PAGE.includes("isManualReviewCode(code)"));
+check("raw error codes are never shown", CHECKOUT_PAGE.includes("checkoutErrorKey(code)"));
+for (const loc of LOCALES) {
+  const start = I18N.indexOf(`const ${loc}Translation = `);
+  const next = LOCALES.indexOf(loc) + 1;
+  const end = next < LOCALES.length
+    ? I18N.indexOf(`const ${LOCALES[next]}Translation = `)
+    : I18N.length;
+  const block = I18N.slice(start, end);
+  check(`${loc}: retry key`, block.includes('"retry":'));
+  check(`${loc}: errors.manualReview`, block.includes('"manualReview":'));
+  check(`${loc}: crypto.destinationLabel`, block.includes('"destinationLabel":'));
+  check(`${loc}: crypto.confirmationsLabel`, block.includes('"confirmationsLabel":'));
+  check(`${loc}: bank.destinationMissing`, block.includes('"destinationMissing":'));
+  check(`${loc}: bank.paymentLinkLabel`, block.includes('"paymentLinkLabel":'));
+  check(`${loc}: bank.recipientLabel`, block.includes('"recipientLabel":'));
+  check(`${loc}: bank.referenceInstructionsLabel`, block.includes('"referenceInstructionsLabel":'));
+}
+
+// ---------------------------------------------------------------------------
+section("[14] No destination secret in the browser bundle or logs");
+for (const token of ["CRYPTO_DESTINATION_", "WISE_PAYMENT_LINK", "WISE_ACCOUNT_NUMBER", "WISE_IBAN", "SUPABASE_SERVICE_ROLE_KEY"]) {
+  check(`src/ does not reference ${token}`, !new RegExp(token).test(
+    CHECKOUT_PAGE + CRYPTO_PANEL + BANK_PANEL + CLIENT_CHECKOUT,
+  ));
+}
+check("crypto handler logs only a value-free status", /console\.error\("\[crypto-checkout\] destination unavailable",\s*\{[\s\S]*?network:[\s\S]*?status:[\s\S]*?reason:/.test(CRYPTO_FN));
+check("wise handler logs only a value-free status", /console\.error\("\[wise-checkout\] destination unavailable",\s*\{[\s\S]*?status:[\s\S]*?reason:/.test(WISE_FN));
+check("configuration report exposes no address", !JSON.stringify(readyReport).includes("TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"));
+check("crypto panel shows the manual-review message", CRYPTO_PANEL.includes("checkoutPage.manualReviewAction.noDestination"));
+check("bank panel shows the manual-review message", BANK_PANEL.includes("checkoutPage.bank.destinationMissing"));
+check("panels offer a retry", CRYPTO_PANEL.includes("checkoutPage.retry") && BANK_PANEL.includes("checkoutPage.retry"));
+check("crypto panel keeps the wrong-network warning", CRYPTO_PANEL.includes("checkoutPage.crypto.wrongNetworkWarning"));
+check("crypto panel only renders the server address", CRYPTO_PANEL.includes("response?.deposit_address"));
+check("bank panel only renders the server details", BANK_PANEL.includes("response?.bank_details"));
+check("bank panel renders the Wise link only when returned", BANK_PANEL.includes("wise?.payment_link"));
+check("checkout-config reports no destination value", !/deposit_address|bank_details|account_number/.test(
+  read("supabase/functions/checkout-config/index.ts"),
+));
+check("config module exposes the configuration report", CONFIG_SHARED.includes("describePaymentConfiguration"));
+
+console.log(`\nResult: ${passed} passed, ${failed} failed.`);
+if (failed > 0) Deno.exit(1);

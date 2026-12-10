@@ -1,4 +1,4 @@
-.PHONY: test test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build
+.PHONY: test test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-crypto-wise test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build check-payment-config
 
 # ---------------------------------------------------------------------------
 # Local validation only. No deploy. No migration. No secrets.
@@ -57,6 +57,20 @@ test-checkout:
 	deno run -A supabase/functions/_test/checkout-redesign-tests.ts
 	deno run -A supabase/functions/_test/plan-selection-prefill-tests.ts
 	deno run -A supabase/functions/_test/manual-review-tests.ts
+	deno run -A supabase/functions/_test/crypto-wise-checkout-tests.ts
+
+# Crypto + Wise/bank manual-review flows: configured vs missing destinations,
+# asset/network allowlists, canonical plan/amount/currency, duplicate
+# submissions, never-confirmed status, operator transitions, safe errors and
+# no secret in the bundle. No network, no DB.
+test-crypto-wise:
+	deno run -A supabase/functions/_test/crypto-wise-checkout-tests.ts
+
+# Value-free configuration check: missing / invalid / ready for every crypto
+# network and Wise. Reads Edge secrets from the environment; never prints a
+# destination value. Pass --strict to exit non-zero on invalid configuration.
+check-payment-config:
+	deno run -A scripts/check-payment-config.ts
 
 # Crypto/Wise manual-review submission: only ever pending_manual, never a
 # confirmed status; only the caller's own payment; final states refused;

@@ -159,6 +159,19 @@ check('manual-payment-submit is JWT protected', read('supabase/config.toml').inc
 check('manual-review labels are translated in all 11', (S.i18n.match(/"submitCrypto"/g) ?? []).length === 11 && (S.i18n.match(/"submitBank"/g) ?? []).length === 11);
 check('success page offers a check-again action', S.success.includes('checkoutSuccess.checkAgain'));
 
+console.log('\n[12] Crypto/Wise destinations and manual review');
+check('logic maps a missing crypto destination to manual review', S.logic.includes('crypto_destination_unconfigured: "manualReview"'));
+check('logic maps a missing Wise destination to manual review', S.logic.includes('wise_destination_unconfigured: "manualReview"'));
+check('checkout page uses the method-aware manual-review key', S.page.includes('isManualReviewCode(code)') && S.page.includes('destinationMissingKey(which)'));
+check('crypto handler fails closed with a stable code', S.cryptoFn.includes('crypto_destination_unconfigured'));
+check('wise handler fails closed with a stable code', S.wise.includes('wise_destination_unconfigured'));
+check('config exposes a value-free configuration report', S.config.includes('describePaymentConfiguration'));
+check('crypto panel offers a retry', S.crypto.includes('checkoutPage.retry'));
+check('bank panel offers a retry', S.bank.includes('checkoutPage.retry'));
+check('bank panel renders the server Wise link only', S.bank.includes('wise?.payment_link'));
+check('crypto handler returns a public summary', S.cryptoFn.includes('toPublicPaymentSummary'));
+check('pending payment persists plan_id', read('supabase/functions/_shared/option_a/payments.ts').includes('plan_id: params.planId'));
+
 if (failures > 0) {
   console.error(`\ncheckout contract check FAILED (${failures} failure(s))`);
   process.exit(1);
