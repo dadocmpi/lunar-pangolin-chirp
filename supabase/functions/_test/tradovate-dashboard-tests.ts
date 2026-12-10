@@ -134,12 +134,14 @@ test("appId/appVersion default to Braxel when unset", () => {
   return r.appId === "Braxel" && !!r.appVersion;
 });
 
-console.log("\n[7] Dashboard renders the Tradovate card first; KYC never blocks");
+console.log("\n[7] Dashboard renders the Tradovate card in Integrations; KYC never blocks");
 const dash = read("src/pages/Dashboard.tsx");
 const banner = read("src/components/KycReminderBanner.tsx");
 const card = read("src/components/TradovateConnectCard.tsx");
-test("Tradovate card is the first element in the services view",
-  dash.indexOf("<TradovateConnectCard />") < dash.indexOf("<KycReminderBanner"));
+test("Tradovate card is rendered inside the Integrations view",
+  /activeView === 'integrations' && \([\s\S]{0,240}?<TradovateConnectCard \/>/.test(dash));
+test("Tradovate card is not the overview hero",
+  dash.indexOf("<TradovateConnectCard />") > dash.indexOf("activeView === 'accounts'"));
 test("card renders exactly once", (dash.match(/<TradovateConnectCard \/>/g) || []).length === 1);
 test("dashboard never gates on kycStatus === 'approved' for entry",
   !/kycStatus\s*!==\s*'approved'\s*\?\s*\(/.test(dash) || dash.includes("WithdrawalKycGate"));
