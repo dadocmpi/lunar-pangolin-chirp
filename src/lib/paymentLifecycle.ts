@@ -101,6 +101,40 @@ export function canConnectProvider(state: PaymentLifecycleState): boolean {
   return state === "active";
 }
 
+const PAYMENT_STATUS_TO_STATE: Record<string, PaymentLifecycleState> = {
+  pending_manual: "manual_review",
+  rejected: "failed",
+  canceled: "cancelled",
+};
+
+/**
+ * Label key for the PAYMENT state alone. Kept separate from the activation
+ * state so the dashboard can show "Payment confirmed" and "Activation
+ * pending" side by side — they are different facts.
+ */
+export function paymentStatusLabelKey(status: string | null | undefined): string {
+  const raw = (status ?? "").toLowerCase();
+  const mapped = PAYMENT_STATUS_TO_STATE[raw] ?? raw;
+  const known = (PAYMENT_LIFECYCLE_STATES as readonly string[]).includes(mapped)
+    ? (mapped as PaymentLifecycleState)
+    : "pending";
+  return `paymentCard.statuses.${known}`;
+}
+
+/**
+ * Label key for the ACCOUNT/ACTIVATION state, or null when no activation
+ * record exists yet (the payment is not confirmed).
+ */
+export function activationStatusLabelKey(
+  status: string | null | undefined,
+): string | null {
+  const raw = (status ?? "").toLowerCase();
+  if (!raw) return null;
+  const known = ["activation_pending", "active", "suspended", "disconnected"];
+  const state = known.includes(raw) ? raw : "activation_pending";
+  return `paymentCard.statuses.${state}`;
+}
+
 /** Whole seconds remaining until an ISO expiry, or null when not applicable. */
 export function remainingSeconds(
   expiresAt: string | null | undefined,
