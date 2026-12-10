@@ -33,6 +33,7 @@ import {
   prefillCheckoutCustomer,
   resolveCheckoutPlanKey,
   resolveMethodAvailability,
+  submitManualReview,
   toBillingPayload,
   validateCheckoutCustomer,
   type CheckoutBillingPayload,
@@ -129,6 +130,9 @@ const Checkout = () => {
   const [methodErrors, setMethodErrors] = useState<Partial<Record<CheckoutMethodId, string>>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [paymentId, setPaymentId] = useState<string | null>(null);
+  const [reviewBusy, setReviewBusy] = useState<CheckoutMethodId | null>(null);
+  const [reviewSubmitted, setReviewSubmitted] = useState<Partial<Record<CheckoutMethodId, boolean>>>({});
+  const [reviewError, setReviewError] = useState<Partial<Record<CheckoutMethodId, string>>>({});
 
   const [consent, setConsent] = useState({ terms: false, privacy: false });
   const [consentError, setConsentError] = useState<string | null>(null);
@@ -492,6 +496,46 @@ const Checkout = () => {
     }
   };
 
+  /**
+   * "I have sent the payment" — submit the caller's own crypto/Wise payment for
+   * manual review. This only records a reference/note and moves the payment to
+   * `pending_manual` server-side; it never confirms the payment.
+   */
+  const handleManualReview = async (
+    which: "crypto" | "bank",
+    reference: string,
+    note: string,
+  ) => {
+    if (reviewBusy) return;
+    const targetId = responses[which]?.payment?.id ?? paymentId;
+    if (!targetId) return;
+    setReviewBusy(which);
+    setReviewError((prev) => ({ ...prev, [which]: undefined }));
+    try {
+      const result = await submitManualReview({ paymentId: targetId, reference, note });
+      setReviewSubmitted((prev) => ({ ...prev, [which]: true }));
+      setPaymentId(result.payment?.id ?? targetId);
+      setResponses((prev) => {
+        const current = prev[which];
+        if (!current) return prev;
+        return {
+          ...prev,
+          [which]: {
+            ...current,
+            payment: current.payment
+              ? { ...current.payment, status: result.status }
+              : current.payment,
+          },
+        };
+      });
+    } catch (err) {
+      const code = err instanceof Error ? err.message : "unknown";
+      setReviewError((prev) => ({ ...prev, [which]: t(checkoutErrorKey(code)) }));
+    } finally {
+      setReviewBusy(null);
+    }
+  };
+
   const handleMethodChange = (next: CheckoutMethodId) => {
     if (!resolveMethodAvailability(config, next).available) return;
     setMethod(next);
@@ -737,6 +781,10 @@ const Checkout = () => {
                       disabled={!resolveMethodAvailability(config, "crypto").available}
                       response={responses.crypto ?? null}
                       status={badgeStatus(serverStatus?.status ?? responses.crypto?.payment?.status)}
+                      onSubmitReview={(reference, note) => handleManualReview("crypto", reference, note)}
+                      reviewBusy={reviewBusy === "crypto"}
+                      reviewSubmitted={Boolean(reviewSubmitted.crypto)}
+                      reviewError={reviewError.crypto ?? null}
                     />
                   )}
 
@@ -747,6 +795,10 @@ const Checkout = () => {
                       disabled={!resolveMethodAvailability(config, "bank").available}
                       response={responses.bank ?? null}
                       status={badgeStatus(serverStatus?.status ?? responses.bank?.payment?.status)}
+                      onSubmitReview={(reference, note) => handleManualReview("bank", reference, note)}
+                      reviewBusy={reviewBusy === "bank"}
+                      reviewSubmitted={Boolean(reviewSubmitted.bank)}
+                      reviewError={reviewError.bank ?? null}
                     />
                   )}
 

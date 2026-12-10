@@ -1,0 +1,296 @@
+# Checkout & payment lifecycle runbook
+
+This runbook describes the production checkout flow for Braxel Markets: the
+canonical plan/price source, the Stripe Test-Mode verification path, the
+crypto/Wise manual-review path, the payment state machine, activation, emails,
+the operator view, the security boundaries and the manual Test-Mode procedure.
+
+It is a description of what the code already does. It does not enable live
+payments and does not invent any provider, wallet, network, price or currency.
+
+---
+
+## 1. Canonical data
+
+| Concern | Single source of truth |
+| --- | --- |
+| Plans, USD prices, managed capital | `src/lib/plans.ts` (client) and `supabase/functions/_shared/plans.ts` (server) — kept in parity by `npm run check:payments` |
+| Stripe Price IDs | Edge secrets `STRIPE_PRICE_STARTER_USD`, `STRIPE_PRICE_PROFESSIONAL_USD`, `STRIPE_PRICE_BUSINESS_USD`, `STRIPE_PRICE_ENTERPRISE_USD` |
+| Checkout method availability | `supabase/functions/_shared/checkout/config.ts` (served by `checkout-config`) |
+| Payment destination (Wise / crypto) | `supabase/functions/_shared/payment-destinations.ts` |
+| Lifecycle derivation | `supabase/functions/_shared/activation/lifecycle.ts` (server) and `src/lib/paymentLifecycle.ts` (client mirror) |
+
+The browser never sends an amount, currency, plan key, price, payment status,
+user id or activation status that the server trusts. Those are re-derived
+server-side from the canonical tables and the JWT user.
+
+---
+
+## 2. Flow
+
+```
+/pricing → select plan → /checkout?plan=<key>
+        → authenticated checkout (profile prefill)
+        → choose method: card | crypto | bank
+        → payment status (polled, server-authoritative)
+        → dashboard / onboarding / activation
+```
+
+- Unauthenticated visitors are sent to `/login` with the plan preserved in
+  router state; login returns them to `/checkout?plan=<key>`.
+- `/register-application` redirects into `/checkout`; it never renders a second
+  empty form.
+- `application-ensure` (JWT, rate-limited) reuses the latest open application
+  instead of inserting a duplicate on refresh or retry. Each method keeps one
+  stable idempotency key.
+
+---
+
+## 3. Payment state machine
+
+Canonical states (`supabase/functions/_shared/activation/lifecycle.ts`):
+
+| State | Meaning | Set by |
+| --- | --- | --- |
+| `created` | Payment row created, nothing sent yet | checkout endpoints |
+| `pending` | Awaiting the provider | Stripe session created, crypto deposit requested |
+| `processing` | Provider accepted, not independently verified | Stripe pending |
+| `manual_review` (`pending_manual`) | Customer submitted crypto/Wise proof; operator must verify | `manual-payment-submit`, `wise-checkout` |
+| `confirmed` | Independently verified | Stripe webhook / `stripe-reconcile`; operator approve of a manual review |
+| `failed` | Provider declined or operator rejected | Stripe failure; operator reject |
+| `expired` | Stripe session expired | webhook |
+| `canceled` | Subscription canceled | webhook |
+| `refunded` | Refunded | webhook |
+| `disputed` | Chargeback | webhook |
+| `past_due` | Renewal payment failed | webhook |
+
+Refund and dispute always win over `active`. A browser redirect, URL parameter,
+localStorage value or customer click can never produce `confirmed`.
+
+Mapping examples:
+
+- Stripe checkout created → `pending`
+- `checkout.session.completed` but not independently validated → stays
+  `pending`/`processing` (never auto-confirmed)
+- Verified session (mode `subscription`, USD, canonical amount, plan match,
+  subscription id, same-owner application) → `confirmed`
+- Crypto/Wise "I have sent the payment" → `manual_review` (`pending_manual`)
+- Operator approve → `confirmed` + activation
+- Operator reject → `failed`
+
+---
+
+## 4. Stripe server-side verification
+
+`stripe-webhook` verifies the raw signature with `STRIPE_WEBHOOK_SECRET`, then
+parses the event. Confirmation lives in one place:
+`supabase/functions/_shared/stripe/sessionValidation.ts` +
+`supabase/functions/_shared/stripe/confirmation.ts`. It retrieves the Checkout
+Session server-side and requires:
+
+- `mode = subscription`
+- USD currency and the canonical amount
+- `payment_status` `paid` or `no_payment_required`
+- the configured Stripe Price ID / plan match
+- a subscription id and a same-owner application
+- the authenticated Braxel user identity
+
+A failed check flags the payment for manual review and never confirms it.
+
+`stripe-reconcile` (JWT, rate-limited, payments-gated) recovers a lost
+`checkout.session.completed`: it retrieves the session from Stripe and applies
+the same validation and the same idempotent confirmation writer. The checkout
+success page calls it before polling and offers a "Check payment again" action
+that never marks anything paid from the browser.
+
+Handled Stripe events: `checkout.session.completed`, `invoice.paid`,
+`invoice.payment_failed`, `customer.subscription.updated`,
+`customer.subscription.deleted`, `charge.refunded`, `charge.dispute.created`.
+
+Duplicate/replayed webhooks are idempotent (stable event ids, conditional
+updates). Every lifecycle transition writes to `payment_audit_log`.
+
+`stripe-checkout` returns `{ url, pending_payment_id, status: "pending" }` so the
+page can poll the caller's own payment while the browser is on Stripe.
+
+---
+
+## 5. Crypto and Wise (manual review)
+
+There is no crypto provider, QR provider, Wise API or banking integration in the
+repository. Both methods are manual-review only.
+
+1. The customer requests instructions:
+   - `crypto-checkout` returns only the assets/networks/addresses configured in
+     `CRYPTO_DESTINATION_*` (test mode returns the safe placeholders) and
+     creates a `pending` payment row.
+   - `wise-checkout` returns only the bank details configured in `WISE_*` (test
+     mode returns the safe placeholders) and creates a `pending_manual` row.
+   - If nothing is configured, both fail closed (`503`) — no wallet, IBAN,
+     SWIFT, link or network is ever fabricated.
+2. The customer clicks "I have sent the payment/transfer", which calls
+   `manual-payment-submit`:
+   - JWT required; the payment is loaded scoped to the JWT user (a foreign id
+     is `404`).
+   - Only `crypto` / `wise` are eligible; a card payment is rejected.
+   - Final statuses (`confirmed`, `rejected`, `refunded`, `disputed`,
+     `canceled`) refuse a new submission (`409 invalid_transition`).
+   - The request may carry only an optional reference and note (bounded, 120 /
+     500 chars). Plan, amount, currency and method come from the stored row.
+   - It moves the row to `pending_manual` (metadata merged, audit event
+     `manual_submit:<id>`, owner notification, customer acknowledgement email
+     with a stable provider idempotency key).
+   - It never confirms a payment and never creates an entitlement.
+3. An operator verifies the transfer and approves (or rejects / requests info)
+   in `/operator/payments`. Approve is the only path from `pending_manual` to
+   `confirmed`, and it runs the shared activation service.
+
+The required manual-review message is shown when no crypto destination is
+configured: "Crypto payment is currently handled by manual review. Contact
+support for the current payment instructions." (localized in all 11 locales).
+
+---
+
+## 6. Profile prefill
+
+`Checkout.tsx` loads the JWT user's profile through authenticated Supabase
+reads and prefills first name, last name, email, phone, country and address
+(street, number, complement, city, state, postal code). Every field is editable;
+missing fields are marked required. Profile edits are persisted through the
+JWT-verified `profile-submit` Edge Function (never localStorage). The checkout
+is resilient to refresh, back button, duplicate clicks and expired sessions; an
+incomplete profile is collected inline instead of redirecting away.
+
+---
+
+## 7. Activation and account lifecycle
+
+A verified payment (`confirmed`) triggers
+`supabase/functions/_shared/activation/activationService.ts`
+`activatePlanFromVerifiedPayment()`, which upserts `plan_activations` (unique
+`payment_id`), issues the public `BRX-XXXXXXXX` account id, updates the
+`services` entitlement and appends to `payment_audit_log`. It is idempotent and
+never overwrites an operator suspension/disconnection.
+
+Payment confirmation and account activation are separate states shown
+separately in the dashboard. Refunds, disputes and cancellations never leave a
+customer marked active when the business rule requires suspension or review
+(the operator acts from `/operator/payments`). No credentials or passwords are
+emailed; account access uses the secure dashboard link only.
+
+---
+
+## 8. Emails
+
+`supabase/functions/_shared/emailTemplates.ts` (pure builders) +
+`supabase/functions/_shared/userEmail.ts` (delivery) send customer email via
+Resend. `supabase/functions/_shared/email.ts` sends owner notifications. No
+email key ever reaches the frontend.
+
+Templates: `payment_received`, `payment_pending_manual_review`, `payment_failed`,
+`account_activated`, `account_suspended`, `payment_refunded`,
+`payment_disputed`. Each email carries the customer name, plan, status, the next
+action and a safe dashboard link. It never carries a password, secret, API key,
+card data or provider credential, and it never claims a payment is confirmed or
+an account is active before the server has verified it.
+
+---
+
+## 9. Operator behavior
+
+`operator-payments` (JWT + `requireOperator`, `app_metadata.operator === true`,
+rate-limited) is the only operator payment surface:
+
+- list/detail/audit of payments (customer id/name/email, plan, expected amount,
+  method, status, timestamps, activation)
+- the customer-submitted manual reference and note (from `metadata.manual_review`)
+- `approve_payment | reject_payment | request_info | activate | suspend |
+  disconnect | reinstate`
+- every decision is a conditional, idempotent update that appends a stable
+  `payment_audit_log` event with the operator as actor.
+
+UI: `/operator/payments`.
+
+---
+
+## 10. Security protections
+
+- JWT verification on every payment endpoint; ownership scoping
+  (`.eq("user_id", user.id)`); a foreign id returns 404 (no IDOR).
+- RLS on `pending_payments`, `plan_activations`, `payment_audit_log`;
+  service-role-only writes.
+- Operator authorization is server-side (`app_metadata.operator === true`).
+- Per-IP and per-user rate limits on sensitive endpoints (including
+  `manual-payment-submit`).
+- Bounded JSON bodies (`readJsonBody`), input validation, safe error codes (raw
+  provider errors are never shown to customers).
+- Idempotency: stable checkout idempotency keys, `409 duplicate_checkout`,
+  duplicate webhook handling, idempotent activation and email.
+- No client-side payment confirmation, no trust in localStorage, URL price,
+  client user id or browser redirect parameters.
+- No secret, card number or provider response body is logged or returned.
+
+---
+
+## 11. Secrets / environment
+
+| Name | Purpose |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe API (test mode key only) |
+| `STRIPE_WEBHOOK_SECRET` | Webhook signature verification |
+| `STRIPE_PRICE_STARTER_USD` … `STRIPE_PRICE_ENTERPRISE_USD` | Canonical Stripe Prices |
+| `STRIPE_SUCCESS_URL` / `STRIPE_CANCEL_URL` | Hosted Checkout redirects |
+| `PAYMENTS_ENABLED` / `TEST_PAYMENT_MODE` | Server payments gate |
+| `WISE_*` | Wise/bank destination (unset → manual review only) |
+| `CRYPTO_DESTINATION_*` | Crypto asset/network/address (unset → manual review only) |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` | Email delivery |
+| `APP_URL` | Dashboard link in emails |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` | Platform |
+
+Leave `WISE_*` and `CRYPTO_DESTINATION_*` unset unless real destinations exist;
+the manual-review message is the correct production state until then.
+
+---
+
+## 12. Test-Mode procedure
+
+1. Create or use a test account and sign in.
+2. Choose each plan from `/pricing`; confirm the canonical USD price.
+3. Confirm the profile prefill shows first/last name, email, phone and address,
+   and that missing fields are marked required.
+4. Card: click "Continue to secure card payment".
+5. On Stripe Checkout use test card `4242 4242 4242 4242`, any future expiry, any
+   CVC.
+6. Confirm the redirect back to `/checkout/success`.
+7. Confirm the webhook is delivered (Stripe CLI or dashboard) and the session is
+   validated server-side.
+8. Confirm the payment state becomes `confirmed` only after verification.
+9. Confirm the dashboard shows the payment status and the separate activation
+   status.
+10. Confirm the confirmation email (name, plan, status, next step, dashboard
+    link) and that it contains no secret.
+11. Confirm activation remains a separate, operator-controlled state.
+12. Test a failed payment (`4000 0000 0000 0002`) and a duplicate retry; confirm
+    `409 duplicate_checkout` is shown as a duplicate, not a crash.
+13. Crypto/Wise: request instructions, click "I have sent the payment/transfer",
+    and confirm the payment becomes `manual_review`/`pending_manual` — never
+    `confirmed`. Approve it as an operator and confirm it then becomes
+    `confirmed` and activates.
+
+Never use live keys or live payments.
+
+---
+
+## 13. Known limitations / manual configuration
+
+- No automated crypto or Wise integration exists; both are manual review.
+- In test mode the crypto/Wise destinations are safe placeholders, not real
+  addresses or bank details.
+- The `applications` row (terms/privacy consent) is still created by the
+  checkout ensure step; legal consent copy is unchanged.
+- Refund/dispute/cancellation handling for an already-active customer is an
+  operator/business decision (see `docs/account-lifecycle-runbook.md`); it is
+  not fully automated.
+- Production deploy requires applying migrations, deploying the new
+  `manual-payment-submit` function and configuring the Stripe webhook endpoint
+  with the seven events above.

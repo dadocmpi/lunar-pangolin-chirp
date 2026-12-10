@@ -36,7 +36,8 @@ const CheckoutSuccess = () => {
   const [lookupError, setLookupError] = useState<string | null>(null);
 
   // The page polls the server-side payment status. We never trust the URL alone.
-  const { view: serverStatus } = usePaymentStatus(pendingPaymentId, 3000);
+  const { view: serverStatus, reload: reloadStatus } = usePaymentStatus(pendingPaymentId, 3000);
+  const [reconciling, setReconciling] = useState(false);
 
   // Track if we already redirected to login so we don't loop.
   const redirectedRef = useRef(false);
@@ -135,6 +136,32 @@ const CheckoutSuccess = () => {
 
     init();
   }, [sessionId, navigate, t]);
+
+  // "Check payment again" — re-run the authenticated reconciliation and refresh
+  // the polled status. It only asks the server to re-verify with Stripe; it can
+  // never mark the payment paid from the browser.
+  const reconcileNow = async () => {
+    if (reconciling) return;
+    setReconciling(true);
+    try {
+      const { data: { session: authSession } } = await supabase.auth.getSession();
+      if (authSession?.access_token && sessionId) {
+        await fetch(functionsUrl("stripe-reconcile"), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authSession.access_token}`,
+          },
+          body: JSON.stringify({ sessionId }),
+        });
+      }
+      reloadStatus();
+    } catch (reconcileErr) {
+      console.warn("stripe-reconcile failed", reconcileErr);
+    } finally {
+      setReconciling(false);
+    }
+  };
 
   const paymentsEnabled = isPaymentsEnabled();
 
@@ -287,6 +314,22 @@ const CheckoutSuccess = () => {
               <p className="text-slate-200 mt-1">{String(serverStatus.status)}</p>
             </div>
           )}
+
+          <div className="space-y-2">
+            <Button
+              type="button"
+              onClick={reconcileNow}
+              disabled={reconciling}
+              aria-busy={reconciling}
+              className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-6"
+            >
+              {reconciling && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+              {t("checkoutSuccess.checkAgain")}
+            </Button>
+            <p className="text-[9px] uppercase tracking-widest text-slate-600 leading-relaxed">
+              {t("checkoutSuccess.checkAgainNote")}
+            </p>
+          </div>
 
           <div className="p-4 bg-white/[0.02] border border-dashed border-white/10 flex items-start gap-3">
             <ShieldCheck size={18} className="text-[#C5A059] shrink-0 mt-0.5" />

@@ -51,6 +51,12 @@ verify_jwt = true
 [functions.application-ensure]
 verify_jwt = true
 
+# manual-payment-submit is the customer's "I have sent the payment" action for
+# crypto/Wise. It can only move the caller's OWN payment to `pending_manual`; it
+# never confirms a payment. Identity is always the JWT user.
+[functions.manual-payment-submit]
+verify_jwt = true
+
 # operator-payments is the operator view + manual payment actions. It must
 # always require a JWT: authorization is re-checked server-side against
 # app_metadata.operator === true. Kept explicit so a future edit cannot make it
