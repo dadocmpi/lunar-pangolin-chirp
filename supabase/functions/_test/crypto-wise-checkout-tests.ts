@@ -469,6 +469,51 @@ const usdcPolygonLabel = cryptoNetworkLabel({
   configured: true,
 });
 check("USDC Polygon displays as USDC · Polygon", usdcPolygonLabel === "USDC · Polygon");
+const polPolygonLabel = cryptoNetworkLabel({
+  id: "POL_POLYGON",
+  symbol: "POL",
+  asset: "POL",
+  network: "Polygon",
+  networkLabel: "Polygon",
+  configured: true,
+});
+check("POL Polygon displays as POL · Polygon", polPolygonLabel === "POL · Polygon");
+const lineaLabel = cryptoNetworkLabel({
+  id: "LINEA",
+  symbol: "ETH",
+  asset: "ETH",
+  network: "Linea",
+  networkLabel: "Linea",
+  configured: true,
+});
+check("ETH Linea displays as ETH · Linea", lineaLabel === "ETH · Linea");
+const baseLabel = cryptoNetworkLabel({
+  id: "BASE",
+  symbol: "ETH",
+  asset: "ETH",
+  network: "Base",
+  networkLabel: "Base",
+  configured: true,
+});
+check("ETH Base displays as ETH · Base", baseLabel === "ETH · Base");
+const arbitrumLabel = cryptoNetworkLabel({
+  id: "ARBITRUM",
+  symbol: "ETH",
+  asset: "ETH",
+  network: "Arbitrum",
+  networkLabel: "Arbitrum",
+  configured: true,
+});
+check("ETH Arbitrum displays as ETH · Arbitrum", arbitrumLabel === "ETH · Arbitrum");
+const monadLabel = cryptoNetworkLabel({
+  id: "MONAD",
+  symbol: "MON",
+  asset: "MON",
+  network: "Monad",
+  networkLabel: "Monad",
+  configured: true,
+});
+check("MON Monad displays as MON · Monad", monadLabel === "MON · Monad");
 check(
   "no canonical pair repeats the network id as the label",
   !CRYPTO_NETWORKS.some((n) => n.asset === n.network),
@@ -516,6 +561,68 @@ const polygonEnv = envFrom({ CRYPTO_DESTINATION_USDC_POLYGON: EVM_ADDR });
 check("USDC Polygon address resolves", resolveCryptoDestination("POLYGON", polygonEnv)?.asset === "USDC");
 const solEnv = envFrom({ CRYPTO_DESTINATION_SOL_SOLANA: SOL_ADDR });
 check("Solana address resolves", resolveCryptoDestination("SOL", solEnv)?.asset === "SOL");
+const polEnv = envFrom({ CRYPTO_DESTINATION_POL_POLYGON: EVM_ADDR });
+const pol = resolveCryptoDestination("POL_POLYGON", polEnv);
+check("POL Polygon address resolves", pol?.asset === "POL");
+check("POL network label is Polygon", pol?.network_label === "Polygon");
+const lineaEnv = envFrom({ CRYPTO_DESTINATION_ETH_LINEA: EVM_ADDR });
+check("ETH Linea address resolves", resolveCryptoDestination("LINEA", lineaEnv)?.asset === "ETH");
+const baseEnv = envFrom({ CRYPTO_DESTINATION_ETH_BASE: EVM_ADDR });
+check("ETH Base address resolves", resolveCryptoDestination("BASE", baseEnv)?.asset === "ETH");
+const arbitrumEnv = envFrom({ CRYPTO_DESTINATION_ETH_ARBITRUM: EVM_ADDR });
+check(
+  "ETH Arbitrum address resolves",
+  resolveCryptoDestination("ARBITRUM", arbitrumEnv)?.asset === "ETH",
+);
+const monadEnv = envFrom({ CRYPTO_DESTINATION_MON_MONAD: EVM_ADDR });
+check("MON Monad address resolves", resolveCryptoDestination("MONAD", monadEnv)?.asset === "MON");
+
+check(
+  "POL env candidate is canonical",
+  cryptoAddressEnvCandidates("POL_POLYGON")[0] === "CRYPTO_DESTINATION_POL_POLYGON",
+);
+check(
+  "Linea env candidate is canonical",
+  cryptoAddressEnvCandidates("LINEA")[0] === "CRYPTO_DESTINATION_ETH_LINEA",
+);
+check(
+  "Base env candidate is canonical",
+  cryptoAddressEnvCandidates("BASE")[0] === "CRYPTO_DESTINATION_ETH_BASE",
+);
+check(
+  "Arbitrum env candidate is canonical",
+  cryptoAddressEnvCandidates("ARBITRUM")[0] === "CRYPTO_DESTINATION_ETH_ARBITRUM",
+);
+check(
+  "Monad env candidate is canonical",
+  cryptoAddressEnvCandidates("MONAD")[0] === "CRYPTO_DESTINATION_MON_MONAD",
+);
+
+const aliasAllowEnv = envFrom({
+  CRYPTO_DESTINATION_ETH_ETHEREUM: EVM_ADDR,
+  CRYPTO_DESTINATION_BNB_BSC: EVM_ADDR,
+  CRYPTO_DESTINATION_USDC_POLYGON: EVM_ADDR,
+  CRYPTO_DESTINATION_POL_POLYGON: EVM_ADDR,
+  CRYPTO_ALLOWED_NETWORKS: "ETHEREUM,BSC,MATIC,POL",
+  CRYPTO_ALLOWED_ASSETS: "ETHEREUM,BNB,USDC,POL",
+});
+check("ETHEREUM alias allows ETH", cryptoDestinationCheck("ETH", aliasAllowEnv).status === "ready");
+check("BSC alias allows BNB", cryptoDestinationCheck("BNB", aliasAllowEnv).status === "ready");
+check(
+  "MATIC alias allows USDC Polygon",
+  cryptoDestinationCheck("POLYGON", aliasAllowEnv).status === "ready",
+);
+check(
+  "POL alias allows POL Polygon",
+  cryptoDestinationCheck("POL_POLYGON", aliasAllowEnv).status === "ready",
+);
+check(
+  "MATIC is not an asset alias for POL",
+  cryptoDestinationCheck("POL_POLYGON", envFrom({
+    CRYPTO_DESTINATION_POL_POLYGON: EVM_ADDR,
+    CRYPTO_ALLOWED_ASSETS: "MATIC",
+  })).status === "unsupported",
+);
 
 const policyEnv = envFrom({
   CRYPTO_DESTINATION_USDT_TRC20: TRON_ADDR,

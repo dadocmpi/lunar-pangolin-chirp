@@ -126,9 +126,11 @@ repository. Both methods are manual-review only.
      destination is configured, well-formed and allowed by the canonical
      registry (`supabase/functions/_shared/crypto/networks.ts`). The registry
      uses unambiguous labels (`BTC · Bitcoin`, `USDT · TRC20`,
-     `USDT · Ethereum`, `ETH · Ethereum`, `USDC · Polygon`) and never renders
-     `BTC · BTC`. Test mode does **not** substitute a placeholder: a missing,
-     placeholder, testnet or malformed address is unconfigured, never sent.
+     `USDT · Ethereum`, `ETH · Ethereum`, `USDC · Polygon`, `POL · Polygon`,
+     `BNB · BNB Smart Chain`, `ETH · Linea`, `ETH · Base`, `ETH · Arbitrum`,
+     `MON · Monad`, `SOL · Solana`) and never renders `BTC · BTC`. Test mode
+     does **not** substitute a placeholder: a missing, placeholder, testnet or
+     malformed address is unconfigured, never sent.
    - Optional per-destination policy: `_LABEL`, `_MEMO`,
      `_VERIFICATION` and `CRYPTO_REQUIRED_CONFIRMATIONS_<ASSET>_<NETWORK>`
      (legacy `CRYPTO_REQUIRED_CONFIRMATIONS_<NETWORK>` also accepted). A
@@ -289,7 +291,12 @@ UI: `/operator/payments`.
 | `CRYPTO_DESTINATION_USDT_ETHEREUM` | Real USDT Ethereum address |
 | `CRYPTO_DESTINATION_ETH_ETHEREUM` | Real ETH Ethereum address |
 | `CRYPTO_DESTINATION_USDC_POLYGON` | Real USDC Polygon address |
+| `CRYPTO_DESTINATION_POL_POLYGON` | Real POL Polygon address (separate from USDC) |
 | `CRYPTO_DESTINATION_BNB_BSC` | Real BNB Smart Chain address |
+| `CRYPTO_DESTINATION_ETH_LINEA` | Real ETH Linea address |
+| `CRYPTO_DESTINATION_ETH_BASE` | Real ETH Base address |
+| `CRYPTO_DESTINATION_ETH_ARBITRUM` | Real ETH Arbitrum address |
+| `CRYPTO_DESTINATION_MON_MONAD` | Real MON Monad address |
 | `CRYPTO_DESTINATION_SOL_SOLANA` | Real Solana address |
 | `CRYPTO_DESTINATION_<...>_LABEL` / `_MEMO` / `_VERIFICATION` | Optional human label, memo/tag and operator verification copy |
 | `CRYPTO_REQUIRED_CONFIRMATIONS_<ASSET>_<NETWORK>` | Optional approved confirmation policy (legacy `CRYPTO_REQUIRED_CONFIRMATIONS_<NETWORK>` accepted) |
@@ -297,6 +304,16 @@ UI: `/operator/payments`.
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` | Email delivery |
 | `APP_URL` | Dashboard link in emails |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` | Platform |
+
+Canonical allowlist values:
+
+- `CRYPTO_ALLOWED_NETWORKS`: `BTC,TRC20,USDT_ETH,ETH,POLYGON,POL_POLYGON,BNB,LINEA,BASE,ARBITRUM,MONAD,SOL`.
+  The input aliases `BSC` (BNB), `MATIC` (legacy USDC `POLYGON` pair), `POL`
+  (`POL_POLYGON`) and `ETHEREUM` (ETH) are normalised, but prefer the canonical
+  ids.
+- `CRYPTO_ALLOWED_ASSETS`: `BTC,USDT,ETH,USDC,POL,BNB,MON,SOL`.
+  `USDT` covers both TRC20 and USDT_ETH. `USDC` is the Polygon USDC pair;
+  `POL` is the separate Polygon POL pair. `MATIC` is not an asset.
 
 Leave `WISE_*` and `CRYPTO_DESTINATION_*` unset unless real destinations exist;
 the manual-review message is the correct production state until then. Never use

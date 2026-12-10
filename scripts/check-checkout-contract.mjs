@@ -42,6 +42,10 @@ const FILES = {
   cryptoFn: 'supabase/functions/crypto-checkout/index.ts',
   success: 'src/pages/CheckoutSuccess.tsx',
   i18n: 'src/i18n.ts',
+  registry: 'supabase/functions/_shared/crypto/networks.ts',
+  destinations: 'supabase/functions/_shared/payment-destinations.ts',
+  envExample: '.env.example',
+  runbook: 'docs/checkout-payment-runbook.md',
 };
 for (const [name, path] of Object.entries(FILES)) {
   check(`${name} exists`, existsSync(resolve(root, path)), path);
@@ -171,6 +175,19 @@ check('bank panel offers a retry', S.bank.includes('checkoutPage.retry'));
 check('bank panel renders the server Wise link only', S.bank.includes('wise?.payment_link'));
 check('crypto handler returns a public summary', S.cryptoFn.includes('toPublicPaymentSummary'));
 check('pending payment persists plan_id', read('supabase/functions/_shared/option_a/payments.ts').includes('plan_id: params.planId'));
+for (const envName of [
+  'CRYPTO_DESTINATION_POL_POLYGON',
+  'CRYPTO_DESTINATION_ETH_LINEA',
+  'CRYPTO_DESTINATION_ETH_BASE',
+  'CRYPTO_DESTINATION_ETH_ARBITRUM',
+  'CRYPTO_DESTINATION_MON_MONAD',
+]) {
+  check(`registry defines ${envName}`, S.registry.includes(envName));
+  check(`runbook documents ${envName}`, S.runbook.includes(envName));
+  check(`.env.example documents ${envName}`, S.envExample.includes(envName));
+}
+check('allowlist normalises network aliases', S.destinations.includes('findCryptoNetwork(value)?.id ?? value'));
+check('allowlist normalises the ETHEREUM asset alias', S.destinations.includes('ASSET_ALIASES[value] ?? value'));
 
 if (failures > 0) {
   console.error(`\ncheckout contract check FAILED (${failures} failure(s))`);

@@ -362,9 +362,19 @@ await test("0 confirmations is below minimum for every network", () => {
 });
 
 await test(
-  "1 confirmation is rejected for ETH/BNB/POLYGON/SOL",
+  "1 confirmation is rejected for every EVM/Solana network",
   () => {
-    for (const id of ["ETH", "BNB", "POLYGON", "SOL"] as const) {
+    for (const id of [
+      "ETH",
+      "BNB",
+      "POLYGON",
+      "POL_POLYGON",
+      "LINEA",
+      "BASE",
+      "ARBITRUM",
+      "MONAD",
+      "SOL",
+    ] as const) {
       const n = CRYPTO_NETWORKS.find((x) => x.id === id)!;
       ok(
         n.minConfirmations > 1,
