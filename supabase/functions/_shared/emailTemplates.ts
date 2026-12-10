@@ -128,9 +128,10 @@ export function buildPaymentReceivedEmail(ctx: EmailContext): TransactionalEmail
     subject: "Payment received — Braxel Markets",
     heading: "We received your payment",
     body:
-      `Hi ${firstNameOr(ctx.firstName)}, we received your payment for the ` +
-      `${ctx.planName} plan and our team is verifying it. You will receive a ` +
-      `separate email as soon as your account is active.`,
+      `Hi ${firstNameOr(ctx.firstName)}, your payment for the ${ctx.planName} ` +
+      `plan has been confirmed. Your account is not active yet: activation is ` +
+      `pending our review, and you will receive a separate email as soon as ` +
+      `your account is active.`,
     details: withNote(baseDetails(ctx), ctx.note),
     cta: { label: "View your dashboard", url: ctx.dashboardUrl },
     footnote: SECURITY_NOTICE,

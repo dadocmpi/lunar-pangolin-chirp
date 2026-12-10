@@ -55,6 +55,7 @@ import {
   isManualReviewCode,
 } from "../_shared/checkout/logic.ts";
 import { isOperatorMeta } from "../_shared/activation/operator.ts";
+import { activatePlanFromVerifiedPayment } from "../_shared/activation/activationService.ts";
 
 const ROOT = new URL("../../../", import.meta.url);
 const read = (p: string) => Deno.readTextFileSync(new URL(p, ROOT));
@@ -407,6 +408,188 @@ check("checkout-config reports no destination value", !/deposit_address|bank_det
   read("supabase/functions/checkout-config/index.ts"),
 ));
 check("config module exposes the configuration report", CONFIG_SHARED.includes("describePaymentConfiguration"));
+
+// ---------------------------------------------------------------------------
+section("[Z] Payment approval and account activation stay separate");
+// ---------------------------------------------------------------------------
+// A verified manual (crypto/Wise) payment must only create an
+// `activation_pending` record. Account activation is the separate activation
+// review. This is the regression guard for the lifecycle correction.
+const operatorSrc = read("supabase/functions/operator-payments/index.ts");
+const approveBlock = operatorSrc.slice(
+  operatorSrc.indexOf('if (action === "approve_payment")'),
+  operatorSrc.indexOf('if (action === "reject_payment")'),
+);
+check("approve_payment opts out of account activation", /activate:\s*false/.test(approveBlock));
+check("approve_payment never sends the account-activated email", !approveBlock.includes("sendActivationEmailOnce"));
+check("approve_payment sends only the payment-received email", approveBlock.includes('template: "payment_received"'));
+check("approve_payment reports activation_pending", approveBlock.includes("activation_pending"));
+
+const reviewSrc = read("supabase/functions/activation-review/index.ts");
+check("activation review sends the account-activated email", reviewSrc.includes("sendActivationEmailOnce"));
+check("activation review never opts out of activation", !/activate:\s*false/.test(reviewSrc));
+
+const activationServiceSrc = read("supabase/functions/_shared/activation/activationService.ts");
+check("activation service defaults to activating", activationServiceSrc.includes("args.activate !== false"));
+check(
+  "activation service gates the entitlement on activate",
+  /if \(activate\) \{\s*await upsertEntitlement/.test(activationServiceSrc),
+);
+check(
+  "activation service inserts activation_pending when not activating",
+  activationServiceSrc.includes('status: activate ? "active" : "activation_pending"'),
+);
+
+// Behavioral proof against an in-memory service-role client. The real function
+// under test runs unmodified; only its database is faked.
+function fakeAdmin() {
+  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const tables: Record<string, any[]> = {
+    plan_activations: [],
+    services: [],
+    payment_audit_log: [],
+  };
+  function from(table: string) {
+    const rows = tables[table] ?? (tables[table] = []);
+    let mode: "select" | "insert" | "update" = "select";
+    let insertRow: Record<string, unknown> | null = null;
+    let patch: Record<string, unknown> | null = null;
+    const filters: Array<[string, unknown]> = [];
+    const matches = (row: Record<string, unknown>) =>
+      filters.every(([col, val]) => row[col] === val);
+    const execute = () => {
+      if (mode === "insert" && insertRow) {
+        const row = { id: `row-${rows.length + 1}`, ...insertRow };
+        rows.push(row);
+        insertRow = null;
+        mode = "select";
+        return { data: row, error: null };
+      }
+      if (mode === "update" && patch) {
+        const updated = rows.filter(matches);
+        for (const row of updated) Object.assign(row, patch);
+        patch = null;
+        mode = "select";
+        return { data: updated[0] ?? null, error: null };
+      }
+      return { data: rows.find(matches) ?? null, error: null };
+    };
+    // deno-lint-ignore no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const builder: any = {
+      select() {
+        return builder;
+      },
+      insert(row: Record<string, unknown>) {
+        mode = "insert";
+        insertRow = row;
+        return builder;
+      },
+      update(p: Record<string, unknown>) {
+        mode = "update";
+        patch = p;
+        return builder;
+      },
+      eq(col: string, val: unknown) {
+        filters.push([col, val]);
+        return builder;
+      },
+      is() {
+        return builder;
+      },
+      order() {
+        return builder;
+      },
+      limit() {
+        return builder;
+      },
+      async maybeSingle() {
+        return execute();
+      },
+      async single() {
+        return execute();
+      },
+      // Awaiting the builder directly (e.g. an insert without .maybeSingle())
+      // must still execute the write.
+      // deno-lint-ignore no-explicit-any
+      then(resolve: (value: unknown) => void) {
+        resolve(execute());
+      },
+    };
+    return builder;
+  }
+  return { client: { from }, tables };
+}
+
+const confirmedCryptoPayment = {
+  id: "pay-manual-1",
+  user_id: "user-1",
+  plan_id: "starter",
+  plan_name: "Starter",
+  amount_cents: 20_000,
+  currency: "USD",
+  method: "crypto",
+  status_enum: "confirmed",
+  status: "confirmed",
+};
+
+const approvalDb = fakeAdmin();
+const approvalResult = await activatePlanFromVerifiedPayment({
+  admin: approvalDb.client,
+  payment: confirmedCryptoPayment,
+  source: "crypto",
+  actor: "operator",
+  actorId: "operator-1",
+  reason: "manual payment approved",
+  activate: false,
+});
+check("approval succeeds without activating", approvalResult.ok === true);
+check("approval creates an activation_pending row", approvalResult.activation?.status === "activation_pending");
+check("approval never sets activated_at", approvalResult.activation?.activated_at === null);
+check("approval flags the activation as pending", approvalResult.activationPending === true);
+check("approval grants no services entitlement", approvalDb.tables.services.length === 0);
+check(
+  "approval writes an activation_pending audit row",
+  approvalDb.tables.payment_audit_log.some((row) => row.new_status === "activation_pending"),
+);
+check(
+  "approval writes no activated audit row",
+  !approvalDb.tables.payment_audit_log.some((row) => row.new_status === "active"),
+);
+
+// The same payment, then approved through the activation review (activate:true).
+const activationDb = fakeAdmin();
+await activatePlanFromVerifiedPayment({
+  admin: activationDb.client,
+  payment: confirmedCryptoPayment,
+  source: "crypto",
+  actor: "operator",
+  reason: "manual payment approved",
+  activate: false,
+});
+const reviewResult = await activatePlanFromVerifiedPayment({
+  admin: activationDb.client,
+  payment: confirmedCryptoPayment,
+  source: "admin",
+  actor: "operator",
+  actorId: "operator-1",
+  reason: "activation review approved",
+  activate: true,
+});
+check("activation review activates the pending row", reviewResult.activation?.status === "active");
+check("activation review sets activated_at", typeof reviewResult.activation?.activated_at === "string");
+check("activation review grants the services entitlement", activationDb.tables.services.length === 1);
+check(
+  "activation review writes an activated audit row",
+  activationDb.tables.payment_audit_log.some((row) => row.new_status === "active"),
+);
+
+// The dashboard must expose the two facts separately.
+const cardSrc = read("src/components/dashboard/PaymentLifecycleCard.tsx");
+check("dashboard renders the payment state separately", cardSrc.includes("paymentCard.currentStatus"));
+check("dashboard renders the activation state separately", cardSrc.includes("paymentCard.activationStatus"));
+check("dashboard shows an activation-pending notice", cardSrc.includes("paymentCard.activationPendingNotice"));
 
 console.log(`\nResult: ${passed} passed, ${failed} failed.`);
 if (failed > 0) Deno.exit(1);

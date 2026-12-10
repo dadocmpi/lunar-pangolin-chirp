@@ -56,7 +56,7 @@ Canonical states (`supabase/functions/_shared/activation/lifecycle.ts`):
 | `pending` | Awaiting the provider | Stripe session created, crypto deposit requested |
 | `processing` | Provider accepted, not independently verified | Stripe pending |
 | `manual_review` (`pending_manual`) | Customer submitted crypto/Wise proof; operator must verify | `manual-payment-submit`, `wise-checkout` |
-| `confirmed` | Independently verified | Stripe webhook / `stripe-reconcile`; operator approve of a manual review |
+| `confirmed` | Payment independently verified (account activation is a separate step) | Stripe webhook / `stripe-reconcile`; operator approve of a manual review |
 | `failed` | Provider declined or operator rejected | Stripe failure; operator reject |
 | `expired` | Stripe session expired | webhook |
 | `canceled` | Subscription canceled | webhook |
@@ -75,7 +75,8 @@ Mapping examples:
 - Verified session (mode `subscription`, USD, canonical amount, plan match,
   subscription id, same-owner application) → `confirmed`
 - Crypto/Wise "I have sent the payment" → `manual_review` (`pending_manual`)
-- Operator approve → `confirmed` + activation
+- Operator approve → `confirmed` + `activation_pending` (the account is NOT
+  activated by payment approval)
 - Operator reject → `failed`
 
 ---
@@ -152,7 +153,13 @@ repository. Both methods are manual-review only.
    - It never confirms a payment and never creates an entitlement.
 3. An operator verifies the transfer and approves (or rejects / requests info)
    in `/operator/payments`. Approve is the only path from `pending_manual` to
-   `confirmed`, and it runs the shared activation service.
+   `confirmed`. Approval calls the shared activation service with
+   `activate: false`: it creates/keeps a `plan_activations` row in
+   `activation_pending`, never flips `services.activated`, and never sends the
+   "account active" email. The customer is redirected to `/dashboard`, which
+   shows **Payment: confirmed** and **Account: activation pending** as two
+   separate facts. Account activation happens only through the separate
+   activation review (see §7).
 
 The required manual-review message is shown when no crypto destination is
 configured: "Crypto payment is currently handled by manual review. Contact
@@ -177,15 +184,29 @@ incomplete profile is collected inline instead of redirecting away.
 A verified payment (`confirmed`) triggers
 `supabase/functions/_shared/activation/activationService.ts`
 `activatePlanFromVerifiedPayment()`, which upserts `plan_activations` (unique
-`payment_id`), issues the public `BRX-XXXXXXXX` account id, updates the
-`services` entitlement and appends to `payment_audit_log`. It is idempotent and
-never overwrites an operator suspension/disconnection.
+`payment_id`), issues the public `BRX-XXXXXXXX` account id and appends to
+`payment_audit_log`. It is idempotent and never overwrites an operator
+suspension/disconnection.
 
-Payment confirmation and account activation are separate states shown
-separately in the dashboard. Refunds, disputes and cancellations never leave a
-customer marked active when the business rule requires suspension or review
-(the operator acts from `/operator/payments`). No credentials or passwords are
-emailed; account access uses the secure dashboard link only.
+**Payment confirmation and account activation are separate.**
+
+- `activate: false` (manual crypto/Wise approval, and any payment confirmation
+  that must not grant access) only ensures the activation row exists in
+  `activation_pending`. It does **not** set `active`, does **not** write the
+  `services` entitlement and does **not** send the "account active" email.
+- `activate: true` (the activation review's approve/reinstate, or the explicit
+  operator "activate" action in `/operator/payments`) sets `active`, writes the
+  `services` entitlement and sends the "account active" email exactly once.
+- The Stripe verified-payment contract keeps its existing auto-activation
+  behaviour (`activate` defaults to true); it is the only flow that still
+  activates on payment confirmation.
+
+The dashboard shows the payment state and the activation state separately
+("Payment confirmed" + "Activation pending"). Refunds, disputes and
+cancellations never leave a customer marked active when the business rule
+requires suspension or review (the operator acts from `/operator/payments`). No
+credentials or passwords are emailed; account access uses the secure dashboard
+link only.
 
 ---
 

@@ -14,12 +14,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { PaymentStatusResponse } from "@/hooks/usePaymentStatus";
 import {
+  activationStatusLabelKey,
   formatCountdown,
   formatPaymentAmount,
   lifecycleLabelKey,
   lifecycleTone,
   methodLabelKey,
   nextActionLabelKey,
+  paymentStatusLabelKey,
   remainingSeconds,
 } from "@/lib/paymentLifecycle";
 
@@ -90,6 +92,13 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
   const tone = lifecycleTone(state);
   const isProcessing = response?.processing === true;
   const isActive = state === "active";
+  const paymentStateLabel = t(paymentStatusLabelKey(payment.status));
+  const activationStateLabel = response?.activation
+    ? t(activationStatusLabelKey(response.activation.status) ?? "paymentCard.activationNotStarted")
+    : t("paymentCard.activationNotStarted");
+  // Payment confirmed is not the same as account activated.
+  const showActivationPendingNotice = payment.status === "confirmed" &&
+    (response?.activation?.status ?? "activation_pending") === "activation_pending";
 
   return (
     <section className="border border-white/10 bg-[#1A1A1A]" aria-labelledby="payment-card-title">
@@ -115,6 +124,8 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
         <Row label={t("paymentCard.amount")} value={formatPaymentAmount(payment.amount_cents, payment.currency)} />
         <Row label={t("paymentCard.currency")} value={payment.currency} />
         <Row label={t("paymentCard.method")} value={t(methodLabelKey(payment.method))} />
+        <Row label={t("paymentCard.currentStatus")} value={paymentStateLabel} />
+        <Row label={t("paymentCard.activationStatus")} value={activationStateLabel} />
         <Row label={t("paymentCard.created")} value={formatDateTime(payment.created_at)} />
         <Row label={t("paymentCard.updated")} value={formatDateTime(payment.updated_at)} />
       </dl>
@@ -136,6 +147,20 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
             </div>
           )}
         </div>
+
+        {showActivationPendingNotice && (
+          <div className="flex items-start gap-3 border border-[#C5A059]/30 bg-[#C5A059]/[0.06] p-4">
+            <Clock size={16} className="mt-0.5 shrink-0 text-[#C5A059]" aria-hidden="true" />
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#C5A059]">
+                {t("paymentCard.activationPendingTitle")}
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                {t("paymentCard.activationPendingNotice")}
+              </p>
+            </div>
+          </div>
+        )}
 
         {isActive && response?.activation && (
           <div className="space-y-3 border border-emerald-500/25 bg-emerald-500/[0.06] p-5">

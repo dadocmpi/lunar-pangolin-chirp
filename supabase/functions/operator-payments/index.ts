@@ -413,6 +413,10 @@ serve(async (req) => {
       actor: "operator",
       actorId: ctx.user.id,
       reason: `Manual payment approved by operator ${ctx.user.id}`,
+      // Payment confirmation and account activation are separate. Approval
+      // only moves the activation record to activation_pending; the dedicated
+      // activation review is what activates the account.
+      activate: false,
     });
 
     if (!activated.ok && !activated.alreadyActive) {
@@ -425,18 +429,20 @@ serve(async (req) => {
       });
     }
     if (activated.activation) {
+      // Only the payment-received email. The "account active" email is sent
+      // exclusively by the activation review when the account is activated.
       await sendPaymentLifecycleEmail({
         admin,
         payment,
         template: "payment_received",
         activation: activated.activation,
       });
-      await sendActivationEmailOnce({ admin, activation: activated.activation });
     }
     return json({
       ok: true,
       status: "confirmed",
       activation: activationSummary(activated.activation ?? null),
+      activation_pending: activated.activationPending === true,
       activation_error: activated.ok ? null : (activated.error ?? "activation_failed"),
     });
   }
