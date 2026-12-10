@@ -415,6 +415,15 @@ serve(async (req) => {
       reason: `Manual payment approved by operator ${ctx.user.id}`,
     });
 
+    if (!activated.ok && !activated.alreadyActive) {
+      // The payment is verified, but the entitlement could not be created
+      // (e.g. a legacy row without a canonical plan). Surface a stable code and
+      // a value-free log instead of pretending activation succeeded.
+      console.error("[operator-payments] activation failed after approval", {
+        paymentId: payment.id,
+        error: activated.error ?? "activation_failed",
+      });
+    }
     if (activated.activation) {
       await sendPaymentLifecycleEmail({
         admin,
@@ -428,6 +437,7 @@ serve(async (req) => {
       ok: true,
       status: "confirmed",
       activation: activationSummary(activated.activation ?? null),
+      activation_error: activated.ok ? null : (activated.error ?? "activation_failed"),
     });
   }
 

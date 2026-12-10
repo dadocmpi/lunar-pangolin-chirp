@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import {
   makeServiceClient,
   PaymentError,
+  toPublicPaymentSummary,
   transitionPayment,
   upsertPendingPayment,
   validateCheckoutInput,
@@ -14,8 +15,10 @@ import {
   paymentsDisabledBody,
 } from "../_shared/payments-flag.ts";
 import {
-  resolveBankDetails,
-  testBankDetails,
+  resolveWiseDestination,
+  testWiseDestination,
+  wiseDestinationCheck,
+  type WiseDestination,
 } from "../_shared/payment-destinations.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
@@ -28,90 +31,78 @@ const limiter = createRateLimiter({ windowMs: 60_000, max: 15 });
  *
  * Behavior:
  *  1. Gate: PAYMENTS_ENABLED || TEST_PAYMENT_MODE must be on, else 503.
- *  2. Destination: in TEST mode returns the safe placeholder bank; in LIVE
- *     mode resolves the real bank from secrets (WISE_*) and fails closed with
- *     503 if it is not configured.
- *  3. Inserts a pending_payments row with:
- *       - user_id        = authenticated user id
- *       - plan_id/name   = canonical from PLANS
- *       - amount_cents   = canonical from PLANS (browser value ignored)
- *       - method         = "wise"
- *       - status_enum    = "pending_manual"
- *       - idempotency_key= from the browser, required, ≥8 chars
- *       - metadata.is_test = whether test mode is on
- *  4. Writes one row to the audit log via the same helper as crypto.
- *  5. NEVER sets status to "confirmed". NEVER creates a services row.
- *  6. Idempotent on (user_id, idempotency_key).
+ *  2. Destination: in TEST mode returns the safe placeholder bank; in LIVE mode
+ *     resolves only the real Wise link and/or bank details from WISE_* secrets
+ *     and fails closed when nothing usable is configured.
+ *  3. Inserts (or reuses) one idempotent pending_payments row with the canonical
+ *     plan_id/name, amount, currency and method, then moves a new row to
+ *     pending_manual — Wise can never auto-confirm.
+ *  4. Writes one audit row and notifies the owner.
+ *  5. NEVER sets a confirmed status. NEVER creates a services row.
  */
 serve(async (req) => {
   const corsHeaders = corsHeadersFor(req);
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
-      status: 405,
+  const json = (body: Record<string, unknown>, status = 200): Response =>
+    new Response(JSON.stringify(body), {
+      status,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
-  }
 
-  // -------------------------------------------------------------------------
-  // Gate — single shared source of truth (PAYMENTS_ENABLED || TEST_PAYMENT_MODE)
-  // -------------------------------------------------------------------------
-  if (!isPaymentsEnabled()) {
-    return new Response(JSON.stringify(paymentsDisabledBody()), {
-      status: 503,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  if (!isPaymentsEnabled()) return json(paymentsDisabledBody(), 503);
+  const testMode = isTestPaymentMode();
 
   // -------------------------------------------------------------------------
   // Auth
   // -------------------------------------------------------------------------
   const auth = req.headers.get("Authorization");
-  if (!auth) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-  const token = auth.replace("Bearer ", "");
+  if (!auth?.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
 
-  const admin = makeServiceClient();
-  const { data: userData, error: authErr } = await admin.auth.getUser(token);
-  if (authErr || !userData?.user) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+  let admin;
+  try {
+    admin = makeServiceClient();
+  } catch {
+    console.error("[wise-checkout] server_misconfigured");
+    return json({ error: "server_misconfigured" }, 500);
   }
+
+  const { data: userData, error: authErr } = await admin.auth.getUser(
+    auth.slice("Bearer ".length),
+  );
+  if (authErr || !userData?.user) return json({ error: "unauthorized" }, 401);
   const user = userData.user;
-
-  // -------------------------------------------------------------------------
-  // Destination — fail closed in LIVE mode when no real bank is configured.
-  // Never hand a live payer the test placeholder.
-  // -------------------------------------------------------------------------
-  const testMode = isTestPaymentMode();
-  const bankDetails = testMode ? testBankDetails() : resolveBankDetails();
-  if (!bankDetails) {
-    return new Response(
-      JSON.stringify({
-        ok: false,
-        error: "payment_destination_unconfigured",
-        mode: "production",
-        message:
-          "No Wise bank account is configured. Set WISE_HOLDER_NAME, WISE_BANK_NAME and WISE_ACCOUNT_NUMBER (or WISE_IBAN).",
-      }),
-      { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
-  }
 
   const ip = clientIp(req);
   if (limiter.hit(`ip:${ip}`) || limiter.hit(`user:${user.id}`)) {
-    return new Response(JSON.stringify({ error: "rate_limited" }), {
-      status: 429,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return json({ error: "rate_limited" }, 429);
+  }
+
+  // -------------------------------------------------------------------------
+  // Destination — fail closed when no real Wise destination is configured.
+  // -------------------------------------------------------------------------
+  const destination: WiseDestination | null = testMode
+    ? testWiseDestination()
+    : resolveWiseDestination();
+  if (!destination) {
+    const check = testMode
+      ? { status: "missing" as const, reason: "wise_not_configured" }
+      : wiseDestinationCheck();
+    console.error("[wise-checkout] destination unavailable", {
+      status: check.status,
+      reason: check.reason,
     });
+    return json(
+      {
+        ok: false,
+        error: "wise_destination_unconfigured",
+        mode: testMode ? "test" : "production",
+        manual_review: true,
+        configuration_status: check.status,
+      },
+      503,
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -119,10 +110,10 @@ serve(async (req) => {
   // -------------------------------------------------------------------------
   const parsedBody = await readJsonBody<Record<string, unknown>>(req);
   if (!parsedBody.ok) {
-    return new Response(JSON.stringify({ error: parsedBody.error }), {
-      status: parsedBody.error === "payload_too_large" ? 413 : 400,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json(
+      { error: parsedBody.error },
+      parsedBody.error === "payload_too_large" ? 413 : 400,
+    );
   }
   const b = parsedBody.value;
 
@@ -141,47 +132,52 @@ serve(async (req) => {
     validated.userId = user.id;
     validated.userEmail = user.email ?? null;
   } catch (err) {
-    if (err instanceof PaymentError) {
-      return new Response(JSON.stringify({ error: err.code }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    if (err instanceof PaymentError) return json({ error: err.code }, 400);
     throw err;
   }
 
-  // -------------------------------------------------------------------------
-  // Insert (or return existing) pending_payments row.
-  // Status is always "pending" on insert. We immediately transition
-  // pending -> pending_manual because Wise can never auto-confirm.
-  // -------------------------------------------------------------------------
   const plan = getPlan(validated.planId);
-  const { payment, created } = await upsertPendingPayment(admin, {
-    userId: validated.userId,
-    planId: validated.planId,
-    planName: plan.name,
-    amountCents: validated.amountCents,
-    currency: validated.currency,
-    network: null,
-    method: "wise",
-    idempotencyKey: validated.idempotencyKey,
-    metadata: { ...validated.metadata, is_test: testMode },
-  });
 
-  // For new rows, force the status into pending_manual.
-  // For existing rows, return whatever canonical state they are in.
-  let final = payment;
-  if (created && final.status_enum === "pending") {
-    final = await transitionPayment(admin, {
-      paymentId: payment.id,
-      previousStatus: "pending",
-      newStatus: "pending_manual",
-      actor: "system",
-      source: "wise",
-      eventId: `wise:${validated.idempotencyKey}:pending_manual`,
-      reason: "wise_requires_manual_reconciliation",
+  // -------------------------------------------------------------------------
+  // Insert (or reuse) the pending_payments row. A new row starts as "pending"
+  // and is immediately moved to "pending_manual" — Wise never auto-confirms.
+  // -------------------------------------------------------------------------
+  let payment;
+  let created = false;
+  let final;
+  try {
+    const result = await upsertPendingPayment(admin, {
+      userId: validated.userId,
+      planId: validated.planId,
+      planName: plan.name,
+      amountCents: validated.amountCents,
+      currency: validated.currency,
+      network: null,
+      method: "wise",
+      idempotencyKey: validated.idempotencyKey,
+      metadata: { ...validated.metadata, is_test: testMode },
     });
+    payment = result.payment;
+    created = result.created;
+    final = payment;
+    if (created && final.status_enum === "pending") {
+      final = await transitionPayment(admin, {
+        paymentId: payment.id,
+        previousStatus: "pending",
+        newStatus: "pending_manual",
+        actor: "system",
+        source: "wise",
+        eventId: `wise:${validated.idempotencyKey}:pending_manual`,
+        reason: "wise_requires_manual_reconciliation",
+      });
+    }
+  } catch (err) {
+    const code = err instanceof PaymentError ? err.code : "db_error";
+    console.error("[wise-checkout] pending payment write failed", { code });
+    return json({ error: "db_error" }, 500);
   }
+
+  const summary = toPublicPaymentSummary(final, testMode);
 
   if (created) {
     notifyOwnerInBackground({
@@ -193,38 +189,32 @@ serve(async (req) => {
         email: validated.userEmail,
         metodo: "wise",
         valor: (validated.amountCents / 100).toFixed(2),
-        payment_id: payment.id,
+        payment_id: summary.id,
         status: "pending_manual",
         origem: "wise-checkout",
       },
-      idempotencyKey: `wise-order:${payment.id}`,
+      idempotencyKey: `wise-order:${summary.id}`,
     });
   }
 
-  return checkoutResponse(final, bankDetails, testMode);
-});
-
-function checkoutResponse(
-  payment: unknown,
-  bank: import("../_shared/payment-destinations.ts").BankDetails,
-  testMode: boolean,
-) {
-  const body: Record<string, unknown> = {
+  return json({
     ok: true,
     mode: testMode ? "test" : "production",
     test_mode: testMode,
-    bank_details: bank,
+    bank_details: destination.bank,
+    wise: {
+      payment_link: destination.payment_link,
+      recipient_name: destination.recipient_name,
+      reference_instructions: destination.reference_instructions,
+      currency: destination.currency,
+    },
     warnings: testMode
       ? [
         "TEST MODE. No real bank account is configured.",
         "Sending real funds will not result in service activation.",
-        "Wise confirmation requires an authorized test-admin path.",
+        "Wise confirmation requires an operator to verify the transfer.",
       ]
       : [],
-    payment: payment ?? null,
-  };
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    payment: summary,
   });
-}
+});

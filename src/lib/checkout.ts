@@ -32,6 +32,22 @@ export interface CheckoutBankDetails {
   reference: string;
 }
 
+/** Crypto destination returned by crypto-checkout. Only configured values. */
+export interface CheckoutCryptoDestination {
+  asset: string;
+  network: string;
+  label: string | null;
+  min_confirmations: number;
+}
+
+/** Wise destination returned by wise-checkout. Only configured values. */
+export interface CheckoutWiseDetails {
+  payment_link: string | null;
+  recipient_name: string | null;
+  reference_instructions: string;
+  currency: string;
+}
+
 /**
  * Normalised response from crypto-checkout / wise-checkout. Every field is
  * optional because the server only returns what the configured provider
@@ -43,7 +59,9 @@ export interface CheckoutResponse {
   test_mode?: boolean;
   payment: CheckoutPaymentSummary | null;
   bank_details?: CheckoutBankDetails | null;
+  wise?: CheckoutWiseDetails | null;
   deposit_address?: string | null;
+  destination?: CheckoutCryptoDestination | null;
   warnings?: string[];
   url?: string;
   pending_payment_id?: string;

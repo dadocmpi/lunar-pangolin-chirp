@@ -20,11 +20,27 @@ export interface CheckoutMethodAvailability {
   reason: string | null;
 }
 
+export type DestinationStatus = "missing" | "invalid" | "ready";
+
 export interface CheckoutCryptoNetwork {
   id: string;
   symbol: string;
+  /** Canonical asset symbol (e.g. USDT). */
+  asset?: string;
+  /** Human label from configuration, when present. Never a secret. */
+  label?: string | null;
   /** True when the server has a destination configured for this network. */
   configured: boolean;
+  /** Value-free configuration status. */
+  status?: DestinationStatus;
+}
+
+export interface CheckoutConfigurationReport {
+  crypto: {
+    status: DestinationStatus;
+    networks: { id: string; asset: string; status: DestinationStatus }[];
+  };
+  wise: { status: DestinationStatus; reason?: string | null };
 }
 
 export interface CheckoutConfig {
@@ -36,6 +52,8 @@ export interface CheckoutConfig {
     crypto: CheckoutMethodAvailability & { networks: CheckoutCryptoNetwork[] };
     bank: CheckoutMethodAvailability;
   };
+  /** Value-free configuration status (missing / invalid / ready). */
+  configuration?: CheckoutConfigurationReport;
 }
 
 export interface CheckoutCustomerFields {
@@ -304,18 +322,31 @@ export function paymentStatusNotice(
 }
 
 const ERROR_KEYS: Record<string, string> = {
-  payment_destination_unconfigured: "providerUnavailable",
+  // A missing/invalid provider destination is a manual-review state, never a
+  // generic crash. The panel shows the "handled by manual review" copy.
+  payment_destination_unconfigured: "manualReview",
+  crypto_destination_unconfigured: "manualReview",
+  wise_destination_unconfigured: "manualReview",
   feature_disabled: "providerUnavailable",
   payments_disabled: "providerUnavailable",
   provider_unavailable: "providerUnavailable",
+  db_error: "providerUnavailable",
+  server_misconfigured: "providerUnavailable",
+  update_failed: "providerUnavailable",
+  lookup_failed: "providerUnavailable",
   rate_limited: "rateLimited",
   duplicate_checkout: "duplicateCheckout",
   unauthorized: "sessionExpired",
   session_expired: "sessionExpired",
   invalid_currency: "unsupportedCurrency",
   invalid_network: "unsupportedMethod",
+  network_required: "unsupportedMethod",
+  invalid_plan: "unsupportedMethod",
   invalid_plan_id: "unsupportedMethod",
   invalid_profile: "invalidAddress",
+  invalid_country: "invalidAddress",
+  missing_name: "invalidAddress",
+  invalid_email: "invalidEmail",
   invalid_request: "generic",
   card_not_configured: "unsupportedMethod",
   crypto_not_configured: "unsupportedMethod",
@@ -325,6 +356,27 @@ const ERROR_KEYS: Record<string, string> = {
   http_502: "providerUnavailable",
   http_503: "providerUnavailable",
 };
+
+/** Codes that mean "no real destination is configured right now". */
+const MANUAL_REVIEW_CODES = new Set([
+  "payment_destination_unconfigured",
+  "crypto_destination_unconfigured",
+  "wise_destination_unconfigured",
+]);
+
+export function isManualReviewCode(code: unknown): boolean {
+  return typeof code === "string" && MANUAL_REVIEW_CODES.has(code.trim().toLowerCase());
+}
+
+/**
+ * Localized key for the "no destination configured" notice. Crypto keeps the
+ * exact required wording; bank has its own.
+ */
+export function destinationMissingKey(method: CheckoutMethodId): string {
+  return method === "bank"
+    ? "checkoutPage.bank.destinationMissing"
+    : "checkoutPage.manualReviewAction.noDestination";
+}
 
 /**
  * Map a raw provider/server error code to a localized message key. The raw code

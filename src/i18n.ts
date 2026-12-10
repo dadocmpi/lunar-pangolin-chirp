@@ -102,6 +102,7 @@ const enTranslation = {
       "methodsDesc": "Choose how you want to pay. Availability depends on your country, currency and payment provider.",
       "copy": "Copy",
       "confirmedCta": "Continue to onboarding",
+      "retry": "Try again",
       "configUnavailable": "Payment availability could not be loaded. The provider will confirm availability when you continue.",
       "serverTruthNote": "Plan, price, currency and payment status are confirmed by the server. A browser redirect never grants access.",
       "methods": {
@@ -124,10 +125,16 @@ const enTranslation = {
         "pendingTitle": "Awaiting your transfer",
         "pendingDesc": "Send the amount shown to the address above. Access is granted only after the payment is verified on-chain.",
         "networkLabel": "Network",
+        "destinationLabel": "Destination address",
+        "confirmationsLabel": "Confirmations",
         "expiryLabel": "Expires at"
       },
       "bank": {
         "settlementNote": "Bank transfers can take one to three business days to settle. Access is granted only after the transfer is verified.",
+        "destinationMissing": "Bank transfer is currently handled by manual review. Contact support for the current payment instructions.",
+        "paymentLinkLabel": "Wise payment link",
+        "recipientLabel": "Recipient",
+        "referenceInstructionsLabel": "Reference instructions",
         "createInstruction": "Get transfer instructions",
         "pendingTitle": "Awaiting your transfer",
         "pendingDesc": "Send the amount shown with the reference above. Each transfer is verified manually, so access may take a little longer.",
@@ -144,6 +151,7 @@ const enTranslation = {
       },
       "errors": {
         "generic": "We could not start the payment. Please try again.",
+        "manualReview": "This payment is handled by manual review. Contact support for the current payment instructions.",
         "providerUnavailable": "This payment method is not available right now. Choose another method or contact support.",
         "rateLimited": "Too many attempts. Please wait a moment and try again.",
         "duplicateCheckout": "A checkout for this plan is already in progress. Check its status before starting another.",
@@ -1991,6 +1999,7 @@ const ptTranslation = {
       "methodsDesc": "Escolha como quer pagar. A disponibilidade depende do seu país, da moeda e do prestador de pagamentos.",
       "copy": "Copiar",
       "confirmedCta": "Continuar para a integração",
+      "retry": "Tentar novamente",
       "configUnavailable": "Não foi possível carregar a disponibilidade dos pagamentos. O prestador confirmará a disponibilidade quando continuar.",
       "serverTruthNote": "Plano, preço, moeda e estado do pagamento são confirmados pelo servidor. Um redirecionamento no navegador nunca concede acesso.",
       "methods": {
@@ -2013,10 +2022,16 @@ const ptTranslation = {
         "pendingTitle": "A aguardar a sua transferência",
         "pendingDesc": "Envie o valor indicado para o endereço acima. O acesso só é concedido após a verificação do pagamento na rede.",
         "networkLabel": "Rede",
+        "destinationLabel": "Endereço de destino",
+        "confirmationsLabel": "Confirmações",
         "expiryLabel": "Expira em"
       },
       "bank": {
         "settlementNote": "As transferências bancárias podem demorar um a três dias úteis a compensar. O acesso só é concedido após a verificação da transferência.",
+        "destinationMissing": "A transferência bancária é atualmente tratada por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "paymentLinkLabel": "Link de pagamento Wise",
+        "recipientLabel": "Destinatário",
+        "referenceInstructionsLabel": "Instruções de referência",
         "createInstruction": "Obter instruções de transferência",
         "pendingTitle": "A aguardar a sua transferência",
         "pendingDesc": "Envie o valor indicado com a referência acima. Cada transferência é verificada manualmente, pelo que o acesso pode demorar um pouco mais.",
@@ -2033,6 +2048,7 @@ const ptTranslation = {
       },
       "errors": {
         "generic": "Não foi possível iniciar o pagamento. Tente novamente.",
+        "manualReview": "Este pagamento é tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
         "providerUnavailable": "Esta forma de pagamento não está disponível neste momento. Escolha outra ou contacte o suporte.",
         "rateLimited": "Demasiadas tentativas. Aguarde um momento e tente novamente.",
         "duplicateCheckout": "Já existe um checkout em curso para este plano. Verifique o estado antes de iniciar outro.",
@@ -3882,6 +3898,7 @@ const itTranslation = {
       "methodsDesc": "Scegli come pagare. La disponibilità dipende dal Paese, dalla valuta e dal fornitore di pagamento.",
       "copy": "Copia",
       "confirmedCta": "Prosegui all'onboarding",
+      "retry": "Riprova",
       "configUnavailable": "Impossibile caricare la disponibilità dei pagamenti. Il fornitore confermerà la disponibilità quando continui.",
       "serverTruthNote": "Piano, prezzo, valuta e stato del pagamento sono confermati dal server. Un reindirizzamento del browser non concede mai l'accesso.",
       "methods": {
@@ -3904,10 +3921,16 @@ const itTranslation = {
         "pendingTitle": "In attesa del tuo trasferimento",
         "pendingDesc": "Invia l'importo indicato all'indirizzo sopra. L'accesso viene concesso solo dopo la verifica del pagamento sulla rete.",
         "networkLabel": "Rete",
+        "destinationLabel": "Indirizzo di destinazione",
+        "confirmationsLabel": "Conferme",
         "expiryLabel": "Scade il"
       },
       "bank": {
         "settlementNote": "I bonifici bancari possono richiedere da uno a tre giorni lavorativi. L'accesso viene concesso solo dopo la verifica del bonifico.",
+        "destinationMissing": "Il bonifico bancario è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "paymentLinkLabel": "Link di pagamento Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Istruzioni per la causale",
         "createInstruction": "Ottieni istruzioni di bonifico",
         "pendingTitle": "In attesa del tuo bonifico",
         "pendingDesc": "Invia l'importo indicato con il riferimento sopra. Ogni bonifico viene verificato manualmente, quindi l'accesso può richiedere più tempo.",
@@ -3924,6 +3947,7 @@ const itTranslation = {
       },
       "errors": {
         "generic": "Impossibile avviare il pagamento. Riprova.",
+        "manualReview": "Questo pagamento è gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
         "providerUnavailable": "Questo metodo di pagamento non è disponibile al momento. Scegline un altro o contatta l'assistenza.",
         "rateLimited": "Troppi tentativi. Attendi un momento e riprova.",
         "duplicateCheckout": "È già in corso un checkout per questo piano. Controlla lo stato prima di avviarne un altro.",
@@ -5773,6 +5797,7 @@ const esTranslation = {
       "methodsDesc": "Elige cómo pagar. La disponibilidad depende de tu país, la moneda y el proveedor de pagos.",
       "copy": "Copiar",
       "confirmedCta": "Continuar con la incorporación",
+      "retry": "Intentar de nuevo",
       "configUnavailable": "No se pudo cargar la disponibilidad de los pagos. El proveedor confirmará la disponibilidad al continuar.",
       "serverTruthNote": "El plan, el precio, la moneda y el estado del pago los confirma el servidor. Una redirección del navegador nunca concede acceso.",
       "methods": {
@@ -5795,10 +5820,16 @@ const esTranslation = {
         "pendingTitle": "Esperando tu transferencia",
         "pendingDesc": "Envía el importe indicado a la dirección anterior. El acceso solo se concede tras verificar el pago en la red.",
         "networkLabel": "Red",
+        "destinationLabel": "Dirección de destino",
+        "confirmationsLabel": "Confirmaciones",
         "expiryLabel": "Caduca el"
       },
       "bank": {
         "settlementNote": "Las transferencias bancarias pueden tardar de uno a tres días hábiles en liquidarse. El acceso solo se concede tras verificar la transferencia.",
+        "destinationMissing": "La transferencia bancaria se gestiona actualmente mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
+        "paymentLinkLabel": "Enlace de pago Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Instrucciones de referencia",
         "createInstruction": "Obtener instrucciones de transferencia",
         "pendingTitle": "Esperando tu transferencia",
         "pendingDesc": "Envía el importe indicado con la referencia anterior. Cada transferencia se verifica manualmente, por lo que el acceso puede tardar algo más.",
@@ -5815,6 +5846,7 @@ const esTranslation = {
       },
       "errors": {
         "generic": "No pudimos iniciar el pago. Inténtalo de nuevo.",
+        "manualReview": "Este pago se gestiona mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
         "providerUnavailable": "Este método de pago no está disponible en este momento. Elige otro o contacta con soporte.",
         "rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
         "duplicateCheckout": "Ya hay un pago en curso para este plan. Revisa su estado antes de iniciar otro.",
@@ -7664,6 +7696,7 @@ const frTranslation = {
       "methodsDesc": "Choisissez comment payer. La disponibilité dépend de votre pays, de la devise et du prestataire de paiement.",
       "copy": "Copier",
       "confirmedCta": "Passer à l'intégration",
+      "retry": "Réessayer",
       "configUnavailable": "La disponibilité des paiements n'a pas pu être chargée. Le prestataire confirmera la disponibilité lorsque vous continuerez.",
       "serverTruthNote": "Le forfait, le prix, la devise et le statut du paiement sont confirmés par le serveur. Une redirection du navigateur n'accorde jamais l'accès.",
       "methods": {
@@ -7686,10 +7719,16 @@ const frTranslation = {
         "pendingTitle": "En attente de votre virement",
         "pendingDesc": "Envoyez le montant indiqué à l'adresse ci-dessus. L'accès n'est accordé qu'après vérification du paiement sur le réseau.",
         "networkLabel": "Réseau",
+        "destinationLabel": "Adresse de destination",
+        "confirmationsLabel": "Confirmations",
         "expiryLabel": "Expire le"
       },
       "bank": {
         "settlementNote": "Les virements bancaires peuvent prendre un à trois jours ouvrés. L'accès n'est accordé qu'après vérification du virement.",
+        "destinationMissing": "Le virement bancaire est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "paymentLinkLabel": "Lien de paiement Wise",
+        "recipientLabel": "Destinataire",
+        "referenceInstructionsLabel": "Instructions de référence",
         "createInstruction": "Obtenir les instructions de virement",
         "pendingTitle": "En attente de votre virement",
         "pendingDesc": "Envoyez le montant indiqué avec la référence ci-dessus. Chaque virement est vérifié manuellement, l'accès peut donc prendre un peu plus de temps.",
@@ -7706,6 +7745,7 @@ const frTranslation = {
       },
       "errors": {
         "generic": "Nous n'avons pas pu lancer le paiement. Veuillez réessayer.",
+        "manualReview": "Ce paiement est traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
         "providerUnavailable": "Ce moyen de paiement n'est pas disponible pour le moment. Choisissez-en un autre ou contactez le support.",
         "rateLimited": "Trop de tentatives. Patientez un instant et réessayez.",
         "duplicateCheckout": "Un paiement est déjà en cours pour ce forfait. Vérifiez son statut avant d'en lancer un autre.",
@@ -9555,6 +9595,7 @@ const deTranslation = {
       "methodsDesc": "Wählen Sie, wie Sie zahlen möchten. Die Verfügbarkeit hängt von Land, Währung und Zahlungsanbieter ab.",
       "copy": "Kopieren",
       "confirmedCta": "Weiter zum Onboarding",
+      "retry": "Erneut versuchen",
       "configUnavailable": "Die Zahlungsverfügbarkeit konnte nicht geladen werden. Der Anbieter bestätigt die Verfügbarkeit, wenn Sie fortfahren.",
       "serverTruthNote": "Tarif, Preis, Währung und Zahlungsstatus werden vom Server bestätigt. Eine Browser-Weiterleitung gewährt niemals Zugang.",
       "methods": {
@@ -9577,10 +9618,16 @@ const deTranslation = {
         "pendingTitle": "Warten auf Ihre Überweisung",
         "pendingDesc": "Senden Sie den angezeigten Betrag an die obige Adresse. Der Zugang wird erst nach der Verifizierung der Zahlung im Netzwerk gewährt.",
         "networkLabel": "Netzwerk",
+        "destinationLabel": "Zieladresse",
+        "confirmationsLabel": "Bestätigungen",
         "expiryLabel": "Läuft ab am"
       },
       "bank": {
         "settlementNote": "Banküberweisungen können ein bis drei Werktage dauern. Der Zugang wird erst nach Verifizierung der Überweisung gewährt.",
+        "destinationMissing": "Banküberweisungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "paymentLinkLabel": "Wise-Zahlungslink",
+        "recipientLabel": "Empfänger",
+        "referenceInstructionsLabel": "Verwendungszweck-Hinweise",
         "createInstruction": "Überweisungsanweisungen abrufen",
         "pendingTitle": "Warten auf Ihre Überweisung",
         "pendingDesc": "Senden Sie den angezeigten Betrag mit der obigen Referenz. Jede Überweisung wird manuell geprüft, daher kann der Zugang etwas länger dauern.",
@@ -9597,6 +9644,7 @@ const deTranslation = {
       },
       "errors": {
         "generic": "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+        "manualReview": "Diese Zahlung wird manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
         "providerUnavailable": "Diese Zahlungsart ist derzeit nicht verfügbar. Wählen Sie eine andere oder kontaktieren Sie den Support.",
         "rateLimited": "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
         "duplicateCheckout": "Für diesen Tarif läuft bereits ein Checkout. Prüfen Sie dessen Status, bevor Sie einen neuen starten.",
@@ -11444,6 +11492,7 @@ const ruTranslation = {
       "methodsDesc": "Выберите способ оплаты. Доступность зависит от страны, валюты и платёжного провайдера.",
       "copy": "Копировать",
       "confirmedCta": "Перейти к онбордингу",
+      "retry": "Повторить",
       "configUnavailable": "Не удалось загрузить доступность платежей. Провайдер подтвердит доступность при продолжении.",
       "serverTruthNote": "Тариф, цена, валюта и статус платежа подтверждаются сервером. Перенаправление в браузере никогда не предоставляет доступ.",
       "methods": {
@@ -11466,10 +11515,16 @@ const ruTranslation = {
         "pendingTitle": "Ожидание вашего перевода",
         "pendingDesc": "Отправьте указанную сумму на адрес выше. Доступ предоставляется только после проверки платежа в сети.",
         "networkLabel": "Сеть",
+        "destinationLabel": "Адрес получателя",
+        "confirmationsLabel": "Подтверждения",
         "expiryLabel": "Действует до"
       },
       "bank": {
         "settlementNote": "Банковские переводы могут занимать от одного до трёх рабочих дней. Доступ предоставляется только после проверки перевода.",
+        "destinationMissing": "Банковский перевод сейчас обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "paymentLinkLabel": "Ссылка на оплату Wise",
+        "recipientLabel": "Получатель",
+        "referenceInstructionsLabel": "Инструкции по назначению платежа",
         "createInstruction": "Получить инструкции по переводу",
         "pendingTitle": "Ожидание вашего перевода",
         "pendingDesc": "Отправьте указанную сумму с указанным назначением. Каждый перевод проверяется вручную, поэтому доступ может занять немного больше времени.",
@@ -11486,6 +11541,7 @@ const ruTranslation = {
       },
       "errors": {
         "generic": "Не удалось начать платёж. Попробуйте ещё раз.",
+        "manualReview": "Этот платёж обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
         "providerUnavailable": "Этот способ оплаты сейчас недоступен. Выберите другой или обратитесь в поддержку.",
         "rateLimited": "Слишком много попыток. Подождите немного и повторите.",
         "duplicateCheckout": "Для этого тарифа уже идёт оформление. Проверьте его статус, прежде чем начинать новое.",
@@ -13337,6 +13393,7 @@ const zhTranslation = {
       "methodsDesc": "选择支付方式。可用性取决于您的国家/地区、货币和支付服务商。",
       "copy": "复制",
       "confirmedCta": "继续完成入门流程",
+      "retry": "重试",
       "configUnavailable": "无法加载支付可用性。继续时服务商将确认可用性。",
       "serverTruthNote": "方案、价格、货币和付款状态均由服务器确认。浏览器重定向绝不会授予访问权限。",
       "methods": {
@@ -13359,10 +13416,16 @@ const zhTranslation = {
         "pendingTitle": "等待您的转账",
         "pendingDesc": "请将所示金额发送至上述地址。只有在链上验证付款后才会授予访问权限。",
         "networkLabel": "网络",
+        "destinationLabel": "收款地址",
+        "confirmationsLabel": "确认数",
         "expiryLabel": "有效期至"
       },
       "bank": {
         "settlementNote": "银行转账可能需要一至三个工作日结算。只有在验证转账后才会授予访问权限。",
+        "destinationMissing": "银行转账目前需要人工审核。请联系客服获取当前的付款说明。",
+        "paymentLinkLabel": "Wise 支付链接",
+        "recipientLabel": "收款人",
+        "referenceInstructionsLabel": "参考说明",
         "createInstruction": "获取转账说明",
         "pendingTitle": "等待您的转账",
         "pendingDesc": "请使用上述参考号发送所示金额。每笔转账均需人工核验，因此访问权限可能需要更长时间。",
@@ -13379,6 +13442,7 @@ const zhTranslation = {
       },
       "errors": {
         "generic": "无法启动付款。请重试。",
+        "manualReview": "此付款需要人工审核。请联系客服获取当前的付款说明。",
         "providerUnavailable": "该支付方式目前不可用。请选择其他方式或联系客服。",
         "rateLimited": "尝试次数过多。请稍候再试。",
         "duplicateCheckout": "此方案已有结账正在进行。请先查看其状态再开始新的结账。",
@@ -15224,6 +15288,7 @@ const jaTranslation = {
       "methodsDesc": "支払い方法を選択してください。利用可否は国、通貨、決済プロバイダーによって異なります。",
       "copy": "コピー",
       "confirmedCta": "オンボーディングへ進む",
+      "retry": "再試行",
       "configUnavailable": "支払いの利用可否を読み込めませんでした。続行時にプロバイダーが確認します。",
       "serverTruthNote": "プラン、価格、通貨、支払い状況はサーバーが確認します。ブラウザのリダイレクトだけでアクセスが付与されることはありません。",
       "methods": {
@@ -15246,10 +15311,16 @@ const jaTranslation = {
         "pendingTitle": "送金をお待ちしています",
         "pendingDesc": "上記のアドレスへ表示された金額を送金してください。アクセスはオンチェーンでの支払い確認後にのみ付与されます。",
         "networkLabel": "ネットワーク",
+        "destinationLabel": "送金先アドレス",
+        "confirmationsLabel": "承認数",
         "expiryLabel": "有効期限"
       },
       "bank": {
         "settlementNote": "銀行振込の決済には1〜3営業日かかる場合があります。アクセスは振込確認後にのみ付与されます。",
+        "destinationMissing": "銀行振込は現在手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
+        "paymentLinkLabel": "Wise 支払いリンク",
+        "recipientLabel": "受取人",
+        "referenceInstructionsLabel": "参照情報の手順",
         "createInstruction": "振込手順を取得",
         "pendingTitle": "振込をお待ちしています",
         "pendingDesc": "上記の参照番号を付けて表示された金額を送金してください。各振込は手動で確認されるため、アクセス付与に少し時間がかかる場合があります。",
@@ -15266,6 +15337,7 @@ const jaTranslation = {
       },
       "errors": {
         "generic": "支払いを開始できませんでした。もう一度お試しください。",
+        "manualReview": "この支払いは手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
         "providerUnavailable": "この支払い方法は現在ご利用いただけません。別の方法を選択するか、サポートにお問い合わせください。",
         "rateLimited": "試行回数が多すぎます。少し待ってから再度お試しください。",
         "duplicateCheckout": "このプランのチェックアウトがすでに進行中です。新しく開始する前にステータスを確認してください。",
@@ -17111,6 +17183,7 @@ const arTranslation = {
       "methodsDesc": "اختر كيفية الدفع. يعتمد التوفر على بلدك وعملتك ومزود الدفع.",
       "copy": "نسخ",
       "confirmedCta": "المتابعة إلى الإعداد",
+      "retry": "إعادة المحاولة",
       "configUnavailable": "تعذر تحميل توفر الدفع. سيؤكد المزود التوفر عند المتابعة.",
       "serverTruthNote": "يتم تأكيد الخطة والسعر والعملة وحالة الدفع من الخادم. إعادة التوجيه في المتصفح لا تمنح الوصول أبدًا.",
       "methods": {
@@ -17133,10 +17206,16 @@ const arTranslation = {
         "pendingTitle": "بانتظار تحويلك",
         "pendingDesc": "أرسل المبلغ الموضح إلى العنوان أعلاه. لا يُمنح الوصول إلا بعد التحقق من الدفع على الشبكة.",
         "networkLabel": "الشبكة",
+        "destinationLabel": "عنوان الوجهة",
+        "confirmationsLabel": "التأكيدات",
         "expiryLabel": "تنتهي في"
       },
       "bank": {
         "settlementNote": "قد يستغرق التحويل البنكي من يوم إلى ثلاثة أيام عمل للتسوية. لا يُمنح الوصول إلا بعد التحقق من التحويل.",
+        "destinationMissing": "تتم معالجة التحويل البنكي حاليًا عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "paymentLinkLabel": "رابط الدفع عبر Wise",
+        "recipientLabel": "المستلم",
+        "referenceInstructionsLabel": "تعليمات المرجع",
         "createInstruction": "الحصول على تعليمات التحويل",
         "pendingTitle": "بانتظار تحويلك",
         "pendingDesc": "أرسل المبلغ الموضح مع المرجع أعلاه. يتم التحقق من كل تحويل يدويًا، لذا قد يستغرق الوصول وقتًا أطول قليلًا.",
@@ -17153,6 +17232,7 @@ const arTranslation = {
       },
       "errors": {
         "generic": "تعذر بدء الدفع. يرجى المحاولة مرة أخرى.",
+        "manualReview": "تتم معالجة هذا الدفع عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
         "providerUnavailable": "طريقة الدفع هذه غير متاحة الآن. اختر طريقة أخرى أو تواصل مع الدعم.",
         "rateLimited": "محاولات كثيرة جدًا. يرجى الانتظار قليلًا والمحاولة مرة أخرى.",
         "duplicateCheckout": "توجد عملية دفع قيد التنفيذ لهذه الخطة بالفعل. تحقق من حالتها قبل بدء أخرى.",
@@ -19008,6 +19088,7 @@ const heTranslation = {
       "methodsDesc": "בחרו כיצד לשלם. הזמינות תלויה במדינה, במטבע ובספק התשלומים.",
       "copy": "העתקה",
       "confirmedCta": "המשך לתהליך ההצטרפות",
+      "retry": "נסה שוב",
       "configUnavailable": "לא ניתן היה לטעון את זמינות התשלומים. הספק יאשר את הזמינות בהמשך.",
       "serverTruthNote": "התוכנית, המחיר, המטבע ומצב התשלום מאושרים על ידי השרת. הפניה בדפדפן לעולם אינה מעניקה גישה.",
       "methods": {
@@ -19030,10 +19111,16 @@ const heTranslation = {
         "pendingTitle": "ממתין להעברה שלכם",
         "pendingDesc": "שלחו את הסכום המוצג לכתובת שלמעלה. הגישה ניתנת רק לאחר אימות התשלום ברשת.",
         "networkLabel": "רשת",
+        "destinationLabel": "כתובת היעד",
+        "confirmationsLabel": "אישורים",
         "expiryLabel": "בתוקף עד"
       },
       "bank": {
         "settlementNote": "העברות בנקאיות עשויות להימשך בין יום לשלושה ימי עסקים. הגישה ניתנת רק לאחר אימות ההעברה.",
+        "destinationMissing": "העברה בנקאית מטופלת כרגע בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
+        "paymentLinkLabel": "קישור תשלום Wise",
+        "recipientLabel": "נמען",
+        "referenceInstructionsLabel": "הוראות אסמכתא",
         "createInstruction": "קבלת הוראות העברה",
         "pendingTitle": "ממתין להעברה שלכם",
         "pendingDesc": "שלחו את הסכום המוצג עם האסמכתה שלמעלה. כל העברה נבדקת ידנית, ולכן הגישה עשויה להימשך זמן רב יותר.",
@@ -19050,6 +19137,7 @@ const heTranslation = {
       },
       "errors": {
         "generic": "לא הצלחנו להתחיל את התשלום. נסו שוב.",
+        "manualReview": "התשלום הזה מטופל בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
         "providerUnavailable": "אמצעי תשלום זה אינו זמין כעת. בחרו אמצעי אחר או פנו לתמיכה.",
         "rateLimited": "יותר מדי ניסיונות. המתינו רגע ונסו שוב.",
         "duplicateCheckout": "כבר מתבצע תשלום עבור תוכנית זו. בדקו את מצבו לפני התחלת תשלום נוסף.",

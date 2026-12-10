@@ -92,8 +92,8 @@ ok(resolveBankDetails()?.account_number === "GB00 XXXX 0000 0000", "IBAN used as
 
 console.log("\n[6] Crypto address resolves per network, unknown network -> null");
 clearEnv();
-Deno.env.set("CRYPTO_DESTINATION_BTC", "bc1qexample");
-ok(resolveCryptoAddress("BTC") === "bc1qexample", "BTC address resolves");
+Deno.env.set("CRYPTO_DESTINATION_BTC", "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh");
+ok(resolveCryptoAddress("BTC") === "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", "BTC address resolves");
 ok(resolveCryptoAddress("TRC20") === null, "unset TRC20 -> null");
 ok(resolveCryptoAddress("NOPE") === null, "unknown network -> null");
 

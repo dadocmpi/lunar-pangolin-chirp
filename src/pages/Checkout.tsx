@@ -27,8 +27,10 @@ import {
   checkoutErrorKey,
   configuredCryptoNetworks,
   defaultMethod,
+  destinationMissingKey,
   EMPTY_CHECKOUT_CUSTOMER,
   fetchCheckoutConfig,
+  isManualReviewCode,
   paymentStatusNotice,
   prefillCheckoutCustomer,
   resolveCheckoutPlanKey,
@@ -121,6 +123,7 @@ const Checkout = () => {
   const [initialIncomplete, setInitialIncomplete] = useState(false);
 
   const [config, setConfig] = useState<CheckoutConfig | null>(null);
+  const [configLoading, setConfigLoading] = useState(true);
   const [configUnavailable, setConfigUnavailable] = useState(false);
   const [method, setMethod] = useState<CheckoutMethodId | null>(null);
   const [cryptoNetwork, setCryptoNetwork] = useState<string | null>(null);
@@ -224,26 +227,30 @@ const Checkout = () => {
   // Provider availability is server-driven. When the endpoint is unreachable we
   // keep every method selectable; the payment functions still enforce the real
   // destination and fail closed, so no unsupported payment can be created.
+  // `reloadConfig` lets the customer retry a transient configuration failure.
+  const loadConfig = async () => {
+    if (!paymentsEnabled) {
+      setConfigLoading(false);
+      return;
+    }
+    setConfigLoading(true);
+    const fetched = await fetchCheckoutConfig();
+    setConfig(fetched);
+    setConfigUnavailable(fetched === null);
+    setMethod((current) => {
+      if (current && resolveMethodAvailability(fetched, current).available) return current;
+      return defaultMethod(fetched) ?? current ?? "card";
+    });
+    const networks = configuredCryptoNetworks(fetched);
+    setCryptoNetwork((current) =>
+      current && networks.some((n) => n.id === current) ? current : networks[0]?.id ?? null
+    );
+    setConfigLoading(false);
+  };
+
   useEffect(() => {
-    if (!paymentsEnabled) return;
-    let cancelled = false;
-    (async () => {
-      const fetched = await fetchCheckoutConfig();
-      if (cancelled) return;
-      setConfig(fetched);
-      setConfigUnavailable(fetched === null);
-      setMethod((current) => {
-        if (current && resolveMethodAvailability(fetched, current).available) return current;
-        return defaultMethod(fetched) ?? current ?? "card";
-      });
-      const networks = configuredCryptoNetworks(fetched);
-      setCryptoNetwork((current) =>
-        current && networks.some((n) => n.id === current) ? current : networks[0]?.id ?? null
-      );
-    })();
-    return () => {
-      cancelled = true;
-    };
+    void loadConfig();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paymentsEnabled]);
 
   // The plan selector comes from the URL/state; the server re-derives the
@@ -385,7 +392,12 @@ const Checkout = () => {
       : err instanceof Error
       ? err.message
       : "unknown";
-    setMethodErrors((prev) => ({ ...prev, [which]: t(checkoutErrorKey(code)) }));
+    // A missing/invalid destination is a manual-review state, not a crash. Show
+    // the professional manual-review copy instead of a generic init error.
+    const key = isManualReviewCode(code)
+      ? destinationMissingKey(which)
+      : checkoutErrorKey(code);
+    setMethodErrors((prev) => ({ ...prev, [which]: t(key) }));
     if (err instanceof CheckoutCallError && err.paymentId) {
       setPaymentId(err.paymentId);
     }
@@ -785,6 +797,9 @@ const Checkout = () => {
                       reviewBusy={reviewBusy === "crypto"}
                       reviewSubmitted={Boolean(reviewSubmitted.crypto)}
                       reviewError={reviewError.crypto ?? null}
+                      onRetry={loadConfig}
+                      configLoading={configLoading}
+                      configUnavailable={configUnavailable}
                     />
                   )}
 
@@ -799,6 +814,9 @@ const Checkout = () => {
                       reviewBusy={reviewBusy === "bank"}
                       reviewSubmitted={Boolean(reviewSubmitted.bank)}
                       reviewError={reviewError.bank ?? null}
+                      onRetry={loadConfig}
+                      configLoading={configLoading}
+                      configUnavailable={configUnavailable}
                     />
                   )}
 

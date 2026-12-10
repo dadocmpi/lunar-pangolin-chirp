@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Bitcoin, Loader2 } from "lucide-react";
+import { AlertTriangle, Bitcoin, Loader2, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CheckoutStatusBadge from "@/components/CheckoutStatusBadge";
 import CheckoutNotice from "@/components/checkout/CheckoutNotice";
@@ -22,12 +22,17 @@ interface Props {
   reviewBusy: boolean;
   reviewSubmitted: boolean;
   reviewError: string | null;
+  /** Re-fetch the server configuration after a transient failure. */
+  onRetry: () => void;
+  configLoading: boolean;
+  configUnavailable: boolean;
 }
 
 /**
  * Crypto payment. Only networks the server reports as configured can be
  * selected, and the deposit address is shown only when the server returns one.
- * There is no client-side "paid" action: confirmation is server-side.
+ * There is no client-side "paid" action: an operator verifies the transfer and
+ * confirms it server-side.
  */
 export default function CryptoPaymentPanel({
   networks,
@@ -42,9 +47,14 @@ export default function CryptoPaymentPanel({
   reviewBusy,
   reviewSubmitted,
   reviewError,
+  onRetry,
+  configLoading,
+  configUnavailable,
 }: Props) {
   const { t } = useTranslation();
   const payment = response?.payment ?? null;
+  const destination = response?.destination ?? null;
+  const selected = networks.find((n) => n.id === selectedNetwork) ?? null;
 
   return (
     <div className="space-y-4 border border-white/10 bg-white/[0.02] p-5">
@@ -62,12 +72,29 @@ export default function CryptoPaymentPanel({
         </p>
       </CheckoutNotice>
 
-      {networks.length === 0 ? (
+      {configLoading && networks.length === 0 && (
+        <p className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-slate-400">
+          <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+          {t("checkout.loading")}
+        </p>
+      )}
+
+      {!configLoading && networks.length === 0 && (
         <CheckoutNotice tone="warning">
-          <p>{t("checkoutPage.crypto.noConfiguredAsset")}</p>
-          <p className="mt-2">{t("checkoutPage.manualReviewAction.noDestination")}</p>
+          <p>{t("checkoutPage.manualReviewAction.noDestination")}</p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onRetry}
+            className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+          >
+            <RotateCw size={14} aria-hidden="true" />
+            {t("checkoutPage.retry")}
+          </Button>
         </CheckoutNotice>
-      ) : (
+      )}
+
+      {networks.length > 0 && (
         <div className="space-y-2">
           <label
             htmlFor="checkout-crypto-network"
@@ -79,14 +106,21 @@ export default function CryptoPaymentPanel({
             id="checkout-crypto-network"
             value={selectedNetwork ?? ""}
             onChange={(e) => onSelectNetwork(e.target.value)}
-            className="h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+            disabled={Boolean(payment)}
+            className="h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60 disabled:opacity-60"
           >
             {networks.map((n) => (
               <option key={n.id} value={n.id}>
-                {n.symbol} · {n.id}
+                {n.asset ?? n.symbol} · {n.id}
+                {n.label ? ` — ${n.label}` : ""}
               </option>
             ))}
           </select>
+          {selected?.label && (
+            <p className="text-[9px] uppercase tracking-widest text-slate-500">
+              {selected.label}
+            </p>
+          )}
         </div>
       )}
 
@@ -103,16 +137,20 @@ export default function CryptoPaymentPanel({
         </Button>
       )}
 
+      {configUnavailable && networks.length > 0 && (
+        <p className="text-[9px] uppercase tracking-widest text-slate-500">
+          {t("checkoutPage.configUnavailable")}
+        </p>
+      )}
+
       {payment && (
         <div className="space-y-3">
-          {status && (
-            <CheckoutStatusBadge status={status} />
-          )}
+          {status && <CheckoutStatusBadge status={status} />}
 
           {response?.deposit_address && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
               <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
-                {t("checkout.yourAddress")}
+                {t("checkoutPage.crypto.destinationLabel")}
               </p>
               <p className="break-all font-mono text-[11px] text-slate-200">
                 {response.deposit_address}
@@ -121,12 +159,16 @@ export default function CryptoPaymentPanel({
             </div>
           )}
 
-          <dl className="grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-2">
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.crypto.networkLabel")}
               </dt>
-              <dd className="mt-1 text-slate-200">{payment.network ?? "—"}</dd>
+              <dd className="mt-1 text-slate-200">
+                {destination
+                  ? `${destination.asset} · ${destination.network}`
+                  : payment.network ?? "—"}
+              </dd>
             </div>
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
@@ -140,13 +182,15 @@ export default function CryptoPaymentPanel({
               </dt>
               <dd className="mt-1 text-slate-200">{payment.currency ?? "USD"}</dd>
             </div>
+            {destination && destination.min_confirmations > 0 && (
+              <div className="border border-white/10 p-3">
+                <dt className="font-bold uppercase tracking-widest text-slate-500">
+                  {t("checkoutPage.crypto.confirmationsLabel")}
+                </dt>
+                <dd className="mt-1 text-slate-200">{destination.min_confirmations}</dd>
+              </div>
+            )}
           </dl>
-
-          {response?.expires_at && (
-            <p className="text-[10px] text-slate-500">
-              {t("checkoutPage.crypto.expiryLabel")}: {response.expires_at}
-            </p>
-          )}
 
           <CheckoutNotice tone="pending">
             <p className="font-bold uppercase tracking-widest">

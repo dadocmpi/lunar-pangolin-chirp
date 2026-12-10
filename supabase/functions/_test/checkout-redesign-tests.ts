@@ -270,7 +270,7 @@ check("crypto reason is crypto_not_configured", noCryptoConfig.methods.crypto.re
 check("every network is unconfigured", noCryptoConfig.methods.crypto.networks.every((n) => !n.configured));
 check("configuredCryptoNetworks is empty", configuredCryptoNetworks(noCryptoConfig).length === 0);
 
-const oneNetworkEnv: EnvReader = (name) => (name === "CRYPTO_DESTINATION_TRC20" ? "TXyz" : null);
+const oneNetworkEnv: EnvReader = (name) => (name === "CRYPTO_DESTINATION_TRC20" ? "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE" : null);
 const oneNetworkConfig = checkoutConfigFromEnv(oneNetworkEnv, false);
 check("one configured network makes crypto available", oneNetworkConfig.methods.crypto.available === true);
 check(
