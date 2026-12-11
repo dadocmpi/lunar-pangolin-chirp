@@ -64,6 +64,12 @@ verify_jwt = true
 [functions.operator-payments]
 verify_jwt = true
 
+# operator-archive is the operator-only test-account archive. Preview and
+# archive are both operator-authorized server-side; the customer dashboard
+# never calls it.
+[functions.operator-archive]
+verify_jwt = true
+
 # support-chat is the public AI support assistant. Visitors who cannot sign in
 # still need help with account creation, email confirmation and password
 # recovery, so a JWT is optional. When a bearer token is present it is verified

@@ -8,6 +8,7 @@
 // ============================================================================
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { functionsUrl, isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
@@ -275,9 +276,14 @@ const OperatorPayments = () => {
               {t("operatorPayments.subtitle")}
             </p>
           </div>
-          <Button onClick={load} className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">
-            <RefreshCw size={14} className="me-2" aria-hidden="true" /> {t("operatorPayments.refresh")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">
+              <Link to="/operator/archive">{t("operatorArchive.title")}</Link>
+            </Button>
+            <Button onClick={load} className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">
+              <RefreshCw size={14} className="me-2" aria-hidden="true" /> {t("operatorPayments.refresh")}
+            </Button>
+          </div>
         </div>
 
         <div className="mb-8 space-y-1">

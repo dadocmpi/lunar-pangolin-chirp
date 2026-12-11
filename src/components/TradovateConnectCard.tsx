@@ -1,9 +1,9 @@
 // ============================================================================
-// TradovateConnectCard — prominent connect entry point on the main dashboard.
+// TradovateConnectCard — prominent connect entry point in Integrations.
 //
-// Shown in the Active Services view. Uses the shared connection hook and the
-// existing connect panel (username + password -> tradovate-connect -> first
-// sync runs server-side). No gate, no extra steps: one card, one click.
+// Uses the shared connection hook and the existing connect panel (username +
+// password -> tradovate-connect -> first sync runs server-side). No gate, no
+// extra steps: one card, one click.
 // ============================================================================
 
 import React, { useState } from "react";

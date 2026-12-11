@@ -79,6 +79,7 @@ interface PaymentRow {
   created_at: string | null;
   updated_at: string | null;
   confirmed_at: string | null;
+  archived_at?: string | null;
 }
 
 async function customerFor(
@@ -204,7 +205,7 @@ serve(async (req) => {
       const { data: paymentData, error: paymentError } = await admin
         .from("pending_payments")
         .select(
-          "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at",
+          "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at, archived_at",
         )
         .eq("id", paymentId)
         .maybeSingle();
@@ -249,7 +250,7 @@ serve(async (req) => {
     const { data: rows, error } = await admin
       .from("pending_payments")
       .select(
-        "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at",
+        "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at, archived_at",
       )
       .order("created_at", { ascending: false })
       .limit(MAX_ROWS);
@@ -319,9 +320,10 @@ serve(async (req) => {
   const { data: paymentData, error: paymentError } = await admin
     .from("pending_payments")
     .select(
-      "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at",
+      "id, user_id, plan_id, plan_name, amount_cents, currency, network, method, status, status_enum, metadata, created_at, updated_at, confirmed_at, archived_at",
     )
     .eq("id", paymentId)
+    .is("archived_at", null)
     .maybeSingle();
   if (paymentError) return json({ error: "lookup_failed" }, 500);
   if (!paymentData) return json({ error: "not_found" }, 404);

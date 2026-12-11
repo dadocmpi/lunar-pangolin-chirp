@@ -1,4 +1,4 @@
-.PHONY: test test-accounts test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-crypto-wise test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build check-payment-config
+.PHONY: test test-accounts test-archive test-payment test-payment-option-a test-tradovate test-tradovate-rls test-activation test-onboarding test-activation-rls test-migrations test-security test-stripe test-checkout test-crypto-wise test-manual-review test-plan-selection test-payment-activation test-support-chat test-chatbot-eval typecheck build check-payment-config
 
 # ---------------------------------------------------------------------------
 # Local validation only. No deploy. No migration. No secrets.
@@ -8,6 +8,11 @@
 # read-only integration, execution disabled, ownership, 11 locales).
 test-accounts:
 	node scripts/check-accounts-dashboard.mjs
+
+# Test-account archive: eligibility, linked expansion, caps, no-delete and
+# operator-only wiring. No network, no DB.
+test-archive:
+	deno run -A supabase/functions/_test/operator-archive-tests.ts
 
 # Deno test harness for the Option A payment foundation.
 # Run:    make test

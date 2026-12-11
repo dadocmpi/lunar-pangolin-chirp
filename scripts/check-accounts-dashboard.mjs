@@ -50,7 +50,8 @@ const mainIdx = dashboard.indexOf("<main");
 check("Dashboard imports ProfileHeader", dashboard.includes('from "@/components/dashboard/ProfileHeader"') || dashboard.includes("from '@/components/dashboard/ProfileHeader'"));
 check("ProfileHeader is rendered", profileIdx > -1);
 check("ProfileHeader appears before <main>", profileIdx > -1 && mainIdx > -1 && profileIdx < mainIdx);
-check("profile header has edit/logout/security actions", dashboard.includes("onEdit=") && dashboard.includes("onLogout=") && dashboard.includes("onSecurity="));
+check("profile header has profile/security/support/logout actions", dashboard.includes("onProfile=") && dashboard.includes("onSecurity=") && dashboard.includes("onSupport=") && dashboard.includes("onLogout="));
+check("profile header is compact and uses an avatar menu", read("src/components/dashboard/ProfileHeader.tsx").includes("data-profile-header") && read("src/components/dashboard/ProfileHeader.tsx").includes("DropdownMenu"));
 check("profile header never renders a password or secret", !/password|api[_-]?key|secret|private[_-]?key/i.test(
   read("src/components/dashboard/ProfileHeader.tsx"),
 ));
@@ -63,10 +64,14 @@ check("My Accounts section is labelled", read("src/components/dashboard/MyAccoun
 check("empty state links to the official pricing page", read("src/components/dashboard/MyAccountsSection.tsx").includes('to="/pricing"'));
 check("server error is distinct from the empty state", read("src/components/dashboard/MyAccountsSection.tsx").includes("!loading && error && accounts.length === 0") && read("src/components/dashboard/MyAccountsSection.tsx").includes("!loading && !error && accounts.length === 0"));
 check("payment activity has its own server error state", read("src/components/dashboard/PaymentActivitySection.tsx").includes("!loading && error && payments.length === 0"));
-check("overview renders My Accounts", /activeView === 'services'[\s\S]{0,4000}<MyAccountsSection/.test(dashboard));
-check("overview summary precedes My Accounts", dashboard.indexOf("<OverviewSummary") < dashboard.indexOf("<MyAccountsSection"));
+check("default dashboard view is My Accounts", /useState\('accounts'\)/.test(dashboard));
+check("default dashboard renders My Accounts first", /activeView === 'accounts'[\s\S]{0,4000}<MyAccountsSection/.test(dashboard));
+check("payment activity follows My Accounts as a supporting section", dashboard.indexOf("<MyAccountsSection") < dashboard.indexOf("<PaymentActivitySection"));
+check("no oversized overview summary", !dashboard.includes("OverviewSummary"));
+check("compact account overview summary sits inside My Accounts", read("src/components/dashboard/MyAccountsSection.tsx").includes("summarizeAccounts") && read("src/components/dashboard/MyAccountsSection.tsx").includes("accountsPage.overview.total"));
+check("no KYC banner on the default dashboard", !dashboard.includes("KycReminderBanner"));
 check("Tradovate card lives in the Integrations view", /activeView === 'integrations' && \([\s\S]{0,240}?<TradovateConnectCard \/>/.test(dashboard));
-check("Tradovate card is not the overview hero", dashboard.indexOf("<TradovateConnectCard />") > dashboard.indexOf("activeView === 'accounts'"));
+check("Tradovate card is not the My Accounts hero", dashboard.indexOf("<TradovateConnectCard />") > dashboard.indexOf("activeView === 'integrations'"));
 
 console.log("\n[3] Payment, activation and account statuses stay separate");
 const confirmedPending = buildCustomerAccounts({
@@ -112,6 +117,19 @@ check("manual review account is pending", manual.accountStatus === "pending");
 check("manual review does not mark payment confirmed", manual.lifecycle.find((s) => s.id === "payment_confirmed")?.state === "upcoming");
 check("manual review marks payment reviewed current", manual.lifecycle.find((s) => s.id === "payment_reviewed")?.state === "current");
 check("manual review lifecycle has one current step", manual.lifecycle.filter((s) => s.state === "current").length === 1);
+const suspended = buildCustomerAccounts({
+  payments: [{ id: "p3s", plan_id: "starter", plan_name: "Starter", amount_cents: 35000, currency: "USD", status: "confirmed", created_at: "2026-01-04T00:00:00Z" }],
+  planActivations: [{ id: "pa3s", payment_id: "p3s", account_id: "BRX-SUS00001", plan_name: "Starter", status: "suspended", created_at: "2026-01-04T00:00:00Z" }],
+  accountLinks: [], services: [], integrations: { enabled: true, integrations: [] },
+}).accounts[0];
+check("suspended plan renders account suspended", suspended.accountStatus === "suspended" && suspended.activationStatus === "suspended");
+check("suspended account asks for support", suspended.nextAction === "contact_support");
+const rejected = buildCustomerAccounts({
+  payments: [{ id: "p3r", plan_id: "starter", plan_name: "Starter", amount_cents: 35000, currency: "USD", status: "failed", created_at: "2026-01-04T00:00:00Z" }],
+  planActivations: [], accountLinks: [], services: [], integrations: { enabled: true, integrations: [] },
+}).accounts[0];
+check("failed payment renders account rejected", rejected.paymentStatus === "failed" && rejected.accountStatus === "rejected");
+check("rejected account asks for support", rejected.nextAction === "contact_support");
 check("integration is not complete before account activation", confirmedPending.lifecycle.find((s) => s.id === "integration_connected")?.state !== "complete");
 const activeConnected = buildCustomerAccounts({
   payments: [{ id: "p2c", plan_id: "starter", plan_name: "Starter", amount_cents: 35000, currency: "USD", status: "confirmed", created_at: "2026-01-02T00:00:00Z" }],
@@ -172,20 +190,30 @@ check("customers cannot review payments from the dashboard", !/approve_payment|r
 check("no second account table or migration was added", !/CREATE TABLE.*account/i.test(resolver));
 
 console.log("\n[7] Navigation, mobile and accessibility contract");
-for (const id of ["services", "accounts", "payments", "integrations", "support", "myprofile"]) {
+for (const id of ["accounts", "payments", "integrations", "support"]) {
   check(`nav has ${id}`, dashboard.includes(`id: '${id}'`));
 }
+check("profile is reachable from the avatar menu", read("src/components/dashboard/ProfileHeader.tsx").includes('t("accountsPage.nav.profile")'));
+check("security is reachable from the avatar menu", read("src/components/dashboard/ProfileHeader.tsx").includes('t("dashboard.tabSecurity")'));
 check("active nav item exposes aria-current", dashboard.includes("aria-current="));
 check("buttons keep focus-visible rings", dashboard.includes("focus-visible:ring"));
 check("account cards expose an accessible title", read("src/components/dashboard/AccountCard.tsx").includes("aria-labelledby"));
+check("account cards are a horizontal snap row", read("src/components/dashboard/MyAccountsSection.tsx").includes("overflow-x-auto") && read("src/components/dashboard/MyAccountsSection.tsx").includes("snap-x") && read("src/components/dashboard/MyAccountsSection.tsx").includes("w-[300px]"));
+check("account card has one primary details action", read("src/components/dashboard/AccountCard.tsx").includes('t("accountsPage.section.viewAccount")') && !read("src/components/dashboard/AccountCard.tsx").includes("AccountLifecycleTimeline"));
+check("account card offers a support action", read("src/components/dashboard/AccountCard.tsx").includes('t("accountsPage.details.support")'));
+check("loading and error states are explicit", read("src/components/dashboard/MyAccountsSection.tsx").includes("showSkeleton") && read("src/components/dashboard/MyAccountsSection.tsx").includes("accountsPage.states.serverErrorTitle") && read("src/components/dashboard/PaymentActivitySection.tsx").includes("accountsPage.payments.loading"));
+check("profile header is rendered above the dashboard nav", dashboard.indexOf("<ProfileHeader") !== -1 && dashboard.indexOf("<ProfileHeader") < dashboard.indexOf("<nav"));
+check("profile header shows the completion state", read("src/components/dashboard/ProfileHeader.tsx").includes("accountsPage.profile.complete"));
+check("account card shows payment, activation and integration separately", read("src/components/dashboard/AccountCard.tsx").includes("paymentStatusLabelKey") && read("src/components/dashboard/AccountCard.tsx").includes("activationStatusLabelKey") && read("src/components/dashboard/AccountCard.tsx").includes("integrationStatusLabelKey"));
 check("lifecycle timeline is a list", read("src/components/dashboard/AccountLifecycleTimeline.tsx").includes("<ol"));
 check("details panel uses a dialog title", read("src/components/dashboard/AccountDetailsPanel.tsx").includes("DialogTitle"));
-check("account fields use dl/dt/dd semantics", read("src/components/dashboard/AccountCard.tsx").includes("<dl") && read("src/components/dashboard/AccountCard.tsx").includes("<dt") && read("src/components/dashboard/AccountCard.tsx").includes("<dd"));
+check("account card fields are labelled and readable", read("src/components/dashboard/AccountCard.tsx").includes("paymentCard.updated") && read("src/components/dashboard/AccountCard.tsx").includes("paymentCard.nextAction"));
 check("integrations show execution disabled", read("src/components/dashboard/IntegrationsSection.tsx").includes("onboarding.executionDisabled"));
 check("details panel exposes no operator note", !/operator_note|audit_log|raw error/i.test(read("src/components/dashboard/AccountDetailsPanel.tsx")));
 check("dashboard keeps the support chatbot mounted", dashboard.includes("<SupportChatbot />"));
 check("dashboard route is unchanged", /<Route path="\/dashboard"[\s\S]{0,80}<Dashboard \/>/.test(app));
-check("mobile layout uses single-column fallbacks", /grid-cols-1/.test(read("src/components/dashboard/MyAccountsSection.tsx")) && /sm:grid-cols-2/.test(read("src/components/dashboard/AccountLifecycleTimeline.tsx")));
+check("mobile keeps a readable horizontal account card", /w-\[300px\]/.test(read("src/components/dashboard/MyAccountsSection.tsx")) && /overflow-x-auto/.test(read("src/components/dashboard/MyAccountsSection.tsx")));
+check("lifecycle timeline is confined to the details panel", read("src/components/dashboard/AccountDetailsPanel.tsx").includes("AccountLifecycleTimeline") && !read("src/components/dashboard/AccountCard.tsx").includes("AccountLifecycleTimeline"));
 
 console.log("\n[8] All 11 locales carry the accountsPage namespace");
 const occurrences = (i18n.match(/accountsPage:/g) || []).length;
@@ -194,6 +222,29 @@ check("accountsPage has the My Accounts nav label", i18n.includes('"accounts": "
 check("accountsPage has the lifecycle title", i18n.includes('"title": "Account lifecycle"'));
 check("accountsPage has the manual-review state", i18n.includes('"paymentManualTitle"'));
 check("accountsPage has the read-only integration note", i18n.includes('"readOnlyNote"'));
+
+
+console.log("\n[9] Test-account archive is safe, audited and invisible to customers");
+const migration = read("supabase/migrations/20261210000000_test_account_archive.sql");
+const archiveFn = read("supabase/functions/operator-archive/index.ts");
+const archiveRules = read("supabase/functions/_shared/operator/archive.ts");
+const paymentStatusFn = read("supabase/functions/payment-status/index.ts");
+const accountLinkFn = read("supabase/functions/account-link/index.ts");
+check("archive migration adds archived_at to every dashboard table", ["pending_payments", "plan_activations", "account_activations", "services"].every((table) => migration.includes(`public.${table}`) && migration.includes("archived_at")));
+check("customer RLS excludes archived rows", (migration.match(/archived_at IS NULL/g) || []).length >= 4);
+check("archive never deletes rows", !/DELETE\s+FROM/i.test(migration) && !/\.delete\(/.test(archiveFn));
+check("archive function is operator-only", archiveFn.includes("requireOperator("));
+check("archive function requires explicit confirmation", archiveFn.includes("ARCHIVE_CONFIRMATION") && archiveFn.includes("confirmation_required"));
+check("archive function writes an audit event", archiveFn.includes('from("payment_audit_log")') && archiveFn.includes("test_account_archive"));
+check("archive rules require server-written test evidence", archiveRules.includes("payment_test_flag") && archiveRules.includes("service_test_flag") && archiveRules.includes("linked_test_payment"));
+check("archive rules cap a single request", archiveRules.includes("MAX_ARCHIVE_RECORDS"));
+check("customer hook excludes archived rows", (hook.match(/\.is\("archived_at", null\)/g) || []).length >= 4);
+check("payment-status excludes archived rows", paymentStatusFn.includes('.is("archived_at", null)'));
+check("account-link excludes archived rows", accountLinkFn.includes('.is("archived_at", null)'));
+check("operator archive route is registered", app.includes('path="/operator/archive"'));
+check("customer dashboard never links to the operator archive", !/\/operator\//.test(dashboard));
+check("open crypto/Wise checkout is reused instead of duplicated", read("supabase/functions/_shared/option_a/payments.ts").includes("status_enum\", [\"created\", \"pending\", \"processing\", \"pending_manual\"]"));
+check("manual review submission redirects to the dashboard", read("src/pages/Checkout.tsx").includes('navigate("/dashboard", { replace: true })'));
 
 console.log(
   failures === 0

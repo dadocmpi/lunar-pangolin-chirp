@@ -33,6 +33,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Accounts = lazy(() => import("./pages/Accounts"));
 const OperatorActivations = lazy(() => import("./pages/OperatorActivations"));
 const OperatorPayments = lazy(() => import("./pages/OperatorPayments"));
+const OperatorArchive = lazy(() => import("./pages/OperatorArchive"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer"));
@@ -94,6 +95,7 @@ const App = () => (
             <Route path="/dashboard" element={<RouteView><Dashboard /></RouteView>} />
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
+            <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
             <Route path="/checkout" element={<RouteView><Checkout /></RouteView>} />
             <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
             <Route path="*" element={<RouteView><NotFound /></RouteView>} />

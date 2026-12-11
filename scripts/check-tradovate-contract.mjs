@@ -150,7 +150,7 @@ if (has(welcomePath)) {
   check('welcome is not a fixed full-screen overlay',
     !/fixed inset-0|position:\s*fixed/.test(welcome));
   check('dashboard only shows the welcome on the default view',
-    /activeView === 'services' && \([\s\S]{0,120}?tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
+    /activeView === 'accounts' && \([\s\S]{0,120}?tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
   check('dashboard route is still not wrapped in a guard',
     /<Route path="\/dashboard"[\s\S]{0,80}?<Dashboard \/>/.test(read('src/App.tsx')));
   check('skip persists server-side (DB table + RPC)',

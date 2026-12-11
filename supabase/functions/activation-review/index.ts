@@ -97,6 +97,7 @@ serve(async (req) => {
       .from("account_activations")
       .select("*")
       .eq("id", id)
+      .is("archived_at", null)
       .maybeSingle();
     if (error) return json({ error: "lookup_failed" }, 500);
     if (!data) return json({ error: "not_found" }, 404);
@@ -138,6 +139,7 @@ serve(async (req) => {
     .from("account_activations")
     .select("id, user_id, status, firm, plan_name, account_login, braxel_plan_name, braxel_plan_key, payment_id")
     .eq("id", id)
+    .is("archived_at", null)
     .maybeSingle();
   if (rowError) return json({ error: "lookup_failed" }, 500);
   if (!row) return json({ error: "not_found" }, 404);
@@ -169,7 +171,8 @@ serve(async (req) => {
   const { error: updateError } = await ctx.admin
     .from("account_activations")
     .update(patch)
-    .eq("id", id);
+    .eq("id", id)
+    .is("archived_at", null);
   if (updateError) return json({ error: "update_failed" }, 500);
 
   // Append-only lifecycle audit. Approving connects the link; reinstating a

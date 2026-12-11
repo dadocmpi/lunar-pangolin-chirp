@@ -98,6 +98,7 @@ serve(async (req) => {
       .from("account_activations")
       .select(ROW_FIELDS)
       .eq("user_id", ctx.user.id)
+      .is("archived_at", null)
       .order("created_at", { ascending: false })
       .limit(20);
     if (id) query = query.eq("id", id).limit(1);
@@ -113,6 +114,7 @@ serve(async (req) => {
       .from("pending_payments")
       .select("id, plan_id, plan_name, status, status_enum, method, created_at, metadata")
       .eq("user_id", ctx.user.id)
+      .is("archived_at", null)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
@@ -155,6 +157,7 @@ serve(async (req) => {
     .select("id, user_id, status")
     .eq("id", id)
     .eq("user_id", ctx.user.id)
+    .is("archived_at", null)
     .maybeSingle();
   if (rowError) return json({ error: "lookup_failed" }, 500);
   if (!row) return json({ error: "not_found" }, 404);

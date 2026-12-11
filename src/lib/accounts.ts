@@ -716,6 +716,14 @@ export function paymentStatusLabelKey(status: AccountPaymentStatus | null): stri
   return status ? `paymentCard.statuses.${status}` : "accountsPage.values.unknown";
 }
 
+export function paymentMethodLabelKey(method: string | null): string {
+  const value = (method ?? "").toLowerCase();
+  if (value === "stripe" || value === "card") return "paymentCard.methods.card";
+  if (value === "crypto") return "paymentCard.methods.crypto";
+  if (value === "wise" || value === "bank") return "paymentCard.methods.bank";
+  return "paymentCard.methods.unknown";
+}
+
 export function activationStatusLabelKey(status: AccountActivationStatus): string {
   return `accountsPage.activationStatus.${status}`;
 }

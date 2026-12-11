@@ -247,7 +247,7 @@ for (const fn of [
   'kyc-action', 'stripe-checkout', 'stripe-reconcile', 'crypto-checkout',
   'wise-checkout', 'activation-submit', 'activation-review', 'account-link',
   'operator-action', 'application-activate', 'application-reject',
-  'operator-notification', 'checkout-config', 'operator-payments',
+  'operator-notification', 'checkout-config', 'operator-payments', 'operator-archive',
   'application-ensure', 'manual-payment-submit', 'support-chat',
 ]) {
   const src = read(`supabase/functions/${fn}/index.ts`);

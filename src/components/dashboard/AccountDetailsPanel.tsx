@@ -24,6 +24,7 @@ import {
 import { useLanguageLocale } from "@/hooks/useLanguageLocale";
 import AccountStatusBadge from "./AccountStatusBadge";
 import AccountLifecycleTimeline from "./AccountLifecycleTimeline";
+import AccountStateNotice from "./AccountStateNotice";
 import {
   accountStatusLabelKey,
   accountStatusTone,
@@ -32,6 +33,7 @@ import {
   integrationStatusLabelKey,
   integrationStatusTone,
   nextActionLabelKey,
+  paymentMethodLabelKey,
   paymentStatusLabelKey,
   paymentStatusTone,
   type CustomerAccount,
@@ -112,6 +114,7 @@ const AccountDetailsPanel = ({
                 <Row label={t("paymentCard.accountId")} value={account.accountId ?? t("accountsPage.section.noAccountId")} />
                 <Row label={t("paymentCard.plan")} value={account.planName ?? t("paymentCard.planFallback")} />
                 <Row label={t("paymentCard.amount")} value={formatAmount(account.amountCents, account.currency)} />
+                <Row label={t("paymentCard.method")} value={t(paymentMethodLabelKey(account.method))} />
                 <Row label={t("paymentCard.created")} value={formatDateTime(account.purchasedAt, locale)} />
                 <Row label={t("paymentCard.updated")} value={formatDateTime(account.lastUpdated, locale)} />
                 <Row label={t("paymentCard.currentStatus")} value={t(paymentStatusLabelKey(account.paymentStatus))} />
@@ -120,6 +123,8 @@ const AccountDetailsPanel = ({
                 <Row label={t("accountsPage.section.integrationStatus")} value={t(integrationStatusLabelKey(account.integrationStatus))} />
                 <Row label={t("paymentCard.nextAction")} value={t(nextActionLabelKey(account.nextAction))} />
               </dl>
+
+              <AccountStateNotice account={account} />
 
               <AccountLifecycleTimeline steps={account.lifecycle} />
 
