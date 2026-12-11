@@ -65,8 +65,8 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center border border-white/10 bg-[#1A1A1A] p-10">
-        <Loader2 className="animate-spin text-[#D4AF37]" size={24} aria-hidden="true" />
+      <div className="flex items-center justify-center border border-white/10 bg-[#0A0E15] p-10">
+        <Loader2 className="animate-spin text-[#C5A059]" size={24} aria-hidden="true" />
         <span className="sr-only">{t("paymentCard.loading")}</span>
       </div>
     );
@@ -74,7 +74,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
 
   if (!payment || !state) {
     return (
-      <div className="border border-dashed border-white/10 bg-[#1A1A1A] p-8 text-center">
+      <div className="border border-dashed border-white/10 bg-[#0A0E15] p-8 text-center">
         <CreditCard className="mx-auto mb-4 text-slate-600" size={28} aria-hidden="true" />
         <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
           {error ? t("paymentCard.unavailable") : t("paymentCard.noPayments")}
@@ -101,10 +101,10 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
     (response?.activation?.status ?? "activation_pending") === "activation_pending";
 
   return (
-    <section className="border border-white/10 bg-[#1A1A1A]" aria-labelledby="payment-card-title">
+    <section className="border border-white/10 bg-[#0A0E15]" aria-labelledby="payment-card-title">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 p-6">
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#D4AF37]">
+          <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">
             {t("paymentCard.title")}
           </span>
           <h2 id="payment-card-title" className="mt-2 text-xl font-black uppercase tracking-tighter">

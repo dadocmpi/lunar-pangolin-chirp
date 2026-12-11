@@ -26,15 +26,15 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
 
   return (
     <>
-      <div className="bg-gradient-to-br from-[#1A1A1A] to-[#0F0F0F] border border-[#D4AF37]/30 p-8">
+      <div className="bg-gradient-to-br from-[#0A0E15] to-[#0F0F0F] border border-[#C5A059]/30 p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-5">
-            <div className="w-12 h-12 bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-              <Plug className="text-[#D4AF37]" size={22} />
+            <div className="w-12 h-12 bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center shrink-0">
+              <Plug className="text-[#C5A059]" size={22} />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.3em]">
+                <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.3em]">
                   {t('tradovate.eyebrow')}
                 </span>
                 {/* "LIVE ACCOUNT" only appears once an account is actually
@@ -80,8 +80,8 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
             className={cn(
               "shrink-0 h-12 px-6 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 transition-colors",
               connected
-                ? "bg-transparent border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10"
-                : "bg-[#D4AF37] text-black hover:bg-[#B08D48]",
+                ? "bg-transparent border border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059]/10"
+                : "bg-[#C5A059] text-black hover:bg-[#C5A059]/85",
               loading && "opacity-40",
             )}
           >

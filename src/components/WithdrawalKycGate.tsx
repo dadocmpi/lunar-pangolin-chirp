@@ -50,7 +50,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
       ? 'text-yellow-500'
       : status === 'rejected'
       ? 'text-red-500'
-      : 'text-[#D4AF37]';
+      : 'text-[#C5A059]';
 
   const statusLabel =
     status === 'approved'
@@ -149,7 +149,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
           'block border-2 border-dashed p-6 text-center cursor-pointer transition-all',
           file
             ? 'border-emerald-500/50 bg-emerald-500/5'
-            : 'border-white/10 hover:border-[#D4AF37]/30',
+            : 'border-white/10 hover:border-[#C5A059]/30',
         )}
       >
         <input type="file" accept={accept} className="hidden" onChange={pick(setter)} />
@@ -179,7 +179,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
   return (
     <div className="space-y-8">
       <div>
-        <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">
+        <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">
           {t('dashboard.liquidity')}
         </span>
         <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">
@@ -197,7 +197,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
             ? 'bg-yellow-500/10 border-yellow-500/20'
             : status === 'rejected'
             ? 'bg-red-500/10 border-red-500/20'
-            : 'bg-[#D4AF37]/10 border-[#D4AF37]/20',
+            : 'bg-[#C5A059]/10 border-[#C5A059]/20',
         )}
       >
         <StatusIcon size={24} className={cn('shrink-0 mt-0.5', statusColor)} />
@@ -222,20 +222,20 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
       {status === 'approved' ? (
         <Button
           onClick={onApproved}
-          className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
+          className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
         >
           <ShieldCheck size={16} className="me-2" />
           {t('withdrawal.continueToForm')}
         </Button>
       ) : status === 'submitted' ? (
-        <div className="bg-[#1A1A1A] border border-white/10 p-8 text-center">
+        <div className="bg-[#0A0E15] border border-white/10 p-8 text-center">
           <Clock size={32} className="mx-auto text-yellow-500 mb-4" />
           <p className="text-[11px] text-slate-400">{t('withdrawal.gateUnderReview')}</p>
         </div>
       ) : (
-        <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+        <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
           <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
-            <FileText size={16} className="text-[#D4AF37]" />
+            <FileText size={16} className="text-[#C5A059]" />
             {status === 'rejected' ? t('withdrawal.resubmit') : t('withdrawal.submitDocs')}
           </h3>
 
@@ -249,7 +249,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
               onChange={(e) => setFullName(e.target.value)}
               placeholder={t('withdrawal.fullNamePlaceholder')}
               autoComplete="name"
-              className="w-full bg-black/40 border border-white/10 px-4 py-3 text-[12px] text-white placeholder:text-slate-600 focus:border-[#D4AF37]/50 focus:outline-none"
+              className="w-full bg-black/40 border border-white/10 px-4 py-3 text-[12px] text-white placeholder:text-slate-600 focus:border-[#C5A059]/50 focus:outline-none"
             />
             <p className="text-[9px] text-slate-500">{t('withdrawal.fullNameHint')}</p>
           </div>
@@ -280,7 +280,7 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
           <Button
             onClick={handleSubmit}
             disabled={submitting || !front || !fullName.trim()}
-            className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-40"
+            className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-40"
           >
             {submitting ? (
               <Loader2 className="animate-spin me-2" size={16} />
