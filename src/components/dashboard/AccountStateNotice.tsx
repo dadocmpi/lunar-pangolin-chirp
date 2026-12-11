@@ -93,10 +93,10 @@ function noticeFor(account: CustomerAccount): Notice | null {
 }
 
 const TONE_CLASSES: Record<NoticeTone, string> = {
-  info: "border-white/10 bg-white/[0.02] text-slate-300",
-  progress: "border-blue-500/25 bg-blue-500/[0.06] text-blue-300",
+  info: "border-white/[0.06] bg-[#0A0E15] text-slate-300",
+  progress: "border-[#C5A059]/25 bg-[#C5A059]/[0.06] text-[#E4C980]",
   success: "border-emerald-500/25 bg-emerald-500/[0.06] text-emerald-300",
-  warning: "border-yellow-500/25 bg-yellow-500/[0.06] text-yellow-300",
+  warning: "border-amber-500/25 bg-amber-500/[0.06] text-amber-300",
   error: "border-red-500/25 bg-red-500/[0.06] text-red-300",
 };
 

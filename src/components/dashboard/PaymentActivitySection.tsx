@@ -60,7 +60,7 @@ const PaymentActivitySection = ({
           <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
             {t("accountsPage.payments.eyebrow")}
           </span>
-          <h2 id="payment-activity-title" className="mt-2 text-lg font-black uppercase tracking-tight text-white md:text-xl">
+          <h2 id="payment-activity-title" className="mt-2 text-xl font-black uppercase tracking-tight text-white">
             {t("accountsPage.payments.title")}
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
@@ -72,7 +72,7 @@ const PaymentActivitySection = ({
           variant="outline"
           onClick={onRefresh}
           disabled={refreshing}
-          className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
+          className="h-10 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
         >
           {refreshing
             ? <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -82,7 +82,7 @@ const PaymentActivitySection = ({
       </div>
 
       {error && payments.length > 0 && (
-        <div className="flex items-start gap-3 border border-yellow-500/25 bg-yellow-500/[0.06] p-4 text-yellow-300">
+        <div className="flex items-start gap-3 border border-amber-500/25 bg-amber-500/[0.06] p-4 text-amber-300">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p className="text-[11px] leading-relaxed text-slate-400">
             {t("accountsPage.states.serverErrorBody")}
@@ -91,16 +91,16 @@ const PaymentActivitySection = ({
       )}
 
       {loading && payments.length === 0 && (
-        <div className="space-y-2" aria-label={t("accountsPage.payments.loading")}>
+        <div className="space-y-px overflow-hidden border border-white/[0.06] bg-white/[0.06]" aria-label={t("accountsPage.payments.loading")}>
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-16 animate-pulse border border-white/10 bg-white/5" aria-hidden="true" />
+            <div key={i} className="h-16 animate-pulse bg-[#0A0E15]" aria-hidden="true" />
           ))}
         </div>
       )}
 
       {!loading && error && payments.length === 0 && (
-        <div className="border border-yellow-500/25 bg-yellow-500/[0.06] p-8 text-center">
-          <AlertTriangle className="mx-auto text-yellow-300" size={34} aria-hidden="true" />
+        <div className="border border-amber-500/25 bg-amber-500/[0.06] p-8 text-center">
+          <AlertTriangle className="mx-auto text-amber-300" size={32} aria-hidden="true" />
           <h3 className="mt-4 text-lg font-black uppercase tracking-tight text-white">
             {t("accountsPage.states.serverErrorTitle")}
           </h3>
@@ -111,7 +111,7 @@ const PaymentActivitySection = ({
             type="button"
             variant="outline"
             onClick={onRefresh}
-            className="mt-6 h-11 rounded-none border-white/15 bg-transparent px-6 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
+            className="mt-6 h-10 rounded-none border-white/15 bg-transparent px-6 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
           >
             <RefreshCw size={14} aria-hidden="true" />
             {t("accountsPage.section.retry")}
@@ -120,8 +120,8 @@ const PaymentActivitySection = ({
       )}
 
       {!loading && !error && payments.length === 0 && (
-        <div className="border border-dashed border-white/10 bg-[#1A1A1A] p-10 text-center">
-          <ReceiptText className="mx-auto text-slate-700" size={40} aria-hidden="true" />
+        <div className="border border-dashed border-white/10 bg-[#0A0E15] p-10 text-center">
+          <ReceiptText className="mx-auto text-slate-700" size={38} aria-hidden="true" />
           <h3 className="mt-4 text-lg font-black uppercase tracking-tight text-white">
             {t("accountsPage.payments.emptyTitle")}
           </h3>
@@ -130,7 +130,7 @@ const PaymentActivitySection = ({
           </p>
           <Button
             asChild
-            className="mt-6 h-11 rounded-none bg-[#C5A059] px-6 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+            className="mt-6 h-10 rounded-none bg-[#C5A059] px-6 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
           >
             <Link to="/pricing">
               {t("accountsPage.section.browsePlans")}
@@ -141,28 +141,28 @@ const PaymentActivitySection = ({
       )}
 
       {rows.length > 0 && (
-        <div className="overflow-hidden border border-white/10 bg-[#1A1A1A]">
-          <div className="hidden grid-cols-12 gap-3 border-b border-white/10 p-4 text-[8px] font-black uppercase tracking-[0.2em] text-slate-500 lg:grid">
-            <span className="col-span-3">{t("paymentCard.plan")}</span>
+        <div className="overflow-hidden border border-white/[0.06] bg-[#0A0E15]">
+          <div className="hidden grid-cols-12 gap-3 border-b border-white/[0.06] px-5 py-3 text-[8px] font-black uppercase tracking-[0.2em] text-slate-500 lg:grid">
+            <span className="col-span-4">{t("paymentCard.plan")}</span>
             <span className="col-span-2">{t("paymentCard.method")}</span>
             <span className="col-span-2">{t("paymentCard.amount")}</span>
             <span className="col-span-2">{t("paymentCard.currentStatus")}</span>
-            <span className="col-span-3">{t("paymentCard.created")}</span>
+            <span className="col-span-2 text-end">{t("paymentCard.created")}</span>
           </div>
           <ul>
             {rows.map((payment) => (
               <li
                 key={payment.id}
-                className="grid grid-cols-1 gap-3 border-b border-white/5 p-4 last:border-b-0 lg:grid-cols-12 lg:items-center"
+                className="grid grid-cols-1 gap-3 border-b border-white/[0.04] px-5 py-4 transition-colors last:border-b-0 hover:bg-white/[0.02] lg:grid-cols-12 lg:items-center"
               >
-                <div className="min-w-0 lg:col-span-3">
+                <div className="min-w-0 lg:col-span-4">
                   <p className="truncate text-[12px] font-black uppercase tracking-tight text-white">
                     {payment.planName ?? t("paymentCard.planFallback")}
                   </p>
-                  <p className="mt-1 break-all text-[9px] uppercase tracking-widest text-slate-500">
+                  <p className="mt-1 break-all text-[9px] uppercase tracking-widest text-slate-600">
                     {t("paymentCard.reference")}: {payment.reference}
                   </p>
-                  <p className="mt-1 break-all text-[9px] uppercase tracking-widest text-slate-500">
+                  <p className="mt-0.5 break-all text-[9px] uppercase tracking-widest text-slate-600">
                     {t("paymentCard.accountId")}: {payment.accountId ?? t("accountsPage.payments.noAccount")}
                   </p>
                 </div>
@@ -176,7 +176,7 @@ const PaymentActivitySection = ({
                   <p className="text-[8px] font-black uppercase tracking-widest text-slate-600 lg:hidden">
                     {t("paymentCard.amount")}
                   </p>
-                  <p className="text-[12px] font-black text-[#E4C980]">
+                  <p className="text-[12px] font-black tabular-nums text-[#E4C980]">
                     {formatAmount(payment.amountCents, payment.currency)}
                   </p>
                 </div>
@@ -186,15 +186,12 @@ const PaymentActivitySection = ({
                     tone={paymentStatusTone(payment.status)}
                   />
                 </div>
-                <div className="lg:col-span-3">
+                <div className="lg:col-span-2 lg:text-end">
                   <p className="text-[8px] font-black uppercase tracking-widest text-slate-600">
                     {t("paymentCard.created")}
                   </p>
                   <p className="mt-1 text-[10px] text-slate-400">
                     {formatDate(payment.createdAt, locale)}
-                  </p>
-                  <p className="mt-1 text-[8px] uppercase tracking-widest text-slate-600">
-                    {t("paymentCard.updated")}: {formatDate(payment.updatedAt ?? payment.createdAt, locale)}
                   </p>
                 </div>
               </li>

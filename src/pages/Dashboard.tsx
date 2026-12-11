@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { Link, useNavigate } from 'react-router-dom';
+import LogoBraxel from '@/components/LogoBraxel';
 import TradingTerminal from '@/components/terminal/TradingTerminal';
 import PerformancePanel from '@/components/terminal/PerformancePanel';
 import TradovateConnectCard from '@/components/TradovateConnectCard';
@@ -50,7 +49,8 @@ import {
   Plug,
   BadgeCheck,
   Layers,
-  LifeBuoy
+  LifeBuoy,
+  Bell
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -454,102 +454,156 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#121212] flex items-center justify-center">
-        <Loader2 className="animate-spin text-[#D4AF37]" size={40} />
+      <div className="flex min-h-screen items-center justify-center bg-[#05070A]">
+        <Loader2 className="animate-spin text-[#C5A059]" size={40} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white selection:bg-[#D4AF37] selection:text-black">
-      <Navbar />
+    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
+      {/* Restrained institutional backdrop: a faint gold/steel wash, no consumer gradients. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(1100px_520px_at_12%_-8%,rgba(197,160,89,0.10),transparent_60%),radial-gradient(900px_480px_at_100%_0%,rgba(38,64,110,0.16),transparent_55%)]"
+      />
 
-      <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
-        <ProfileHeader
-          name={profileName}
-          email={user?.email ?? ''}
-          profileComplete={profile?.profile_completed === true}
-          language={i18n.language || 'en'}
-          onProfile={() => setActiveView('myprofile')}
-          onSecurity={() => { setActiveView('settings'); setSettingsTab('security'); }}
-          onSupport={() => setActiveView('support')}
-          onLogout={handleLogout}
-        />
-
-        <nav
-          aria-label={t('accountsPage.nav.overview')}
-          className="mb-8 flex flex-wrap items-center gap-1 border-b border-white/10 pb-px"
-        >
-          {[
-            { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={16} /> },
-            { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={16} /> },
-            { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={16} /> },
-            { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={16} /> },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveView(item.id)}
-              aria-current={activeView === item.id ? 'page' : undefined}
-              className={cn(
-                "flex h-11 shrink-0 items-center gap-2 border-b-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
-                activeView === item.id
-                  ? "border-[#C5A059] text-white"
-                  : "border-transparent text-slate-500 hover:text-white",
-              )}
+      <div className="relative z-10">
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#05070A]/85 backdrop-blur-xl">
+          <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between gap-3 px-4 md:px-8">
+            <Link
+              to="/"
+              className="group flex items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
             >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
+              <LogoBraxel size="md" className="opacity-95 transition-opacity group-hover:opacity-100" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[13px] font-black tracking-[0.34em] text-white">BRAXEL</span>
+                <span className="mt-1 text-[8px] font-semibold tracking-[0.52em] text-[#C5A059]">MARKETS</span>
+              </span>
+            </Link>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={cn(
-                  "flex h-11 shrink-0 items-center gap-2 border-b-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
-                  ['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView)
-                    ? "border-[#C5A059] text-white"
-                    : "border-transparent text-slate-500 hover:text-white",
-                )}
-              >
-                <Settings size={16} />
-                {t('accountsPage.nav.more')}
-                <ChevronDown size={12} aria-hidden="true" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              sideOffset={8}
-              className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
+            <div className="flex items-center gap-2 sm:gap-3">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={t('accountsPage.notifications.title')}
+                    className="relative flex h-10 w-10 items-center justify-center border border-white/10 bg-[#0A0E15] text-slate-300 transition-colors hover:border-[#C5A059]/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                  >
+                    <Bell size={17} aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={10}
+                  className="w-64 rounded-none border-white/10 bg-[#080B12] p-0 text-white"
+                >
+                  <div className="border-b border-white/10 px-4 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">
+                    {t('accountsPage.notifications.title')}
+                  </div>
+                  <p className="px-4 py-5 text-[11px] leading-relaxed text-slate-500">
+                    {t('accountsPage.notifications.empty')}
+                  </p>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <ProfileHeader
+                name={profileName}
+                email={user?.email ?? ''}
+                profileComplete={profile?.profile_completed === true}
+                language={i18n.language || 'en'}
+                onProfile={() => setActiveView('myprofile')}
+                onSecurity={() => { setActiveView('settings'); setSettingsTab('security'); }}
+                onSupport={() => setActiveView('support')}
+                onLogout={handleLogout}
+              />
+            </div>
+          </div>
+        </header>
+
+        <div className="sticky top-16 z-30 border-b border-white/[0.06] bg-[#070A10]/70 backdrop-blur-xl">
+          <div className="mx-auto max-w-[1480px] px-4 md:px-8">
+            <nav
+              aria-label={t('accountsPage.nav.overview')}
+              className="flex items-center gap-1 overflow-x-auto"
             >
               {[
-                { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
-                { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={15} /> },
-                { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={15} /> },
-                ...(tradovate.enabled
-                  ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={15} /> }]
-                  : []),
-                ...(activation.config.enabled
-                  ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={15} /> }]
-                  : []),
+                { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={15} /> },
+                { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={15} /> },
+                { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={15} /> },
+                { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={15} /> },
               ].map((item) => (
-                <DropdownMenuItem
+                <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveView(item.id)}
-                  className="cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black"
+                  aria-current={activeView === item.id ? 'page' : undefined}
+                  className={cn(
+                    "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                    activeView === item.id
+                      ? "text-white"
+                      : "text-slate-500 hover:text-slate-200",
+                  )}
                 >
-                  <span className="me-3" aria-hidden="true">{item.icon}</span>
+                  {item.icon}
                   {item.label}
-                </DropdownMenuItem>
+                  {activeView === item.id && (
+                    <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-px bg-[#C5A059]" />
+                  )}
+                </button>
               ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </nav>
 
-        {/* Main Content */}
-        <main className="relative min-w-0">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className={cn(
+                      "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                      ['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView)
+                        ? "text-white"
+                        : "text-slate-500 hover:text-slate-200",
+                    )}
+                  >
+                    <Settings size={15} />
+                    {t('accountsPage.nav.more')}
+                    <ChevronDown size={12} aria-hidden="true" />
+                    {['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView) && (
+                      <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-px bg-[#C5A059]" />
+                    )}
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={10}
+                  className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
+                >
+                  {[
+                    { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
+                    { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={15} /> },
+                    { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={15} /> },
+                    ...(tradovate.enabled
+                      ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={15} /> }]
+                      : []),
+                    ...(activation.config.enabled
+                      ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={15} /> }]
+                      : []),
+                  ].map((item) => (
+                    <DropdownMenuItem
+                      key={item.id}
+                      onClick={() => setActiveView(item.id)}
+                      className="cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black"
+                    >
+                      <span className="me-3" aria-hidden="true">{item.icon}</span>
+                      {item.label}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </nav>
+          </div>
+        </div>
+
+        <main className="mx-auto max-w-[1480px] px-4 pb-24 pt-8 md:px-8">
 
             {/* My Accounts — the primary dashboard surface. Payment
                 activity, integrations and support are supporting sections
@@ -565,7 +619,7 @@ const Dashboard = () => {
                   onSkip={tradovate.skipWelcome}
                 />
               ) : (
-                <div className="space-y-8">
+                <div className="space-y-10">
                   <MyAccountsSection
                     accounts={accounts.accounts}
                     loading={accounts.loading}
@@ -576,18 +630,21 @@ const Dashboard = () => {
                     onSupport={() => setActiveView('support')}
                   />
 
-                  <PaymentActivitySection
-                    payments={accounts.payments}
-                    loading={accounts.loading}
-                    refreshing={accounts.refreshing}
-                    error={accounts.error}
-                    limit={3}
-                    onRefresh={refreshAll}
-                  />
+                  <div className="space-y-10">
+                    <PaymentActivitySection
+                      payments={accounts.payments}
+                      loading={accounts.loading}
+                      refreshing={accounts.refreshing}
+                      error={accounts.error}
+                      limit={3}
+                      onRefresh={refreshAll}
+                    />
 
-                  <IntegrationsSection tradovate={tradovate} execution={execution} />
-
-                  <SupportSection />
+                    <div className="grid grid-cols-1 gap-10 xl:grid-cols-2">
+                      <IntegrationsSection tradovate={tradovate} execution={execution} />
+                      <SupportSection />
+                    </div>
+                  </div>
                 </div>
               )
             )}
@@ -638,13 +695,13 @@ const Dashboard = () => {
             {activeView === 'performance' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.analytics')}</span>
+                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.analytics')}</span>
                   <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.performanceTitle')}</h2>
                 </div>
 
                 <PerformancePanel stats={tradeStats} locale={locale} />
 
-                <div className="bg-[#1A1A1A] border border-white/10 p-8">
+                <div className="bg-[#0A0E15] border border-white/10 p-8">
                   <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500 mb-6">{t('dashboard.monthlyReturns')}</h3>
                   {performance.monthlyReturns.length === 0 ? (
                     <div className="p-10 border border-dashed border-white/10 text-center">
@@ -678,19 +735,19 @@ const Dashboard = () => {
               ) : (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.liquidity')}</span>
+                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.liquidity')}</span>
                   <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.requestWithdraw')}</h2>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <form className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6" onSubmit={(e) => e.preventDefault()}>
+                  <form className="bg-[#0A0E15] border border-white/10 p-8 space-y-6" onSubmit={(e) => e.preventDefault()}>
                     <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-4">{t('dashboard.newWithdrawalRequest')}</h3>
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.selectAccount')}</label>
                       <select className="w-full bg-white/5 border border-white/10 h-14 px-4 text-[12px] font-bold uppercase tracking-widest text-white outline-none appearance-none">
-                        <option value="" className="bg-[#1A1A1A]">{t('dashboard.selectAccount')}</option>
+                        <option value="" className="bg-[#0A0E15]">{t('dashboard.selectAccount')}</option>
                         {services.map(s => (
-                          <option key={s.id} value={s.account_id} className="bg-[#1A1A1A]">{s.plan_name}</option>
+                          <option key={s.id} value={s.account_id} className="bg-[#0A0E15]">{s.plan_name}</option>
                         ))}
                       </select>
                     </div>
@@ -708,20 +765,20 @@ const Dashboard = () => {
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.networkLabel')}</label>
                       <select className="w-full bg-white/5 border border-white/10 h-14 px-4 text-[12px] font-bold uppercase tracking-widest text-white outline-none appearance-none">
-                        <option className="bg-[#1A1A1A]">{t('dashboard.network.erc20')}</option>
-                        <option className="bg-[#1A1A1A]">{t('dashboard.network.trc20')}</option>
-                        <option className="bg-[#1A1A1A]">{t('dashboard.network.bep20')}</option>
-                        <option className="bg-[#1A1A1A]">{t('dashboard.network.bankSwift')}</option>
+                        <option className="bg-[#0A0E15]">{t('dashboard.network.erc20')}</option>
+                        <option className="bg-[#0A0E15]">{t('dashboard.network.trc20')}</option>
+                        <option className="bg-[#0A0E15]">{t('dashboard.network.bep20')}</option>
+                        <option className="bg-[#0A0E15]">{t('dashboard.network.bankSwift')}</option>
                       </select>
                     </div>
 
-                    <Button className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]">
+                    <Button className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]">
                       {t('dashboard.btnWithdraw')}
                     </Button>
                   </form>
 
                   {/* Transaction History */}
-                  <div className="bg-[#1A1A1A] border border-white/10 p-8">
+                  <div className="bg-[#0A0E15] border border-white/10 p-8">
                     <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-6">{t('dashboard.transactionHistory')}</h3>
                     {transactions.length === 0 ? (
                       <div className="p-10 border border-dashed border-white/10 text-center">
@@ -762,18 +819,18 @@ const Dashboard = () => {
             {activeView === 'auditlog' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
+                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
                   <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h2>
                   <p className="text-slate-500 text-[12px] mt-2">{t('dashboard.auditLogDesc')}</p>
                 </div>
 
                 {auditLog.length === 0 ? (
-                  <div className="p-12 border border-dashed border-white/10 bg-[#1A1A1A] text-center">
+                  <div className="p-12 border border-dashed border-white/10 bg-[#0A0E15] text-center">
                     <Activity size={32} className="mx-auto text-slate-700 mb-4" />
                     <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t('dashboard.noAuditLog')}</p>
                   </div>
                 ) : (
-                <div className="bg-[#1A1A1A] border border-white/10 overflow-x-auto">
+                <div className="bg-[#0A0E15] border border-white/10 overflow-x-auto">
                   <table className="w-full min-w-[600px]">
                     <thead>
                       <tr className="border-b border-white/5">
@@ -802,7 +859,7 @@ const Dashboard = () => {
                           </td>
                           <td className="p-4 text-[10px] text-slate-500">{formatDateTime(op.time)}</td>
                           <td className="p-4">
-                            <span className={cn("text-[9px] font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#D4AF37]' : 'text-slate-500')}>
+                            <span className={cn("text-[9px] font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#C5A059]' : 'text-slate-500')}>
                               {t(`dashboard.${op.status}`)}
                             </span>
                           </td>
@@ -819,7 +876,7 @@ const Dashboard = () => {
             {activeView === 'settings' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.settings')}</span>
+                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.settings')}</span>
                   <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.accountSettingsTitle')}</h2>
                 </div>
 
@@ -835,7 +892,7 @@ const Dashboard = () => {
                       onClick={() => setSettingsTab(tab.id)}
                       className={cn(
                         "flex items-center gap-2 px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all border-b-2 -mb-px",
-                        settingsTab === tab.id ? "border-[#D4AF37] text-white" : "border-transparent text-slate-500 hover:text-white"
+                        settingsTab === tab.id ? "border-[#C5A059] text-white" : "border-transparent text-slate-500 hover:text-white"
                       )}
                     >
                       {tab.icon} {tab.label}
@@ -847,9 +904,9 @@ const Dashboard = () => {
                 {settingsTab === 'profile' && (
                   <div className="max-w-3xl space-y-8">
                     {/* Name Fields */}
-                    <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                    <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                       <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
-                        <User size={16} className="text-[#D4AF37]" /> {t('dashboard.personalInformation')}
+                        <User size={16} className="text-[#C5A059]" /> {t('dashboard.personalInformation')}
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
@@ -872,7 +929,7 @@ const Dashboard = () => {
                       <Button
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
+                        className="bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
                       >
                         {savingProfile ? <Loader2 size={16} className="me-2 animate-spin" /> : <Save size={16} className="me-2" />}
                         {t('dashboard.saveChanges')}
@@ -880,9 +937,9 @@ const Dashboard = () => {
                     </div>
 
                     {/* Email Change */}
-                    <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                    <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                       <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
-                        <Mail size={16} className="text-[#D4AF37]" /> {t('dashboard.emailAddress')}
+                        <Mail size={16} className="text-[#C5A059]" /> {t('dashboard.emailAddress')}
                       </h3>
                       <p className="text-[10px] text-slate-400 leading-relaxed">
                         {t('dashboard.emailChangeNotice')}
@@ -926,7 +983,7 @@ const Dashboard = () => {
                           </p>
                           <button
                             onClick={() => setEmailChangeRequested(false)}
-                            className="text-[10px] text-[#D4AF37] font-bold uppercase tracking-widest mt-4 hover:underline"
+                            className="text-[10px] text-[#C5A059] font-bold uppercase tracking-widest mt-4 hover:underline"
                           >
                             {t('dashboard.tryDifferentEmail')}
                           </button>
@@ -946,17 +1003,17 @@ const Dashboard = () => {
                       kycStatus === 'approved' ? "bg-emerald-500/10 border-emerald-500/20" :
                       kycStatus === 'submitted' ? "bg-yellow-500/10 border-yellow-500/20" :
                       kycStatus === 'rejected' ? "bg-red-500/10 border-red-500/20" :
-                      "bg-[#D4AF37]/10 border-[#D4AF37]/20"
+                      "bg-[#C5A059]/10 border-[#C5A059]/20"
                     )}>
                       {kycStatus === 'approved' && <CheckCircle2 size={24} className="text-emerald-500 shrink-0" />}
                       {kycStatus === 'submitted' && <Clock size={24} className="text-yellow-500 shrink-0" />}
                       {kycStatus === 'rejected' && <XCircle size={24} className="text-red-500 shrink-0" />}
-                      {kycStatus === 'pending' && <AlertTriangle size={24} className="text-[#D4AF37] shrink-0" />}
+                      {kycStatus === 'pending' && <AlertTriangle size={24} className="text-[#C5A059] shrink-0" />}
                       <div>
                         <p className={cn("text-[11px] font-bold uppercase tracking-widest",
                           kycStatus === 'approved' ? 'text-emerald-500' :
                           kycStatus === 'submitted' ? 'text-yellow-500' :
-                          kycStatus === 'rejected' ? 'text-red-500' : 'text-[#D4AF37]'
+                          kycStatus === 'rejected' ? 'text-red-500' : 'text-[#C5A059]'
                         )}>
                           {kycStatus === 'approved' ? t('dashboard.kyc.approved') :
                            kycStatus === 'submitted' ? t('dashboard.kyc.underReview') :
@@ -974,7 +1031,7 @@ const Dashboard = () => {
 
                     {/* One verification flow: the withdrawal gate. This tab
                         explains it and links there instead of duplicating it. */}
-                    <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                    <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                       <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
                         {t('dashboard.kyc.tabInfoTitle')}
                       </h3>
@@ -1013,7 +1070,7 @@ const Dashboard = () => {
                       {kycStatus !== 'approved' && (
                         <Button
                           onClick={() => setActiveView('withdraw')}
-                          className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
+                          className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
                         >
                           <FileText size={16} className="me-2" />
                           {t('dashboard.kyc.goToWithdrawal')}
@@ -1029,10 +1086,10 @@ const Dashboard = () => {
                   <div className="space-y-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {/* 2FA Module */}
-                      <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                      <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-[#D4AF37]/10 flex items-center justify-center">
-                            <Smartphone size={24} className="text-[#D4AF37]" />
+                          <div className="w-12 h-12 bg-[#C5A059]/10 flex items-center justify-center">
+                            <Smartphone size={24} className="text-[#C5A059]" />
                           </div>
                           <div>
                             <h4 className="text-[11px] font-bold uppercase tracking-widest">{t('dashboard.twoFactor')}</h4>
@@ -1053,13 +1110,13 @@ const Dashboard = () => {
 
                         <Input placeholder={t('dashboard.verificationCodePlaceholder')} className="bg-white/5 border-white/10 rounded-none h-14 text-center text-[18px] font-mono tracking-[0.5em] text-white" />
 
-                        <Button className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest">
+                        <Button className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest">
                           {t('dashboard.enable2FA')}
                         </Button>
                       </div>
 
                       {/* Password Change */}
-                      <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                      <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 bg-white/5 flex items-center justify-center">
                             <KeyRound size={24} className="text-slate-400" />
@@ -1113,7 +1170,7 @@ const Dashboard = () => {
                     </div>
 
                     {/* Email Verification Status */}
-                    <div className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+                    <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 bg-emerald-500/10 flex items-center justify-center">
                           <CheckCircle2 size={24} className="text-emerald-500" />
@@ -1131,7 +1188,7 @@ const Dashboard = () => {
                     </div>
 
                     {/* Security Log */}
-                    <div className="bg-[#1A1A1A] border border-white/10 p-8">
+                    <div className="bg-[#0A0E15] border border-white/10 p-8">
                       <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-6">{t('dashboard.kyc.securityActivityLog')}</h3>
                       {/* No security-event feed exists yet. Rather than invent
                           "login from new device" rows, show an honest empty state. */}
@@ -1145,6 +1202,13 @@ const Dashboard = () => {
             )}
         </main>
       </div>
+
+      <footer className="relative z-10 border-t border-white/[0.06] bg-[#05070A]">
+        <div className="mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 px-4 py-6 text-[9px] uppercase tracking-[0.22em] text-slate-600 sm:flex-row md:px-8">
+          <span className="font-black tracking-[0.34em] text-slate-500">{t('chatbot.brandName')}</span>
+          <span>{new Date().getFullYear()} · {t('footer.rights')}</span>
+        </div>
+      </footer>
 
       <AccountDetailsPanel
         account={activeAccount}
@@ -1160,8 +1224,6 @@ const Dashboard = () => {
       <SupportChatbotBoundary>
         <SupportChatbot />
       </SupportChatbotBoundary>
-
-      <Footer />
     </div>
   );
 };

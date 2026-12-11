@@ -69,10 +69,12 @@ const AccountDetailsPanel = ({
 }: Props) => {
   const { t } = useTranslation();
   const locale = useLanguageLocale();
+  const outlineButton =
+    "h-10 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] w-[calc(100vw-2rem)] max-w-3xl overflow-y-auto border-white/10 bg-[#121212] p-0 text-white sm:rounded-none">
+      <DialogContent className="max-h-[90vh] w-[calc(100vw-2rem)] max-w-3xl overflow-y-auto border-white/10 bg-[#080B12] p-0 text-white sm:rounded-none">
         {account && (
           <>
             <DialogHeader className="border-b border-white/10 p-6 text-start">
@@ -110,10 +112,10 @@ const AccountDetailsPanel = ({
                 />
               </div>
 
-              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-px overflow-hidden border border-white/[0.06] bg-white/[0.06] sm:grid-cols-2">
                 <Row label={t("paymentCard.accountId")} value={account.accountId ?? t("accountsPage.section.noAccountId")} />
                 <Row label={t("paymentCard.plan")} value={account.planName ?? t("paymentCard.planFallback")} />
-                <Row label={t("paymentCard.amount")} value={formatAmount(account.amountCents, account.currency)} />
+                <Row label={t("paymentCard.amount")} value={formatAmount(account.amountCents, account.currency)} accent />
                 <Row label={t("paymentCard.method")} value={t(paymentMethodLabelKey(account.method))} />
                 <Row label={t("paymentCard.created")} value={formatDateTime(account.purchasedAt, locale)} />
                 <Row label={t("paymentCard.updated")} value={formatDateTime(account.lastUpdated, locale)} />
@@ -128,7 +130,7 @@ const AccountDetailsPanel = ({
 
               <AccountLifecycleTimeline steps={account.lifecycle} />
 
-              <div className="flex items-start gap-2 border border-dashed border-white/10 p-3 text-[9px] uppercase leading-relaxed tracking-widest text-slate-500">
+              <div className="flex items-start gap-2 border border-dashed border-white/10 bg-[#0A0E15] p-3 text-[9px] uppercase leading-relaxed tracking-widest text-slate-500">
                 <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
                 {t("accountsPage.details.serverTruthNote")}
               </div>
@@ -142,47 +144,28 @@ const AccountDetailsPanel = ({
                     type="button"
                     onClick={onRefresh}
                     disabled={refreshing}
-                    className="h-11 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+                    className="h-10 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
                   >
                     {refreshing
                       ? <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                       : <RefreshCw size={14} aria-hidden="true" />}
                     {t("accountsPage.details.refresh")}
                   </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
-                  >
+                  <Button asChild variant="outline" className={outlineButton}>
                     <Link to="/pricing">
                       {t("accountsPage.details.pricing")}
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={onPayments}
-                    className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
-                  >
+                  <Button type="button" variant="outline" onClick={onPayments} className={outlineButton}>
                     <CreditCard size={14} aria-hidden="true" />
                     {t("accountsPage.details.payments")}
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={onIntegrations}
-                    className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
-                  >
+                  <Button type="button" variant="outline" onClick={onIntegrations} className={outlineButton}>
                     <Plug size={14} aria-hidden="true" />
                     {t("accountsPage.details.integrations")}
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={onSupport}
-                    className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
-                  >
+                  <Button type="button" variant="outline" onClick={onSupport} className={outlineButton}>
                     <LifeBuoy size={14} aria-hidden="true" />
                     {t("accountsPage.details.support")}
                   </Button>
@@ -196,13 +179,20 @@ const AccountDetailsPanel = ({
   );
 };
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="border-b border-white/5 pb-2">
+    <div className="bg-[#080B12] px-4 py-3">
       <dt className="text-[8px] font-black uppercase tracking-[0.25em] text-slate-600">{label}</dt>
-      <dd className="mt-1 break-all text-[12px] font-bold text-slate-200">{value}</dd>
+      <dd className={cnValue(accent)}>{value}</dd>
     </div>
   );
+}
+
+function cnValue(accent?: boolean): string {
+  return [
+    "mt-1 break-all text-[12px] font-bold tabular-nums",
+    accent ? "text-[#E4C980]" : "text-slate-200",
+  ].join(" ");
 }
 
 export default AccountDetailsPanel;

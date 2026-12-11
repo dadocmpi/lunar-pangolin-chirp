@@ -43,12 +43,12 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-full max-w-2xl bg-gradient-to-br from-[#1A1A1A] to-[#0B0B0B] border border-[#D4AF37]/30 p-10 md:p-14 text-center">
-        <div className="w-16 h-16 mx-auto bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mb-8">
-          <Plug size={28} className="text-[#D4AF37]" />
+      <div className="w-full max-w-2xl bg-[#0A0E15] border border-[#C5A059]/25 p-10 md:p-14 text-center">
+        <div className="w-16 h-16 mx-auto bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center mb-8">
+          <Plug size={28} className="text-[#C5A059]" />
         </div>
 
-        <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] block mb-3">
+        <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] block mb-3">
           {t("welcome.eyebrow")}
         </span>
         <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter text-white">
@@ -61,7 +61,7 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
         <ul className="mt-8 space-y-3 max-w-md mx-auto text-start">
           {points.map((p) => (
             <li key={p.text} className="flex items-start gap-3 text-[11px] text-slate-300 leading-relaxed">
-              <span className="text-[#D4AF37] mt-0.5 shrink-0">{p.icon}</span>
+              <span className="text-[#C5A059] mt-0.5 shrink-0">{p.icon}</span>
               {p.text}
             </li>
           ))}
@@ -69,7 +69,7 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
 
         <button
           onClick={() => setPanelOpen(true)}
-          className="mt-10 w-full sm:w-auto h-14 px-10 bg-[#D4AF37] hover:bg-[#B08D48] text-black font-black text-[12px] uppercase tracking-[0.2em] inline-flex items-center justify-center gap-3 transition-colors"
+          className="mt-10 w-full sm:w-auto h-14 px-10 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black font-black text-[12px] uppercase tracking-[0.2em] inline-flex items-center justify-center gap-3 transition-colors"
         >
           {t("tradovate.connectCta")}
           <ArrowRight size={18} />

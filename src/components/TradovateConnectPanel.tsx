@@ -238,7 +238,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-[#121212] border border-[#C5A059]/30 my-8"
+        className="relative w-full max-w-3xl bg-[#05070A] border border-[#C5A059]/30 my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -435,7 +435,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <Button
                   onClick={() => selectedAccountId !== null && submit(selectedAccountId)}
                   disabled={submitting || selectedAccountId === null}
-                  className="w-full mt-2 bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
+                  className="w-full mt-2 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
                 >
                   {submitting
                     ? <Loader2 className="animate-spin" />
@@ -448,7 +448,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
               <Button
                 onClick={() => submit()}
                 disabled={submitting}
-                className="w-full mt-7 bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
+                className="w-full mt-7 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
               >
                 {submitting
                   ? <Loader2 className="animate-spin" />

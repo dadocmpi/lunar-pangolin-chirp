@@ -19,6 +19,19 @@ export const supportedLanguages = [
 // Base translations (English)
 const enTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Manage your Braxel services and account access."
+    },
+    "summary": {
+      "total": "Total accounts",
+      "active": "Active accounts",
+      "review": "Under review",
+      "integrations": "Connected integrations"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "No new notifications."
+    },
     "nav": {
       "overview": "Overview",
       "accounts": "My Accounts",
@@ -2138,6 +2151,19 @@ usernameLabel: "Tradovate username",
 
 const ptTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Gerencie seus serviços Braxel e o acesso à conta."
+    },
+    "summary": {
+      "total": "Total de contas",
+      "active": "Contas ativas",
+      "review": "Em análise",
+      "integrations": "Integrações conectadas"
+    },
+    "notifications": {
+      "title": "Notificações",
+      "empty": "Nenhuma notificação nova."
+    },
     "nav": {
       "overview": "Visão geral",
       "accounts": "Minhas contas",
@@ -4259,6 +4285,19 @@ usernameLabel: "Utilizador Tradovate",
 
 const itTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Gestisci i tuoi servizi Braxel e l'accesso all'account."
+    },
+    "summary": {
+      "total": "Conti totali",
+      "active": "Conti attivi",
+      "review": "In revisione",
+      "integrations": "Integrazioni connesse"
+    },
+    "notifications": {
+      "title": "Notifiche",
+      "empty": "Nessuna nuova notifica."
+    },
     "nav": {
       "overview": "Panoramica",
       "accounts": "I miei conti",
@@ -6380,6 +6419,19 @@ usernameLabel: "Nome utente Tradovate",
 
 const esTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Gestiona tus servicios de Braxel y el acceso a tu cuenta."
+    },
+    "summary": {
+      "total": "Cuentas totales",
+      "active": "Cuentas activas",
+      "review": "En revisión",
+      "integrations": "Integraciones conectadas"
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "empty": "No hay notificaciones nuevas."
+    },
     "nav": {
       "overview": "Resumen",
       "accounts": "Mis cuentas",
@@ -8501,6 +8553,19 @@ usernameLabel: "Usuario de Tradovate",
 
 const frTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Gérez vos services Braxel et l'accès à votre compte."
+    },
+    "summary": {
+      "total": "Comptes au total",
+      "active": "Comptes actifs",
+      "review": "En cours d'examen",
+      "integrations": "Intégrations connectées"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "Aucune nouvelle notification."
+    },
     "nav": {
       "overview": "Aperçu",
       "accounts": "Mes comptes",
@@ -10622,6 +10687,19 @@ usernameLabel: "Identifiant Tradovate",
 
 const deTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Verwalten Sie Ihre Braxel-Dienste und Ihren Kontozugang."
+    },
+    "summary": {
+      "total": "Konten insgesamt",
+      "active": "Aktive Konten",
+      "review": "In Prüfung",
+      "integrations": "Verbundene Integrationen"
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "empty": "Keine neuen Benachrichtigungen."
+    },
     "nav": {
       "overview": "Übersicht",
       "accounts": "Meine Konten",
@@ -12741,6 +12819,19 @@ usernameLabel: "Tradovate-Benutzername",
 
 const ruTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Управляйте услугами Braxel и доступом к аккаунту."
+    },
+    "summary": {
+      "total": "Всего счетов",
+      "active": "Активные счета",
+      "review": "На проверке",
+      "integrations": "Подключённые интеграции"
+    },
+    "notifications": {
+      "title": "Уведомления",
+      "empty": "Новых уведомлений нет."
+    },
     "nav": {
       "overview": "Обзор",
       "accounts": "Мои счета",
@@ -14864,6 +14955,19 @@ usernameLabel: "Имя пользователя Tradovate",
 
 const zhTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "管理您的 Braxel 服务和账户访问权限。"
+    },
+    "summary": {
+      "total": "账户总数",
+      "active": "活跃账户",
+      "review": "审核中",
+      "integrations": "已连接的集成"
+    },
+    "notifications": {
+      "title": "通知",
+      "empty": "没有新通知。"
+    },
     "nav": {
       "overview": "概览",
       "accounts": "我的账户",
@@ -16981,6 +17085,19 @@ usernameLabel: "Tradovate 用户名",
 
 const jaTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "Braxel のサービスとアカウントへのアクセスを管理します。"
+    },
+    "summary": {
+      "total": "総アカウント数",
+      "active": "アクティブなアカウント",
+      "review": "審査中",
+      "integrations": "接続済みの連携"
+    },
+    "notifications": {
+      "title": "通知",
+      "empty": "新しい通知はありません。"
+    },
     "nav": {
       "overview": "概要",
       "accounts": "マイアカウント",
@@ -19098,6 +19215,19 @@ usernameLabel: "Tradovate ユーザー名",
 
 const arTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "أدر خدمات Braxel ووصولك إلى الحساب."
+    },
+    "summary": {
+      "total": "إجمالي الحسابات",
+      "active": "الحسابات النشطة",
+      "review": "قيد المراجعة",
+      "integrations": "التكاملات المتصلة"
+    },
+    "notifications": {
+      "title": "الإشعارات",
+      "empty": "لا توجد إشعارات جديدة."
+    },
     "nav": {
       "overview": "نظرة عامة",
       "accounts": "حساباتي",
@@ -21225,6 +21355,19 @@ usernameLabel: "اسم مستخدم Tradovate",
 
 const heTranslation = {
   accountsPage: {
+    "header": {
+      "subtitle": "נהלו את שירותי Braxel ואת הגישה לחשבון."
+    },
+    "summary": {
+      "total": "סך החשבונות",
+      "active": "חשבונות פעילים",
+      "review": "בבדיקה",
+      "integrations": "אינטגרציות מחוברות"
+    },
+    "notifications": {
+      "title": "התראות",
+      "empty": "אין התראות חדשות."
+    },
     "nav": {
       "overview": "סקירה",
       "accounts": "החשבונות שלי",
