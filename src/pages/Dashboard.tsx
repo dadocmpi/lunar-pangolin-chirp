@@ -12,7 +12,6 @@ import ActivateAccountView from '@/components/ActivateAccountView';
 import ProfileEditor from '@/components/profile/ProfileEditor';
 import PaymentLifecycleCard from '@/components/dashboard/PaymentLifecycleCard';
 import ProfileHeader from '@/components/dashboard/ProfileHeader';
-import OverviewSummary from '@/components/dashboard/OverviewSummary';
 import MyAccountsSection from '@/components/dashboard/MyAccountsSection';
 import PaymentActivitySection from '@/components/dashboard/PaymentActivitySection';
 import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
@@ -20,14 +19,11 @@ import SupportSection from '@/components/dashboard/SupportSection';
 import AccountDetailsPanel from '@/components/dashboard/AccountDetailsPanel';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
-import KycReminderBanner from '@/components/KycReminderBanner';
 import WithdrawalKycGate, { type KycStatus as WithdrawalKycStatus } from '@/components/WithdrawalKycGate';
 import {
-  LayoutDashboard,
   Wallet,
   User,
   Loader2,
-  LogOut,
   ArrowUpRight,
   AlertCircle,
   Save,
@@ -57,6 +53,12 @@ import {
   LifeBuoy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 import { notifyOwner } from '@/lib/notifyOwner';
@@ -100,7 +102,7 @@ const Dashboard = () => {
   const { t, i18n } = useTranslation();
   const { convertPrice, currency } = useCurrency();
   const locale = useLanguageLocale();
-  const [activeView, setActiveView] = useState('services');
+  const [activeView, setActiveView] = useState('accounts');
   // First-run soft gate: drives the welcome screen on the default view only.
   const tradovate = useTradovateConnection(true);
   // Account-activation flow config (firms, plan, ACTIVATION_FLOW_ENABLED).
@@ -256,6 +258,7 @@ const Dashboard = () => {
         .from('services')
         .select('*')
         .eq('user_id', user.id)
+        .is('archived_at', null)
         .order('created_at', { ascending: false });
 
       setServices(servicesData || []);
@@ -467,150 +470,126 @@ const Dashboard = () => {
           email={user?.email ?? ''}
           profileComplete={profile?.profile_completed === true}
           language={i18n.language || 'en'}
-          kycStatus={kycStatus}
-          onAccounts={() => setActiveView('accounts')}
-          onPayments={() => setActiveView('payments')}
-          onEdit={() => setActiveView('myprofile')}
+          onProfile={() => setActiveView('myprofile')}
           onSecurity={() => { setActiveView('settings'); setSettingsTab('security'); }}
+          onSupport={() => setActiveView('support')}
           onLogout={handleLogout}
         />
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar */}
-          <aside className="w-full lg:w-64 shrink-0 space-y-2">
-            {[
-              { id: 'services', label: t('accountsPage.nav.overview'), icon: <LayoutDashboard size={18} /> },
-              { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={18} /> },
-              { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={18} /> },
-              { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={18} /> },
-              { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={18} /> },
-              { id: 'myprofile', label: t('accountsPage.nav.profile'), icon: <User size={18} /> },
-            ].map((item) => (
+        <nav
+          aria-label={t('accountsPage.nav.overview')}
+          className="mb-8 flex flex-wrap items-center gap-1 border-b border-white/10 pb-px"
+        >
+          {[
+            { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={16} /> },
+            { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={16} /> },
+            { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={16} /> },
+            { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={16} /> },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveView(item.id)}
+              aria-current={activeView === item.id ? 'page' : undefined}
+              className={cn(
+                "flex h-11 shrink-0 items-center gap-2 border-b-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                activeView === item.id
+                  ? "border-[#C5A059] text-white"
+                  : "border-transparent text-slate-500 hover:text-white",
+              )}
+            >
+              {item.icon}
+              {item.label}
+            </button>
+          ))}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
               <button
-                key={item.id}
-                onClick={() => setActiveView(item.id)}
-                aria-current={activeView === item.id ? 'page' : undefined}
+                type="button"
                 className={cn(
-                  "w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] transition-all border-l-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]",
-                  activeView === item.id ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-500 hover:text-white"
+                  "flex h-11 shrink-0 items-center gap-2 border-b-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                  ['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView)
+                    ? "border-[#C5A059] text-white"
+                    : "border-transparent text-slate-500 hover:text-white",
                 )}
               >
-                {item.icon}
-                {item.label}
-              </button>
-            ))}
-
-            <div className="pt-4">
-              <p className="px-6 pb-2 text-[8px] font-black uppercase tracking-[0.25em] text-slate-600">
+                <Settings size={16} />
                 {t('accountsPage.nav.more')}
-              </p>
+                <ChevronDown size={12} aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              sideOffset={8}
+              className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
+            >
               {[
-                { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={18} /> },
-                { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={18} /> },
-                { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={18} /> },
-                // The Tradovate terminal view is hidden entirely when the feature
-                // is off at runtime, so the customer never sees a broken screen.
+                { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
+                { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={15} /> },
+                { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={15} /> },
                 ...(tradovate.enabled
-                  ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={18} /> }]
+                  ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={15} /> }]
                   : []),
                 ...(activation.config.enabled
-                  ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={18} /> }]
+                  ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={15} /> }]
                   : []),
               ].map((item) => (
-                <button
+                <DropdownMenuItem
                   key={item.id}
                   onClick={() => setActiveView(item.id)}
-                  aria-current={activeView === item.id ? 'page' : undefined}
-                  className={cn(
-                    "w-full flex items-center gap-4 px-6 py-3 text-[10px] font-bold uppercase tracking-[2px] transition-all border-l-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]",
-                    activeView === item.id ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-500 hover:text-white"
-                  )}
+                  className="cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black"
                 >
-                  {item.icon}
+                  <span className="me-3" aria-hidden="true">{item.icon}</span>
                   {item.label}
-                </button>
+                </DropdownMenuItem>
               ))}
-            </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </nav>
 
-            <button
-              onClick={handleLogout}
-              className="w-full flex items-center gap-4 px-6 py-4 text-[11px] font-bold uppercase tracking-[2px] text-red-500 hover:bg-red-500/5 mt-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-            >
-              <LogOut size={18} /> {t('nav.logout')}
-            </button>
-          </aside>
+        {/* Main Content */}
+        <main className="relative min-w-0">
 
-          {/* Main Content */}
-          <main className="flex-1 min-w-0 relative">
-
-            {/* Dashboard Overview — the profile header is rendered above the
-                dashboard shell, then the account summary, then My Accounts as
-                the primary section. */}
-            {activeView === 'services' && (
+            {/* My Accounts — the primary dashboard surface. Payment
+                activity, integrations and support are supporting sections
+                below it, never the dashboard identity. */}
+            {activeView === 'accounts' && (
               tradovate.enabled && tradovate.welcomeShow ? (
                 /* First-run SOFT gate: full-content welcome/connect screen
                    BEFORE any dashboard content, only on the default view.
-                   Not a router guard — the sidebar and every other view stay
-                   reachable, and "Skip for now" persists server-side. */
+                   Not a router guard — the navigation and every other view
+                   stay reachable, and "Skip for now" persists server-side. */
                 <TradovateWelcome
                   onConnected={tradovate.refresh}
                   onSkip={tradovate.skipWelcome}
                 />
               ) : (
-              <div className="space-y-10">
-                <OverviewSummary
-                  summary={accounts.summary}
-                  loading={accounts.loading}
-                  error={accounts.error}
-                  onAccounts={() => setActiveView('accounts')}
-                  onPayments={() => setActiveView('payments')}
-                  onIntegrations={() => setActiveView('integrations')}
-                />
+                <div className="space-y-8">
+                  <MyAccountsSection
+                    accounts={accounts.accounts}
+                    loading={accounts.loading}
+                    refreshing={accounts.refreshing}
+                    error={accounts.error}
+                    onRefresh={refreshAll}
+                    onDetails={setSelectedAccount}
+                    onSupport={() => setActiveView('support')}
+                  />
 
-                {/* Non-blocking KYC reminder. The terminal is fully usable
-                    without it; only withdrawals require verification. */}
-                <KycReminderBanner
-                  status={kycStatus}
-                  onOpen={() => { setActiveView('settings'); setSettingsTab('kyc'); }}
-                />
+                  <PaymentActivitySection
+                    payments={accounts.payments}
+                    loading={accounts.loading}
+                    refreshing={accounts.refreshing}
+                    error={accounts.error}
+                    limit={3}
+                    onRefresh={refreshAll}
+                  />
 
-                <MyAccountsSection
-                  accounts={accounts.accounts}
-                  loading={accounts.loading}
-                  refreshing={accounts.refreshing}
-                  error={accounts.error}
-                  onRefresh={refreshAll}
-                  onDetails={setSelectedAccount}
-                  onSupport={() => setActiveView('support')}
-                />
+                  <IntegrationsSection tradovate={tradovate} execution={execution} />
 
-                <PaymentActivitySection
-                  payments={accounts.payments}
-                  loading={accounts.loading}
-                  refreshing={accounts.refreshing}
-                  error={accounts.error}
-                  limit={3}
-                  onRefresh={refreshAll}
-                />
-
-                <IntegrationsSection tradovate={tradovate} execution={execution} />
-
-                <SupportSection />
-              </div>
+                  <SupportSection />
+                </div>
               )
-            )}
-
-            {/* My Accounts — dedicated primary view */}
-            {activeView === 'accounts' && (
-              <MyAccountsSection
-                accounts={accounts.accounts}
-                loading={accounts.loading}
-                refreshing={accounts.refreshing}
-                error={accounts.error}
-                onRefresh={refreshAll}
-                onDetails={setSelectedAccount}
-                onSupport={() => setActiveView('support')}
-              />
             )}
 
             {/* Payment activity — server-authoritative lifecycle + history */}
@@ -1164,8 +1143,7 @@ const Dashboard = () => {
                 )}
               </div>
             )}
-          </main>
-        </div>
+        </main>
       </div>
 
       <AccountDetailsPanel

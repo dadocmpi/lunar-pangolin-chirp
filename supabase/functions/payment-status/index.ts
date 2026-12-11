@@ -195,6 +195,7 @@ serve(async (req) => {
       "id, status, status_enum, plan_id, plan_name, amount_cents, currency, network, method, user_id, created_at, updated_at, confirmed_at, metadata",
     )
     .eq("user_id", user.id)
+    .is("archived_at", null)
     .order("created_at", { ascending: false })
     .limit(1);
   if (paymentId) query = query.eq("id", paymentId);

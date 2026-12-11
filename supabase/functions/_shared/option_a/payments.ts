@@ -185,6 +185,35 @@ export async function upsertPendingPayment(
     return { payment: existing as PendingPaymentRow, created: false };
   }
 
+  // A refresh or a repeated click creates a new browser idempotency key, so
+  // reuse the caller's own open payment for the same plan/method/network
+  // instead of inserting a duplicate. Confirmed/refunded rows are never
+  // reused. Test and live payments never mix.
+  let openQuery = client
+    .from("pending_payments")
+    .select("*")
+    .eq("user_id", params.userId)
+    .eq("plan_id", params.planId)
+    .eq("method", params.method)
+    .eq("amount_cents", params.amountCents)
+    .eq("currency", params.currency)
+    .in("status_enum", ["created", "pending", "processing", "pending_manual"])
+    .is("archived_at", null)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (params.method === "crypto") {
+    openQuery = openQuery.eq("network", params.network);
+  }
+  const { data: openRows } = await openQuery;
+  const wantsTest = params.metadata?.is_test === true;
+  const open = (openRows ?? []).find((row) => {
+    const metadata = (row as { metadata?: Record<string, unknown> | null }).metadata;
+    return (metadata?.is_test === true) === wantsTest;
+  }) as PendingPaymentRow | undefined;
+  if (open) {
+    return { payment: open, created: false };
+  }
+
   const { data, error } = await client
     .from("pending_payments")
     .insert({

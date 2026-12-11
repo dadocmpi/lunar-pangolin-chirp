@@ -17,6 +17,7 @@ import { useLanguageLocale } from "@/hooks/useLanguageLocale";
 import AccountStatusBadge from "./AccountStatusBadge";
 import {
   formatAmount,
+  paymentMethodLabelKey,
   paymentStatusLabelKey,
   paymentStatusTone,
   type PaymentHistoryItem,
@@ -39,14 +40,6 @@ function formatDate(iso: string | null, locale: string): string {
   return d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
 }
 
-function methodLabelKey(method: string | null): string {
-  const value = (method ?? "").toLowerCase();
-  if (value === "stripe" || value === "card") return "paymentCard.methods.card";
-  if (value === "crypto") return "paymentCard.methods.crypto";
-  if (value === "wise" || value === "bank") return "paymentCard.methods.bank";
-  return "paymentCard.methods.unknown";
-}
-
 const PaymentActivitySection = ({
   payments,
   loading,
@@ -67,7 +60,7 @@ const PaymentActivitySection = ({
           <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
             {t("accountsPage.payments.eyebrow")}
           </span>
-          <h2 id="payment-activity-title" className="mt-2 text-2xl font-black uppercase tracking-tighter text-white md:text-3xl">
+          <h2 id="payment-activity-title" className="mt-2 text-lg font-black uppercase tracking-tight text-white md:text-xl">
             {t("accountsPage.payments.title")}
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
@@ -176,7 +169,7 @@ const PaymentActivitySection = ({
                 <div className="flex items-center gap-2 lg:col-span-2">
                   <CreditCard size={13} className="text-slate-500" aria-hidden="true" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
-                    {t(methodLabelKey(payment.method))}
+                    {t(paymentMethodLabelKey(payment.method))}
                   </span>
                 </div>
                 <div className="lg:col-span-2">

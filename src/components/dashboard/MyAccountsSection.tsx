@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import AccountCard from "./AccountCard";
-import type { CustomerAccount } from "@/lib/accounts";
+import { summarizeAccounts, type CustomerAccount } from "@/lib/accounts";
 
 interface Props {
   accounts: CustomerAccount[];
@@ -22,18 +22,16 @@ interface Props {
 
 function AccountSkeleton() {
   return (
-    <div className="animate-pulse border border-white/10 bg-[#1A1A1A] p-5" aria-hidden="true">
+    <div className="w-[300px] shrink-0 animate-pulse border border-white/10 bg-[#1A1A1A] p-5 sm:w-[340px] xl:w-[360px]" aria-hidden="true">
       <div className="h-3 w-32 bg-white/10" />
       <div className="mt-3 h-6 w-48 bg-white/10" />
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <div className="h-11 bg-white/5" />
-        <div className="h-11 bg-white/5" />
-        <div className="h-11 bg-white/5" />
-        <div className="h-11 bg-white/5" />
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="h-10 bg-white/5" />
+        <div className="h-10 bg-white/5" />
+        <div className="h-10 bg-white/5" />
+        <div className="h-10 bg-white/5" />
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-2 xl:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => <div key={i} className="h-12 bg-white/5" />)}
-      </div>
+      <div className="mt-5 h-11 bg-white/5" />
     </div>
   );
 }
@@ -50,6 +48,7 @@ const MyAccountsSection = ({
 }: Props) => {
   const { t } = useTranslation();
   const showSkeleton = loading && accounts.length === 0;
+  const summary = summarizeAccounts(accounts);
 
   return (
     <section className={cn("space-y-5", className)} aria-labelledby="my-accounts-title" aria-busy={loading}>
@@ -64,6 +63,26 @@ const MyAccountsSection = ({
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
             {t("accountsPage.section.subtitle")}
           </p>
+          {accounts.length > 0 && (
+            <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[9px] font-black uppercase tracking-widest">
+              <div className="flex items-center gap-2">
+                <dt className="text-slate-500">{t("accountsPage.overview.total")}</dt>
+                <dd className="text-white">{summary.total}</dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <dt className="text-slate-500">{t("accountsPage.overview.active")}</dt>
+                <dd className="text-emerald-300">{summary.active}</dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <dt className="text-slate-500">{t("accountsPage.overview.pending")}</dt>
+                <dd className="text-blue-300">{summary.pending}</dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <dt className="text-slate-500">{t("accountsPage.overview.attention")}</dt>
+                <dd className={summary.attention > 0 ? "text-yellow-300" : "text-slate-400"}>{summary.attention}</dd>
+              </div>
+            </dl>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -105,7 +124,11 @@ const MyAccountsSection = ({
       )}
 
       {showSkeleton && (
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2" aria-label={t("accountsPage.section.loading")}>
+        <div
+          className="flex gap-4 overflow-x-auto pb-2"
+          aria-label={t("accountsPage.section.loading")}
+        >
+          <AccountSkeleton />
           <AccountSkeleton />
           <AccountSkeleton />
         </div>
@@ -165,16 +188,20 @@ const MyAccountsSection = ({
       )}
 
       {!showSkeleton && accounts.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={t("accountsPage.section.title")}
+          tabIndex={0}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+        >
           {accounts.map((account) => (
-            <AccountCard
+            <div
               key={account.key}
-              account={account}
-              refreshing={refreshing}
-              onDetails={onDetails}
-              onSupport={onSupport}
-              onRefresh={onRefresh}
-            />
+              className="w-[300px] shrink-0 snap-start sm:w-[340px] xl:w-[360px]"
+            >
+              <AccountCard account={account} onDetails={onDetails} onSupport={onSupport} />
+            </div>
           ))}
         </div>
       )}

@@ -95,8 +95,8 @@ test("no REQUIRE_TRADOVATE_CONNECTION anywhere", !/REQUIRE_TRADOVATE_CONNECTION/
 test("no router guard component exists", !exists("src/components/ProtectedRoute.tsx"));
 test("no blocking gate page exists", !exists("src/pages/ConnectTradovate.tsx"));
 test("every route is wrapped in RouteView only", (app.match(/<Route path=/g) || []).length === (app.match(/<RouteView>/g) || []).length);
-test("the sidebar/nav is rendered regardless of the welcome state",
-  /<aside[\s\S]*tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
+test("the dashboard nav is rendered regardless of the welcome state",
+  /<nav[\s\S]*tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
 test(
   "welcome is not a full-screen overlay (renders in the main content area)",
   !/position:\s*fixed|fixed inset-0/.test(welcome),

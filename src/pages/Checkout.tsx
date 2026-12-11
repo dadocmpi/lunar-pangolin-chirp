@@ -540,6 +540,9 @@ const Checkout = () => {
           },
         };
       });
+      // The payment is now pending manual review. The dashboard is the
+      // authoritative follow-up surface; do not leave the customer on checkout.
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       const code = err instanceof Error ? err.message : "unknown";
       setReviewError((prev) => ({ ...prev, [which]: t(checkoutErrorKey(code)) }));

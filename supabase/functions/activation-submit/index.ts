@@ -154,6 +154,7 @@ serve(async (req) => {
     .from("account_activations")
     .select("id, status")
     .eq("user_id", ctx.user.id)
+    .is("archived_at", null)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();

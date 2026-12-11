@@ -19,7 +19,7 @@ const SupportSection = ({ className }: Props) => {
         <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
           {t("accountsPage.support.eyebrow")}
         </span>
-        <h2 id="support-title" className="mt-2 text-2xl font-black uppercase tracking-tighter text-white md:text-3xl">
+        <h2 id="support-title" className="mt-2 text-lg font-black uppercase tracking-tight text-white md:text-xl">
           {t("accountsPage.support.title")}
         </h2>
         <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">

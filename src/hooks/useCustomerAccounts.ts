@@ -149,21 +149,25 @@ export function useCustomerAccounts(integrations?: IntegrationContext): Customer
           .from("pending_payments")
           .select(PAYMENT_COLUMNS)
           .eq("user_id", user.id)
+          .is("archived_at", null)
           .order("created_at", { ascending: false }),
         supabase
           .from("plan_activations")
           .select(PLAN_ACTIVATION_COLUMNS)
           .eq("user_id", user.id)
+          .is("archived_at", null)
           .order("created_at", { ascending: false }),
         supabase
           .from("account_activations")
           .select(ACCOUNT_LINK_COLUMNS)
           .eq("user_id", user.id)
+          .is("archived_at", null)
           .order("created_at", { ascending: false }),
         supabase
           .from("services")
           .select(SERVICE_COLUMNS)
           .eq("user_id", user.id)
+          .is("archived_at", null)
           .order("created_at", { ascending: false }),
       ]);
 
