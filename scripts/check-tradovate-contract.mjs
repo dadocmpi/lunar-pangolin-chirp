@@ -44,7 +44,7 @@ check('router guard component is gone', !has('src/components/ProtectedRoute.tsx'
 check('blocking gate page is gone', !has('src/pages/ConnectTradovate.tsx'));
 const app = read('src/App.tsx');
 check('dashboard route is not wrapped in a guard',
-  /<Route path="\/dashboard"[\s\S]{0,120}?<Dashboard \/>/.test(app) &&
+  /<Route path="\/dashboard\/\*"[\s\S]{0,120}?<Dashboard \/>/.test(app) &&
     !/ProtectedRoute/.test(app));
 check('no REQUIRE_TRADOVATE_CONNECTION flag anywhere',
   !/REQUIRE_TRADOVATE_CONNECTION/.test(read('src/App.tsx')) &&
@@ -149,10 +149,10 @@ if (has(welcomePath)) {
   check('welcome opens the connect panel', welcome.includes('TradovateConnectPanel'));
   check('welcome is not a fixed full-screen overlay',
     !/fixed inset-0|position:\s*fixed/.test(welcome));
-  check('dashboard only shows the welcome on the default view',
-    /activeView === 'accounts' && \([\s\S]{0,120}?tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
+  check('dashboard shows the welcome only in the Integrations domain',
+    /activeView === 'integrations' && \([\s\S]{0,220}?tradovate\.enabled && tradovate\.welcomeShow/.test(dash));
   check('dashboard route is still not wrapped in a guard',
-    /<Route path="\/dashboard"[\s\S]{0,80}?<Dashboard \/>/.test(read('src/App.tsx')));
+    /<Route path="\/dashboard\/\*"[\s\S]{0,80}?<Dashboard \/>/.test(read('src/App.tsx')));
   check('skip persists server-side (DB table + RPC)',
     has('supabase/migrations/20261008000000_tradovate_welcome_skip.sql') &&
     read('supabase/migrations/20261008000000_tradovate_welcome_skip.sql')

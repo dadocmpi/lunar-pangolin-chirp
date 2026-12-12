@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import LogoBraxel from '@/components/LogoBraxel';
 import TradingTerminal from '@/components/terminal/TradingTerminal';
 import PerformancePanel from '@/components/terminal/PerformancePanel';
@@ -15,14 +15,12 @@ import MyAccountsSection from '@/components/dashboard/MyAccountsSection';
 import PaymentActivitySection from '@/components/dashboard/PaymentActivitySection';
 import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
 import SupportSection from '@/components/dashboard/SupportSection';
-import SecondaryPanels from '@/components/dashboard/SecondaryPanels';
 import OverviewSection from '@/components/dashboard/OverviewSection';
-import AccountDetailsPanel from '@/components/dashboard/AccountDetailsPanel';
+import AccountDetailsPage from '@/components/dashboard/AccountDetailsPage';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
 import WithdrawalKycGate, { type KycStatus as WithdrawalKycStatus } from '@/components/WithdrawalKycGate';
 import {
-  Wallet,
   User,
   Loader2,
   ArrowUpRight,
@@ -103,8 +101,68 @@ const Dashboard = () => {
   const { t, i18n } = useTranslation();
   const { convertPrice, currency } = useCurrency();
   const locale = useLanguageLocale();
-  const [activeView, setActiveView] = useState('accounts');
-  // First-run soft gate: drives the welcome screen on the default view only.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const routeSegment = useMemo(() => {
+    const path = location.pathname.replace(/\/+$/, '');
+    const match = /^\/dashboard(?:\/(.*))?$/.exec(path);
+    return match?.[1] ?? '';
+  }, [location.pathname]);
+  const detailKey = useMemo(() => {
+    const match = /^accounts\/(.+)$/.exec(routeSegment);
+    return match ? decodeURIComponent(match[1]) : null;
+  }, [routeSegment]);
+  const activeView = useMemo(() => {
+    if (detailKey) return 'accountDetails';
+    switch (routeSegment) {
+      case '':
+      case 'accounts':
+        return 'accounts';
+      case 'overview':
+        return 'overview';
+      case 'activity':
+        return 'payments';
+      case 'integrations':
+        return 'integrations';
+      case 'support':
+        return 'support';
+      case 'profile':
+        return 'myprofile';
+      case 'settings':
+        return 'settings';
+      case 'withdrawals':
+        return 'withdraw';
+      case 'performance':
+        return 'performance';
+      case 'terminal':
+        return 'tradovate';
+      case 'activation':
+        return 'activate';
+      case 'audit-log':
+        return 'auditlog';
+      default:
+        return 'notFound';
+    }
+  }, [routeSegment, detailKey]);
+  const setActiveView = (view: string) => {
+    const paths: Record<string, string> = {
+      accounts: '/dashboard/accounts',
+      overview: '/dashboard/overview',
+      payments: '/dashboard/activity',
+      activity: '/dashboard/activity',
+      integrations: '/dashboard/integrations',
+      support: '/dashboard/support',
+      myprofile: '/dashboard/profile',
+      settings: '/dashboard/settings',
+      withdraw: '/dashboard/withdrawals',
+      performance: '/dashboard/performance',
+      tradovate: '/dashboard/terminal',
+      activate: '/dashboard/activation',
+      auditlog: '/dashboard/audit-log',
+    };
+    navigate(paths[view] ?? '/dashboard/accounts');
+  };
+  // First-run soft gate: drives the welcome screen in the Integrations route only.
   const tradovate = useTradovateConnection(true);
   // Account-activation flow config (firms, plan, ACTIVATION_FLOW_ENABLED).
   const activation = useActivationConfig();
@@ -119,14 +177,6 @@ const Dashboard = () => {
   });
   // Execution capability is server-reported and fail-closed.
   const execution = useExecutionCapability(activation.config.enabled);
-  const [selectedAccount, setSelectedAccount] = useState<CustomerAccount | null>(null);
-  // Keep an open details dialog bound to the refreshed server view-model.
-  useEffect(() => {
-    setSelectedAccount((current) => {
-      if (!current) return current;
-      return accounts.accounts.find((account) => account.key === current.key) ?? null;
-    });
-  }, [accounts.accounts]);
   const [settingsTab, setSettingsTab] = useState('profile');
   const [loading, setLoading] = useState(true);
   interface ServiceRecord {
@@ -161,7 +211,6 @@ const Dashboard = () => {
   const [withdrawals, setWithdrawals] = useState<WithdrawalLike[]>([]);
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
   const [user, setUser] = useState<{ id: string; email?: string | null; email_confirmed_at?: string | null; user_metadata?: Record<string, unknown> | null } | null>(null);
-  const navigate = useNavigate();
 
   // KYC state - NEW IMPROVED FLOW
   const [kycStatus, setKycStatus] = useState<'pending' | 'submitted' | 'approved' | 'rejected'>('pending');
@@ -343,11 +392,18 @@ const Dashboard = () => {
     paymentStatus.reload();
   };
 
-  // The details panel always reads the latest server-derived record for the
+  // The details route always reads the latest server-derived record for the
   // same stable key; a refresh cannot leave a stale status on screen.
-  const activeAccount = selectedAccount
-    ? accounts.accounts.find((item) => item.key === selectedAccount.key) ?? selectedAccount
-    : null;
+  const selectedAccount = useMemo(() => {
+    if (!detailKey) return null;
+    return accounts.accounts.find(
+      (account) => account.accountId === detailKey || account.key === detailKey,
+    ) ?? null;
+  }, [detailKey, accounts.accounts]);
+
+  const openAccount = (account: CustomerAccount) => {
+    navigate(`/dashboard/accounts/${encodeURIComponent(account.accountId ?? account.key)}`);
+  };
 
   const handleSaveProfile = async () => {
     setSavingProfile(true);
@@ -505,15 +561,15 @@ const Dashboard = () => {
               className="flex items-center gap-1 overflow-x-auto"
             >
               {[
-                { id: 'overview', label: t('accountsPage.nav.overview'), icon: <Activity size={15} /> },
-                { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={15} /> },
-                { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={15} /> },
-                { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={15} /> },
+                { id: 'overview', path: '/dashboard/overview', label: t('accountsPage.nav.overview'), icon: <Activity size={15} /> },
+                { id: 'accounts', path: '/dashboard/accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={15} /> },
+                { id: 'payments', path: '/dashboard/activity', label: t('accountsPage.nav.activity'), icon: <CreditCard size={15} /> },
+                { id: 'integrations', path: '/dashboard/integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={15} /> },
+                { id: 'support', path: '/dashboard/support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={15} /> },
               ].map((item) => (
-                <button
+                <Link
                   key={item.id}
-                  type="button"
-                  onClick={() => setActiveView(item.id)}
+                  to={item.path}
                   aria-current={activeView === item.id ? 'page' : undefined}
                   className={cn(
                     "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
@@ -527,7 +583,7 @@ const Dashboard = () => {
                   {activeView === item.id && (
                     <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-px bg-[#C5A059]" />
                   )}
-                </button>
+                </Link>
               ))}
 
               <DropdownMenu>
@@ -536,7 +592,7 @@ const Dashboard = () => {
                     type="button"
                     className={cn(
                       "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
-                      ['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView)
+                      ['performance', 'tradovate', 'activate'].includes(activeView)
                         ? "text-white"
                         : "text-slate-500 hover:text-slate-200",
                     )}
@@ -544,7 +600,7 @@ const Dashboard = () => {
                     <Settings size={15} />
                     {t('accountsPage.nav.more')}
                     <ChevronDown size={12} aria-hidden="true" />
-                    {['performance', 'withdraw', 'settings', 'tradovate', 'activate', 'auditlog'].includes(activeView) && (
+                    {['performance', 'tradovate', 'activate'].includes(activeView) && (
                       <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-px bg-[#C5A059]" />
                     )}
                   </button>
@@ -555,15 +611,12 @@ const Dashboard = () => {
                   className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
                 >
                   {[
-                    { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={15} /> },
-                    { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
-                    { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={15} /> },
-                    { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={15} /> },
-                    ...(tradovate.enabled
-                      ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={15} /> }]
-                      : []),
                     ...(activation.config.enabled
                       ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={15} /> }]
+                      : []),
+                    { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
+                    ...(tradovate.enabled
+                      ? [{ id: 'tradovate', label: t('nav.tradovate'), icon: <Plug size={15} /> }]
                       : []),
                   ].map((item) => (
                     <DropdownMenuItem
@@ -583,66 +636,62 @@ const Dashboard = () => {
 
         <main className="mx-auto max-w-[1480px] px-4 pb-24 pt-8 md:px-8">
 
-            {/* Overview — a calm summary that points into My Accounts. */}
+            {/* The bare /dashboard URL lands on the accounts domain. */}
+            {routeSegment === '' && <Navigate to="/dashboard/accounts" replace />}
+            {activeView === 'notFound' && <Navigate to="/dashboard/accounts" replace />}
+
+            {/* Overview — account counts and domain links only. */}
             {activeView === 'overview' && (
               <OverviewSection
                 accounts={accounts.accounts}
-                payments={accounts.payments}
                 loading={accounts.loading}
-                tradovate={tradovate}
-                execution={execution}
                 onAccounts={() => setActiveView('accounts')}
-                onPayments={() => setActiveView('payments')}
+              />
+            )}
+
+            {/* My Accounts — the only content on the accounts home. */}
+            {activeView === 'accounts' && routeSegment !== '' && (
+              <MyAccountsSection
+                accounts={accounts.accounts}
+                loading={accounts.loading}
+                refreshing={accounts.refreshing}
+                error={accounts.error}
+                onRefresh={refreshAll}
+                onDetails={openAccount}
+                onSupport={() => setActiveView('support')}
+              />
+            )}
+
+            {/* Account details — a dedicated view with the compact lifecycle. */}
+            {activeView === 'accountDetails' && (
+              <AccountDetailsPage
+                account={selectedAccount}
+                loading={accounts.loading}
+                refreshing={accounts.refreshing}
+                onRefresh={refreshAll}
+                onActivity={() => setActiveView('payments')}
                 onIntegrations={() => setActiveView('integrations')}
                 onSupport={() => setActiveView('support')}
               />
             )}
 
-            {/* My Accounts — the primary dashboard surface. Payment
-                activity, integrations and support are supporting sections
-                below it, never the dashboard identity. */}
-            {activeView === 'accounts' && (
-              tradovate.enabled && tradovate.welcomeShow ? (
-                /* First-run SOFT gate: full-content welcome/connect screen
-                   BEFORE any dashboard content, only on the default view.
-                   Not a router guard — the navigation and every other view
-                   stay reachable, and "Skip for now" persists server-side. */
-                <TradovateWelcome
-                  onConnected={tradovate.refresh}
-                  onSkip={tradovate.skipWelcome}
-                />
-              ) : (
-                <div className="space-y-8">
-                  <MyAccountsSection
-                    accounts={accounts.accounts}
-                    loading={accounts.loading}
-                    refreshing={accounts.refreshing}
-                    error={accounts.error}
-                    onRefresh={refreshAll}
-                    onDetails={setSelectedAccount}
-                    onSupport={() => setActiveView('support')}
-                  />
-
-                  {/* Supporting context only — never competing with the
-                      account cards above. */}
-                  <SecondaryPanels
-                    payments={accounts.payments}
-                    loading={accounts.loading}
-                    tradovate={tradovate}
-                    execution={execution}
-                    onPayments={() => setActiveView('payments')}
-                    onIntegrations={() => setActiveView('integrations')}
-                    onSupport={() => setActiveView('support')}
-                  />
-                </div>
-              )
-            )}
-
-            {/* Payment activity — server-authoritative lifecycle + history */}
+            {/* Activity — a dedicated history domain, never an account list. */}
             {activeView === 'payments' && (
               <div className="space-y-8">
+                <div>
+                  <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+                    {t('accountsPage.activity.eyebrow')}
+                  </span>
+                  <h1 className="mt-2 text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
+                    {t('accountsPage.activity.title')}
+                  </h1>
+                  <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-400">
+                    {t('accountsPage.activity.subtitle')}
+                  </p>
+                </div>
                 <PaymentLifecycleCard response={paymentStatus.response} error={paymentStatus.error} />
                 <PaymentActivitySection
+                  hideHeader
                   payments={accounts.payments}
                   loading={accounts.loading}
                   refreshing={accounts.refreshing}
@@ -654,11 +703,18 @@ const Dashboard = () => {
 
             {/* Integrations — read-only provider connections + execution status */}
             {activeView === 'integrations' && (
-              <div className="space-y-8">
-                {/* Prominent connect entry point; hidden when the feature is off. */}
-                {tradovate.enabled && <TradovateConnectCard />}
-                <IntegrationsSection tradovate={tradovate} execution={execution} />
-              </div>
+              tradovate.enabled && tradovate.welcomeShow ? (
+                <TradovateWelcome
+                  onConnected={tradovate.refresh}
+                  onSkip={tradovate.skipWelcome}
+                />
+              ) : (
+                <div className="space-y-8">
+                  {/* Prominent connect entry point; hidden when the feature is off. */}
+                  {tradovate.enabled && <TradovateConnectCard />}
+                  <IntegrationsSection tradovate={tradovate} execution={execution} />
+                </div>
+              )
             )}
 
             {/* Support — assistant, contact and onboarding guide */}
@@ -1198,17 +1254,6 @@ const Dashboard = () => {
           <span>{new Date().getFullYear()} · {t('footer.rights')}</span>
         </div>
       </footer>
-
-      <AccountDetailsPanel
-        account={activeAccount}
-        open={selectedAccount !== null}
-        refreshing={accounts.refreshing}
-        onOpenChange={(open) => { if (!open) setSelectedAccount(null); }}
-        onSupport={() => { setSelectedAccount(null); setActiveView('support'); }}
-        onPayments={() => { setSelectedAccount(null); setActiveView('payments'); }}
-        onIntegrations={() => { setSelectedAccount(null); setActiveView('integrations'); }}
-        onRefresh={refreshAll}
-      />
 
       <SupportChatbotBoundary>
         <SupportChatbot />

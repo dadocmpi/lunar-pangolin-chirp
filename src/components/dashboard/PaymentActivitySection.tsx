@@ -29,6 +29,7 @@ interface Props {
   refreshing: boolean;
   error: string | null;
   limit?: number;
+  hideHeader?: boolean;
   onRefresh: () => void;
   className?: string;
 }
@@ -37,7 +38,7 @@ function formatDate(iso: string | null, locale: string): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+  return d.toLocaleDateString(locale, { dateStyle: "medium" });
 }
 
 const PaymentActivitySection = ({
@@ -46,6 +47,7 @@ const PaymentActivitySection = ({
   refreshing,
   error,
   limit,
+  hideHeader = false,
   onRefresh,
   className,
 }: Props) => {
@@ -56,17 +58,19 @@ const PaymentActivitySection = ({
   return (
     <section className={cn("space-y-5", className)} aria-labelledby="payment-activity-title" aria-busy={loading}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
-            {t("accountsPage.payments.eyebrow")}
-          </span>
-          <h2 id="payment-activity-title" className="mt-2 text-xl font-black uppercase tracking-tight text-white">
-            {t("accountsPage.payments.title")}
-          </h2>
-          <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
-            {t("accountsPage.payments.subtitle")}
-          </p>
-        </div>
+        {!hideHeader && (
+          <div>
+            <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+              {t("accountsPage.payments.eyebrow")}
+            </span>
+            <h2 id="payment-activity-title" className="mt-2 text-xl font-black uppercase tracking-tight text-white">
+              {t("accountsPage.payments.title")}
+            </h2>
+            <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
+              {t("accountsPage.payments.subtitle")}
+            </p>
+          </div>
+        )}
         <Button
           type="button"
           variant="outline"
@@ -141,7 +145,7 @@ const PaymentActivitySection = ({
       )}
 
       {rows.length > 0 && (
-        <div className="overflow-hidden border border-white/[0.06] bg-[#0A0E15]">
+        <div className="overflow-x-auto border border-white/[0.06] bg-[#0A0E15]">
           <div className="hidden grid-cols-12 gap-3 border-b border-white/[0.06] px-5 py-3 text-[8px] font-black uppercase tracking-[0.2em] text-slate-500 lg:grid">
             <span className="col-span-4">{t("paymentCard.plan")}</span>
             <span className="col-span-2">{t("paymentCard.method")}</span>

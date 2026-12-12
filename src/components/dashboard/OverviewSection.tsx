@@ -2,40 +2,24 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Clock3, Layers, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock3,
+  CreditCard,
+  Layers,
+  LifeBuoy,
+  Plug,
+  ShieldCheck,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { summarizeAccounts, type CustomerAccount, type PaymentHistoryItem } from "@/lib/accounts";
-import SecondaryPanels from "./SecondaryPanels";
-import type { ExecutionCapabilityState } from "@/hooks/useExecutionCapability";
-
-interface TradovateConnectionLike {
-  enabled: boolean;
-  loading: boolean;
-  connected: boolean;
-  error: string | null;
-  integrations: Array<{
-    id: string;
-    environment: "demo" | "live";
-    accountId: number;
-    accountSpec: string | null;
-    label: string | null;
-    status: string;
-  }>;
-  refresh: () => void;
-}
+import { summarizeAccounts, type CustomerAccount } from "@/lib/accounts";
 
 interface Props {
   accounts: CustomerAccount[];
-  payments: PaymentHistoryItem[];
   loading: boolean;
-  tradovate: TradovateConnectionLike;
-  execution: ExecutionCapabilityState;
   onAccounts: () => void;
-  onPayments: () => void;
-  onIntegrations: () => void;
-  onSupport: () => void;
 }
 
 function Tile({ label, value, icon, tone }: { label: string; value: number; icon: React.ReactNode; tone: string }) {
@@ -50,17 +34,30 @@ function Tile({ label, value, icon, tone }: { label: string; value: number; icon
   );
 }
 
-const OverviewSection = ({
-  accounts,
-  payments,
-  loading,
-  tradovate,
-  execution,
-  onAccounts,
-  onPayments,
-  onIntegrations,
-  onSupport,
-}: Props) => {
+function DomainLink({
+  to,
+  label,
+  icon,
+}: {
+  to: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <Link
+      to={to}
+      className="group flex items-center justify-between gap-3 border border-white/[0.06] bg-[#0A0E15] px-5 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 transition-colors hover:border-[#C5A059]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+    >
+      <span className="flex items-center gap-3">
+        <span className="text-[#C5A059]" aria-hidden="true">{icon}</span>
+        {label}
+      </span>
+      <ArrowUpRight size={14} className="text-slate-600 transition-colors group-hover:text-[#C5A059]" aria-hidden="true" />
+    </Link>
+  );
+}
+
+const OverviewSection = ({ accounts, loading, onAccounts }: Props) => {
   const { t } = useTranslation();
   const summary = summarizeAccounts(accounts);
   const underReview = accounts.filter(
@@ -92,7 +89,13 @@ const OverviewSection = ({
         </Button>
       </div>
 
-      {accounts.length > 0 ? (
+      {loading && accounts.length === 0 ? (
+        <div className="grid grid-cols-1 gap-px overflow-hidden border border-white/[0.06] bg-white/[0.06] sm:grid-cols-3" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-20 animate-pulse bg-[#0A0E15]" />
+          ))}
+        </div>
+      ) : accounts.length > 0 ? (
         <div className="grid grid-cols-1 gap-px overflow-hidden border border-white/[0.06] bg-white/[0.06] sm:grid-cols-3">
           <Tile label={t("accountsPage.overview.total")} value={summary.total} icon={<Layers size={16} />} tone="text-slate-400" />
           <Tile label={t("accountsPage.summary.active")} value={summary.active} icon={<ShieldCheck size={16} />} tone="text-emerald-400" />
@@ -111,15 +114,17 @@ const OverviewSection = ({
         </div>
       )}
 
-      <SecondaryPanels
-        payments={payments}
-        loading={loading}
-        tradovate={tradovate}
-        execution={execution}
-        onPayments={onPayments}
-        onIntegrations={onIntegrations}
-        onSupport={onSupport}
-      />
+      <div>
+        <p className="mb-3 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600">
+          {t("accountsPage.overview.domains")}
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <DomainLink to="/dashboard/accounts" label={t("accountsPage.nav.accounts")} icon={<Layers size={15} />} />
+          <DomainLink to="/dashboard/activity" label={t("accountsPage.nav.activity")} icon={<CreditCard size={15} />} />
+          <DomainLink to="/dashboard/integrations" label={t("accountsPage.nav.integrations")} icon={<Plug size={15} />} />
+          <DomainLink to="/dashboard/support" label={t("accountsPage.nav.support")} icon={<LifeBuoy size={15} />} />
+        </div>
+      </div>
     </section>
   );
 };

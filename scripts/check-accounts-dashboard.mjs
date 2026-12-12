@@ -50,9 +50,8 @@ const i18n = read("src/i18n.ts");
 const app = read("src/App.tsx");
 const myAccounts = read("src/components/dashboard/MyAccountsSection.tsx");
 const accountCard = read("src/components/dashboard/AccountCard.tsx");
-const secondary = read("src/components/dashboard/SecondaryPanels.tsx");
 const profileHeader = read("src/components/dashboard/ProfileHeader.tsx");
-const details = read("src/components/dashboard/AccountDetailsPanel.tsx");
+const details = read("src/components/dashboard/AccountDetailsPage.tsx");
 
 console.log("\n[1] Profile header is above the dashboard content");
 const profileIdx = dashboard.indexOf("<ProfileHeader");
@@ -71,19 +70,23 @@ check("My Accounts view exists", /activeView === 'accounts'/.test(dashboard));
 check("My Accounts section is labelled", myAccounts.includes("my-accounts-title"));
 check("empty state links to the official pricing page", myAccounts.includes('to="/pricing"'));
 check("server error is distinct from the empty state", myAccounts.includes("!loading && error && accounts.length === 0") && myAccounts.includes("!loading && !error && accounts.length === 0"));
-check("default dashboard view is My Accounts", /useState\('accounts'\)/.test(dashboard));
 check("default dashboard renders My Accounts first", /activeView === 'accounts'[\s\S]{0,4000}<MyAccountsSection/.test(dashboard));
 const accountsViewStart = dashboard.indexOf("activeView === 'accounts'");
-const paymentsViewStart = dashboard.indexOf("activeView === 'payments'");
-const accountsViewBlock = dashboard.slice(accountsViewStart, paymentsViewStart);
-check("payment activity is not the primary dashboard section", accountsViewStart > -1 && paymentsViewStart > accountsViewStart && !accountsViewBlock.includes("<PaymentActivitySection"));
-check("compact secondary panels follow the account cards", dashboard.indexOf("<MyAccountsSection") < dashboard.indexOf("<SecondaryPanels"));
-check("secondary panels stay compact (recent activity capped at 3)", secondary.includes("payments.slice(0, 3)"));
+const accountDetailsStart = dashboard.indexOf("activeView === 'accountDetails'");
+const accountsViewBlock = dashboard.slice(accountsViewStart, accountDetailsStart);
+check("payment activity is not the primary dashboard section", accountsViewStart > -1 && accountDetailsStart > accountsViewStart && !accountsViewBlock.includes("<PaymentActivitySection"));
+check("the accounts home renders no integration panel", !accountsViewBlock.includes("<IntegrationsSection"));
+check("the accounts home renders no support panel", !accountsViewBlock.includes("<SupportSection"));
+check("the accounts home renders no first-run integration gate", !accountsViewBlock.includes("<TradovateWelcome"));
 check("no oversized overview summary", !dashboard.includes("OverviewSummary"));
 check("summary sits inside My Accounts", myAccounts.includes("summarizeAccounts") && myAccounts.includes("accountsPage.overview.total"));
 check("summary is hidden when there are no accounts", myAccounts.includes("{hasAccounts && ("));
 check("no KYC banner on the default dashboard", !dashboard.includes("KycReminderBanner"));
-check("Tradovate card lives in the Integrations view", /activeView === 'integrations' && \([\s\S]{0,240}?<TradovateConnectCard \/>/.test(dashboard));
+const integrationsViewStart = dashboard.indexOf("activeView === 'integrations'");
+const supportViewStart = dashboard.indexOf("activeView === 'support'");
+const integrationsViewBlock = dashboard.slice(integrationsViewStart, supportViewStart);
+check("Tradovate connect card lives in the Integrations domain", integrationsViewBlock.includes("<TradovateConnectCard />"));
+check("the first-run welcome lives in the Integrations domain", integrationsViewBlock.includes("<TradovateWelcome"));
 
 console.log("\n[3] Payment, activation and account statuses stay separate");
 const confirmedPending = buildCustomerAccounts({
@@ -263,7 +266,9 @@ console.log("\n[7] Navigation, mobile and accessibility contract");
 for (const id of ["overview", "accounts", "payments", "integrations", "support"]) {
   check(`nav exposes ${id}`, dashboard.includes(`id: '${id}'`));
 }
-check("Overview is a calm summary, not a second account list", read("src/components/dashboard/OverviewSection.tsx").includes("SecondaryPanels") && !read("src/components/dashboard/OverviewSection.tsx").includes("AccountCard"));
+const overview = read("src/components/dashboard/OverviewSection.tsx");
+check("Overview is a calm account summary, not a second account list", overview.includes("summarizeAccounts") && !overview.includes("AccountCard"));
+check("Overview links to each domain instead of rendering domain data", overview.includes("DomainLink") && !overview.includes("PaymentActivitySection") && !overview.includes("IntegrationsSection") && !overview.includes("SupportSection"));
 check("profile is reachable from the avatar menu", profileHeader.includes('t("accountsPage.nav.profile")'));
 check("security is reachable from the avatar menu", profileHeader.includes('t("dashboard.tabSecurity")'));
 check("language is reachable from the avatar menu", profileHeader.includes("supportedLanguages"));
@@ -280,11 +285,11 @@ check("account card keeps payment, account and integration separate", accountCar
 check("loading and error states are explicit", myAccounts.includes("showSkeleton") && myAccounts.includes("accountsPage.states.serverErrorTitle"));
 check("profile header is rendered above the dashboard nav", profileIdx !== -1 && profileIdx < dashboard.indexOf("<nav"));
 check("account lifecycle timeline is confined to the details view", details.includes("AccountLifecycleTimeline") && !myAccounts.includes("AccountLifecycleTimeline") && !accountCard.includes("AccountLifecycleTimeline"));
-check("details panel uses a dialog title", details.includes("DialogTitle"));
+check("account details is a dedicated page", details.includes("account-details-title") && details.includes("AccountLifecycleTimeline") && details.includes("AccountStateNotice"));
 check("integrations show execution disabled", read("src/components/dashboard/IntegrationsSection.tsx").includes("onboarding.executionDisabled"));
 check("no fake notification bell is rendered", !dashboard.includes("accountsPage.notifications.title") && !dashboard.includes("Bell size"));
 check("dashboard keeps the support chatbot mounted", dashboard.includes("<SupportChatbot />"));
-check("dashboard route is unchanged", /<Route path="\/dashboard"[\s\S]{0,80}<Dashboard \/>/.test(app));
+check("dashboard route owns nested dashboard paths", /<Route path="\/dashboard\/\*"[\s\S]{0,80}<Dashboard \/>/.test(app));
 check("mobile keeps a readable horizontal account card", /w-\[300px\]/.test(myAccounts) && /overflow-x-auto/.test(myAccounts));
 
 console.log("\n[8] All 11 locales carry the accountsPage namespace");
@@ -331,6 +336,32 @@ check("client facade keeps buildCustomerAccounts", resolver.includes("export fun
 check("server endpoint uses the shared projection", serverFn.includes("_shared/accounts/projection.ts"));
 check("projection never trusts a browser user id", !/user_id|userId/.test(projection));
 check("projection classifies test records only by explicit markers", projection.includes("paymentHasTestMarker") && projection.includes("serviceHasTestMarker") && projection.includes("planHasTestMarker"));
+
+console.log("\n[11] Information architecture: one domain per route");
+const activityStart = dashboard.indexOf("activeView === 'payments'");
+const activityEnd = dashboard.indexOf("activeView === 'integrations'");
+const activityBlock = dashboard.slice(activityStart, activityEnd);
+check("Activity route renders payment history", activityBlock.includes("<PaymentActivitySection"));
+check("Activity route renders the lifecycle card", activityBlock.includes("<PaymentLifecycleCard"));
+check("Activity route is not an account list", !activityBlock.includes("<MyAccountsSection") && !activityBlock.includes("<AccountCard"));
+const supportBlock = dashboard.slice(supportViewStart, supportViewStart + 600);
+check("Support route renders the support content", supportBlock.includes("<SupportSection"));
+check("Support is not on the accounts home", !accountsViewBlock.includes("<SupportSection"));
+check("Integrations route renders the integrations content", integrationsViewBlock.includes("<IntegrationsSection"));
+check("Integrations is not on the accounts home", !accountsViewBlock.includes("<IntegrationsSection"));
+check("dashboard maps /dashboard/activity", dashboard.includes("'/dashboard/activity'"));
+check("dashboard maps /dashboard/integrations", dashboard.includes("'/dashboard/integrations'"));
+check("dashboard maps /dashboard/support", dashboard.includes("'/dashboard/support'"));
+check("dashboard maps /dashboard/accounts", dashboard.includes("'/dashboard/accounts'"));
+check("account cards open the dedicated details route", dashboard.includes("`/dashboard/accounts/${encodeURIComponent(account.accountId ?? account.key)}`"));
+check("AccountDetailsPage exists and is used", dashboard.includes("AccountDetailsPage") && details.includes("export default AccountDetailsPage"));
+check("withdrawals are not a primary navigation item", !dashboard.includes("id: 'withdraw'") && !dashboard.includes("label: t('dashboard.withdraw')"));
+check("the withdrawals route stays reachable but unadvertised", dashboard.includes("withdraw: '/dashboard/withdrawals'"));
+check("operator routes never appear in customer navigation", !/\/operator\//.test(dashboard));
+check("activity nav label exists in all 11 locales", (i18n.match(/"activity":/g) || []).length >= 22);
+check("overview domain links exist in all 11 locales", (i18n.match(/"domains":/g) || []).length === 11);
+check("account details not-found copy exists in all 11 locales", (i18n.match(/"notFoundTitle":/g) || []).length === 11);
+check("the bare /dashboard URL lands on accounts", dashboard.includes('<Navigate to="/dashboard/accounts" replace />'));
 
 console.log(
   failures === 0
