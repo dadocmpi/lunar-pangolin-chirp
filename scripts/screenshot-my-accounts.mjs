@@ -93,7 +93,7 @@ const browser = await puppeteer.launch({
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-async function shoot(name, payload, viewport, route = "/dashboard") {
+async function shoot(name, payload, viewport, route = "/dashboard", capture = true) {
   const page = await browser.newPage();
   await page.setViewport(viewport);
   await page.evaluateOnNewDocument((session) => {
@@ -141,7 +141,7 @@ async function shoot(name, payload, viewport, route = "/dashboard") {
   });
   await page.goto(`${BASE}${route}`, { waitUntil: "networkidle2", timeout: 60000 });
   await new Promise((r) => setTimeout(r, 2500));
-  await page.screenshot({ path: `${OUT_DIR}/${name}.png`, fullPage: true });
+  if (capture) await page.screenshot({ path: `${OUT_DIR}/${name}.png`, fullPage: true });
   const dims = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     innerWidth: window.innerWidth,
@@ -167,6 +167,12 @@ const integrationsText = await shoot("my-accounts-integrations-desktop", multi, 
 const supportText = await shoot("my-accounts-support-desktop", multi, desktop, "/dashboard/support");
 const detailsText = await shoot("my-accounts-details-desktop", multi, desktop, "/dashboard/accounts/BRX-A1B2C3D4");
 const detailsMobile = await shoot("my-accounts-details-mobile", multi, mobile, "/dashboard/accounts/BRX-A1B2C3D4");
+for (const width of [1280, 1024, 768, 375]) {
+  const vp = { width, height: 900, deviceScaleFactor: 1 };
+  await shoot(`check-${width}-accounts`, multi, vp, "/dashboard/accounts", false);
+  await shoot(`check-${width}-activity`, multi, vp, "/dashboard/activity", false);
+  await shoot(`check-${width}-details`, multi, vp, "/dashboard/accounts/BRX-A1B2C3D4", false);
+}
 
 console.log("empty has 'No accounts yet':", /No accounts yet/i.test(emptyText));
 console.log("one shows Professional:", /professional/i.test(oneText));
