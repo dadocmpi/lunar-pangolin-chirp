@@ -78,3 +78,9 @@ verify_jwt = true
 # change any payment, account or connection state.
 [functions.support-chat]
 verify_jwt = false
+
+# customer-accounts is the server-authoritative "My Accounts" projection. It
+# must always require a JWT: the caller is derived from the token, never from a
+# body/query user id, and every query is scoped to that id.
+[functions.customer-accounts]
+verify_jwt = true

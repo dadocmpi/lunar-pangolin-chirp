@@ -248,7 +248,7 @@ for (const fn of [
   'wise-checkout', 'activation-submit', 'activation-review', 'account-link',
   'operator-action', 'application-activate', 'application-reject',
   'operator-notification', 'checkout-config', 'operator-payments', 'operator-archive',
-  'application-ensure', 'manual-payment-submit', 'support-chat',
+  'application-ensure', 'manual-payment-submit', 'support-chat', 'customer-accounts',
 ]) {
   const src = read(`supabase/functions/${fn}/index.ts`);
   check(`${fn} is rate limited`, src.includes('createRateLimiter('));
