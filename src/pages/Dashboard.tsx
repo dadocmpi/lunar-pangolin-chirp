@@ -15,6 +15,8 @@ import MyAccountsSection from '@/components/dashboard/MyAccountsSection';
 import PaymentActivitySection from '@/components/dashboard/PaymentActivitySection';
 import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
 import SupportSection from '@/components/dashboard/SupportSection';
+import SecondaryPanels from '@/components/dashboard/SecondaryPanels';
+import OverviewSection from '@/components/dashboard/OverviewSection';
 import AccountDetailsPanel from '@/components/dashboard/AccountDetailsPanel';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
@@ -49,8 +51,7 @@ import {
   Plug,
   BadgeCheck,
   Layers,
-  LifeBuoy,
-  Bell
+  LifeBuoy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -483,30 +484,6 @@ const Dashboard = () => {
             </Link>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label={t('accountsPage.notifications.title')}
-                    className="relative flex h-10 w-10 items-center justify-center border border-white/10 bg-[#0A0E15] text-slate-300 transition-colors hover:border-[#C5A059]/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
-                  >
-                    <Bell size={17} aria-hidden="true" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  sideOffset={10}
-                  className="w-64 rounded-none border-white/10 bg-[#080B12] p-0 text-white"
-                >
-                  <div className="border-b border-white/10 px-4 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">
-                    {t('accountsPage.notifications.title')}
-                  </div>
-                  <p className="px-4 py-5 text-[11px] leading-relaxed text-slate-500">
-                    {t('accountsPage.notifications.empty')}
-                  </p>
-                </DropdownMenuContent>
-              </DropdownMenu>
-
               <ProfileHeader
                 name={profileName}
                 email={user?.email ?? ''}
@@ -528,8 +505,8 @@ const Dashboard = () => {
               className="flex items-center gap-1 overflow-x-auto"
             >
               {[
+                { id: 'overview', label: t('accountsPage.nav.overview'), icon: <Activity size={15} /> },
                 { id: 'accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={15} /> },
-                { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={15} /> },
                 { id: 'integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={15} /> },
                 { id: 'support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={15} /> },
               ].map((item) => (
@@ -578,6 +555,7 @@ const Dashboard = () => {
                   className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
                 >
                   {[
+                    { id: 'payments', label: t('accountsPage.nav.payments'), icon: <CreditCard size={15} /> },
                     { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
                     { id: 'withdraw', label: t('dashboard.withdraw'), icon: <Wallet size={15} /> },
                     { id: 'settings', label: t('dashboard.tabSecurity'), icon: <Settings size={15} /> },
@@ -605,6 +583,21 @@ const Dashboard = () => {
 
         <main className="mx-auto max-w-[1480px] px-4 pb-24 pt-8 md:px-8">
 
+            {/* Overview — a calm summary that points into My Accounts. */}
+            {activeView === 'overview' && (
+              <OverviewSection
+                accounts={accounts.accounts}
+                payments={accounts.payments}
+                loading={accounts.loading}
+                tradovate={tradovate}
+                execution={execution}
+                onAccounts={() => setActiveView('accounts')}
+                onPayments={() => setActiveView('payments')}
+                onIntegrations={() => setActiveView('integrations')}
+                onSupport={() => setActiveView('support')}
+              />
+            )}
+
             {/* My Accounts — the primary dashboard surface. Payment
                 activity, integrations and support are supporting sections
                 below it, never the dashboard identity. */}
@@ -619,7 +612,7 @@ const Dashboard = () => {
                   onSkip={tradovate.skipWelcome}
                 />
               ) : (
-                <div className="space-y-10">
+                <div className="space-y-8">
                   <MyAccountsSection
                     accounts={accounts.accounts}
                     loading={accounts.loading}
@@ -630,21 +623,17 @@ const Dashboard = () => {
                     onSupport={() => setActiveView('support')}
                   />
 
-                  <div className="space-y-10">
-                    <PaymentActivitySection
-                      payments={accounts.payments}
-                      loading={accounts.loading}
-                      refreshing={accounts.refreshing}
-                      error={accounts.error}
-                      limit={3}
-                      onRefresh={refreshAll}
-                    />
-
-                    <div className="grid grid-cols-1 gap-10 xl:grid-cols-2">
-                      <IntegrationsSection tradovate={tradovate} execution={execution} />
-                      <SupportSection />
-                    </div>
-                  </div>
+                  {/* Supporting context only — never competing with the
+                      account cards above. */}
+                  <SecondaryPanels
+                    payments={accounts.payments}
+                    loading={accounts.loading}
+                    tradovate={tradovate}
+                    execution={execution}
+                    onPayments={() => setActiveView('payments')}
+                    onIntegrations={() => setActiveView('integrations')}
+                    onSupport={() => setActiveView('support')}
+                  />
                 </div>
               )
             )}

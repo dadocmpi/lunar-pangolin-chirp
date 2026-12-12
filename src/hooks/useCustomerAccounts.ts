@@ -1,19 +1,26 @@
 // ============================================================================
-// useCustomerAccounts — the customer's own account/payment rows.
+// useCustomerAccounts — the customer's own account/service rows.
 //
-// Reads go straight to Supabase under RLS, scoped to the signed-in user. The
-// browser never supplies a user id, an account id, a plan, a price or a status;
-// every value comes from a row the database owns. Merging is presentation only
-// (`src/lib/accounts.ts`) and cannot invent or mutate a record.
+// Primary path: the server-authoritative `customer-accounts` Edge Function,
+// which derives the user from the JWT and projects one record per account.
 //
-// Refresh keeps the previous rows on screen while the new read is in flight, so
-// a temporary failure never blanks the dashboard or changes a status locally.
+// Fallback path (function not deployed / transient failure): the same shared
+// projection run over the caller's own rows read under RLS. Both paths use
+// `_shared/accounts/projection.ts`, so a payment attempt can never become an
+// account card and duplicate attempts always collapse.
+//
+// The browser never supplies a user id, an account id, a plan, a price or a
+// status. Refresh keeps the previous rows on screen while the new read is in
+// flight, so a temporary failure never blanks the dashboard.
 // ============================================================================
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import {
-  buildCustomerAccounts,
+  buildLifecycle,
+  projectCustomerAccounts,
+  resolveIntegrationStatus,
+  resolveNextAction,
   summarizeAccounts,
   type AccountLinkInput,
   type CustomerAccount,
@@ -35,24 +42,15 @@ export interface CustomerAccountsState {
   lastUpdated: string | null;
 }
 
-interface RawRows {
-  payments: PaymentRowInput[];
-  planActivations: PlanActivationInput[];
-  accountLinks: AccountLinkInput[];
-  services: ServiceRowInput[];
+interface Projected {
+  accounts: CustomerAccount[];
+  payments: PaymentHistoryItem[];
+  generatedAt: string | null;
 }
-
-const EMPTY_ROWS: RawRows = {
-  payments: [],
-  planActivations: [],
-  accountLinks: [],
-  services: [],
-};
 
 // Explicit safe columns: no provider hashes, no operator-only reason fields.
 const PAYMENT_COLUMNS = [
   "id",
-  "user_id",
   "plan_id",
   "plan_name",
   "amount_cents",
@@ -60,16 +58,15 @@ const PAYMENT_COLUMNS = [
   "method",
   "status",
   "status_enum",
-  "account_id",
   "metadata",
   "confirmed_at",
   "created_at",
   "updated_at",
+  "archived_at",
 ].join(", ");
 
 const PLAN_ACTIVATION_COLUMNS = [
   "id",
-  "user_id",
   "payment_id",
   "plan_key",
   "plan_name",
@@ -78,11 +75,13 @@ const PLAN_ACTIVATION_COLUMNS = [
   "method",
   "account_id",
   "status",
+  "source",
   "activated_at",
   "suspended_at",
   "disconnected_at",
   "created_at",
   "updated_at",
+  "archived_at",
 ].join(", ");
 
 const ACCOUNT_LINK_COLUMNS = [
@@ -98,18 +97,92 @@ const ACCOUNT_LINK_COLUMNS = [
   "disconnected_at",
   "created_at",
   "updated_at",
+  "archived_at",
 ].join(", ");
 
 // The legacy `services` table predates the tracked migrations, so only the
 // columns present in the live shape are selected.
-const SERVICE_COLUMNS = "id, plan_name, account_id, status, balance, created_at";
+const SERVICE_COLUMNS =
+  "id, plan_id, plan_name, account_id, status, balance, activated, is_test, source_payment_id, created_at, archived_at";
+
+function applyIntegration(accounts: CustomerAccount[], integrations: IntegrationContext): CustomerAccount[] {
+  const integrationStatus = resolveIntegrationStatus(integrations);
+  return accounts.map((account) => {
+    const withIntegration: CustomerAccount = { ...account, integrationStatus };
+    return {
+      ...withIntegration,
+      nextAction: resolveNextAction(withIntegration),
+      lifecycle: buildLifecycle(withIntegration),
+    };
+  });
+}
+
+async function readFromServer(): Promise<Projected | null> {
+  const { data, error } = await supabase.functions.invoke("customer-accounts", { method: "GET" });
+  if (error) return null;
+  const payload = data as {
+    ok?: boolean;
+    accounts?: CustomerAccount[];
+    payments?: PaymentHistoryItem[];
+    generatedAt?: string;
+  } | null;
+  if (!payload?.ok || !Array.isArray(payload.accounts)) return null;
+  return {
+    accounts: payload.accounts,
+    payments: Array.isArray(payload.payments) ? payload.payments : [],
+    generatedAt: payload.generatedAt ?? null,
+  };
+}
+
+async function readFromClient(userId: string): Promise<Projected> {
+  const [paymentsRes, plansRes, linksRes, servicesRes] = await Promise.all([
+    supabase
+      .from("pending_payments")
+      .select(PAYMENT_COLUMNS)
+      .eq("user_id", userId)
+      .is("archived_at", null)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("plan_activations")
+      .select(PLAN_ACTIVATION_COLUMNS)
+      .eq("user_id", userId)
+      .is("archived_at", null)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("account_activations")
+      .select(ACCOUNT_LINK_COLUMNS)
+      .eq("user_id", userId)
+      .is("archived_at", null)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("services")
+      .select(SERVICE_COLUMNS)
+      .eq("user_id", userId)
+      .is("archived_at", null)
+      .order("created_at", { ascending: false }),
+  ]);
+
+  // A partial read keeps the dimensions that did load. Only a total failure is
+  // an error, so a transient issue never renders as "no accounts".
+  if (paymentsRes.error && plansRes.error && linksRes.error && servicesRes.error) {
+    throw new Error("read_failed");
+  }
+
+  const result = projectCustomerAccounts({
+    payments: (paymentsRes.data as unknown as PaymentRowInput[] | null) ?? [],
+    planActivations: (plansRes.data as unknown as PlanActivationInput[] | null) ?? [],
+    accountLinks: (linksRes.data as unknown as AccountLinkInput[] | null) ?? [],
+    services: (servicesRes.data as unknown as ServiceRowInput[] | null) ?? [],
+    integrations: { enabled: true, integrations: [] },
+  });
+  return { accounts: result.accounts, payments: result.payments, generatedAt: null };
+}
 
 export function useCustomerAccounts(integrations?: IntegrationContext): CustomerAccountsState {
-  const [rows, setRows] = useState<RawRows>(EMPTY_ROWS);
+  const [projected, setProjected] = useState<Projected>({ accounts: [], payments: [], generatedAt: null });
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -144,60 +217,19 @@ export function useCustomerAccounts(integrations?: IntegrationContext): Customer
         return;
       }
 
-      const [paymentsRes, plansRes, linksRes, servicesRes] = await Promise.all([
-        supabase
-          .from("pending_payments")
-          .select(PAYMENT_COLUMNS)
-          .eq("user_id", user.id)
-          .is("archived_at", null)
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("plan_activations")
-          .select(PLAN_ACTIVATION_COLUMNS)
-          .eq("user_id", user.id)
-          .is("archived_at", null)
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("account_activations")
-          .select(ACCOUNT_LINK_COLUMNS)
-          .eq("user_id", user.id)
-          .is("archived_at", null)
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("services")
-          .select(SERVICE_COLUMNS)
-          .eq("user_id", user.id)
-          .is("archived_at", null)
-          .order("created_at", { ascending: false }),
-      ]);
-
-      // A missing table or a temporary read failure must not hide the rows that
-      // did load. The UI shows a non-destructive "temporary error" notice.
-      const failed = [paymentsRes.error, plansRes.error, linksRes.error, servicesRes.error]
-        .some(Boolean);
-      if (failed) {
-        console.error("customer accounts: one or more reads failed");
+      let next: Projected | null = null;
+      try {
+        next = await readFromServer();
+      } catch {
+        next = null;
+      }
+      if (!next) {
+        next = await readFromClient(user.id);
       }
 
       if (!mountedRef.current) return;
-      // A failed read keeps its previous rows: a temporary error must never
-      // downgrade an activated account to "not started" on screen.
-      setRows((previous) => ({
-        payments: paymentsRes.error
-          ? previous.payments
-          : (paymentsRes.data as unknown as PaymentRowInput[] | null) ?? [],
-        planActivations: plansRes.error
-          ? previous.planActivations
-          : (plansRes.data as unknown as PlanActivationInput[] | null) ?? [],
-        accountLinks: linksRes.error
-          ? previous.accountLinks
-          : (linksRes.data as unknown as AccountLinkInput[] | null) ?? [],
-        services: servicesRes.error
-          ? previous.services
-          : (servicesRes.data as unknown as ServiceRowInput[] | null) ?? [],
-      }));
-      setError(failed ? "partial" : null);
-      setLastUpdated(new Date().toISOString());
+      setProjected(next);
+      setError(null);
     } catch {
       if (mountedRef.current) setError("unavailable");
     } finally {
@@ -223,30 +255,24 @@ export function useCustomerAccounts(integrations?: IntegrationContext): Customer
     (integrations?.integrations ?? []).map((row) => `${row.id}:${row.status ?? ""}`).join("|"),
   ].join(":");
 
-  const built = useMemo(
-    () => buildCustomerAccounts({
-      payments: rows.payments,
-      planActivations: rows.planActivations,
-      accountLinks: rows.accountLinks,
-      services: rows.services,
-      integrations: integrations ?? { enabled: true, integrations: [] },
-    }),
+  const accounts = useMemo(
+    () => applyIntegration(projected.accounts, integrations ?? { enabled: true, integrations: [] }),
     // integrationKey captures every field of the context the resolver reads.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rows, integrationKey],
+    [projected.accounts, integrationKey],
   );
 
-  const summary = useMemo(() => summarizeAccounts(built.accounts), [built.accounts]);
+  const summary = useMemo(() => summarizeAccounts(accounts), [accounts]);
 
   return {
     loading,
     refreshing,
     error,
-    accounts: built.accounts,
-    payments: built.payments,
+    accounts,
+    payments: projected.payments,
     summary,
     refresh,
-    lastUpdated,
+    lastUpdated: projected.generatedAt,
   };
 }
 

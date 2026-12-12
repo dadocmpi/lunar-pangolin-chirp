@@ -19,8 +19,43 @@ export const supportedLanguages = [
 // Base translations (English)
 const enTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ month",
+      "accountStatus": "Account status",
+      "payment": "Payment",
+      "integration": "Integration",
+      "accountPending": "Account pending",
+      "accountActive": "Account active",
+      "accountSuspended": "Account suspended",
+      "accountRejected": "Account not approved",
+      "activationPending": "Activation pending",
+      "activationInReview": "Activation in review",
+      "paymentConfirmed": "Payment confirmed",
+      "paymentUnderReview": "Payment under review",
+      "paymentProcessing": "Payment processing",
+      "paymentPending": "Payment pending",
+      "paymentFailed": "Payment failed",
+      "paymentExpired": "Payment expired",
+      "paymentRefunded": "Payment refunded",
+      "paymentDisputed": "Payment disputed",
+      "integrationNotConnected": "Integration not connected",
+      "integrationPending": "Integration connecting",
+      "integrationConnected": "Integration connected",
+      "integrationUnavailable": "Integration unavailable",
+    },
+    secondary: {
+      "recentTitle": "Recent activity",
+      "recentEmpty": "No recent activity.",
+      "viewAll": "View all",
+      "integrationsTitle": "Integrations",
+      "integrationsBody": "Read-only provider connections.",
+      "supportTitle": "Support",
+      "supportBody": "Ask the assistant or contact our team.",
+      "manage": "Manage",
+      "getHelp": "Get help",
+    },
     "header": {
-      "subtitle": "Manage your Braxel services and account access."
+      "subtitle": "Manage your Braxel account services and access."
     },
     "summary": {
       "total": "Total accounts",
@@ -55,6 +90,7 @@ const enTranslation = {
       }
     },
     "overview": {
+      "heading": "Overview",
       "eyebrow": "ACCOUNT OVERVIEW",
       "title": "Your accounts",
       "subtitle": "Every Braxel account you purchased, with its payment, activation and integration status.",
@@ -72,13 +108,13 @@ const enTranslation = {
       "title": "My Accounts",
       "subtitle": "Each card is one Braxel account. Payment, activation and integration are shown separately.",
       "emptyTitle": "No accounts yet",
-      "emptyBody": "Choose a plan to create your first Braxel account. Your account will appear here as soon as the payment is recorded.",
+      "emptyBody": "Choose a plan to begin your Braxel onboarding.",
       "browsePlans": "View plans",
       "loading": "Loading your accounts",
       "retry": "Try again",
       "refresh": "Refresh status",
       "details": "Details",
-      "viewAccount": "View account",
+      "viewAccount": "Open account",
       "support": "Support",
       "noAccountId": "Account ID pending",
       "integrationStatus": "Integration"
@@ -2151,6 +2187,41 @@ usernameLabel: "Tradovate username",
 
 const ptTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ mês",
+      "accountStatus": "Status da conta",
+      "payment": "Pagamento",
+      "integration": "Integração",
+      "accountPending": "Conta pendente",
+      "accountActive": "Conta ativa",
+      "accountSuspended": "Conta suspensa",
+      "accountRejected": "Conta não aprovada",
+      "activationPending": "Ativação pendente",
+      "activationInReview": "Ativação em análise",
+      "paymentConfirmed": "Pagamento confirmado",
+      "paymentUnderReview": "Pagamento em análise",
+      "paymentProcessing": "Pagamento em processamento",
+      "paymentPending": "Pagamento pendente",
+      "paymentFailed": "Pagamento falhou",
+      "paymentExpired": "Pagamento expirado",
+      "paymentRefunded": "Pagamento reembolsado",
+      "paymentDisputed": "Pagamento contestado",
+      "integrationNotConnected": "Integração não conectada",
+      "integrationPending": "Integração conectando",
+      "integrationConnected": "Integração conectada",
+      "integrationUnavailable": "Integração indisponível",
+    },
+    secondary: {
+      "recentTitle": "Atividade recente",
+      "recentEmpty": "Nenhuma atividade recente.",
+      "viewAll": "Ver tudo",
+      "integrationsTitle": "Integrações",
+      "integrationsBody": "Conexões de provedor somente leitura.",
+      "supportTitle": "Suporte",
+      "supportBody": "Fale com o assistente ou contate nossa equipe.",
+      "manage": "Gerenciar",
+      "getHelp": "Obter ajuda",
+    },
     "header": {
       "subtitle": "Gerencie seus serviços Braxel e o acesso à conta."
     },
@@ -2187,6 +2258,7 @@ const ptTranslation = {
       }
     },
     "overview": {
+      "heading": "Visão geral",
       "eyebrow": "VISÃO GERAL DA CONTA",
       "title": "Suas contas",
       "subtitle": "Todas as contas Braxel que você comprou, com status de pagamento, ativação e integração.",
@@ -4285,6 +4357,41 @@ usernameLabel: "Utilizador Tradovate",
 
 const itTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ mese",
+      "accountStatus": "Stato account",
+      "payment": "Pagamento",
+      "integration": "Integrazione",
+      "accountPending": "Account in attesa",
+      "accountActive": "Account attivo",
+      "accountSuspended": "Account sospeso",
+      "accountRejected": "Account non approvato",
+      "activationPending": "Attivazione in attesa",
+      "activationInReview": "Attivazione in revisione",
+      "paymentConfirmed": "Pagamento confermato",
+      "paymentUnderReview": "Pagamento in revisione",
+      "paymentProcessing": "Pagamento in elaborazione",
+      "paymentPending": "Pagamento in attesa",
+      "paymentFailed": "Pagamento non riuscito",
+      "paymentExpired": "Pagamento scaduto",
+      "paymentRefunded": "Pagamento rimborsato",
+      "paymentDisputed": "Pagamento contestato",
+      "integrationNotConnected": "Integrazione non connessa",
+      "integrationPending": "Connessione integrazione",
+      "integrationConnected": "Integrazione connessa",
+      "integrationUnavailable": "Integrazione non disponibile",
+    },
+    secondary: {
+      "recentTitle": "Attività recente",
+      "recentEmpty": "Nessuna attività recente.",
+      "viewAll": "Vedi tutto",
+      "integrationsTitle": "Integrazioni",
+      "integrationsBody": "Connessioni provider in sola lettura.",
+      "supportTitle": "Supporto",
+      "supportBody": "Chiedi all'assistente o contatta il nostro team.",
+      "manage": "Gestisci",
+      "getHelp": "Ottieni aiuto",
+    },
     "header": {
       "subtitle": "Gestisci i tuoi servizi Braxel e l'accesso all'account."
     },
@@ -4321,6 +4428,7 @@ const itTranslation = {
       }
     },
     "overview": {
+      "heading": "Panoramica",
       "eyebrow": "PANORAMICA ACCOUNT",
       "title": "I tuoi conti",
       "subtitle": "Tutti i conti Braxel acquistati, con stato di pagamento, attivazione e integrazione.",
@@ -6419,6 +6527,41 @@ usernameLabel: "Nome utente Tradovate",
 
 const esTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ mes",
+      "accountStatus": "Estado de la cuenta",
+      "payment": "Pago",
+      "integration": "Integración",
+      "accountPending": "Cuenta pendiente",
+      "accountActive": "Cuenta activa",
+      "accountSuspended": "Cuenta suspendida",
+      "accountRejected": "Cuenta no aprobada",
+      "activationPending": "Activación pendiente",
+      "activationInReview": "Activación en revisión",
+      "paymentConfirmed": "Pago confirmado",
+      "paymentUnderReview": "Pago en revisión",
+      "paymentProcessing": "Pago en proceso",
+      "paymentPending": "Pago pendiente",
+      "paymentFailed": "Pago fallido",
+      "paymentExpired": "Pago expirado",
+      "paymentRefunded": "Pago reembolsado",
+      "paymentDisputed": "Pago en disputa",
+      "integrationNotConnected": "Integración no conectada",
+      "integrationPending": "Conectando integración",
+      "integrationConnected": "Integración conectada",
+      "integrationUnavailable": "Integración no disponible",
+    },
+    secondary: {
+      "recentTitle": "Actividad reciente",
+      "recentEmpty": "Sin actividad reciente.",
+      "viewAll": "Ver todo",
+      "integrationsTitle": "Integraciones",
+      "integrationsBody": "Conexiones de proveedor de solo lectura.",
+      "supportTitle": "Soporte",
+      "supportBody": "Pregunta al asistente o contacta a nuestro equipo.",
+      "manage": "Gestionar",
+      "getHelp": "Obtener ayuda",
+    },
     "header": {
       "subtitle": "Gestiona tus servicios de Braxel y el acceso a tu cuenta."
     },
@@ -6455,6 +6598,7 @@ const esTranslation = {
       }
     },
     "overview": {
+      "heading": "Resumen",
       "eyebrow": "RESUMEN DE CUENTAS",
       "title": "Tus cuentas",
       "subtitle": "Todas las cuentas Braxel que compraste, con el estado de pago, activación e integración.",
@@ -8553,6 +8697,41 @@ usernameLabel: "Usuario de Tradovate",
 
 const frTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ mois",
+      "accountStatus": "Statut du compte",
+      "payment": "Paiement",
+      "integration": "Intégration",
+      "accountPending": "Compte en attente",
+      "accountActive": "Compte actif",
+      "accountSuspended": "Compte suspendu",
+      "accountRejected": "Compte non approuvé",
+      "activationPending": "Activation en attente",
+      "activationInReview": "Activation en cours d'examen",
+      "paymentConfirmed": "Paiement confirmé",
+      "paymentUnderReview": "Paiement en cours d'examen",
+      "paymentProcessing": "Paiement en cours",
+      "paymentPending": "Paiement en attente",
+      "paymentFailed": "Paiement échoué",
+      "paymentExpired": "Paiement expiré",
+      "paymentRefunded": "Paiement remboursé",
+      "paymentDisputed": "Paiement contesté",
+      "integrationNotConnected": "Intégration non connectée",
+      "integrationPending": "Connexion de l'intégration",
+      "integrationConnected": "Intégration connectée",
+      "integrationUnavailable": "Intégration indisponible",
+    },
+    secondary: {
+      "recentTitle": "Activité récente",
+      "recentEmpty": "Aucune activité récente.",
+      "viewAll": "Tout voir",
+      "integrationsTitle": "Intégrations",
+      "integrationsBody": "Connexions fournisseur en lecture seule.",
+      "supportTitle": "Support",
+      "supportBody": "Demandez à l'assistant ou contactez notre équipe.",
+      "manage": "Gérer",
+      "getHelp": "Obtenir de l'aide",
+    },
     "header": {
       "subtitle": "Gérez vos services Braxel et l'accès à votre compte."
     },
@@ -8589,6 +8768,7 @@ const frTranslation = {
       }
     },
     "overview": {
+      "heading": "Aperçu",
       "eyebrow": "APERÇU DES COMPTES",
       "title": "Vos comptes",
       "subtitle": "Tous les comptes Braxel achetés, avec le statut de paiement, d'activation et d'intégration.",
@@ -10687,6 +10867,41 @@ usernameLabel: "Identifiant Tradovate",
 
 const deTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ Monat",
+      "accountStatus": "Kontostatus",
+      "payment": "Zahlung",
+      "integration": "Integration",
+      "accountPending": "Konto ausstehend",
+      "accountActive": "Konto aktiv",
+      "accountSuspended": "Konto gesperrt",
+      "accountRejected": "Konto nicht genehmigt",
+      "activationPending": "Aktivierung ausstehend",
+      "activationInReview": "Aktivierung in Prüfung",
+      "paymentConfirmed": "Zahlung bestätigt",
+      "paymentUnderReview": "Zahlung in Prüfung",
+      "paymentProcessing": "Zahlung wird verarbeitet",
+      "paymentPending": "Zahlung ausstehend",
+      "paymentFailed": "Zahlung fehlgeschlagen",
+      "paymentExpired": "Zahlung abgelaufen",
+      "paymentRefunded": "Zahlung erstattet",
+      "paymentDisputed": "Zahlung strittig",
+      "integrationNotConnected": "Integration nicht verbunden",
+      "integrationPending": "Integration wird verbunden",
+      "integrationConnected": "Integration verbunden",
+      "integrationUnavailable": "Integration nicht verfügbar",
+    },
+    secondary: {
+      "recentTitle": "Letzte Aktivität",
+      "recentEmpty": "Keine aktuelle Aktivität.",
+      "viewAll": "Alle anzeigen",
+      "integrationsTitle": "Integrationen",
+      "integrationsBody": "Schreibgeschützte Anbieterverbindungen.",
+      "supportTitle": "Support",
+      "supportBody": "Fragen Sie den Assistenten oder kontaktieren Sie unser Team.",
+      "manage": "Verwalten",
+      "getHelp": "Hilfe erhalten",
+    },
     "header": {
       "subtitle": "Verwalten Sie Ihre Braxel-Dienste und Ihren Kontozugang."
     },
@@ -10723,6 +10938,7 @@ const deTranslation = {
       }
     },
     "overview": {
+      "heading": "Übersicht",
       "eyebrow": "KONTOÜBERSICHT",
       "title": "Ihre Konten",
       "subtitle": "Alle gekauften Braxel-Konten mit Zahlungs-, Aktivierungs- und Integrationsstatus.",
@@ -12819,6 +13035,41 @@ usernameLabel: "Tradovate-Benutzername",
 
 const ruTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ мес.",
+      "accountStatus": "Статус счёта",
+      "payment": "Платёж",
+      "integration": "Интеграция",
+      "accountPending": "Счёт ожидает",
+      "accountActive": "Счёт активен",
+      "accountSuspended": "Счёт приостановлен",
+      "accountRejected": "Счёт не одобрен",
+      "activationPending": "Активация ожидает",
+      "activationInReview": "Активация на проверке",
+      "paymentConfirmed": "Платёж подтверждён",
+      "paymentUnderReview": "Платёж на проверке",
+      "paymentProcessing": "Платёж обрабатывается",
+      "paymentPending": "Платёж ожидает",
+      "paymentFailed": "Платёж не прошёл",
+      "paymentExpired": "Платёж истёк",
+      "paymentRefunded": "Платёж возвращён",
+      "paymentDisputed": "Платёж оспорен",
+      "integrationNotConnected": "Интеграция не подключена",
+      "integrationPending": "Подключение интеграции",
+      "integrationConnected": "Интеграция подключена",
+      "integrationUnavailable": "Интеграция недоступна",
+    },
+    secondary: {
+      "recentTitle": "Недавняя активность",
+      "recentEmpty": "Нет недавней активности.",
+      "viewAll": "Показать всё",
+      "integrationsTitle": "Интеграции",
+      "integrationsBody": "Подключения провайдеров только для чтения.",
+      "supportTitle": "Поддержка",
+      "supportBody": "Спросите ассистента или свяжитесь с нашей командой.",
+      "manage": "Управлять",
+      "getHelp": "Получить помощь",
+    },
     "header": {
       "subtitle": "Управляйте услугами Braxel и доступом к аккаунту."
     },
@@ -12855,6 +13106,7 @@ const ruTranslation = {
       }
     },
     "overview": {
+      "heading": "Обзор",
       "eyebrow": "ОБЗОР СЧЕТОВ",
       "title": "Ваши счета",
       "subtitle": "Все купленные счета Braxel со статусом платежа, активации и интеграции.",
@@ -14955,6 +15207,41 @@ usernameLabel: "Имя пользователя Tradovate",
 
 const zhTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ 月",
+      "accountStatus": "账户状态",
+      "payment": "付款",
+      "integration": "集成",
+      "accountPending": "账户待处理",
+      "accountActive": "账户已激活",
+      "accountSuspended": "账户已暂停",
+      "accountRejected": "账户未通过",
+      "activationPending": "激活待处理",
+      "activationInReview": "激活审核中",
+      "paymentConfirmed": "付款已确认",
+      "paymentUnderReview": "付款审核中",
+      "paymentProcessing": "付款处理中",
+      "paymentPending": "付款待处理",
+      "paymentFailed": "付款失败",
+      "paymentExpired": "付款已过期",
+      "paymentRefunded": "付款已退款",
+      "paymentDisputed": "付款有争议",
+      "integrationNotConnected": "集成未连接",
+      "integrationPending": "集成连接中",
+      "integrationConnected": "集成已连接",
+      "integrationUnavailable": "集成不可用",
+    },
+    secondary: {
+      "recentTitle": "最近活动",
+      "recentEmpty": "暂无最近活动。",
+      "viewAll": "查看全部",
+      "integrationsTitle": "集成",
+      "integrationsBody": "只读的提供商连接。",
+      "supportTitle": "支持",
+      "supportBody": "咨询助手或联系我们的团队。",
+      "manage": "管理",
+      "getHelp": "获取帮助",
+    },
     "header": {
       "subtitle": "管理您的 Braxel 服务和账户访问权限。"
     },
@@ -14991,6 +15278,7 @@ const zhTranslation = {
       }
     },
     "overview": {
+      "heading": "概览",
       "eyebrow": "账户概览",
       "title": "您的账户",
       "subtitle": "您购买的每个 Braxel 账户及其付款、激活和集成状态。",
@@ -17085,6 +17373,41 @@ usernameLabel: "Tradovate 用户名",
 
 const jaTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ 月",
+      "accountStatus": "アカウント状況",
+      "payment": "支払い",
+      "integration": "連携",
+      "accountPending": "アカウント保留中",
+      "accountActive": "アカウント有効",
+      "accountSuspended": "アカウント停止中",
+      "accountRejected": "アカウント未承認",
+      "activationPending": "有効化保留中",
+      "activationInReview": "有効化審査中",
+      "paymentConfirmed": "支払い確認済み",
+      "paymentUnderReview": "支払い審査中",
+      "paymentProcessing": "支払い処理中",
+      "paymentPending": "支払い保留中",
+      "paymentFailed": "支払い失敗",
+      "paymentExpired": "支払い期限切れ",
+      "paymentRefunded": "支払い返金済み",
+      "paymentDisputed": "支払い異議あり",
+      "integrationNotConnected": "連携未接続",
+      "integrationPending": "連携接続中",
+      "integrationConnected": "連携接続済み",
+      "integrationUnavailable": "連携利用不可",
+    },
+    secondary: {
+      "recentTitle": "最近のアクティビティ",
+      "recentEmpty": "最近のアクティビティはありません。",
+      "viewAll": "すべて表示",
+      "integrationsTitle": "連携",
+      "integrationsBody": "読み取り専用のプロバイダー接続。",
+      "supportTitle": "サポート",
+      "supportBody": "アシスタントに質問するか、チームにお問い合わせください。",
+      "manage": "管理",
+      "getHelp": "ヘルプ",
+    },
     "header": {
       "subtitle": "Braxel のサービスとアカウントへのアクセスを管理します。"
     },
@@ -17121,6 +17444,7 @@ const jaTranslation = {
       }
     },
     "overview": {
+      "heading": "概要",
       "eyebrow": "アカウント概要",
       "title": "あなたのアカウント",
       "subtitle": "購入したすべての Braxel アカウントと、支払い・有効化・連携の状況。",
@@ -19215,6 +19539,41 @@ usernameLabel: "Tradovate ユーザー名",
 
 const arTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ شهر",
+      "accountStatus": "حالة الحساب",
+      "payment": "الدفع",
+      "integration": "التكامل",
+      "accountPending": "الحساب قيد الانتظار",
+      "accountActive": "الحساب نشط",
+      "accountSuspended": "الحساب موقوف",
+      "accountRejected": "الحساب غير معتمد",
+      "activationPending": "التفعيل قيد الانتظار",
+      "activationInReview": "التفعيل قيد المراجعة",
+      "paymentConfirmed": "تم تأكيد الدفع",
+      "paymentUnderReview": "الدفع قيد المراجعة",
+      "paymentProcessing": "الدفع قيد المعالجة",
+      "paymentPending": "الدفع معلق",
+      "paymentFailed": "فشل الدفع",
+      "paymentExpired": "انتهت صلاحية الدفع",
+      "paymentRefunded": "تم استرداد الدفع",
+      "paymentDisputed": "الدفع متنازع عليه",
+      "integrationNotConnected": "التكامل غير متصل",
+      "integrationPending": "جارٍ توصيل التكامل",
+      "integrationConnected": "التكامل متصل",
+      "integrationUnavailable": "التكامل غير متاح",
+    },
+    secondary: {
+      "recentTitle": "النشاط الأخير",
+      "recentEmpty": "لا يوجد نشاط حديث.",
+      "viewAll": "عرض الكل",
+      "integrationsTitle": "التكاملات",
+      "integrationsBody": "اتصالات مزود للقراءة فقط.",
+      "supportTitle": "الدعم",
+      "supportBody": "اسأل المساعد أو تواصل مع فريقنا.",
+      "manage": "إدارة",
+      "getHelp": "احصل على المساعدة",
+    },
     "header": {
       "subtitle": "أدر خدمات Braxel ووصولك إلى الحساب."
     },
@@ -19251,6 +19610,7 @@ const arTranslation = {
       }
     },
     "overview": {
+      "heading": "نظرة عامة",
       "eyebrow": "نظرة عامة على الحسابات",
       "title": "حساباتك",
       "subtitle": "كل حساب Braxel اشتريته مع حالة الدفع والتفعيل والتكامل.",
@@ -21355,6 +21715,41 @@ usernameLabel: "اسم مستخدم Tradovate",
 
 const heTranslation = {
   accountsPage: {
+    card: {
+      "perMonth": "/ חודש",
+      "accountStatus": "מצב החשבון",
+      "payment": "תשלום",
+      "integration": "אינטגרציה",
+      "accountPending": "החשבון בהמתנה",
+      "accountActive": "החשבון פעיל",
+      "accountSuspended": "החשבון מושהה",
+      "accountRejected": "החשבון לא אושר",
+      "activationPending": "ההפעלה בהמתנה",
+      "activationInReview": "ההפעלה בבדיקה",
+      "paymentConfirmed": "התשלום אושר",
+      "paymentUnderReview": "התשלום בבדיקה",
+      "paymentProcessing": "התשלום בעיבוד",
+      "paymentPending": "התשלום בהמתנה",
+      "paymentFailed": "התשלום נכשל",
+      "paymentExpired": "התשלום פג",
+      "paymentRefunded": "התשלום הוחזר",
+      "paymentDisputed": "התשלום במחלוקת",
+      "integrationNotConnected": "האינטגרציה לא מחוברת",
+      "integrationPending": "האינטגרציה מתחברת",
+      "integrationConnected": "האינטגרציה מחוברת",
+      "integrationUnavailable": "האינטגרציה לא זמינה",
+    },
+    secondary: {
+      "recentTitle": "פעילות אחרונה",
+      "recentEmpty": "אין פעילות אחרונה.",
+      "viewAll": "הצג הכל",
+      "integrationsTitle": "אינטגרציות",
+      "integrationsBody": "חיבורי ספק לקריאה בלבד.",
+      "supportTitle": "תמיכה",
+      "supportBody": "שאל את העוזר או צור קשר עם הצוות שלנו.",
+      "manage": "ניהול",
+      "getHelp": "קבל עזרה",
+    },
     "header": {
       "subtitle": "נהלו את שירותי Braxel ואת הגישה לחשבון."
     },
@@ -21391,6 +21786,7 @@ const heTranslation = {
       }
     },
     "overview": {
+      "heading": "סקירה",
       "eyebrow": "סקירת חשבונות",
       "title": "החשבונות שלך",
       "subtitle": "כל חשבון Braxel שרכשת עם מצב תשלום, הפעלה ואינטגרציה.",
