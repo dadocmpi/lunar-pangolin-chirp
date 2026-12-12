@@ -92,7 +92,7 @@ const App = () => (
             <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
             <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
             <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
-            <Route path="/dashboard" element={<RouteView><Dashboard /></RouteView>} />
+            <Route path="/dashboard/*" element={<RouteView><Dashboard /></RouteView>} />
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
             <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />

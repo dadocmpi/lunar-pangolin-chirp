@@ -93,7 +93,7 @@ const browser = await puppeteer.launch({
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-async function shoot(name, payload, viewport) {
+async function shoot(name, payload, viewport, route = "/dashboard") {
   const page = await browser.newPage();
   await page.setViewport(viewport);
   await page.evaluateOnNewDocument((session) => {
@@ -111,12 +111,42 @@ async function shoot(name, payload, viewport) {
     if (u.startsWith("/auth/v1/logout")) return req.respond({ status: 204, body: "" });
     if (u.startsWith("/functions/v1/customer-accounts")) return body(payload);
     if (u.startsWith("/functions/v1/tradovate-status")) return body({ enabled: true, welcome: { show: false, skipped: true }, integrations: [] });
+    if (u.startsWith("/functions/v1/payment-status")) return body({
+      ok: true,
+      lifecycle: "manual_review",
+      next_action: "await_manual_review",
+      processing: false,
+      activation: null,
+      payment: {
+        id: "pay-c",
+        status: "pending_manual",
+        status_raw: "pending_manual",
+        plan_id: "growth",
+        plan_name: "Growth",
+        amount_cents: 90000,
+        currency: "USD",
+        network: null,
+        method: "crypto",
+        reference: "REF-G7H8I9",
+        expires_at: null,
+        is_test: false,
+        created_at: "2026-11-03T10:00:00Z",
+        updated_at: "2026-11-03T10:00:00Z",
+        confirmed_at: null,
+      },
+    });
+    if (u.startsWith("/functions/v1/account-link")) return body({ ok: true, execution: { enabled: false, implemented: false } });
     if (u.startsWith("/rest/v1/profiles")) return body([{ id: USER.id, first_name: "Avery", last_name: "Client", profile_completed: true, kyc_status: null }]);
     return body([]);
   });
-  await page.goto(`${BASE}/dashboard`, { waitUntil: "networkidle2", timeout: 60000 });
+  await page.goto(`${BASE}${route}`, { waitUntil: "networkidle2", timeout: 60000 });
   await new Promise((r) => setTimeout(r, 2500));
   await page.screenshot({ path: `${OUT_DIR}/${name}.png`, fullPage: true });
+  const dims = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  console.log(`OVERFLOW ${name}:`, dims.scrollWidth > dims.innerWidth, dims);
   const text = await page.evaluate(() => document.body.innerText);
   await page.close();
   return text;
@@ -125,11 +155,18 @@ async function shoot(name, payload, viewport) {
 const desktop = { width: 1440, height: 1000, deviceScaleFactor: 2 };
 const mobile = { width: 390, height: 844, deviceScaleFactor: 2 };
 
-const emptyText = await shoot("my-accounts-empty-desktop", empty, desktop);
-const oneText = await shoot("my-accounts-one-desktop", one, desktop);
-const multiText = await shoot("my-accounts-multi-desktop", multi, desktop);
-const emptyMobile = await shoot("my-accounts-empty-mobile", empty, mobile);
-const multiMobile = await shoot("my-accounts-multi-mobile", multi, mobile);
+const emptyText = await shoot("my-accounts-empty-desktop", empty, desktop, "/dashboard/accounts");
+const oneText = await shoot("my-accounts-one-desktop", one, desktop, "/dashboard/accounts");
+const multiText = await shoot("my-accounts-multi-desktop", multi, desktop, "/dashboard/accounts");
+const emptyMobile = await shoot("my-accounts-empty-mobile", empty, mobile, "/dashboard/accounts");
+const multiMobile = await shoot("my-accounts-multi-mobile", multi, mobile, "/dashboard/accounts");
+const overviewText = await shoot("my-accounts-overview-desktop", multi, desktop, "/dashboard/overview");
+const activityText = await shoot("my-accounts-activity-desktop", multi, desktop, "/dashboard/activity");
+const activityMobile = await shoot("my-accounts-activity-mobile", multi, mobile, "/dashboard/activity");
+const integrationsText = await shoot("my-accounts-integrations-desktop", multi, desktop, "/dashboard/integrations");
+const supportText = await shoot("my-accounts-support-desktop", multi, desktop, "/dashboard/support");
+const detailsText = await shoot("my-accounts-details-desktop", multi, desktop, "/dashboard/accounts/BRX-A1B2C3D4");
+const detailsMobile = await shoot("my-accounts-details-mobile", multi, mobile, "/dashboard/accounts/BRX-A1B2C3D4");
 
 console.log("empty has 'No accounts yet':", /No accounts yet/i.test(emptyText));
 console.log("one shows Professional:", /professional/i.test(oneText));
@@ -138,8 +175,17 @@ console.log("one shows 'Account pending':", /Account pending/i.test(oneText));
 console.log("one shows 'Integration not connected':", /Integration not connected/i.test(oneText));
 console.log("one shows 'Open account':", /Open account/i.test(oneText));
 console.log("multi shows all three plans:", /professional/i.test(multiText) && /starter/i.test(multiText) && /growth/i.test(multiText));
+console.log("home has no payment activity panel:", !/Payment activity/i.test(multiText));
+console.log("home has no integrations panel:", !/Read-only/i.test(multiText) || !/Tradovate/i.test(multiText));
+console.log("overview shows domain links:", /Sections/i.test(overviewText) && /My Accounts/i.test(overviewText));
+console.log("activity route shows history:", /Activity/i.test(activityText) && /PAYMENT STATUS/i.test(activityText));
+console.log("integrations route shows Tradovate:", /Tradovate/i.test(integrationsText));
+console.log("support route shows support:", /Support/i.test(supportText));
+console.log("details route shows lifecycle:", /Account lifecycle/i.test(detailsText));
 console.log("mobile empty has 'No accounts yet':", /No accounts yet/i.test(emptyMobile));
 console.log("mobile multi shows plans:", /professional/i.test(multiMobile) && /growth/i.test(multiMobile));
+console.log("mobile activity shows history:", /Activity/i.test(activityMobile));
+console.log("mobile details shows lifecycle:", /Account lifecycle/i.test(detailsMobile));
 console.log("OUT", OUT_DIR);
 
 await browser.close();

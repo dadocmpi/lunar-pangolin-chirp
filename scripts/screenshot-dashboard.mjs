@@ -103,11 +103,7 @@ await page.screenshot({ path: `${OUT_DIR}/dashboard-no-data-empty-state.png`, fu
 
 // The connect entry point lives in the Integrations view, not the My Accounts
 // surface. Open it before asserting the Tradovate CTA.
-await page.evaluate(() => {
-  const b = Array.from(document.querySelectorAll("button"))
-    .find((el) => /^Integrations$/i.test((el.textContent || "").trim()));
-  b?.click();
-});
+await page.goto(`${BASE}/dashboard/integrations`, { waitUntil: "networkidle2", timeout: 60000 });
 await new Promise((r) => setTimeout(r, 1200));
 const integrationsText = await page.evaluate(() => document.body.innerText);
 const hasLogInOnTradovate = /Log in on Tradovate/i.test(integrationsText);
@@ -225,11 +221,7 @@ page2.on("request", async (req) => {
 });
 await page2.goto(`${BASE}/dashboard`, { waitUntil: "networkidle2", timeout: 60000 });
 await new Promise((r) => setTimeout(r, 2500));
-await page2.evaluate(() => {
-  const b = Array.from(document.querySelectorAll("button"))
-    .find((el) => /^Integrations$/i.test((el.textContent || "").trim()));
-  b?.click();
-});
+await page2.goto(`${BASE}/dashboard/integrations`, { waitUntil: "networkidle2", timeout: 60000 });
 await new Promise((r) => setTimeout(r, 1200));
 const text2 = await page2.evaluate(() => document.body.innerText);
 const liveBadgeOnConnected = await page2.evaluate(() => !!document.querySelector("[data-tradovate-badge]"));

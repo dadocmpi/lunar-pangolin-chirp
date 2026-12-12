@@ -54,6 +54,11 @@ const enTranslation = {
       "manage": "Manage",
       "getHelp": "Get help",
     },
+    "activity": {
+      "eyebrow": "Activity",
+      "title": "Activity",
+      "subtitle": "Your payment and activation history.",
+    },
     "header": {
       "subtitle": "Manage your Braxel account services and access."
     },
@@ -68,6 +73,7 @@ const enTranslation = {
       "empty": "No new notifications."
     },
     "nav": {
+      "activity": "Activity",
       "overview": "Overview",
       "accounts": "My Accounts",
       "payments": "Payment activity",
@@ -91,9 +97,10 @@ const enTranslation = {
     },
     "overview": {
       "heading": "Overview",
+      "domains": "Sections",
       "eyebrow": "ACCOUNT OVERVIEW",
       "title": "Your accounts",
-      "subtitle": "Every Braxel account you purchased, with its payment, activation and integration status.",
+      "subtitle": "A high-level view of your accounts and the sections of your portal.",
       "total": "Total accounts",
       "active": "Active",
       "pending": "In progress",
@@ -151,6 +158,10 @@ const enTranslation = {
       "error": "Error"
     },
     "details": {
+      "back": "Back to accounts",
+      "notFoundTitle": "Account not found",
+      "notFoundBody": "This account is not available in your portal.",
+      "loading": "Loading account...",
       "subtitle": "Safe account details. Payment, activation and integration are separate facts.",
       "accountStatus": "Account status",
       "links": "Links",
@@ -2222,6 +2233,11 @@ const ptTranslation = {
       "manage": "Gerenciar",
       "getHelp": "Obter ajuda",
     },
+    "activity": {
+      "eyebrow": "Atividade",
+      "title": "Atividade",
+      "subtitle": "Seu histórico de pagamentos e ativações.",
+    },
     "header": {
       "subtitle": "Gerencie seus serviços Braxel e o acesso à conta."
     },
@@ -2236,6 +2252,7 @@ const ptTranslation = {
       "empty": "Nenhuma notificação nova."
     },
     "nav": {
+      "activity": "Atividade",
       "overview": "Visão geral",
       "accounts": "Minhas contas",
       "payments": "Atividade de pagamentos",
@@ -2259,9 +2276,10 @@ const ptTranslation = {
     },
     "overview": {
       "heading": "Visão geral",
+      "domains": "Seções",
       "eyebrow": "VISÃO GERAL DA CONTA",
       "title": "Suas contas",
-      "subtitle": "Todas as contas Braxel que você comprou, com status de pagamento, ativação e integração.",
+      "subtitle": "Uma visão geral das suas contas e das seções do seu portal.",
       "total": "Total de contas",
       "active": "Ativas",
       "pending": "Em andamento",
@@ -2319,6 +2337,10 @@ const ptTranslation = {
       "error": "Erro"
     },
     "details": {
+      "back": "Voltar para contas",
+      "notFoundTitle": "Conta não encontrada",
+      "notFoundBody": "Esta conta não está disponível no seu portal.",
+      "loading": "Carregando conta...",
       "subtitle": "Detalhes seguros da conta. Pagamento, ativação e integração são fatos separados.",
       "accountStatus": "Status da conta",
       "links": "Links",
@@ -4392,6 +4414,11 @@ const itTranslation = {
       "manage": "Gestisci",
       "getHelp": "Ottieni aiuto",
     },
+    "activity": {
+      "eyebrow": "Attività",
+      "title": "Attività",
+      "subtitle": "La cronologia di pagamenti e attivazioni.",
+    },
     "header": {
       "subtitle": "Gestisci i tuoi servizi Braxel e l'accesso all'account."
     },
@@ -4406,6 +4433,7 @@ const itTranslation = {
       "empty": "Nessuna nuova notifica."
     },
     "nav": {
+      "activity": "Attività",
       "overview": "Panoramica",
       "accounts": "I miei conti",
       "payments": "Attività di pagamento",
@@ -4429,9 +4457,10 @@ const itTranslation = {
     },
     "overview": {
       "heading": "Panoramica",
+      "domains": "Sezioni",
       "eyebrow": "PANORAMICA ACCOUNT",
       "title": "I tuoi conti",
-      "subtitle": "Tutti i conti Braxel acquistati, con stato di pagamento, attivazione e integrazione.",
+      "subtitle": "Una panoramica dei tuoi conti e delle sezioni del portale.",
       "total": "Conti totali",
       "active": "Attivi",
       "pending": "In corso",
@@ -4489,6 +4518,10 @@ const itTranslation = {
       "error": "Errore"
     },
     "details": {
+      "back": "Torna ai conti",
+      "notFoundTitle": "Conto non trovato",
+      "notFoundBody": "Questo conto non è disponibile nel tuo portale.",
+      "loading": "Caricamento conto...",
       "subtitle": "Dettagli sicuri del conto. Pagamento, attivazione e integrazione sono fatti separati.",
       "accountStatus": "Stato del conto",
       "links": "Link",
@@ -6562,6 +6595,11 @@ const esTranslation = {
       "manage": "Gestionar",
       "getHelp": "Obtener ayuda",
     },
+    "activity": {
+      "eyebrow": "Actividad",
+      "title": "Actividad",
+      "subtitle": "Tu historial de pagos y activaciones.",
+    },
     "header": {
       "subtitle": "Gestiona tus servicios de Braxel y el acceso a tu cuenta."
     },
@@ -6576,6 +6614,7 @@ const esTranslation = {
       "empty": "No hay notificaciones nuevas."
     },
     "nav": {
+      "activity": "Actividad",
       "overview": "Resumen",
       "accounts": "Mis cuentas",
       "payments": "Actividad de pagos",
@@ -6599,9 +6638,10 @@ const esTranslation = {
     },
     "overview": {
       "heading": "Resumen",
+      "domains": "Secciones",
       "eyebrow": "RESUMEN DE CUENTAS",
       "title": "Tus cuentas",
-      "subtitle": "Todas las cuentas Braxel que compraste, con el estado de pago, activación e integración.",
+      "subtitle": "Una vista general de tus cuentas y de las secciones de tu portal.",
       "total": "Total de cuentas",
       "active": "Activas",
       "pending": "En curso",
@@ -6659,6 +6699,10 @@ const esTranslation = {
       "error": "Error"
     },
     "details": {
+      "back": "Volver a las cuentas",
+      "notFoundTitle": "Cuenta no encontrada",
+      "notFoundBody": "Esta cuenta no está disponible en tu portal.",
+      "loading": "Cargando cuenta...",
       "subtitle": "Detalles seguros de la cuenta. Pago, activación e integración son hechos separados.",
       "accountStatus": "Estado de la cuenta",
       "links": "Enlaces",
@@ -8732,6 +8776,11 @@ const frTranslation = {
       "manage": "Gérer",
       "getHelp": "Obtenir de l'aide",
     },
+    "activity": {
+      "eyebrow": "Activité",
+      "title": "Activité",
+      "subtitle": "Votre historique de paiements et d'activations.",
+    },
     "header": {
       "subtitle": "Gérez vos services Braxel et l'accès à votre compte."
     },
@@ -8746,6 +8795,7 @@ const frTranslation = {
       "empty": "Aucune nouvelle notification."
     },
     "nav": {
+      "activity": "Activité",
       "overview": "Aperçu",
       "accounts": "Mes comptes",
       "payments": "Activité de paiement",
@@ -8769,9 +8819,10 @@ const frTranslation = {
     },
     "overview": {
       "heading": "Aperçu",
+      "domains": "Sections",
       "eyebrow": "APERÇU DES COMPTES",
       "title": "Vos comptes",
-      "subtitle": "Tous les comptes Braxel achetés, avec le statut de paiement, d'activation et d'intégration.",
+      "subtitle": "Une vue d'ensemble de vos comptes et des sections de votre portail.",
       "total": "Total des comptes",
       "active": "Actifs",
       "pending": "En cours",
@@ -8829,6 +8880,10 @@ const frTranslation = {
       "error": "Erreur"
     },
     "details": {
+      "back": "Retour aux comptes",
+      "notFoundTitle": "Compte introuvable",
+      "notFoundBody": "Ce compte n'est pas disponible dans votre portail.",
+      "loading": "Chargement du compte...",
       "subtitle": "Détails sécurisés du compte. Paiement, activation et intégration sont des faits distincts.",
       "accountStatus": "Statut du compte",
       "links": "Liens",
@@ -10902,6 +10957,11 @@ const deTranslation = {
       "manage": "Verwalten",
       "getHelp": "Hilfe erhalten",
     },
+    "activity": {
+      "eyebrow": "Aktivität",
+      "title": "Aktivität",
+      "subtitle": "Ihre Zahlungs- und Aktivierungshistorie.",
+    },
     "header": {
       "subtitle": "Verwalten Sie Ihre Braxel-Dienste und Ihren Kontozugang."
     },
@@ -10916,6 +10976,7 @@ const deTranslation = {
       "empty": "Keine neuen Benachrichtigungen."
     },
     "nav": {
+      "activity": "Aktivität",
       "overview": "Übersicht",
       "accounts": "Meine Konten",
       "payments": "Zahlungsaktivität",
@@ -10939,9 +11000,10 @@ const deTranslation = {
     },
     "overview": {
       "heading": "Übersicht",
+      "domains": "Bereiche",
       "eyebrow": "KONTOÜBERSICHT",
       "title": "Ihre Konten",
-      "subtitle": "Alle gekauften Braxel-Konten mit Zahlungs-, Aktivierungs- und Integrationsstatus.",
+      "subtitle": "Eine Übersicht Ihrer Konten und der Bereiche Ihres Portals.",
       "total": "Konten gesamt",
       "active": "Aktiv",
       "pending": "In Bearbeitung",
@@ -10999,6 +11061,10 @@ const deTranslation = {
       "error": "Fehler"
     },
     "details": {
+      "back": "Zurück zu den Konten",
+      "notFoundTitle": "Konto nicht gefunden",
+      "notFoundBody": "Dieses Konto ist in Ihrem Portal nicht verfügbar.",
+      "loading": "Konto wird geladen...",
       "subtitle": "Sichere Kontodetails. Zahlung, Aktivierung und Integration sind getrennte Fakten.",
       "accountStatus": "Kontostatus",
       "links": "Links",
@@ -13070,6 +13136,11 @@ const ruTranslation = {
       "manage": "Управлять",
       "getHelp": "Получить помощь",
     },
+    "activity": {
+      "eyebrow": "Активность",
+      "title": "Активность",
+      "subtitle": "История платежей и активаций.",
+    },
     "header": {
       "subtitle": "Управляйте услугами Braxel и доступом к аккаунту."
     },
@@ -13084,6 +13155,7 @@ const ruTranslation = {
       "empty": "Новых уведомлений нет."
     },
     "nav": {
+      "activity": "Активность",
       "overview": "Обзор",
       "accounts": "Мои счета",
       "payments": "Платёжная активность",
@@ -13107,9 +13179,10 @@ const ruTranslation = {
     },
     "overview": {
       "heading": "Обзор",
+      "domains": "Разделы",
       "eyebrow": "ОБЗОР СЧЕТОВ",
       "title": "Ваши счета",
-      "subtitle": "Все купленные счета Braxel со статусом платежа, активации и интеграции.",
+      "subtitle": "Обзор ваших счетов и разделов портала.",
       "total": "Всего счетов",
       "active": "Активные",
       "pending": "В процессе",
@@ -13167,6 +13240,10 @@ const ruTranslation = {
       "error": "Ошибка"
     },
     "details": {
+      "back": "Назад к счетам",
+      "notFoundTitle": "Счёт не найден",
+      "notFoundBody": "Этот счёт недоступен в вашем портале.",
+      "loading": "Загрузка счёта...",
       "subtitle": "Безопасные данные счёта. Платёж, активация и интеграция — отдельные факты.",
       "accountStatus": "Статус счёта",
       "links": "Ссылки",
@@ -15242,6 +15319,11 @@ const zhTranslation = {
       "manage": "管理",
       "getHelp": "获取帮助",
     },
+    "activity": {
+      "eyebrow": "活动",
+      "title": "活动",
+      "subtitle": "您的付款和激活历史。",
+    },
     "header": {
       "subtitle": "管理您的 Braxel 服务和账户访问权限。"
     },
@@ -15256,6 +15338,7 @@ const zhTranslation = {
       "empty": "没有新通知。"
     },
     "nav": {
+      "activity": "活动",
       "overview": "概览",
       "accounts": "我的账户",
       "payments": "付款活动",
@@ -15279,9 +15362,10 @@ const zhTranslation = {
     },
     "overview": {
       "heading": "概览",
+      "domains": "板块",
       "eyebrow": "账户概览",
       "title": "您的账户",
-      "subtitle": "您购买的每个 Braxel 账户及其付款、激活和集成状态。",
+      "subtitle": "您的账户和门户板块概览。",
       "total": "账户总数",
       "active": "活跃",
       "pending": "进行中",
@@ -15339,6 +15423,10 @@ const zhTranslation = {
       "error": "错误"
     },
     "details": {
+      "back": "返回账户",
+      "notFoundTitle": "未找到账户",
+      "notFoundBody": "此账户在您的门户中不可用。",
+      "loading": "正在加载账户...",
       "subtitle": "安全的账户详情。付款、激活和集成是独立的事实。",
       "accountStatus": "账户状态",
       "links": "链接",
@@ -17408,6 +17496,11 @@ const jaTranslation = {
       "manage": "管理",
       "getHelp": "ヘルプ",
     },
+    "activity": {
+      "eyebrow": "アクティビティ",
+      "title": "アクティビティ",
+      "subtitle": "お支払いと有効化の履歴。",
+    },
     "header": {
       "subtitle": "Braxel のサービスとアカウントへのアクセスを管理します。"
     },
@@ -17422,6 +17515,7 @@ const jaTranslation = {
       "empty": "新しい通知はありません。"
     },
     "nav": {
+      "activity": "アクティビティ",
       "overview": "概要",
       "accounts": "マイアカウント",
       "payments": "支払い履歴",
@@ -17445,9 +17539,10 @@ const jaTranslation = {
     },
     "overview": {
       "heading": "概要",
+      "domains": "セクション",
       "eyebrow": "アカウント概要",
       "title": "あなたのアカウント",
-      "subtitle": "購入したすべての Braxel アカウントと、支払い・有効化・連携の状況。",
+      "subtitle": "アカウントとポータルのセクションの概要。",
       "total": "アカウント数",
       "active": "有効",
       "pending": "進行中",
@@ -17505,6 +17600,10 @@ const jaTranslation = {
       "error": "エラー"
     },
     "details": {
+      "back": "アカウントに戻る",
+      "notFoundTitle": "アカウントが見つかりません",
+      "notFoundBody": "このアカウントはポータルで利用できません。",
+      "loading": "アカウントを読み込み中...",
       "subtitle": "安全なアカウント詳細。支払い・有効化・連携は別々の事実です。",
       "accountStatus": "アカウント状況",
       "links": "リンク",
@@ -19574,6 +19673,11 @@ const arTranslation = {
       "manage": "إدارة",
       "getHelp": "احصل على المساعدة",
     },
+    "activity": {
+      "eyebrow": "النشاط",
+      "title": "النشاط",
+      "subtitle": "سجل المدفوعات والتفعيل الخاص بك.",
+    },
     "header": {
       "subtitle": "أدر خدمات Braxel ووصولك إلى الحساب."
     },
@@ -19588,6 +19692,7 @@ const arTranslation = {
       "empty": "لا توجد إشعارات جديدة."
     },
     "nav": {
+      "activity": "النشاط",
       "overview": "نظرة عامة",
       "accounts": "حساباتي",
       "payments": "نشاط الدفع",
@@ -19611,9 +19716,10 @@ const arTranslation = {
     },
     "overview": {
       "heading": "نظرة عامة",
+      "domains": "الأقسام",
       "eyebrow": "نظرة عامة على الحسابات",
       "title": "حساباتك",
-      "subtitle": "كل حساب Braxel اشتريته مع حالة الدفع والتفعيل والتكامل.",
+      "subtitle": "نظرة عامة على حساباتك وأقسام بوابتك.",
       "total": "إجمالي الحسابات",
       "active": "نشط",
       "pending": "قيد التنفيذ",
@@ -19671,6 +19777,10 @@ const arTranslation = {
       "error": "خطأ"
     },
     "details": {
+      "back": "العودة إلى الحسابات",
+      "notFoundTitle": "الحساب غير موجود",
+      "notFoundBody": "هذا الحساب غير متاح في بوابتك.",
+      "loading": "جارٍ تحميل الحساب...",
       "subtitle": "تفاصيل آمنة للحساب. الدفع والتفعيل والتكامل حقائق منفصلة.",
       "accountStatus": "حالة الحساب",
       "links": "الروابط",
@@ -21750,6 +21860,11 @@ const heTranslation = {
       "manage": "ניהול",
       "getHelp": "קבל עזרה",
     },
+    "activity": {
+      "eyebrow": "פעילות",
+      "title": "פעילות",
+      "subtitle": "היסטוריית התשלומים וההפעלות שלך.",
+    },
     "header": {
       "subtitle": "נהלו את שירותי Braxel ואת הגישה לחשבון."
     },
@@ -21764,6 +21879,7 @@ const heTranslation = {
       "empty": "אין התראות חדשות."
     },
     "nav": {
+      "activity": "פעילות",
       "overview": "סקירה",
       "accounts": "החשבונות שלי",
       "payments": "פעילות תשלומים",
@@ -21787,9 +21903,10 @@ const heTranslation = {
     },
     "overview": {
       "heading": "סקירה",
+      "domains": "אזורים",
       "eyebrow": "סקירת חשבונות",
       "title": "החשבונות שלך",
-      "subtitle": "כל חשבון Braxel שרכשת עם מצב תשלום, הפעלה ואינטגרציה.",
+      "subtitle": "סקירה כללית של החשבונות והאזורים בפורטל שלך.",
       "total": "סך החשבונות",
       "active": "פעיל",
       "pending": "בתהליך",
@@ -21847,6 +21964,10 @@ const heTranslation = {
       "error": "שגיאה"
     },
     "details": {
+      "back": "חזרה לחשבונות",
+      "notFoundTitle": "החשבון לא נמצא",
+      "notFoundBody": "החשבון הזה אינו זמין בפורטל שלך.",
+      "loading": "טוען חשבון...",
       "subtitle": "פרטי חשבון בטוחים. תשלום, הפעלה ואינטגרציה הם עובדות נפרדות.",
       "accountStatus": "מצב החשבון",
       "links": "קישורים",
