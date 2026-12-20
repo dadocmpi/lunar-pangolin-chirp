@@ -110,7 +110,7 @@ const FIELD_ELEMENT_IDS: Partial<Record<CheckoutFieldKey, string>> = {
 
 const Checkout = () => {
   const { t } = useTranslation();
-  useDocumentMeta('checkout');
+  useDocumentMeta('checkout', { noIndex: true });
   const location = useLocation();
   const navigate = useNavigate();
 

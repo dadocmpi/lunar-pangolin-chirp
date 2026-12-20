@@ -1326,7 +1326,7 @@ const DashboardAuthGate = () => {
 };
 
 const Dashboard = () => {
-  useDocumentMeta('dashboard');
+  useDocumentMeta('dashboard', { noIndex: true });
   if (!isSupabaseConfigured()) return <DashboardUnavailable />;
   return <DashboardAuthGate />;
 };

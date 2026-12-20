@@ -58,7 +58,7 @@ const RESET_ERROR_KEY = {
  */
 const ResetPassword = () => {
   const { t } = useTranslation();
-  useDocumentMeta('resetPassword');
+  useDocumentMeta('resetPassword', { noIndex: true });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [phase, setPhase] = useState<Phase>('loading');

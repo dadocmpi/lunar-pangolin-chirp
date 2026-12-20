@@ -38,7 +38,7 @@ const EMPTY: ProfileFields = {
  */
 const CompleteProfile = () => {
   const { t } = useTranslation();
-  useDocumentMeta('completeProfile');
+  useDocumentMeta('completeProfile', { noIndex: true });
   const navigate = useNavigate();
   const location = useLocation();
   const [loading, setLoading] = useState(true);

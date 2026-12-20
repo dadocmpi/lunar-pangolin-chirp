@@ -16,7 +16,7 @@ const LINK_ERROR_KEY = {
 
 const AuthCallback = () => {
   const { t } = useTranslation();
-  useDocumentMeta('authCallback');
+  useDocumentMeta('authCallback', { noIndex: true });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
