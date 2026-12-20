@@ -49,6 +49,7 @@ const Footer = () => {
               <li><Link to="/pricing" className="hover:text-[#D4AF37] transition-colors">{t('nav.pricing')}</Link></li>
               <li><Link to="/how-it-works" className="hover:text-[#D4AF37] transition-colors">{t('nav.howItWorks')}</Link></li>
               <li><Link to="/tradovate" className="hover:text-[#D4AF37] transition-colors">{t('nav.tradovateInfo')}</Link></li>
+              <li><Link to="/provider-disclosure" className="hover:text-[#D4AF37] transition-colors">{t('footer.providerDisclosure')}</Link></li>
             </ul>
           </div>
 

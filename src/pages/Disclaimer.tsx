@@ -51,6 +51,14 @@ const Disclaimer = () => {
                 <p>{section.body}</p>
               </div>
             ))}
+            <div className="p-6 border border-yellow-700/40 bg-yellow-950/10">
+              <h2 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-4">Required risk disclosures</h2>
+              <ul className="space-y-3">
+                {PHASE1.riskDisclosures.map((line) => (
+                  <li key={line} className="text-slate-300">{line}</li>
+                ))}
+              </ul>
+            </div>
             <LegalOwnerPlaceholders />
             {sections.map((section, i) => (
               <div key={i} className={i === 0 ? "p-8 border-l-2 border-[#C5A059] bg-white/5" : undefined}>

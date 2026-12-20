@@ -11,7 +11,9 @@
 //
 //   AFFILIATE_TRADEIFY_URL   affiliate link for Tradeify. Unset => the firm is
 //                            NOT offered anywhere (no card, no select option).
-//   AFFILIATE_LUCID_URL      affiliate link for Lucid. Same rule.
+//   AFFILIATE_LUCID_URL      affiliate link for Lucid. Same rule, AND the firm
+//                            is only offered when LUCID_RELATIONSHIP_CONFIRMED
+//                            is exactly "true" (owner-verified relationship).
 //   SIGNALS_PLAN_NAME        display name of the monthly signals plan.
 //   SIGNALS_PLAN_PRICE_CENTS monthly fee in minor units (USD cents).
 //   SIGNALS_PLAN_CURRENCY    ISO currency, default USD.
@@ -47,6 +49,7 @@ export interface ActivationEnv {
   ACTIVATION_FLOW_ENABLED?: string;
   AFFILIATE_TRADEIFY_URL?: string;
   AFFILIATE_LUCID_URL?: string;
+  LUCID_RELATIONSHIP_CONFIRMED?: string;
   SIGNALS_PLAN_NAME?: string;
   SIGNALS_PLAN_PRICE_CENTS?: string;
   SIGNALS_PLAN_CURRENCY?: string;
@@ -76,7 +79,11 @@ export function resolveActivationConfig(env: ActivationEnv): ActivationConfig {
   const firms: ActivationFirm[] = [];
   const tradeify = sanitizeAffiliateUrl(env.AFFILIATE_TRADEIFY_URL);
   if (tradeify) firms.push({ id: "tradeify", name: "Tradeify", affiliateUrl: tradeify });
-  const lucid = sanitizeAffiliateUrl(env.AFFILIATE_LUCID_URL);
+  // A Lucid affiliate link is only published once the owner confirms the
+  // relationship. An unconfirmed relationship never renders a card or a link.
+  const lucid = env.LUCID_RELATIONSHIP_CONFIRMED === "true"
+    ? sanitizeAffiliateUrl(env.AFFILIATE_LUCID_URL)
+    : null;
   if (lucid) firms.push({ id: "lucid", name: "Lucid", affiliateUrl: lucid });
 
   const currency = (env.SIGNALS_PLAN_CURRENCY ?? "USD").trim().toUpperCase() || "USD";
@@ -107,6 +114,7 @@ export function activationConfigFromEnv(): ActivationConfig {
     ACTIVATION_FLOW_ENABLED: Deno.env.get("ACTIVATION_FLOW_ENABLED") ?? undefined,
     AFFILIATE_TRADEIFY_URL: Deno.env.get("AFFILIATE_TRADEIFY_URL") ?? undefined,
     AFFILIATE_LUCID_URL: Deno.env.get("AFFILIATE_LUCID_URL") ?? undefined,
+    LUCID_RELATIONSHIP_CONFIRMED: Deno.env.get("LUCID_RELATIONSHIP_CONFIRMED") ?? undefined,
     SIGNALS_PLAN_NAME: Deno.env.get("SIGNALS_PLAN_NAME") ?? undefined,
     SIGNALS_PLAN_PRICE_CENTS: Deno.env.get("SIGNALS_PLAN_PRICE_CENTS") ?? undefined,
     SIGNALS_PLAN_CURRENCY: Deno.env.get("SIGNALS_PLAN_CURRENCY") ?? undefined,

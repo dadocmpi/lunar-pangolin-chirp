@@ -68,10 +68,21 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
           </div>
           <div className="bg-[#080B12] p-10">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-yellow-600">Risk disclosure</h2>
-            <p className="mt-5 text-[12px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
+            {PHASE1.riskDisclosures.map((line) => (
+              <p key={line} className="mt-3 text-[12px] leading-relaxed text-slate-400">{line}</p>
+            ))}
             <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{PHASE1.phase1Statement}</p>
             <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{PHASE1.responsibility}</p>
           </div>
+        </section>
+
+        <section className="mt-10 border border-[#C5A059]/25 bg-[#C5A059]/5 p-8">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">{PHASE1.provider.title}</h2>
+          <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-slate-300">{PHASE1.providerMessage}</p>
+          <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
+          <Link to="/provider-disclosure" className="mt-4 inline-flex text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
+            Provider disclosure
+          </Link>
         </section>
 
         <section className="mt-24 p-16 border border-white/5 bg-[#080B12] text-center relative overflow-hidden">

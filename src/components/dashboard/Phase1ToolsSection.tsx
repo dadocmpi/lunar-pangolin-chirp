@@ -9,6 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { usePhase1Config } from "@/lib/phase1";
 import { useLatestPaymentStatus } from "@/hooks/usePaymentStatus";
@@ -77,12 +78,19 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="border border-white/[0.06] bg-[#0A0E15] p-5">
           <h3 className="text-[10px] font-black uppercase tracking-widest text-[#C5A059]">
             {t("phase1.accessStatusTitle")}
           </h3>
           <p className="mt-2 text-[12px] leading-relaxed text-slate-300">{accessLabel}</p>
+        </div>
+        <div className="border border-white/[0.06] bg-[#0A0E15] p-5">
+          <h3 className="text-[10px] font-black uppercase tracking-widest text-[#C5A059]">
+            {t("phase1.providerTitle")}
+          </h3>
+          <p className="mt-2 text-[12px] leading-relaxed text-slate-300">{t("phase1.providerValue")}</p>
+          <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-500">{t("phase1.tradovateLiveDisabled")}</p>
         </div>
         <div className="border border-white/[0.06] bg-[#0A0E15] p-5">
           <h3 className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#C5A059]">
@@ -93,6 +101,17 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
           <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-500">{t("phase1.tradovateLiveDisabled")}</p>
           <p className="mt-3 text-[10px] leading-relaxed text-slate-500">{t("phase1.tradovateNotice")}</p>
         </div>
+      </div>
+
+      <div className="border border-white/[0.06] bg-[#0A0E15] p-5">
+        <h3 className="text-[10px] font-black uppercase tracking-widest text-[#C5A059]">
+          {t("phase1.tradingModeTitle")}
+        </h3>
+        <p className="mt-2 text-[12px] leading-relaxed text-slate-300">{t("phase1.tradingModeSignalsOnly")}</p>
+        <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{t("phase1.liveTradingUnavailable")}</p>
+        <Link to="/provider-disclosure" className="mt-3 inline-flex text-[10px] font-black uppercase tracking-widest text-[#C5A059] hover:text-white">
+          {t("nav.providerDisclosure")}
+        </Link>
       </div>
 
       <div className="border border-white/[0.06] bg-[#0A0E15] p-5">

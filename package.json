@@ -24,7 +24,8 @@
     "check:chatbot": "node scripts/check-chatbot-contract.mjs",
     "check:accounts": "node scripts/check-accounts-dashboard.mjs",
     "check:phase1": "node scripts/check-phase1.mjs",
-    "test:phase1": "node scripts/check-phase1.mjs && node scripts/e2e-phase1.mjs",
+    "test:phase1-logic": "node scripts/phase1-logic-tests.mjs",
+    "test:phase1": "node scripts/check-phase1.mjs && node scripts/phase1-logic-tests.mjs && node scripts/e2e-phase1.mjs",
     "e2e:phase1": "node scripts/e2e-phase1.mjs"
   },
   "dependencies": {

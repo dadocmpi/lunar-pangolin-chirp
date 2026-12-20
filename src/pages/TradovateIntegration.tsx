@@ -30,7 +30,7 @@ const TradovateIntegration = () => {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-6 md:px-8">
           <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">{copy.modesTitle}</h2>
-          <div className="mt-5 grid grid-cols-1 gap-px border border-white/5 bg-white/5 md:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-px border border-white/5 bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
             {copy.modes.map((mode) => (
               <div key={mode.name} className="bg-[#080B12] p-7">
                 <h3 className="text-[12px] font-bold uppercase tracking-[0.2em] text-white">{mode.name}</h3>
@@ -70,6 +70,30 @@ const TradovateIntegration = () => {
               <p className="text-[12px] leading-relaxed text-slate-300">{copy.notice}</p>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.brokerNotice}</p>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
+            </div>
+          </div>
+
+          <div className="mt-8 border border-[#C5A059]/25 bg-[#C5A059]/5 p-6">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">{PHASE1.provider.title}</h2>
+            <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-slate-300">{PHASE1.provider.intro}</p>
+            <ul className="mt-4 space-y-2">
+              {PHASE1.provider.separation.map((item) => (
+                <li key={item} className="text-[12px] leading-relaxed text-slate-400">— {item}</li>
+              ))}
+            </ul>
+            <Link to="/provider-disclosure" className="mt-4 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
+              Provider disclosure
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-6 flex items-start gap-4 border border-yellow-900/30 bg-yellow-950/10 p-6">
+            <ShieldAlert className="shrink-0 text-yellow-600" size={20} aria-hidden="true" />
+            <div>
+              {PHASE1.riskDisclosures.map((line) => (
+                <p key={line} className="mt-1 text-[12px] leading-relaxed text-slate-400">{line}</p>
+              ))}
             </div>
           </div>
 

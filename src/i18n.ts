@@ -59,7 +59,11 @@ const enTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -677,6 +681,7 @@ const enTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "REQUEST ACCESS",
@@ -698,6 +703,7 @@ const enTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Trading technology and signals for self-directed traders. Braxel Markets does not hold, manage or guarantee customer funds.",
     platform: "Platform",
@@ -1322,8 +1328,8 @@ const enTranslation = {
     pastPerformanceText: "Any historical performance shown is for illustrative purposes only and does not guarantee future results.",
     notLicensedTitle: "Regulatory Status",
     notLicensedText: "Braxel Markets is not currently represented as a licensed or regulated financial institution in [PLACEHOLDER: jurisdiction]. Please verify the regulatory status applicable to your location.",
-    noCapitalProtectionTitle: "No Capital Protection Guarantee",
-    noCapitalProtectionText: "We do not offer any capital protection or guarantee against losses.",
+    noCapitalProtectionTitle: "No Principal Protection Guarantee",
+    noCapitalProtectionText: "We do not offer any principal protection or guarantee against losses.",
     algorithmicRisksTitle: "Algorithmic/Automated Trading Risks",
     algorithmicRisksText: "Trading and following signals involve risks including, but not limited to, system failures, connectivity issues, errors and unexpected market conditions.",
     jurisdictionRestrictionsTitle: "Jurisdiction Restrictions",
@@ -1447,6 +1453,10 @@ const enTranslation = {
     tradovate: {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
@@ -2120,7 +2130,11 @@ const ptTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -2793,6 +2807,7 @@ const ptTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "PEDIR ACESSO",
@@ -2814,6 +2829,7 @@ const ptTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Tecnologia e sinais de trading para traders autónomos. A Braxel Markets não detém, gere nem garante fundos de clientes.",
     platform: "Plataforma",
@@ -3511,6 +3527,10 @@ const ptTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -4183,7 +4203,11 @@ const itTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -4856,6 +4880,7 @@ const itTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "RICHIEDI ACCESSO",
@@ -4877,6 +4902,7 @@ const itTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Tecnologia e segnali di trading per trader autonomi. Braxel Markets non detiene, gestisce né garantisce fondi dei clienti.",
     platform: "Piattaforma",
@@ -5574,6 +5600,10 @@ const itTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -6246,7 +6276,11 @@ const esTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -6919,6 +6953,7 @@ const esTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "SOLICITAR ACCESO",
@@ -6940,6 +6975,7 @@ const esTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Tecnología y señales de trading para traders autónomos. Braxel Markets no posee, gestiona ni garantiza fondos de clientes.",
     platform: "Plataforma",
@@ -7637,6 +7673,10 @@ const esTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -8309,7 +8349,11 @@ const frTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -8982,6 +9026,7 @@ const frTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "DEMANDER L’ACCÈS",
@@ -9003,6 +9048,7 @@ const frTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Technologie et signaux de trading pour traders autonomes. Braxel Markets ne détient, ne gère et ne garantit pas les fonds des clients.",
     platform: "Plateforme",
@@ -9700,6 +9746,10 @@ const frTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -10372,7 +10422,11 @@ const deTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -11044,6 +11098,7 @@ const deTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ZUGANG ANFRAGEN",
@@ -11065,6 +11120,7 @@ const deTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Trading-Technologie und -Signale für selbstständige Trader. Braxel Markets verwahrt, verwaltet und garantiert keine Kundengelder.",
     platform: "Plattform",
@@ -11761,6 +11817,10 @@ const deTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -12433,7 +12493,11 @@ const ruTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -13107,6 +13171,7 @@ const ruTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ЗАПРОСИТЬ ДОСТУП",
@@ -13128,6 +13193,7 @@ const ruTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "Торговые технологии и сигналы для самостоятельных трейдеров. Braxel Markets не хранит, не управляет и не гарантирует средства клиентов.",
     platform: "Платформа",
@@ -13826,6 +13892,10 @@ const ruTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -14498,7 +14568,11 @@ const zhTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -15169,6 +15243,7 @@ const zhTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "申请访问",
@@ -15190,6 +15265,7 @@ const zhTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "为自主交易者提供交易技术和信号。Braxel Markets 不持有、管理或担保客户资金。",
     platform: "平台",
@@ -15885,6 +15961,10 @@ const zhTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -16557,7 +16637,11 @@ const jaTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -17228,6 +17312,7 @@ const jaTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "アクセスを申請",
@@ -17249,6 +17334,7 @@ const jaTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "自主的なトレーダー向けのトレードテクノロジーとシグナル。Braxel Markets は顧客資金を保有、管理、保証しません。",
     platform: "プラットフォーム",
@@ -17944,6 +18030,10 @@ const jaTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -18616,7 +18706,11 @@ const arTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -19292,6 +19386,7 @@ const arTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "اطلب الوصول",
@@ -19313,6 +19408,7 @@ const arTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "تقنية وإشارات تداول للمتداولين المستقلين. لا تحتفظ Braxel Markets بأموال العملاء ولا تديرها ولا تضمنها.",
     platform: "المنصة",
@@ -20013,6 +20109,10 @@ const arTranslation = {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
     },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -20685,7 +20785,11 @@ const heTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required"
+    ownerPlaceholder: "Owner confirmation required",
+    providerTitle: "Provider",
+    providerValue: "Lucid · external account provider",
+    tradingModeTitle: "Trading mode",
+    tradingModeSignalsOnly: "Signals-only · demo/read-only available"
   },
 
   accountsPage: {
@@ -21358,6 +21462,7 @@ const heTranslation = {
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
+    providerDisclosure: "PROVIDER DISCLOSURE",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "בקש גישה",
@@ -21379,6 +21484,7 @@ const heTranslation = {
   },
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
+    providerDisclosure: "Provider Disclosure",
 
     desc: "טכנולוגיה ואיתותי מסחר לסוחרים עצמאיים. Braxel Markets אינה מחזיקה, מנהלת או מבטיחה כספי לקוחות.",
     platform: "פלטפורמה",
@@ -22075,6 +22181,10 @@ const heTranslation = {
     tradovate: {
       title: "Tradovate Integration | Braxel Markets",
       description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    providerDisclosure: {
+      title: "Provider Disclosure | Braxel Markets",
+      description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",

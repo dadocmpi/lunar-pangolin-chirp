@@ -71,6 +71,7 @@ check('activation-config reports enabled:false', /const enabled = config\.enable
 console.log('\n[3] No hard-coded affiliate link, price or secret');
 const config = read('supabase/functions/_shared/activation/config.ts');
 check('affiliate links come from env', config.includes('AFFILIATE_TRADEIFY_URL') && config.includes('AFFILIATE_LUCID_URL'));
+check('Lucid is gated by the confirmed relationship flag', config.includes('LUCID_RELATIONSHIP_CONFIRMED'));
 check('plan price comes from env', config.includes('SIGNALS_PLAN_PRICE_CENTS'));
 check('a firm with no configured url is dropped', /sanitizeAffiliateUrl[\s\S]{0,200}if \(tradeify\)/.test(config));
 check('no affiliate URL literal is hard-coded in the page', !/https?:\/\/(tradeify|lucid)/i.test(read('src/pages/Accounts.tsx')));
