@@ -175,9 +175,13 @@ check(
 );
 const clientFlag = read('src/lib/paymentsFlag.ts');
 check(
-  'client flag mirrors the server rule (OR)',
+  'client flag requires a payment mode (OR)',
   /VITE_PAYMENTS_ENABLED[\s\S]{0,120}VITE_TEST_PAYMENT_MODE/.test(clientFlag) &&
     /export function isPaymentsEnabled/.test(clientFlag),
+);
+check(
+  'client flag requires explicit owner approval',
+  /VITE_PAYMENTS_APPROVED/.test(clientFlag) && /return approved && modeEnabled/.test(clientFlag),
 );
 for (const fn of ['stripe-checkout', 'wise-checkout', 'crypto-checkout', 'crypto-confirmation', 'payment-status']) {
   const src = read(`supabase/functions/${fn}/index.ts`);

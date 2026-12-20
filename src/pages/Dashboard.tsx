@@ -241,7 +241,8 @@ const DashboardInner = () => {
     fetchData();
 
     const setupRealtime = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user ?? null;
       if (!user) return;
 
       // Subscribe to services changes (for portfolio updates)
@@ -295,7 +296,8 @@ const DashboardInner = () => {
 
   const fetchData = async () => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user ?? null;
       if (!user) {
         setUnauthenticated(true);
         setLoading(false);
