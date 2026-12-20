@@ -291,7 +291,8 @@ for (const disclosure of [
 check("Lucid is named as the external provider", /Lucid is the external account provider/.test(content));
 check("Braxel is explicitly not Lucid", /Braxel is not Lucid/.test(content));
 check("provider disclosure has a no-partnership claim", /does not claim a Lucid partnership/.test(content));
-check("trading modes list has six modes", (content.match(/id: "(disabled|demo|read_only|signals_only|authorized_automation|live_execution)"/g) ?? []).length === 6);
+const tradingModesBlock = content.slice(content.indexOf("tradingModes: {"), content.indexOf("authorization: {"));
+check("trading modes list has six modes", (tradingModesBlock.match(/id: "(disabled|demo|read_only|signals_only|authorized_automation|live_execution)"/g) ?? []).length === 6);
 check("authorization section is present", /Customer authorization/.test(content));
 const index = read("src/pages/Index.tsx");
 check("homepage uses the Phase 1 content module", /@\/content\/phase1/.test(index));
@@ -429,7 +430,7 @@ check("no performance statistic is invented", !/\d+% (profit|return|win)/i.test(
 // ---------------------------------------------------------------------------
 section("[11] Routes, navigation and metadata");
 const app = read("src/App.tsx");
-for (const route of ["/early-access", "/faq", "/tradovate", "/provider-disclosure", "/risk-disclosure"]) {
+for (const route of ["/early-access", "/faq", "/tradovate", "/provider-disclosure", "/providers", "/onboarding", "/risk-disclosure"]) {
   check(`route ${route} exists`, app.includes(`path="${route}"`));
 }
 check("provider disclosure page exists", existsSync(join(root, "src/pages/ProviderDisclosure.tsx")));
@@ -531,6 +532,31 @@ check("package.json exposes test:phase1", Boolean(pkg.scripts["test:phase1"]));
 check("package.json exposes test:phase1-logic", pkg.scripts["test:phase1-logic"] === "node scripts/phase1-logic-tests.mjs");
 check("E2E script exists", existsSync(join(root, "scripts/e2e-phase1.mjs")));
 check("server-logic test script exists", existsSync(join(root, "scripts/phase1-logic-tests.mjs")));
+
+// ---------------------------------------------------------------------------
+section("[15] Provider onboarding: explicitly supported providers only");
+const providerRegistry = read("supabase/functions/_shared/providers/registry.ts");
+const providerNotice = "The external provider maintains the customer account. Braxel Markets does not custody customer funds. Trading involves substantial risk of loss. Availability depends on provider approval, technical availability, account eligibility, jurisdiction and risk controls.";
+check("provider registry exists", providerRegistry.length > 0);
+check("provider notice is exact in the registry", providerRegistry.includes(providerNotice));
+check("provider notice is exact in the content module", content.includes(providerNotice));
+for (const state of ["supported", "planned", "not_supported", "integration_unavailable", "demo_only", "read_only", "signals_only", "live_execution_disabled"]) {
+  check(`provider state ${state} exists`, providerRegistry.includes(`"${state}"`) && read("src/lib/providers.ts").includes(`"${state}"`));
+}
+check("Lucid is planned by default", /state: "planned"/.test(providerRegistry));
+check("Lucid affiliate link is gated", /affiliateLinkApproved: relationship/.test(providerRegistry));
+check("six provider consents exist", /terms[\s\S]*privacy[\s\S]*risk_disclosure[\s\S]*provider_terms[\s\S]*connection_authorization[\s\S]*trading_risk/.test(providerRegistry));
+check("provider execution is disabled", /execution: \{ enabled: false, implemented: false \}/.test(providerRegistry));
+check("provider-onboarding requires a JWT", /\[functions\.provider-onboarding\][\s\S]{0,80}verify_jwt = true/.test(toml));
+check("provider-config is public", /\[functions\.provider-config\][\s\S]{0,80}verify_jwt = false/.test(toml));
+check("provider migration exists", existsSync(join(root, "supabase/migrations/20261221000000_provider_onboarding.sql")));
+check("provider onboarding page exists", existsSync(join(root, "src/pages/ProviderOnboarding.tsx")));
+check("provider compatibility page exists", existsSync(join(root, "src/pages/ProviderCompatibility.tsx")));
+check("dashboard provider panel exists", existsSync(join(root, "src/components/dashboard/ProviderPanel.tsx")));
+check("provider onboarding contract check exists", existsSync(join(root, "scripts/check-provider-onboarding.mjs")));
+check("provider logic tests exist", existsSync(join(root, "scripts/provider-logic-tests.mjs")));
+check("package.json exposes check:providers", pkg.scripts["check:providers"] === "node scripts/check-provider-onboarding.mjs");
+check("package.json exposes test:providers", pkg.scripts["test:providers"] === "node scripts/provider-logic-tests.mjs");
 
 // ---------------------------------------------------------------------------
 console.log("");

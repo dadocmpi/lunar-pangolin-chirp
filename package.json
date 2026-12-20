@@ -25,8 +25,12 @@
     "check:accounts": "node scripts/check-accounts-dashboard.mjs",
     "check:phase1": "node scripts/check-phase1.mjs",
     "test:phase1-logic": "node scripts/phase1-logic-tests.mjs",
-    "test:phase1": "node scripts/check-phase1.mjs && node scripts/phase1-logic-tests.mjs && node scripts/e2e-phase1.mjs",
-    "e2e:phase1": "node scripts/e2e-phase1.mjs"
+    "test:phase1": "node scripts/check-phase1.mjs && node scripts/phase1-logic-tests.mjs && node scripts/check-provider-onboarding.mjs && node scripts/provider-logic-tests.mjs && node scripts/e2e-phase1.mjs",
+    "e2e:phase1": "node scripts/e2e-phase1.mjs",
+    "check:providers": "node scripts/check-provider-onboarding.mjs",
+    "test:providers": "node scripts/provider-logic-tests.mjs",
+    "e2e:providers": "node scripts/e2e-provider-flow.mjs",
+    "e2e:provider-onboarding": "node scripts/e2e-provider-onboarding.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

@@ -50,6 +50,12 @@ const Index = () => {
             >
               {home.secondaryCta}
             </Link>
+            <Link
+              to="/providers"
+              className="inline-flex h-14 items-center border border-[#C5A059]/40 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-[#C5A059] transition-all hover:bg-[#C5A059]/10"
+            >
+              {PHASE1.providers.cta}
+            </Link>
           </div>
 
           <p className="mx-auto mt-8 max-w-[720px] text-[11px] leading-relaxed text-slate-500">
@@ -89,13 +95,22 @@ const Index = () => {
           <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-slate-300">{PHASE1.providerMessage}</p>
           <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
           <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
-          <Link
-            to="/provider-disclosure"
-            className="mt-5 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
-          >
-            {PHASE1.provider.title}
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
+          <div className="mt-5 flex flex-wrap items-center gap-5">
+            <Link
+              to="/providers"
+              className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
+            >
+              {PHASE1.providers.cta}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/provider-disclosure"
+              className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
+            >
+              {PHASE1.provider.title}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

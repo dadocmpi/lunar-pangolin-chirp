@@ -225,6 +225,70 @@ export const PHASE1 = {
   },
 
   // -------------------------------------------------------------------------
+  // Provider compatibility. Only explicitly supported providers are listed.
+  // -------------------------------------------------------------------------
+  externalProviderNotice:
+    "The external provider maintains the customer account. Braxel Markets does not custody customer funds. Trading involves substantial risk of loss. Availability depends on provider approval, technical availability, account eligibility, jurisdiction and risk controls.",
+
+  providers: {
+    eyebrow: "PROVIDER COMPATIBILITY",
+    title: "SUPPORTED PROVIDERS",
+    subtitle: "We do not claim support for every broker.",
+    intro:
+      "Braxel starts with explicitly supported providers only. Each provider is listed with its real state: supported, planned, not supported, integration unavailable, demo only, read-only, signals-only or live execution disabled. Nothing is promised before it is approved.",
+    notEveryBroker:
+      "Braxel does not claim support for every broker. An unlisted provider is not supported and cannot be connected.",
+    noLucidClaim:
+      "Braxel is not Lucid and does not provide the external account. No Lucid integration is live unless the Lucid API and commercial relationship are confirmed; until then Lucid is shown as planned or pending provider approval.",
+    stateLegendTitle: "Compatibility states",
+    states: [
+      {
+        id: "supported",
+        label: "Provider supported",
+        description: "The provider is supported and an approved connection method exists.",
+      },
+      {
+        id: "planned",
+        label: "Provider planned",
+        description: "Planned. Pending provider approval. No connection is offered yet.",
+      },
+      {
+        id: "not_supported",
+        label: "Provider not supported",
+        description: "Braxel does not support this provider. No connection is offered.",
+      },
+      {
+        id: "integration_unavailable",
+        label: "Integration unavailable",
+        description: "The integration is switched off or not available on the server.",
+      },
+      {
+        id: "demo_only",
+        label: "Demo only",
+        description: "Connects to the provider demo environment. No live orders and no real funds.",
+      },
+      {
+        id: "read_only",
+        label: "Read-only",
+        description: "Reads account data and performance. Cannot place, modify or cancel orders.",
+      },
+      {
+        id: "signals_only",
+        label: "Signals-only",
+        description: "Braxel publishes signals. You decide whether and how to act in your own account.",
+      },
+      {
+        id: "live_execution_disabled",
+        label: "Live execution disabled",
+        description: "Live execution is disabled by default and rejected server-side.",
+      },
+    ],
+    cta: "Check provider compatibility",
+    selectCta: "Choose a provider",
+    signupCta: "Create a Braxel account",
+  },
+
+  // -------------------------------------------------------------------------
   // Trading modes. Phase 1 may only expose modes 1–4.
   // -------------------------------------------------------------------------
   tradingModes: {

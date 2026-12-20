@@ -15,6 +15,7 @@ import MyAccountsSection from '@/components/dashboard/MyAccountsSection';
 import PaymentActivitySection from '@/components/dashboard/PaymentActivitySection';
 import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
 import SupportSection from '@/components/dashboard/SupportSection';
+import ProviderPanel from '@/components/dashboard/ProviderPanel';
 import OverviewSection from '@/components/dashboard/OverviewSection';
 import Phase1ToolsSection from '@/components/dashboard/Phase1ToolsSection';
 import AccountDetailsPage from '@/components/dashboard/AccountDetailsPage';
@@ -50,7 +51,8 @@ import {
   BadgeCheck,
   Layers,
   LifeBuoy,
-  ShieldAlert
+  ShieldAlert,
+  Link2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -72,6 +74,7 @@ import { useCustomerAccounts } from '@/hooks/useCustomerAccounts';
 import { useExecutionCapability } from '@/hooks/useExecutionCapability';
 import { useActivationConfig } from '@/lib/activationConfig';
 import { isPaidAccessEnabled, usePhase1Config } from '@/lib/phase1';
+import { useProviderOnboarding } from '@/lib/providers';
 import { useLanguageLocale } from '@/hooks/useLanguageLocale';
 import { computePerformance } from '@/lib/tradovate/performance';
 import type { CustomerAccount } from '@/lib/accounts';
@@ -127,6 +130,8 @@ const DashboardInner = () => {
         return 'payments';
       case 'integrations':
         return 'integrations';
+      case 'provider':
+        return 'provider';
       case 'support':
         return 'support';
       case 'profile':
@@ -154,6 +159,7 @@ const DashboardInner = () => {
       payments: '/dashboard/activity',
       activity: '/dashboard/activity',
       integrations: '/dashboard/integrations',
+      provider: '/dashboard/provider',
       support: '/dashboard/support',
       myprofile: '/dashboard/profile',
       settings: '/dashboard/settings',
@@ -173,6 +179,7 @@ const DashboardInner = () => {
   const activationAvailable = activation.config.enabled && isPaidAccessEnabled(phase1.config);
   // Server-authoritative payment lifecycle for the dashboard payment card.
   const paymentStatus = useLatestPaymentStatus(15000);
+  const providerOnboarding = useProviderOnboarding(true);
   // The customer's own account/payment rows, merged for the "My Accounts" view.
   const accounts = useCustomerAccounts({
     enabled: tradovate.enabled,
@@ -573,6 +580,7 @@ const DashboardInner = () => {
                 { id: 'accounts', path: '/dashboard/accounts', label: t('accountsPage.nav.accounts'), icon: <Layers size={15} /> },
                 { id: 'payments', path: '/dashboard/activity', label: t('accountsPage.nav.activity'), icon: <CreditCard size={15} /> },
                 { id: 'integrations', path: '/dashboard/integrations', label: t('accountsPage.nav.integrations'), icon: <Plug size={15} /> },
+                { id: 'provider', path: '/dashboard/provider', label: t('providerOnboarding.navLabel'), icon: <Link2 size={15} /> },
                 { id: 'support', path: '/dashboard/support', label: t('accountsPage.nav.support'), icon: <LifeBuoy size={15} /> },
               ].map((item) => (
                 <Link
@@ -726,6 +734,19 @@ const DashboardInner = () => {
                   <IntegrationsSection tradovate={tradovate} execution={execution} />
                 </div>
               )
+            )}
+
+            {/* Provider — supported-provider onboarding state, permissions and revocation */}
+            {activeView === 'provider' && (
+              <ProviderPanel
+                onboarding={providerOnboarding.onboarding}
+                provider={providerOnboarding.provider}
+                loading={providerOnboarding.loading}
+                error={providerOnboarding.error}
+                unavailable={providerOnboarding.unavailable}
+                paymentStatus={paymentStatus.response}
+                onDisconnect={providerOnboarding.disconnect}
+              />
             )}
 
             {/* Support — assistant, contact and onboarding guide */}

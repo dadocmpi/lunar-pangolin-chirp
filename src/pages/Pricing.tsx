@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import { CheckCircle2, Info, ShieldAlert, Zap, Award, ShieldCheck, Crown } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Info, ShieldAlert, Zap, Award, ShieldCheck, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -71,6 +71,17 @@ const Pricing = () => {
               <p className="text-[12px] leading-relaxed">{copy.paymentsDisabled}</p>
             </div>
           )}
+
+          <div className="mb-10 max-w-3xl border border-white/10 bg-[#080B12] p-5">
+            <p className="text-[11px] leading-relaxed text-slate-300">{PHASE1.providers.notEveryBroker}</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+              Features depend on your provider and its approved mode. If a feature is unavailable for your provider it is disabled and shown honestly, and you can cancel or request a refund through support.
+            </p>
+            <Link to="/providers" className="mt-3 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
+              {PHASE1.providers.cta}
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
             {PLAN_IDS.map((id, index) => {
