@@ -25,6 +25,7 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const EarlyAccess = lazy(() => import("./pages/EarlyAccess"));
 const Faq = lazy(() => import("./pages/Faq"));
 const TradovateIntegration = lazy(() => import("./pages/TradovateIntegration"));
+const ProviderDisclosure = lazy(() => import("./pages/ProviderDisclosure"));
 const HowItWorks = lazy(() => import("./pages/HowItWorks"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -99,6 +100,7 @@ const App = () => (
             <Route path="/early-access" element={<RouteView><EarlyAccess /></RouteView>} />
             <Route path="/faq" element={<RouteView><Faq /></RouteView>} />
             <Route path="/tradovate" element={<RouteView><TradovateIntegration /></RouteView>} />
+            <Route path="/provider-disclosure" element={<RouteView><ProviderDisclosure /></RouteView>} />
             <Route path="/how-it-works" element={<RouteView><HowItWorks /></RouteView>} />
             <Route path="/about" element={<RouteView><About /></RouteView>} />
             <Route path="/contact" element={<RouteView><Contact /></RouteView>} />

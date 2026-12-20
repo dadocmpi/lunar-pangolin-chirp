@@ -78,6 +78,27 @@ const Index = () => {
         </div>
       </section>
 
+      <section className="px-6 py-16 md:px-8">
+        <div className="mx-auto max-w-[1100px] border border-[#C5A059]/25 bg-[#C5A059]/5 p-8 md:p-10">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.4em] text-[#C5A059]">
+            {PHASE1.provider.eyebrow}
+          </span>
+          <h2 className="mt-3 text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">
+            {PHASE1.provider.title}
+          </h2>
+          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-slate-300">{PHASE1.providerMessage}</p>
+          <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
+          <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
+          <Link
+            to="/provider-disclosure"
+            className="mt-5 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
+          >
+            {PHASE1.provider.title}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section className="px-6 py-20 md:px-8">
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-2">
           <div className="bg-[#080B12] p-8 md:p-10">
@@ -128,6 +149,11 @@ const Index = () => {
           <p className="mx-auto mt-5 max-w-[720px] text-[13px] leading-relaxed text-slate-400">
             {PHASE1.phase1Statement} {PHASE1.responsibility}
           </p>
+          <div className="mx-auto mt-6 max-w-[820px] space-y-2 text-start">
+            {PHASE1.riskDisclosures.map((line) => (
+              <p key={line} className="text-[11px] leading-relaxed text-slate-500">{line}</p>
+            ))}
+          </div>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact?topic=early-access"

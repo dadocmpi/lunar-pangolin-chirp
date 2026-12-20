@@ -35,6 +35,15 @@ const FORBIDDEN = [
   'Your money will work for you',
   'Join our fund',
   'Fund your account with Braxel',
+  'Managed Capital',
+  'Guaranteed Profits',
+  'Capital Protection',
+  'Passive Income',
+  'Fund Your Braxel Account',
+  'Braxel Investment Account',
+  'Braxel Custody',
+  'Guaranteed Account Approval',
+  'Guaranteed Account Survival',
 ];
 
 const PUBLIC_ROUTES = [
@@ -43,6 +52,7 @@ const PUBLIC_ROUTES = [
   '/pricing',
   '/how-it-works',
   '/tradovate',
+  '/provider-disclosure',
   '/faq',
   '/contact',
   '/terms',
@@ -117,11 +127,13 @@ for (const [label, width, height] of [
   await goto(page, '/');
   const body = await text(page);
   check('home names Braxel Early Access', /BRAXEL EARLY ACCESS/i.test(body));
-  check('home states the approved primary message', /Access algorithmic trading tools, market insights and platform features for your own brokerage account/i.test(body));
+  check('home states the approved primary message', /Algorithmic trading tools and authorized automation for eligible client-owned trading accounts/i.test(body));
   check('home says Braxel does not hold customer money', /does not receive, hold, custody or manage customer funds/i.test(body));
-  check('home says Braxel does not place orders', /does not place, modify or close orders/i.test(body));
-  check('home states the Tradovate mode', /Demo or read-only only/i.test(body));
+  check('home says Braxel is not the broker or prop firm', /Braxel is not Lucid/i.test(body));
+  check('home says live execution is not available in Phase 1', /Live execution and authorized automation require separate written provider approval/i.test(body));
+  check('home states the provider mode', /Demo or read-only only/i.test(body));
   check('home shows the risk disclosure', /Trading involves substantial risk of loss/i.test(body));
+  check('home shows the custody statement', /does not custody customer funds/i.test(body));
   check('home primary CTA requests early access', /REQUEST EARLY ACCESS/i.test(body));
   check('home secondary CTA views plans', /VIEW PLANS/i.test(body));
   check('home has no fabricated performance', !/\+?\d+(\.\d+)?%\s*(profit|return|monthly|win)/i.test(body));
@@ -247,8 +259,8 @@ for (const [label, width, height] of [
   check('Tradovate page lists Read-only', /read-only/i.test(body));
   check('Tradovate page says live is disabled', /Live mode disabled|Live mode is disabled/i.test(body));
   check('Tradovate page has the custody notice', /Braxel does not hold customer funds/i.test(body));
-  check('Tradovate page has the broker-mode notice', /Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1/i.test(body));
-  check('Tradovate page says passwords are never plaintext', /never stores a Tradovate password in plaintext/i.test(body));
+  check('Tradovate page has the broker-mode notice', /Broker and provider integrations may be unavailable, limited to demo mode, or read-only during Phase 1/i.test(body));
+  check('Tradovate page says passwords are never plaintext', /never stores a provider password in plaintext/i.test(body));
   await goto(page, '/dashboard');
   await new Promise((r) => setTimeout(r, 700));
   const dashBody = await text(page);

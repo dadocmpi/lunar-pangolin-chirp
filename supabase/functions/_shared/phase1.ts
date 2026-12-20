@@ -26,6 +26,17 @@
 // One additional owner-approval flag gates the only payment Phase 1 could ever
 // take — a clearly described software/access subscription:
 //   PAID_ACCESS_SUBSCRIPTION_ENABLED
+//
+// Lucid is the external account provider. The customer opens and maintains the
+// account with Lucid; Braxel never receives or holds customer funds. The
+// following provider-relationship flags are ALSO fail-closed and must remain
+// false until the owner has verified the relationship, API access, automation,
+// copy-trading and live-execution approvals in writing:
+//   LUCID_RELATIONSHIP_CONFIRMED
+//   LUCID_API_APPROVED
+//   LUCID_AUTOMATION_APPROVED
+//   LUCID_COPY_TRADING_APPROVED
+//   LUCID_LIVE_TRADING_APPROVED
 // ============================================================================
 
 export const PHASE1_FLAG_NAMES = [
@@ -39,6 +50,11 @@ export const PHASE1_FLAG_NAMES = [
   "CUSTOMER_DEPOSITS_ENABLED",
   "MANAGED_CAPITAL_ENABLED",
   "PAID_ACCESS_SUBSCRIPTION_ENABLED",
+  "LUCID_RELATIONSHIP_CONFIRMED",
+  "LUCID_API_APPROVED",
+  "LUCID_AUTOMATION_APPROVED",
+  "LUCID_COPY_TRADING_APPROVED",
+  "LUCID_LIVE_TRADING_APPROVED",
 ] as const;
 
 export type Phase1Flag = (typeof PHASE1_FLAG_NAMES)[number];
@@ -90,7 +106,12 @@ const ACTION_REQUIREMENTS: Record<FinancialAction, readonly Phase1Flag[]> = {
   ],
   profit_sharing: ["PROFIT_SHARING_ENABLED", "CUSTOMER_CAPITAL_APPROVED"],
   capital_withdrawal: ["WITHDRAWALS_ENABLED"],
-  live_trading: ["LIVE_TRADING_APPROVED"],
+  live_trading: [
+    "LIVE_TRADING_APPROVED",
+    "LUCID_LIVE_TRADING_APPROVED",
+    "LUCID_RELATIONSHIP_CONFIRMED",
+    "LUCID_API_APPROVED",
+  ],
 };
 
 export const FINANCIAL_ACTIONS = Object.keys(ACTION_REQUIREMENTS) as FinancialAction[];
@@ -181,6 +202,168 @@ export function resolveTradovateMode(env: TradovateModeEnv = readTradovateModeEn
 }
 
 // ---------------------------------------------------------------------------
+// Lucid provider relationship and trading modes.
+//
+// Lucid is the EXTERNAL account provider. The customer opens and maintains the
+// account with Lucid. Braxel provides software, signals, analytics and — only
+// with separate written approval — authorized automation. Braxel never holds
+// customer funds, never processes customer withdrawals and never guarantees
+// account approval, account survival, payouts or provider compliance.
+//
+// Six trading modes exist. Phase 1 may only ever expose modes 1–4. Modes 5 and
+// 6 are fail-closed behind provider-relationship flags and runtime conditions.
+// ---------------------------------------------------------------------------
+
+export const PROVIDER_NAME = "Lucid" as const;
+
+export const TRADING_MODES = [
+  "disabled",
+  "demo",
+  "read_only",
+  "signals_only",
+  "authorized_automation",
+  "live_execution",
+] as const;
+
+export type TradingMode = (typeof TRADING_MODES)[number];
+
+/** Modes available without provider approval. Live/automation are excluded. */
+export const PHASE1_ALLOWED_TRADING_MODES: readonly TradingMode[] = [
+  "disabled",
+  "demo",
+  "read_only",
+  "signals_only",
+];
+
+export interface TradingModeEnv extends Phase1Env {
+  TRADING_MODE?: string;
+  EXECUTION_CAPABILITY_ENABLED?: string;
+}
+
+export function readTradingModeEnv(): TradingModeEnv {
+  return {
+    ...readPhase1Env(),
+    TRADING_MODE: Deno.env.get("TRADING_MODE") ?? undefined,
+    EXECUTION_CAPABILITY_ENABLED: Deno.env.get("EXECUTION_CAPABILITY_ENABLED") ?? undefined,
+  };
+}
+
+export interface TradingModeState {
+  provider: typeof PROVIDER_NAME;
+  availableModes: TradingMode[];
+  requestedMode: TradingMode;
+  effectiveMode: TradingMode;
+  signalsOnly: boolean;
+  authorizedAutomation: boolean;
+  copyTrading: boolean;
+  liveExecution: boolean;
+  liveDisabled: boolean;
+  relationshipConfirmed: boolean;
+}
+
+function isTradingMode(value: unknown): value is TradingMode {
+  return typeof value === "string" && (TRADING_MODES as readonly string[]).includes(value);
+}
+
+/**
+ * Resolve which trading modes this deployment may expose.
+ *
+ * Every provider capability is fail-closed: it is on only when its secret is
+ * exactly "true". A requested mode that is not available is clamped to
+ * signals_only, and live_execution is never returned unless every approval flag
+ * AND the runtime execution kill switch are on. With the documented defaults
+ * (all false) the available set is exactly modes 1–4.
+ */
+export function resolveTradingModes(env: TradingModeEnv = readTradingModeEnv()): TradingModeState {
+  const relationshipConfirmed = phase1FlagEnabled(env.LUCID_RELATIONSHIP_CONFIRMED);
+  const apiApproved = relationshipConfirmed && phase1FlagEnabled(env.LUCID_API_APPROVED);
+  const automationApproved = apiApproved && phase1FlagEnabled(env.LUCID_AUTOMATION_APPROVED);
+  const copyTradingApproved = apiApproved && phase1FlagEnabled(env.LUCID_COPY_TRADING_APPROVED);
+  const liveApproved = automationApproved &&
+    phase1FlagEnabled(env.LUCID_LIVE_TRADING_APPROVED) &&
+    phase1FlagEnabled(env.LIVE_TRADING_APPROVED) &&
+    env.EXECUTION_CAPABILITY_ENABLED === "true";
+
+  const availableModes: TradingMode[] = [...PHASE1_ALLOWED_TRADING_MODES];
+  if (automationApproved) availableModes.push("authorized_automation");
+  if (liveApproved) availableModes.push("live_execution");
+
+  const requestedMode: TradingMode = isTradingMode(env.TRADING_MODE)
+    ? env.TRADING_MODE
+    : "signals_only";
+  const effectiveMode: TradingMode = availableModes.includes(requestedMode)
+    ? requestedMode
+    : "signals_only";
+
+  return {
+    provider: PROVIDER_NAME,
+    availableModes,
+    requestedMode,
+    effectiveMode,
+    signalsOnly: effectiveMode === "signals_only",
+    authorizedAutomation: automationApproved,
+    copyTrading: copyTradingApproved,
+    liveExecution: liveApproved,
+    liveDisabled: !liveApproved,
+    relationshipConfirmed,
+  };
+}
+
+/**
+ * Runtime facts a live-execution request must satisfy IN ADDITION to the
+ * server approval flags. These are deliberately not settable by the browser:
+ * a caller cannot self-declare an eligible account or accepted authorization.
+ */
+export interface LiveExecutionConditions {
+  userAuthorizationAccepted?: boolean;
+  riskControlsPresent?: boolean;
+  accountEligible?: boolean;
+  integrationAvailable?: boolean;
+}
+
+export type LiveExecutionDecision =
+  | { allowed: true }
+  | { allowed: false; error: "live_execution_disabled"; reasons: string[] };
+
+/**
+ * Evaluate a live-execution request. It is allowed ONLY when every approval
+ * flag is exactly "true" AND every runtime condition is satisfied. Any missing
+ * condition is reported as a stable reason code; the default deployment
+ * returns every reason, i.e. live execution is disabled.
+ */
+export function evaluateLiveExecution(
+  conditions: LiveExecutionConditions = {},
+  env: TradingModeEnv = readTradingModeEnv(),
+): LiveExecutionDecision {
+  const reasons: string[] = [];
+  if (!phase1FlagEnabled(env.LUCID_LIVE_TRADING_APPROVED)) reasons.push("lucid_live_trading_not_approved");
+  if (!phase1FlagEnabled(env.LIVE_TRADING_APPROVED)) reasons.push("live_trading_not_approved");
+  if (!phase1FlagEnabled(env.LUCID_RELATIONSHIP_CONFIRMED)) reasons.push("provider_relationship_not_confirmed");
+  if (!phase1FlagEnabled(env.LUCID_API_APPROVED)) reasons.push("provider_api_not_approved");
+  if (!phase1FlagEnabled(env.LUCID_AUTOMATION_APPROVED)) reasons.push("automation_not_approved");
+  if (env.EXECUTION_CAPABILITY_ENABLED !== "true") reasons.push("execution_capability_disabled");
+  if (conditions.userAuthorizationAccepted !== true) reasons.push("user_authorization_not_accepted");
+  if (conditions.riskControlsPresent !== true) reasons.push("risk_controls_missing");
+  if (conditions.accountEligible !== true) reasons.push("account_not_eligible");
+  if (conditions.integrationAvailable !== true) reasons.push("integration_not_available");
+  return reasons.length === 0
+    ? { allowed: true }
+    : { allowed: false, error: "live_execution_disabled", reasons };
+}
+
+/** Canonical fail-closed body for a rejected live-execution request. */
+export function liveExecutionRejectedBody(reasons: string[]) {
+  return {
+    ok: false,
+    error: "live_execution_disabled",
+    phase: 1,
+    reasons,
+    message:
+      "Live execution is disabled. It requires written provider approval, legal and risk review, an eligible account, accepted authorization and enabled risk controls.",
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Public configuration (safe for an unauthenticated marketing endpoint).
 // ---------------------------------------------------------------------------
 
@@ -189,21 +372,61 @@ export interface Phase1PublicConfig {
   productName: "Braxel Early Access";
   alternateName: "Braxel Founder Access";
   nonCustodial: true;
+  provider: typeof PROVIDER_NAME;
   flags: Record<Phase1Flag, boolean>;
   actions: Record<FinancialAction, boolean>;
+  lucid: {
+    provider: typeof PROVIDER_NAME;
+    relationshipConfirmed: boolean;
+    apiApproved: boolean;
+    automationApproved: boolean;
+    copyTradingApproved: boolean;
+    liveTradingApproved: boolean;
+  };
+  tradingModes: TradingModeState;
   tradovate: TradovateModeState;
   execution: { enabled: false; implemented: false };
 }
 
-export function phase1PublicConfig(env: Phase1Env = readPhase1Env()): Phase1PublicConfig {
+export interface Phase1PublicConfigEnv extends TradingModeEnv {
+  TRADOVATE_ENABLED?: string;
+  TRADOVATE_MODE?: string;
+  TRADOVATE_ALLOWED_ENVIRONMENTS?: string;
+}
+
+export function readPhase1PublicConfigEnv(): Phase1PublicConfigEnv {
+  return {
+    ...readPhase1Env(),
+    TRADING_MODE: Deno.env.get("TRADING_MODE") ?? undefined,
+    EXECUTION_CAPABILITY_ENABLED: Deno.env.get("EXECUTION_CAPABILITY_ENABLED") ?? undefined,
+    TRADOVATE_ENABLED: Deno.env.get("TRADOVATE_ENABLED") ?? undefined,
+    TRADOVATE_MODE: Deno.env.get("TRADOVATE_MODE") ?? undefined,
+    TRADOVATE_ALLOWED_ENVIRONMENTS: Deno.env.get("TRADOVATE_ALLOWED_ENVIRONMENTS") ?? undefined,
+  };
+}
+
+export function phase1PublicConfig(
+  env: Phase1PublicConfigEnv = readPhase1PublicConfigEnv(),
+): Phase1PublicConfig {
+  const flags = phase1Flags(env);
   return {
     phase: 1,
     productName: "Braxel Early Access",
     alternateName: "Braxel Founder Access",
     nonCustodial: true,
-    flags: phase1Flags(env),
+    provider: PROVIDER_NAME,
+    flags,
     actions: financialActionStatus(env),
-    tradovate: resolveTradovateMode(),
+    lucid: {
+      provider: PROVIDER_NAME,
+      relationshipConfirmed: flags.LUCID_RELATIONSHIP_CONFIRMED,
+      apiApproved: flags.LUCID_API_APPROVED,
+      automationApproved: flags.LUCID_AUTOMATION_APPROVED,
+      copyTradingApproved: flags.LUCID_COPY_TRADING_APPROVED,
+      liveTradingApproved: flags.LUCID_LIVE_TRADING_APPROVED,
+    },
+    tradingModes: resolveTradingModes({ ...env }),
+    tradovate: resolveTradovateMode(env),
     execution: { enabled: false, implemented: false },
   };
 }

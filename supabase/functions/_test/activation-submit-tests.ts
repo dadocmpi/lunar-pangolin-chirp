@@ -62,9 +62,21 @@ check(
 const both = resolveActivationConfig({
   AFFILIATE_TRADEIFY_URL: "https://tradeify.example/ref",
   AFFILIATE_LUCID_URL: "https://lucid.example/ref",
+  LUCID_RELATIONSHIP_CONFIRMED: "true",
 });
 check("two valid urls -> two firms", both.firms.length === 2);
 check("firm ids are stable", configuredFirmIds(both).join(",") === "tradeify,lucid");
+check(
+  "lucid without a confirmed relationship -> no lucid firm",
+  resolveActivationConfig({ AFFILIATE_LUCID_URL: "https://lucid.example/ref" }).firms.length === 0,
+);
+check(
+  "a non-exact confirmation keeps lucid hidden",
+  resolveActivationConfig({
+    AFFILIATE_LUCID_URL: "https://lucid.example/ref",
+    LUCID_RELATIONSHIP_CONFIRMED: "TRUE",
+  }).firms.length === 0,
+);
 check("isConfiguredFirm true for tradeify", isConfiguredFirm(both, "tradeify"));
 check("isConfiguredFirm false for an unknown firm", isConfiguredFirm(both, "ftmo") === false);
 check("isConfiguredFirm false for a non-string", isConfiguredFirm(both, 42) === false);

@@ -40,6 +40,11 @@ for (const flag of [
   "WITHDRAWALS_ENABLED",
   "CUSTOMER_DEPOSITS_ENABLED",
   "MANAGED_CAPITAL_ENABLED",
+  "LUCID_RELATIONSHIP_CONFIRMED",
+  "LUCID_API_APPROVED",
+  "LUCID_AUTOMATION_APPROVED",
+  "LUCID_COPY_TRADING_APPROVED",
+  "LUCID_LIVE_TRADING_APPROVED",
 ]) {
   check(`flag ${flag} is declared`, phase1.includes(flag));
 }
@@ -77,6 +82,61 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+section("[1b] Lucid provider relationship, six trading modes and live rejection");
+check(
+  "Lucid is the declared external provider",
+  /export const PROVIDER_NAME = "Lucid"/.test(phase1),
+);
+check(
+  "six trading modes are declared",
+  /export const TRADING_MODES = \[[\s\S]*"disabled"[\s\S]*"demo"[\s\S]*"read_only"[\s\S]*"signals_only"[\s\S]*"authorized_automation"[\s\S]*"live_execution"[\s\S]*\] as const/.test(phase1),
+);
+check(
+  "Phase 1 allow-list is exactly modes 1-4",
+  /export const PHASE1_ALLOWED_TRADING_MODES[\s\S]*"disabled"[\s\S]*"demo"[\s\S]*"read_only"[\s\S]*"signals_only"[\s\S*\]]/.test(phase1),
+);
+check(
+  "authorized automation requires relationship + API + automation",
+  /const automationApproved = apiApproved && phase1FlagEnabled\(env\.LUCID_AUTOMATION_APPROVED\)/.test(phase1),
+);
+check(
+  "copy trading requires relationship + API + copy flag",
+  /const copyTradingApproved = apiApproved && phase1FlagEnabled\(env\.LUCID_COPY_TRADING_APPROVED\)/.test(phase1),
+);
+check(
+  "live execution requires every provider approval and the execution switch",
+  /const liveApproved = automationApproved &&[\s\S]*LUCID_LIVE_TRADING_APPROVED[\s\S]*LIVE_TRADING_APPROVED[\s\S]*EXECUTION_CAPABILITY_ENABLED === "true"/.test(phase1),
+);
+check("live execution is evaluated server-side", /export function evaluateLiveExecution/.test(phase1));
+for (const reason of [
+  "lucid_live_trading_not_approved",
+  "live_trading_not_approved",
+  "provider_relationship_not_confirmed",
+  "provider_api_not_approved",
+  "automation_not_approved",
+  "execution_capability_disabled",
+  "user_authorization_not_accepted",
+  "risk_controls_missing",
+  "account_not_eligible",
+  "integration_not_available",
+]) {
+  check(`live rejection names ${reason}`, phase1.includes(reason));
+}
+check(
+  "live_trading also requires the Lucid relationship and API flags",
+  /live_trading:\s*\[[^\]]*LIVE_TRADING_APPROVED[^\]]*LUCID_LIVE_TRADING_APPROVED[^\]]*LUCID_RELATIONSHIP_CONFIRMED/.test(phase1),
+);
+check(
+  "live is never a resolved trading mode without approval",
+  /effectiveMode: TradingMode = availableModes\.includes\(requestedMode\)[\s\S]*\? requestedMode[\s\S]*: "signals_only"/.test(phase1),
+);
+const activationConfig = read("supabase/functions/_shared/activation/config.ts");
+check(
+  "the Lucid affiliate card is gated by the confirmed relationship",
+  /LUCID_RELATIONSHIP_CONFIRMED === "true"[\s\S]{0,80}AFFILIATE_LUCID_URL/.test(activationConfig),
+);
+
+// ---------------------------------------------------------------------------
 section("[2] Public capability report exposes booleans only");
 const configFn = read("supabase/functions/phase1-config/index.ts");
 check("phase1-config function exists", configFn.length > 0);
@@ -84,6 +144,18 @@ check("phase1-config is GET-only", /req\.method !== "GET"/.test(configFn));
 check("phase1-config returns the public config", /phase1PublicConfig\(\)/.test(configFn));
 check("phase1-config never reads the service-role key", !/SERVICE_ROLE_KEY/.test(configFn));
 check("phase1-config returns no address/IBAN/token", !/iban|wallet|private_key|access_token/i.test(configFn));
+check(
+  "public config exposes the Lucid relationship as booleans",
+  /lucid:\s*\{/.test(phase1) && /relationshipConfirmed: boolean/.test(phase1) && /liveTradingApproved: boolean/.test(phase1),
+);
+check(
+  "public config exposes the trading modes",
+  /tradingModes: TradingModeState/.test(phase1),
+);
+check(
+  "public config never reports execution as enabled",
+  /execution: \{ enabled: false; implemented: false \}/.test(phase1),
+);
 const toml = read("supabase/config.toml");
 check(
   "phase1-config is public (verify_jwt = false)",
@@ -153,6 +225,17 @@ for (const phrase of [
   "Guaranteed Access to Profits",
   "Secure This Investment",
   "Start Earning",
+  "Managed Capital",
+  "Invest With Braxel",
+  "Guaranteed Profits",
+  "Guaranteed Returns",
+  "Capital Protection",
+  "Passive Income",
+  "Fund Your Braxel Account",
+  "Braxel Investment Account",
+  "Braxel Custody",
+  "Guaranteed Account Approval",
+  "Guaranteed Account Survival",
 ]) {
   check(
     `public copy does not use "${phrase}"`,
@@ -166,8 +249,8 @@ const content = read("src/content/phase1.ts");
 check("product is named Braxel Early Access", /Braxel Early Access/.test(content));
 check("alternate name is Braxel Founder Access", /Braxel Founder Access/.test(content));
 check(
-  "primary message is the approved Phase 1 sentence",
-  content.includes("Access algorithmic trading tools, market insights and platform features for your own brokerage account."),
+  "primary message is the approved client-owned-account sentence",
+  content.includes("Algorithmic trading tools and authorized automation for eligible client-owned trading accounts."),
 );
 check("risk disclosure is present", /Trading involves substantial risk of loss/.test(content));
 check(
@@ -179,18 +262,46 @@ check(
   content.includes("Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital."),
 );
 check(
-  "broker integration notice is exact",
-  content.includes("Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1."),
+  "broker/provider integration notice is exact",
+  content.includes("Broker and provider integrations may be unavailable, limited to demo mode, or read-only during Phase 1."),
 );
-check("customer responsibility is present", /Customers remain responsible for their own brokerage accounts and trading decisions/.test(content));
+check("customer responsibility is present", /Customers remain responsible for their own accounts and trading decisions/.test(content));
 check("custody notice is present", /Braxel does not hold customer funds/.test(content));
+check(
+  "provider message is exact",
+  content.includes("Braxel Markets provides trading infrastructure, analytics, signals and authorized automation for customer-owned accounts held with external providers."),
+);
+check(
+  "custody statement is exact",
+  content.includes("The customer account remains with the external provider. Braxel Markets does not custody customer funds and does not process withdrawals."),
+);
+check(
+  "availability notice is exact",
+  content.includes("Availability depends on provider rules, account eligibility, jurisdiction, technical availability and risk controls."),
+);
+for (const disclosure of [
+  "Trading can result in substantial loss. Past performance does not guarantee future results.",
+  "Braxel Markets does not guarantee profits, returns, account approval, account survival, payouts or compliance with external provider rules.",
+  "The customer account remains with the external provider. Braxel Markets does not custody customer funds or process withdrawals.",
+  "Automation and signals may be unavailable, delayed, interrupted or inaccurate.",
+  "The customer remains responsible for understanding and accepting the external provider's terms and rules.",
+]) {
+  check(`required risk disclosure is exact: ${disclosure.slice(0, 40)}…`, content.includes(disclosure));
+}
+check("Lucid is named as the external provider", /Lucid is the external account provider/.test(content));
+check("Braxel is explicitly not Lucid", /Braxel is not Lucid/.test(content));
+check("provider disclosure has a no-partnership claim", /does not claim a Lucid partnership/.test(content));
+check("trading modes list has six modes", (content.match(/id: "(disabled|demo|read_only|signals_only|authorized_automation|live_execution)"/g) ?? []).length === 6);
+check("authorization section is present", /Customer authorization/.test(content));
 const index = read("src/pages/Index.tsx");
 check("homepage uses the Phase 1 content module", /@\/content\/phase1/.test(index));
 check("homepage primary CTA is Request Early Access", /primaryCta/.test(index) && /contact\?topic=early-access/.test(index));
 check("homepage secondary CTA is View Plans", /secondaryCta/.test(index) && /to="\/pricing"/.test(index));
 check("homepage answers whether Braxel holds money", /Does Braxel hold customer money\?/.test(content));
 check("homepage answers whether Braxel places orders", /Does Braxel place orders\?/.test(content));
-check("homepage answers Tradovate mode", /Is the Tradovate integration demo, read-only or live\?/.test(content));
+check("homepage answers the provider mode", /Is the provider integration demo, read-only or live\?/.test(content));
+check("homepage shows the provider disclosure", /PHASE1\.providerMessage/.test(index) && /\/provider-disclosure/.test(index));
+check("homepage renders the exact risk disclosures", /PHASE1\.riskDisclosures\.map/.test(index));
 
 const pricing = read("src/pages/Pricing.tsx");
 check("pricing uses the canonical plan table", /PLAN_PRICING/.test(pricing));
@@ -318,19 +429,27 @@ check("no performance statistic is invented", !/\d+% (profit|return|win)/i.test(
 // ---------------------------------------------------------------------------
 section("[11] Routes, navigation and metadata");
 const app = read("src/App.tsx");
-for (const route of ["/early-access", "/faq", "/tradovate", "/risk-disclosure"]) {
+for (const route of ["/early-access", "/faq", "/tradovate", "/provider-disclosure", "/risk-disclosure"]) {
   check(`route ${route} exists`, app.includes(`path="${route}"`));
 }
+check("provider disclosure page exists", existsSync(join(root, "src/pages/ProviderDisclosure.tsx")));
+const providerPage = read("src/pages/ProviderDisclosure.tsx");
+check("provider page uses the content module", /@\/content\/phase1/.test(providerPage));
+check("provider page shows the relationship status", /relationshipConfirmed/.test(providerPage));
+check("provider page lists the six modes", /modes\.modes\.map/.test(providerPage));
+check("provider page renders the exact risk disclosures", /riskDisclosures\.map/.test(providerPage));
+check("provider page renders the authorization section", /authorization\.items\.map/.test(providerPage));
 const navbar = read("src/components/Navbar.tsx");
-for (const link of ["/early-access", "/pricing", "/how-it-works", "/tradovate", "/faq", "/contact"]) {
+for (const link of ["/early-access", "/pricing", "/how-it-works", "/tradovate", "/provider-disclosure", "/faq", "/contact"]) {
   check(`navbar links ${link}`, navbar.includes(`path: '${link}'`));
 }
 check("navbar CTA is the access request", /contact\?topic=early-access/.test(navbar));
 const footer = read("src/components/Footer.tsx");
 check("footer links the risk disclosure", /risk-disclosure/.test(footer));
 check("footer links the FAQ", /to="\/faq"/.test(footer));
+check("footer links the provider disclosure", /\/provider-disclosure/.test(footer));
 const meta = read("src/hooks/useDocumentMeta.ts");
-for (const key of ["earlyAccess", "faq", "tradovate", "riskDisclosure"]) {
+for (const key of ["earlyAccess", "faq", "tradovate", "providerDisclosure", "riskDisclosure"]) {
   check(`metadata key ${key} exists`, meta.includes(key));
 }
 
@@ -343,6 +462,11 @@ for (const locale of ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar"
 check("phase1.unavailable is localized", (i18n.match(/unavailable: "This feature is not currently available in Phase 1\."/g) ?? []).length >= 11);
 check("phase1.riskText is present in every locale", (i18n.match(/riskText:/g) ?? []).length >= 11);
 check("nav.earlyAccess exists", (i18n.match(/earlyAccess: "EARLY ACCESS"/g) ?? []).length >= 11);
+check("nav.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "PROVIDER DISCLOSURE"/g) ?? []).length >= 11);
+check("footer.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "Provider Disclosure"/g) ?? []).length >= 11);
+check("meta.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: \{/g) ?? []).length >= 11);
+check("phase1.providerTitle exists in every locale", (i18n.match(/providerTitle:/g) ?? []).length >= 11);
+check("phase1.tradingModeTitle exists in every locale", (i18n.match(/tradingModeTitle:/g) ?? []).length >= 11);
 
 // ---------------------------------------------------------------------------
 section("[14] Final Phase 1 customer journey and copy");
@@ -390,6 +514,13 @@ for (const flag of [
   "CUSTOMER_DEPOSITS_ENABLED=false",
   "MANAGED_CAPITAL_ENABLED=false",
   "PAID_ACCESS_SUBSCRIPTION_ENABLED=false",
+  "LUCID_RELATIONSHIP_CONFIRMED=false",
+  "LUCID_API_APPROVED=false",
+  "LUCID_AUTOMATION_APPROVED=false",
+  "LUCID_COPY_TRADING_APPROVED=false",
+  "LUCID_LIVE_TRADING_APPROVED=false",
+  "TRADING_MODE=signals_only",
+  "EXECUTION_CAPABILITY_ENABLED=false",
   "TRADOVATE_ENABLED=false",
 ]) {
   check(`.env.example sets ${flag}`, env.includes(flag));
@@ -397,7 +528,9 @@ for (const flag of [
 const pkg = JSON.parse(read("package.json"));
 check("package.json exposes check:phase1", pkg.scripts["check:phase1"] === "node scripts/check-phase1.mjs");
 check("package.json exposes test:phase1", Boolean(pkg.scripts["test:phase1"]));
+check("package.json exposes test:phase1-logic", pkg.scripts["test:phase1-logic"] === "node scripts/phase1-logic-tests.mjs");
 check("E2E script exists", existsSync(join(root, "scripts/e2e-phase1.mjs")));
+check("server-logic test script exists", existsSync(join(root, "scripts/phase1-logic-tests.mjs")));
 
 // ---------------------------------------------------------------------------
 console.log("");

@@ -150,6 +150,6 @@ typecheck:
 build:
 	npm run build
 # Phase 1 non-custodial contract check (server gates, copy, early access,
-# Tradovate modes, analytics, legal placeholders). No network, no DB.
+# provider/trading modes, analytics, legal placeholders). No network, no DB.
 test-phase1:
-	npm run check:phase1
+	npm run check:phase1 && npm run test:phase1-logic

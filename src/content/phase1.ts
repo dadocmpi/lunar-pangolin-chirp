@@ -1,72 +1,99 @@
 // ============================================================================
-// Phase 1 public copy — one source for the non-custodial early-access launch.
+// Phase 1 public copy — one source for the non-custodial, client-owned-account
+// launch.
+//
+// Business model: the customer opens and maintains an account with the external
+// provider (Lucid). Braxel sells access to software, analytics, signals and —
+// only with separate written approval — authorized automation. Braxel never
+// receives, holds, custodies or manages customer funds and never processes
+// customer withdrawals.
 //
 // This module contains marketing/legal prose only. It has no price table (the
 // canonical prices live in src/lib/plans.ts and on the server) and no claim
-// about returns, custody, licensing or provider relationships.
+// about returns, custody, licensing or a provider partnership.
 // ============================================================================
 
 export const PHASE1 = {
   productName: "Braxel Early Access",
   alternateName: "Braxel Founder Access",
+  providerName: "Lucid",
   primaryMessage:
-    "Access algorithmic trading tools, market insights and platform features for your own brokerage account.",
+    "Algorithmic trading tools and authorized automation for eligible client-owned trading accounts.",
+  providerMessage:
+    "Braxel Markets provides trading infrastructure, analytics, signals and authorized automation for customer-owned accounts held with external providers.",
+  custodyStatement:
+    "The customer account remains with the external provider. Braxel Markets does not custody customer funds and does not process withdrawals.",
+  availabilityNotice:
+    "Availability depends on provider rules, account eligibility, jurisdiction, technical availability and risk controls.",
   riskShort:
     "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+  riskDisclosures: [
+    "Trading can result in substantial loss. Past performance does not guarantee future results.",
+    "Braxel Markets does not guarantee profits, returns, account approval, account survival, payouts or compliance with external provider rules.",
+    "The customer account remains with the external provider. Braxel Markets does not custody customer funds or process withdrawals.",
+    "Automation and signals may be unavailable, delayed, interrupted or inaccurate.",
+    "The customer remains responsible for understanding and accepting the external provider's terms and rules.",
+  ],
   phase1Statement:
     "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
   responsibility:
-    "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    "Customers remain responsible for their own accounts and trading decisions, and must review the external provider's terms.",
   custodyNotice:
-    "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer account remains with the external provider.",
   brokerNotice:
-    "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    "Broker and provider integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
   unavailable: "This feature is not currently available in Phase 1.",
 
   home: {
-    eyebrow: "NON-CUSTODIAL EARLY ACCESS",
+    eyebrow: "NON-CUSTODIAL · CLIENT-OWNED ACCOUNTS",
     heroTitle: "BRAXEL EARLY ACCESS",
     heroSubtitle:
-      "Software, trading tools and market insights for self-directed traders. You keep your own brokerage account.",
+      "Trading infrastructure, analytics, signals and authorized automation for customer-owned accounts held with external providers.",
     primaryCta: "Request Early Access",
     secondaryCta: "View Plans",
     providesTitle: "What Braxel provides",
     provides: [
       "Early access to the Braxel platform",
-      "Access to the trading tools that are available in Phase 1",
-      "Market analytics and methodology content",
+      "Trading tools, analytics and methodology content",
       "Signals, only when the signal service is actually available",
       "Dashboard access and onboarding support",
-      "A demo or read-only broker integration",
+      "A demo or read-only provider connection",
+      "Authorized automation only when separately approved by the provider and the owner",
     ],
     receiveTitle: "What you receive",
     receive: [
       "A software/access subscription, billed monthly in USD when checkout is approved",
       "A dashboard with your access status, tools and support",
       "Documentation of what is available now and what is not",
+      "A clear separation between your Lucid account and the Braxel platform",
     ],
     notReceiveTitle: "What you do not receive",
     notReceive: [
-      "No investment, deposit, fund or managed-capital product",
+      "No investment, deposit, fund or pooled-capital product",
       "No custody of your money and no transfer of capital to Braxel",
       "No profit sharing and no promise of profits or returns",
-      "No live order execution, automated trading or copy trading",
       "No customer deposits, withdrawals or capital balances",
-      "No guaranteed withdrawals, liquidity or capital protection",
+      "No guaranteed withdrawals, liquidity or principal protection",
+      "No guarantee of account approval, continued eligibility or account survival",
+      "No live execution or authorized automation until the provider and the owner approve it",
     ],
     factsTitle: "Straight answers",
     facts: [
       {
         q: "Does Braxel hold customer money?",
-        a: "No. Braxel does not receive, hold, custody or manage customer funds in Phase 1.",
+        a: "No. Braxel does not receive, hold, custody or manage customer funds. Your account remains with the external provider.",
+      },
+      {
+        q: "Is Braxel the broker or prop firm?",
+        a: "No. Lucid is the external account provider. Braxel is not Lucid and does not claim to be the broker or prop firm.",
       },
       {
         q: "Does Braxel place orders?",
-        a: "No. Braxel does not place, modify or close orders. Any trading is done by the customer in their own brokerage account.",
+        a: "Not in Phase 1. Live execution and authorized automation require separate written provider approval, legal and risk review. Until then, any trading is done by the customer.",
       },
       {
-        q: "Is the Tradovate integration demo, read-only or live?",
-        a: "Demo or read-only only. Live mode is disabled and the server rejects it. The integration can read fills and performance; it cannot trade.",
+        q: "Is the provider integration demo, read-only or live?",
+        a: "Demo or read-only only. Live execution is disabled and the server rejects it. The integration can read data; it cannot trade.",
       },
       {
         q: "What is the next step?",
@@ -80,23 +107,23 @@ export const PHASE1 = {
     title: "BRAXEL EARLY ACCESS",
     subtitle: "Braxel Founder Access",
     intro:
-      "Braxel Early Access is a non-custodial software and tools subscription for self-directed traders. It is not an investment opportunity, a fund, a deposit, managed capital or a profit-sharing arrangement.",
+      "Braxel Early Access is a non-custodial software and tools subscription for self-directed traders with a client-owned account at an external provider. It is not an investment opportunity, a fund, a deposit, pooled capital or a profit-sharing arrangement.",
     includedTitle: "Included in early access",
     included: [
       "Platform and dashboard access",
       "Available trading tools and analytics",
       "Methodology and educational content",
       "Onboarding support",
-      "Demo or read-only broker integration",
+      "Demo or read-only provider connection",
       "Signals, only if the signal service is implemented and available",
     ],
     notIncludedTitle: "Not included — by design",
     notIncluded: [
       "Investment advice or portfolio management",
       "Custody, deposits, withdrawals or capital balances",
-      "Live trading, automated execution or copy trading",
+      "Live execution or authorized automation without separate provider and owner approval",
       "Profit sharing or performance fees",
-      "No guarantee of access, returns or profits",
+      "No guarantee of access, returns, account approval or account survival",
     ],
     pricingTitle: "Early-access pricing",
     pricingBody:
@@ -110,7 +137,7 @@ export const PHASE1 = {
     title: "ACCESS PLANS",
     subtitle: "MONTHLY SOFTWARE SUBSCRIPTION",
     intro:
-      "Each plan is a monthly subscription for access to software and tools. It is not a deposit, investment, managed capital or a share of profits. Prices are quoted and charged in USD.",
+      "Each plan is a monthly subscription for access to software and tools. It is not a deposit, investment, pooled capital or a share of profits. Prices are quoted and charged in USD.",
     billingLabel: "Billing frequency",
     billingValue: "Monthly, in USD",
     availabilityLabel: "Availability",
@@ -127,7 +154,7 @@ export const PHASE1 = {
       "Monthly renewal while the subscription is active. Renewal terms are pending final legal confirmation.",
     eligibilityLabel: "Eligibility",
     eligibilityValue:
-      "Adults (18+) who can lawfully use trading software in their jurisdiction. Eligibility is confirmed during onboarding.",
+      "Adults (18+) who can lawfully use trading software in their jurisdiction and who hold an eligible client-owned account with the external provider. Eligibility is confirmed during onboarding.",
     jurisdictionLabel: "Jurisdiction",
     jurisdictionValue:
       "Access may not be available in every country. Jurisdiction restrictions are confirmed before access is granted.",
@@ -142,7 +169,7 @@ export const PHASE1 = {
         "Dashboard access",
         "Market insights",
         "Onboarding support",
-        "Demo or read-only integration",
+        "Demo or read-only provider connection",
       ],
       professional: [
         "Everything in Platform Access",
@@ -162,33 +189,141 @@ export const PHASE1 = {
     } as Record<string, string[]>,
   },
 
+  // -------------------------------------------------------------------------
+  // External provider disclosure — the customer account lives with Lucid.
+  // -------------------------------------------------------------------------
+  provider: {
+    eyebrow: "EXTERNAL PROVIDER DISCLOSURE",
+    title: "LUCID IS THE ACCOUNT PROVIDER",
+    subtitle: "Braxel is not Lucid. Your account stays with the provider.",
+    intro:
+      "Lucid is the external account provider. You open and maintain your account with Lucid. Braxel provides software, analytics, signals and, only with separate written approval, authorized automation. Braxel does not hold your money.",
+    separationTitle: "How the two roles are separated",
+    separation: [
+      "Lucid is the external account provider. Braxel is not Lucid and does not claim to be the broker or prop firm.",
+      "The customer account is held with the external provider and remains the customer's account.",
+      "The external provider's rules apply to the account at all times.",
+      "The customer is responsible for reviewing the external provider's terms and rules.",
+      "Braxel does not control the external provider's decisions, approvals, payouts or account survival.",
+      "Braxel cannot guarantee account approval, continued eligibility, payouts or account survival.",
+    ],
+    noPartnershipClaim:
+      "Braxel does not claim a Lucid partnership, authorization, affiliate relationship or integration unless the owner has verified and approved it.",
+    relationshipStatusTitle: "Provider relationship status",
+    relationshipStatusConfirmed:
+      "The owner has confirmed a verified provider relationship. Approval details are shown during onboarding.",
+    relationshipStatusUnconfirmed:
+      "No verified provider relationship is confirmed. Braxel does not claim a partnership or authorization.",
+    rulesTitle: "Provider rules and customer responsibility",
+    rules: [
+      "The external provider's rules apply and can change.",
+      "Breaching those rules can result in account restrictions or loss of the account.",
+      "Braxel cannot guarantee that provider rules will never be breached.",
+      "Availability depends on provider rules, account eligibility, jurisdiction, technical availability and risk controls.",
+    ],
+    cta: "Request Early Access",
+  },
+
+  // -------------------------------------------------------------------------
+  // Trading modes. Phase 1 may only expose modes 1–4.
+  // -------------------------------------------------------------------------
+  tradingModes: {
+    eyebrow: "TRADING MODES",
+    title: "SIX MODES, FOUR AVAILABLE IN PHASE 1",
+    subtitle: "Disabled, demo, read-only and signals-only are the Phase 1 modes.",
+    intro:
+      "The Braxel platform supports six trading modes. Only modes 1–4 may be available in Phase 1. Authorized automation and live execution require separate written provider approval and a completed legal and risk review.",
+    modes: [
+      {
+        id: "disabled",
+        name: "1 · Disabled",
+        description: "The integration is switched off. No connection is offered and no provider call is made.",
+        availability: "Available",
+      },
+      {
+        id: "demo",
+        name: "2 · Demo",
+        description: "Connects to a provider demo environment. No live orders and no real funds.",
+        availability: "Available",
+      },
+      {
+        id: "read_only",
+        name: "3 · Read-only",
+        description: "Reads account data, fills and performance. It cannot place, modify or cancel orders.",
+        availability: "Available",
+      },
+      {
+        id: "signals_only",
+        name: "4 · Signals-only",
+        description: "Braxel publishes signals. The customer decides whether and how to act in their own account.",
+        availability: "Available",
+      },
+      {
+        id: "authorized_automation",
+        name: "5 · Authorized automation",
+        description: "Braxel would act on the customer's authorized instructions. Requires separate written provider and owner approval.",
+        availability: "Requires separate approval",
+      },
+      {
+        id: "live_execution",
+        name: "6 · Live execution",
+        description: "Braxel would send live orders to the customer's account. Disabled by default and requires written provider approval, legal and risk review, risk controls and an eligible account.",
+        availability: "Disabled by default",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // Customer authorization — only relevant once a connection is approved.
+  // -------------------------------------------------------------------------
+  authorization: {
+    title: "Customer authorization",
+    intro:
+      "If you authorize Braxel to connect to your account, the connection uses official provider authorization methods. You stay in control and can revoke access.",
+    items: [
+      "Official provider or API authorization methods are used.",
+      "Broker passwords are never stored in plaintext.",
+      "Credentials are never requested through unsafe forms.",
+      "Provider tokens are encrypted server-side.",
+      "Disconnect and revoke controls are always available.",
+      "The current authorization status and the exact permissions granted are displayed.",
+      "Connection, disconnection and authorized actions are written to an audit log.",
+      "Explicit acceptance of trading-risk and provider terms is required.",
+      "You can lose money or fail provider rules; authorization does not remove risk.",
+    ],
+  },
+
   faq: {
     eyebrow: "FAQ",
     title: "FREQUENTLY ASKED QUESTIONS",
     items: [
       {
         q: "What is Braxel Early Access?",
-        a: "It is a non-custodial software and tools subscription. You get access to the Braxel platform, available tools, market insights and onboarding support for your own brokerage account.",
+        a: "It is a non-custodial software and tools subscription. You get access to the Braxel platform, available tools, market insights and onboarding support for your own account at an external provider.",
+      },
+      {
+        q: "Is Braxel the broker or prop firm?",
+        a: "No. Lucid is the external account provider. Braxel is not Lucid, does not hold your funds and does not process withdrawals.",
       },
       {
         q: "Does Braxel trade on my behalf?",
-        a: "No. Braxel does not place, modify or close orders. You remain responsible for your own brokerage account and trading decisions.",
+        a: "Not in Phase 1. Live execution and authorized automation require separate written provider approval, legal and risk review. Until then, any trading is done by you.",
       },
       {
         q: "Does Braxel hold or manage my money?",
-        a: "No. Braxel does not receive, hold, custody or manage customer funds. There is no managed capital, deposit or fund product.",
+        a: "No. Braxel does not receive, hold, custody or manage customer funds. There is no pooled capital, deposit or fund product.",
       },
       {
         q: "Is this an investment or a profit-sharing arrangement?",
         a: "No. It is a software/access subscription. Braxel does not promise profits, returns or capital preservation and does not share in your results.",
       },
       {
-        q: "What does the Tradovate integration do?",
-        a: "It connects in demo or read-only mode to read fills and performance. Live mode is disabled, and it cannot place orders. Braxel never stores a Tradovate password in plaintext.",
+        q: "What does the provider integration do?",
+        a: "It connects in demo or read-only mode to read fills and performance. Live mode is disabled, and it cannot place orders. Braxel never stores a provider password in plaintext.",
       },
       {
         q: "Can I deposit money into Braxel?",
-        a: "No. Customer deposits, capital contributions and managed-capital payments are disabled in Phase 1.",
+        a: "No. Customer deposits, capital contributions and pooled-capital payments are disabled in Phase 1.",
       },
       {
         q: "Can I withdraw money from Braxel?",
@@ -212,18 +347,18 @@ export const PHASE1 = {
       },
       {
         q: "Does Braxel guarantee results?",
-        a: "No. Trading involves substantial risk of loss. Past performance does not guarantee future results, and Braxel does not guarantee profits, returns or capital preservation.",
+        a: "No. Trading involves substantial risk of loss. Past performance does not guarantee future results, and Braxel does not guarantee profits, returns, account approval, account survival or compliance with provider rules.",
       },
     ],
   },
 
   tradovate: {
-    eyebrow: "INTEGRATION",
-    title: "TRADOVATE INTEGRATION",
+    eyebrow: "PROVIDER INTEGRATION",
+    title: "PROVIDER INTEGRATION",
     subtitle: "Disabled, demo or read-only — never live",
     intro:
-      "The Tradovate integration is optional. When enabled, it connects in demo or read-only mode to read fills and performance for your own account. It cannot place, modify or cancel orders.",
-    modesTitle: "Supported modes",
+      "The provider integration is optional. When enabled, it connects in demo or read-only mode to read fills and performance for your own account. It cannot place, modify or cancel orders. Lucid is the external account provider; Braxel is not Lucid.",
+    modesTitle: "Supported modes in Phase 1",
     modes: [
       {
         name: "Disabled",
@@ -231,11 +366,15 @@ export const PHASE1 = {
       },
       {
         name: "Demo",
-        body: "Connects to a Tradovate demo environment in read-only mode. No live orders.",
+        body: "Connects to a provider demo environment in read-only mode. No live orders.",
       },
       {
         name: "Read-only",
         body: "Reads fills, positions and performance from an allowed environment. It cannot trade.",
+      },
+      {
+        name: "Signals-only",
+        body: "Braxel publishes signals. You decide whether and how to act in your own account.",
       },
     ],
     statesTitle: "Connection states",
@@ -250,14 +389,15 @@ export const PHASE1 = {
     ],
     securityTitle: "Credentials and data",
     security: [
-      "Braxel never stores a Tradovate password in plaintext.",
+      "Braxel never stores a provider password in plaintext.",
       "Credentials are encrypted server-side and are never returned to the browser.",
       "The browser never receives a provider token or password.",
       "You can disconnect at any time; disconnect deletes the stored credentials.",
       "Balances, P&L, trades and performance are shown only when they come from a real authenticated provider response.",
+      "The current authorization status and the exact permissions granted are displayed.",
     ],
     notice:
-      "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+      "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer account remains with the external provider.",
     cta: "Request Early Access",
   },
 
@@ -277,11 +417,15 @@ export const PHASE1 = {
     termsAdditions: [
       {
         title: "Phase 1 service description",
-        body: "Phase 1 provides access to platform features and trading-related tools. It does not represent an offer to accept, manage, hold, or invest customer funds. Braxel does not place orders on the customer's behalf.",
+        body: "Phase 1 provides access to platform features and trading-related tools. It does not represent an offer to accept, manage, hold, or invest customer funds. Braxel does not place orders on the customer's behalf in Phase 1.",
       },
       {
         title: "No custody and no capital",
-        body: "Braxel does not receive, hold, custody or manage customer capital. No deposit, managed-capital, investment or profit-sharing product is offered. Customers remain responsible for their own brokerage accounts and trading decisions.",
+        body: "Braxel does not receive, hold, custody or manage customer capital. No deposit, pooled-capital, investment or profit-sharing product is offered. The customer account remains with the external provider, and customers remain responsible for their own accounts and trading decisions.",
+      },
+      {
+        title: "External provider",
+        body: "Lucid is the external account provider. Braxel is not Lucid and does not control the provider's decisions. The provider's rules apply, and the customer is responsible for reviewing them.",
       },
       {
         title: "Subscriptions",
@@ -291,7 +435,7 @@ export const PHASE1 = {
     privacyAdditions: [
       {
         title: "Phase 1 data",
-        body: "Phase 1 collects account, contact and early-access request data. It does not collect customer capital, bank or card details on this website. Broker credentials are handled server-side and encrypted when a demo or read-only integration is connected.",
+        body: "Phase 1 collects account, contact and early-access request data. It does not collect customer capital, bank or card details on this website. Provider credentials are handled server-side and encrypted when a demo or read-only integration is connected.",
       },
       {
         title: "No sale of personal data",
@@ -304,12 +448,12 @@ export const PHASE1 = {
         body: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
       },
       {
-        title: "No custody and no capital protection",
-        body: "Braxel does not hold customer funds and does not offer capital protection, a promise of liquidity or guaranteed withdrawals.",
+        title: "No custody and no principal protection",
+        body: "Braxel does not hold customer funds and does not offer principal protection, a promise of liquidity or guaranteed withdrawals.",
       },
       {
-        title: "Execution and integration limits",
-        body: "Live trading, automated execution and copy trading are disabled. The Tradovate integration is disabled, demo or read-only and cannot place orders.",
+        title: "External provider and execution limits",
+        body: "Lucid is the external account provider and its rules apply. Live execution and authorized automation are disabled by default and require separate written provider approval, legal and risk review. The integration is disabled, demo or read-only and cannot place orders.",
       },
     ],
   },
