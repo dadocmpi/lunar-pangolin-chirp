@@ -156,6 +156,10 @@ const Checkout = () => {
   );
 
   useEffect(() => {
+    if (!paymentsEnabled) {
+      setLoading(false);
+      return;
+    }
     if (!isSupabaseConfigured()) {
       setLoading(false);
       return;
@@ -163,7 +167,8 @@ const Checkout = () => {
 
     let cancelled = false;
     const load = async () => {
-      const { data: { user: authUser } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const authUser = session?.user ?? null;
       if (cancelled) return;
       if (!authUser) {
         // Return to the exact plan after login. The query string survives the
@@ -224,7 +229,7 @@ const Checkout = () => {
     return () => {
       cancelled = true;
     };
-  }, [navigate, resolvedPlanKey, statePlan]);
+  }, [navigate, paymentsEnabled, resolvedPlanKey, statePlan]);
 
   // Provider availability is server-driven. When the endpoint is unreachable we
   // keep every method selectable; the payment functions still enforce the real

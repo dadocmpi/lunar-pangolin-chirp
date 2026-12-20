@@ -1291,10 +1291,44 @@ const DashboardUnavailable = () => {
   );
 };
 
+const DashboardAuthGate = () => {
+  const { t } = useTranslation();
+  const [authState, setAuthState] = useState<'loading' | 'authed' | 'anonymous'>('loading');
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => {
+        if (!cancelled) setAuthState(session ? 'authed' : 'anonymous');
+      })
+      .catch(() => {
+        if (!cancelled) setAuthState('anonymous');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (authState === 'loading') {
+    return (
+      <main id="main-content" className="flex min-h-screen items-center justify-center bg-[#05070A]">
+        <Loader2 className="animate-spin text-[#C5A059]" size={44} aria-hidden="true" />
+        <span className="sr-only">{t('dashboard.loading')}</span>
+      </main>
+    );
+  }
+
+  if (authState === 'anonymous') {
+    return <Navigate to="/login" replace state={{ from: '/dashboard' }} />;
+  }
+
+  return <DashboardInner />;
+};
+
 const Dashboard = () => {
   useDocumentMeta('dashboard');
   if (!isSupabaseConfigured()) return <DashboardUnavailable />;
-  return <DashboardInner />;
+  return <DashboardAuthGate />;
 };
 
 export default Dashboard;
