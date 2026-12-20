@@ -151,19 +151,24 @@ if (clientPlans && serverPlans) {
       c && s && c.monthlyUsd * 100 === s.priceCents,
       `client=${c?.monthlyUsd} server=${s?.priceCents}`,
     );
-    check(
-      `${plan}: managed capital matches`,
-      c && s && c.managedCapitalUsd === s.managedCapitalUsd,
-      `client=${c?.managedCapitalUsd} server=${s?.managedCapitalUsd}`,
-    );
   }
 }
 
-console.log('\n[6] Managed Capital is always USD on the client');
+console.log('\n[6] Phase 1 has no managed-capital amount');
 const currency = read('src/hooks/useCurrency.tsx');
+const clientPlansSrc = read('src/lib/plans.ts');
+const serverPlansSrc = read('supabase/functions/_shared/plans.ts');
 check(
-  'formatManagedCapital renders USD, not local currency',
-  /formatManagedCapital[\s\S]*?formatUsdAmount/.test(currency),
+  'client plans have no managedCapitalUsd field',
+  !/managedCapitalUsd/.test(clientPlansSrc),
+);
+check(
+  'server plans have no managedCapitalUsd field',
+  !/managedCapitalUsd/.test(serverPlansSrc),
+);
+check(
+  'the client currency hook has no managed-capital formatter',
+  !/formatManagedCapital/.test(currency),
 );
 
 console.log('\n[7] One payments flag governs the whole surface');

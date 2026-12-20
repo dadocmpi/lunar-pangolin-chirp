@@ -1,0 +1,408 @@
+#!/usr/bin/env node
+// Phase 1 contract check — non-custodial early-access launch.
+//
+// Pins the product boundary: access to software/tools/signals, no customer
+// capital, no deposits, no withdrawals, no managed capital, no profit sharing,
+// no live trading, Tradovate disabled/demo/read-only, server-side gates and
+// honest public copy. Run with `npm run check:phase1`.
+
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+let failures = 0;
+function check(name, ok, detail = "") {
+  if (ok) {
+    console.log(`  PASS  ${name}`);
+  } else {
+    failures++;
+    console.log(`  FAIL  ${name}${detail ? ` — ${detail}` : ""}`);
+  }
+}
+function read(path) {
+  return readFileSync(join(root, path), "utf8");
+}
+function section(title) {
+  console.log(`\n${title}`);
+}
+
+// ---------------------------------------------------------------------------
+section("[1] Phase 1 server module is fail-closed");
+const phase1 = read("supabase/functions/_shared/phase1.ts");
+check("phase1 module exists", phase1.length > 0);
+for (const flag of [
+  "LEGAL_ENTITY_CONFIRMED",
+  "REGULATORY_REVIEW_COMPLETED",
+  "CUSTOMER_CAPITAL_APPROVED",
+  "INVESTMENT_PROGRAM_ENABLED",
+  "PROFIT_SHARING_ENABLED",
+  "LIVE_TRADING_APPROVED",
+  "WITHDRAWALS_ENABLED",
+  "CUSTOMER_DEPOSITS_ENABLED",
+  "MANAGED_CAPITAL_ENABLED",
+]) {
+  check(`flag ${flag} is declared`, phase1.includes(flag));
+}
+check(
+  "a capability is enabled only by the exact string true",
+  /value === "true"/.test(phase1),
+);
+check(
+  "paid access requires the owner approval flag",
+  /paid_access_subscription:\s*\[[^\]]*PAID_ACCESS_SUBSCRIPTION_ENABLED/.test(phase1),
+);
+check(
+  "live trading requires LIVE_TRADING_APPROVED",
+  /live_trading:\s*\[[^\]]*LIVE_TRADING_APPROVED/.test(phase1),
+);
+check(
+  "customer deposits require CUSTOMER_DEPOSITS_ENABLED",
+  /customer_deposit:\s*\[[^\]]*CUSTOMER_DEPOSITS_ENABLED/.test(phase1),
+);
+check(
+  "managed capital requires MANAGED_CAPITAL_ENABLED",
+  /managed_capital:\s*\[[^\]]*MANAGED_CAPITAL_ENABLED/.test(phase1),
+);
+check(
+  "Tradovate resolves to disabled/demo/read_only only",
+  /export type TradovateMode = "disabled" \| "demo" \| "read_only"/.test(phase1),
+);
+check(
+  "live is never a resolved Tradovate mode",
+  !/mode:\s*"live"/.test(phase1) && !/return\s*\{\s*mode:\s*"live"/.test(phase1),
+);
+check(
+  "execution is hard-disabled in the public config",
+  /execution:\s*\{\s*enabled:\s*false;\s*implemented:\s*false\s*\}/.test(phase1),
+);
+
+// ---------------------------------------------------------------------------
+section("[2] Public capability report exposes booleans only");
+const configFn = read("supabase/functions/phase1-config/index.ts");
+check("phase1-config function exists", configFn.length > 0);
+check("phase1-config is GET-only", /req\.method !== "GET"/.test(configFn));
+check("phase1-config returns the public config", /phase1PublicConfig\(\)/.test(configFn));
+check("phase1-config never reads the service-role key", !/SERVICE_ROLE_KEY/.test(configFn));
+check("phase1-config returns no address/IBAN/token", !/iban|wallet|private_key|access_token/i.test(configFn));
+const toml = read("supabase/config.toml");
+check(
+  "phase1-config is public (verify_jwt = false)",
+  /\[functions\.phase1-config\][\s\S]{0,80}verify_jwt = false/.test(toml),
+);
+
+// ---------------------------------------------------------------------------
+section("[3] Every financial endpoint re-checks a server gate");
+const gated = [
+  ["stripe-checkout", "paid_access_subscription"],
+  ["crypto-checkout", "paid_access_subscription"],
+  ["wise-checkout", "paid_access_subscription"],
+  ["manual-payment-submit", "paid_access_subscription"],
+  ["activation-submit", "paid_access_subscription"],
+  ["activation-review", "paid_access_subscription"],
+  ["withdrawal-request", "capital_withdrawal"],
+  ["crypto-auto-confirm", "paid_access_subscription"],
+  ["stripe-reconcile", "paid_access_subscription"],
+  ["stripe-webhook", "paid_access_subscription"],
+];
+for (const [fn, action] of gated) {
+  const src = read(`supabase/functions/${fn}/index.ts`);
+  check(
+    `${fn} gates ${action}`,
+    /isFinancialActionEnabled/.test(src) && src.includes(`"${action}"`),
+  );
+}
+const testConfirm = read("supabase/functions/test-confirm-payment/index.ts");
+check(
+  "test-confirm-payment requires the paid-access gate",
+  /paid_access_subscription/.test(testConfirm) && /phase1DisabledBody/.test(testConfirm),
+);
+
+// ---------------------------------------------------------------------------
+section("[4] No customer-capital or live-trading product exists");
+const allSource = [
+  "src/pages/Dashboard.tsx",
+  "src/pages/Pricing.tsx",
+  "src/pages/Index.tsx",
+  "src/pages/Checkout.tsx",
+  "src/content/phase1.ts",
+].map(read).join("\n");
+check(
+  "the dashboard has no withdrawal form",
+  !/btnWithdraw|withdrawalAmountPlaceholder|walletIban/.test(read("src/pages/Dashboard.tsx")),
+);
+check(
+  "the dashboard withdraw view says Phase 1 is unavailable",
+  /phase1\.unavailable/.test(read("src/pages/Dashboard.tsx")) &&
+    /phase1\.withdrawalsUnavailable/.test(read("src/pages/Dashboard.tsx")),
+);
+check(
+  "the dashboard no longer imports the KYC withdrawal gate",
+  !/WithdrawalKycGate/.test(read("src/pages/Dashboard.tsx")),
+);
+check("no managedCapitalUsd in the client", !/managedCapitalUsd/.test(read("src/lib/plans.ts")));
+check("no managedCapitalUsd on the server", !/managedCapitalUsd/.test(read("supabase/functions/_shared/plans.ts")));
+check(
+  "no managed-capital formatter remains",
+  !/formatManagedCapital/.test(read("src/hooks/useCurrency.tsx")),
+);
+for (const phrase of [
+  "Invest Now",
+  "Start Earning",
+  "Fund Your Account",
+  "Secure Your Allocation",
+  "Guaranteed Access to Profits",
+  "Secure This Investment",
+  "Start Earning",
+]) {
+  check(
+    `public copy does not use "${phrase}"`,
+    !new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(allSource),
+  );
+}
+
+// ---------------------------------------------------------------------------
+section("[5] Homepage, offer, pricing and FAQ tell the Phase 1 truth");
+const content = read("src/content/phase1.ts");
+check("product is named Braxel Early Access", /Braxel Early Access/.test(content));
+check("alternate name is Braxel Founder Access", /Braxel Founder Access/.test(content));
+check(
+  "primary message is the approved Phase 1 sentence",
+  content.includes("Access algorithmic trading tools, market insights and platform features for your own brokerage account."),
+);
+check("risk disclosure is present", /Trading involves substantial risk of loss/.test(content));
+check(
+  "no-guarantee sentence is exact",
+  content.includes("Braxel Markets does not guarantee profits, returns or capital preservation."),
+);
+check(
+  "Phase 1 statement is exact",
+  content.includes("Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital."),
+);
+check(
+  "broker integration notice is exact",
+  content.includes("Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1."),
+);
+check("customer responsibility is present", /Customers remain responsible for their own brokerage accounts and trading decisions/.test(content));
+check("custody notice is present", /Braxel does not hold customer funds/.test(content));
+const index = read("src/pages/Index.tsx");
+check("homepage uses the Phase 1 content module", /@\/content\/phase1/.test(index));
+check("homepage primary CTA is Request Early Access", /primaryCta/.test(index) && /contact\?topic=early-access/.test(index));
+check("homepage secondary CTA is View Plans", /secondaryCta/.test(index) && /to="\/pricing"/.test(index));
+check("homepage answers whether Braxel holds money", /Does Braxel hold customer money\?/.test(content));
+check("homepage answers whether Braxel places orders", /Does Braxel place orders\?/.test(content));
+check("homepage answers Tradovate mode", /Is the Tradovate integration demo, read-only or live\?/.test(content));
+
+const pricing = read("src/pages/Pricing.tsx");
+check("pricing uses the canonical plan table", /PLAN_PRICING/.test(pricing));
+check("pricing shows a monthly USD subscription", /monthly software subscription/.test(pricing));
+check("pricing routes to the access request when checkout is off", /contact\?topic=early-access/.test(pricing));
+check("pricing requires paid access approval", /isPaidAccessEnabled/.test(pricing));
+check("pricing keeps the payments gate", /isPaymentsEnabled/.test(pricing));
+for (const term of [
+  "billingLabel",
+  "cancellationLabel",
+  "refundsLabel",
+  "renewalLabel",
+  "eligibilityLabel",
+  "jurisdictionLabel",
+  "riskLabel",
+]) {
+  check(`pricing discloses ${term}`, pricing.includes(term));
+}
+
+const faq = read("src/pages/Faq.tsx");
+check("FAQ page exists and uses the content module", /PHASE1\.faq/.test(faq));
+check("FAQ answers deposits", /Can I deposit money into Braxel\?/.test(content));
+check("FAQ answers withdrawals", /Can I withdraw money from Braxel\?/.test(content));
+
+// ---------------------------------------------------------------------------
+section("[6] Early-access request workflow is honest and durable");
+const migration = read("supabase/migrations/20261220000000_early_access_requests.sql");
+check("migration creates early_access_requests", /create table if not exists public\.early_access_requests/.test(migration));
+check("migration enables RLS", /enable row level security/.test(migration));
+check("clients have no access to the table", /revoke all on public\.early_access_requests from anon, authenticated/.test(migration));
+check("duplicate key is unique", /create unique index if not exists early_access_requests_request_key_idx/.test(migration));
+const requestFn = read("supabase/functions/early-access-request/index.ts");
+check("request endpoint exists", requestFn.length > 0);
+check("request endpoint is rate limited", /createRateLimiter/.test(requestFn));
+check("request endpoint has a honeypot", /body\.website/.test(requestFn) && /body\.honeypot/.test(requestFn));
+check("request endpoint validates plan", /invalid_plan/.test(requestFn));
+check("request endpoint validates country", /invalid_country/.test(requestFn));
+check("request endpoint requires privacy consent", /privacy_required/.test(requestFn));
+check("request endpoint has a kill switch", /EARLY_ACCESS_REQUESTS_ENABLED/.test(requestFn));
+check("request endpoint never stores a password", !/password\s*:/.test(requestFn) && !/insert\([\s\S]{0,400}password/i.test(requestFn));
+check("request endpoint logs no email or body", !/console\.(error|log)\([^)]*email/.test(requestFn));
+check(
+  "early-access-request is public (verify_jwt = false)",
+  /\[functions\.early-access-request\][\s\S]{0,80}verify_jwt = false/.test(toml),
+);
+const contact = read("src/pages/Contact.tsx");
+check("contact form has all required fields", /fullName/.test(contact) && /planId/.test(contact) && /country/.test(contact) && /experienceLevel/.test(contact) && /message/.test(contact));
+check("contact form preserves the selected plan", /searchParams\.get\(['"]plan['"]\)/.test(contact));
+check("contact form has duplicate-submit protection", /submittingRef/.test(contact));
+check("contact form shows success only from the server", /result\.ok/.test(contact));
+check("contact form has a failure and retry state", /status === 'error'/.test(contact) && /retry/i.test(contact));
+check("contact form has spam protection", /captcha/.test(contact) && /website/.test(contact));
+check("contact form never asks for a password/card", !/type="password"|name="card/i.test(contact));
+
+// ---------------------------------------------------------------------------
+section("[7] Tradovate stays disabled, demo or read-only");
+const environment = read("supabase/functions/_shared/tradovate/environment.ts");
+check("live is rejected by the environment policy", /requested === "live"/.test(environment));
+check("the allow-list keeps only demo", /t === "demo"/.test(environment));
+const connectPanel = read("src/components/TradovateConnectPanel.tsx");
+check("the panel always sends demo", /environment: "demo"/.test(connectPanel));
+check("the panel has no live badge", !/liveAccountBadge/.test(connectPanel));
+check("the panel has no live environment option", !/environment:\s*"live"/.test(connectPanel));
+check("the panel never stores a password in localStorage", !/localStorage[\s\S]{0,80}password/i.test(connectPanel));
+const card = read("src/components/TradovateConnectCard.tsx");
+check("the connect card shows the Phase 1 mode", /phase1\.tradovateDemo|phase1\.tradovateReadOnly/.test(card));
+check("the connect card shows the custody notice", /phase1\.tradovateNotice/.test(card));
+check("the connect card shows the broker-mode notice", /phase1\.brokerNotice/.test(card));
+const integrations = read("src/components/dashboard/IntegrationsSection.tsx");
+check("integrations shows the mode", /phase1\.tradovateModeTitle/.test(integrations));
+check("integrations shows the live-disabled line", /phase1\.tradovateLiveDisabled/.test(integrations));
+check("integrations offers a disconnect action", /disconnect/i.test(integrations) || /disconnect/i.test(connectPanel));
+
+// ---------------------------------------------------------------------------
+section("[8] Dashboard shows only real Phase 1 functionality");
+const tools = read("src/components/dashboard/Phase1ToolsSection.tsx");
+check("dashboard has a Phase 1 tools section", tools.length > 0);
+check("tools list uses localized Phase 1 keys", /phase1\.\$\{toolKey\}/.test(tools) && /toolPlatform/.test(tools));
+check("unavailable features are named", /phase1\.unavailable/.test(tools) && /withdrawalsUnavailable/.test(tools) && /liveTradingUnavailable/.test(tools));
+check("dashboard shows the risk disclosure", /phase1\.riskText/.test(read("src/pages/Dashboard.tsx")));
+check("dashboard shows the Phase 1 statement", /phase1\.phase1Statement/.test(read("src/pages/Dashboard.tsx")));
+check("dashboard links support", /activeView === 'support'|SupportSection/.test(read("src/pages/Dashboard.tsx")));
+check("dashboard keeps logout", /logout/i.test(read("src/pages/Dashboard.tsx")));
+
+// ---------------------------------------------------------------------------
+section("[9] Analytics is allowlisted and non-sensitive");
+const analytics = read("src/lib/analytics.ts");
+for (const event of [
+  "view_pricing",
+  "select_plan",
+  "request_early_access",
+  "create_account",
+  "complete_registration",
+  "contact_submitted",
+  "tradovate_connection_started",
+  "tradovate_connection_completed",
+]) {
+  check(`event ${event} is allowlisted`, analytics.includes(event));
+}
+check("analytics rejects unknown events", /ANALYTICS_EVENTS\.includes/.test(analytics));
+check("analytics filters sensitive keys", /SENSITIVE_KEY/.test(analytics));
+check("analytics caps string length", /value\.length > 64/.test(analytics));
+check("analytics filters password/token/card keys", /SENSITIVE_KEY\s*=\s*\/pass\|senha\|secret\|token/.test(analytics));
+check("pricing tracks view_pricing", /trackEvent\('view_pricing'/.test(pricing));
+check("pricing tracks select_plan", /trackEvent\('select_plan'/.test(pricing));
+check("contact tracks request_early_access", /trackEvent\('request_early_access'/.test(contact));
+check("contact tracks contact_submitted", /trackEvent\('contact_submitted'/.test(contact));
+check("register tracks create_account", /trackEvent\('create_account'/.test(read("src/pages/Register.tsx")));
+check("register tracks complete_registration", /trackEvent\('complete_registration'/.test(read("src/pages/Register.tsx")));
+check("tradovate tracks connection started", /tradovate_connection_started/.test(connectPanel));
+check("tradovate tracks connection completed", /tradovate_connection_completed/.test(connectPanel));
+
+// ---------------------------------------------------------------------------
+section("[10] Legal and owner placeholders are explicit");
+const disclaimer = read("src/pages/Disclaimer.tsx");
+check("risk page uses Phase 1 additions", /PHASE1\.legal\.riskAdditions/.test(disclaimer));
+check("risk page renders owner placeholders", /LegalOwnerPlaceholders/.test(disclaimer));
+check("terms renders owner placeholders", /LegalOwnerPlaceholders/.test(read("src/pages/Terms.tsx")));
+check("privacy renders owner placeholders", /LegalOwnerPlaceholders/.test(read("src/pages/Privacy.tsx")));
+const placeholders = read("src/components/LegalOwnerPlaceholders.tsx");
+check("placeholders are labelled", /OWNER CONFIRMATION REQUIRED/.test(placeholders));
+check("legal entity is not invented", !/registration number:\s*[0-9]/i.test(placeholders));
+check("no performance statistic is invented", !/\d+% (profit|return|win)/i.test(content));
+
+// ---------------------------------------------------------------------------
+section("[11] Routes, navigation and metadata");
+const app = read("src/App.tsx");
+for (const route of ["/early-access", "/faq", "/tradovate", "/risk-disclosure"]) {
+  check(`route ${route} exists`, app.includes(`path="${route}"`));
+}
+const navbar = read("src/components/Navbar.tsx");
+for (const link of ["/early-access", "/pricing", "/how-it-works", "/tradovate", "/faq", "/contact"]) {
+  check(`navbar links ${link}`, navbar.includes(`path: '${link}'`));
+}
+check("navbar CTA is the access request", /contact\?topic=early-access/.test(navbar));
+const footer = read("src/components/Footer.tsx");
+check("footer links the risk disclosure", /risk-disclosure/.test(footer));
+check("footer links the FAQ", /to="\/faq"/.test(footer));
+const meta = read("src/hooks/useDocumentMeta.ts");
+for (const key of ["earlyAccess", "faq", "tradovate", "riskDisclosure"]) {
+  check(`metadata key ${key} exists`, meta.includes(key));
+}
+
+// ---------------------------------------------------------------------------
+section("[12] 11 locales carry the Phase 1 namespace");
+const i18n = read("src/i18n.ts");
+for (const locale of ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar", "he"]) {
+  check(`${locale} has phase1 keys`, i18n.includes(`const ${locale}Translation`));
+}
+check("phase1.unavailable is localized", (i18n.match(/unavailable: "This feature is not currently available in Phase 1\."/g) ?? []).length >= 11);
+check("phase1.riskText is present in every locale", (i18n.match(/riskText:/g) ?? []).length >= 11);
+check("nav.earlyAccess exists", (i18n.match(/earlyAccess: "EARLY ACCESS"/g) ?? []).length >= 11);
+
+// ---------------------------------------------------------------------------
+section("[14] Final Phase 1 customer journey and copy");
+const home = read("src/pages/Index.tsx");
+check("journey: homepage explains the product", /primaryMessage/.test(home) && /providesTitle/.test(home));
+check("journey: homepage shows the risk disclosure", /riskShort/.test(home));
+check("journey: homepage links to early access/pricing", /contact\?topic=early-access/.test(home) && /to="\/pricing"/.test(home));
+check("journey: pricing preserves the selected plan", /contact\?topic=early-access&plan=|contact\?topic=early-access\$\{/.test(pricing) || /planId/.test(pricing));
+check("journey: contact reads the plan query", /searchParams\.get\(['"]plan['"]\)/.test(contact));
+check("journey: contact displays the selected plan", /Selected plan/.test(contact));
+check("journey: contact offers account creation", /to="\/register"/.test(contact));
+check("journey: contact offers sign-in", /to="\/login"/.test(contact));
+check("journey: contact confirms honestly after the server", /No payment was taken/.test(contact) && /No capital was received/.test(contact));
+check("journey: navbar exposes login", /\/login/.test(navbar));
+check("journey: dashboard is protected", /Navigate to="\/login"|navigate\('\/login'|navigate\("\/login"/.test(read("src/pages/Dashboard.tsx")));
+check("journey: dashboard shows support", /activeView === 'support'|SupportSection/.test(read("src/pages/Dashboard.tsx")));
+check("journey: dashboard shows the Phase 1 statement", /phase1\.phase1Statement/.test(read("src/pages/Dashboard.tsx")));
+
+const publicSurfaces = [content, index, pricing, contact, read("src/pages/EarlyAccess.tsx"), read("src/pages/HowItWorks.tsx"), read("src/pages/About.tsx"), read("src/pages/Faq.tsx"), read("src/pages/TradovateIntegration.tsx")].join("\n");
+for (const phrase of [
+  "Start earning with us.",
+  "Invest with Braxel.",
+  "Guaranteed returns.",
+  "Protected capital.",
+  "Secure your allocation.",
+  "Earn passive income.",
+  "Your money will work for you.",
+  "Join our fund.",
+  "Fund your account with Braxel.",
+]) {
+  check(`public copy avoids "${phrase}"`, !publicSurfaces.toLowerCase().includes(phrase.toLowerCase()));
+}
+
+// ---------------------------------------------------------------------------
+section("[13] Environment and scripts document the Phase 1 defaults");
+const env = read(".env.example");
+for (const flag of [
+  "LEGAL_ENTITY_CONFIRMED=false",
+  "REGULATORY_REVIEW_COMPLETED=false",
+  "CUSTOMER_CAPITAL_APPROVED=false",
+  "INVESTMENT_PROGRAM_ENABLED=false",
+  "PROFIT_SHARING_ENABLED=false",
+  "LIVE_TRADING_APPROVED=false",
+  "WITHDRAWALS_ENABLED=false",
+  "CUSTOMER_DEPOSITS_ENABLED=false",
+  "MANAGED_CAPITAL_ENABLED=false",
+  "PAID_ACCESS_SUBSCRIPTION_ENABLED=false",
+  "TRADOVATE_ENABLED=false",
+]) {
+  check(`.env.example sets ${flag}`, env.includes(flag));
+}
+const pkg = JSON.parse(read("package.json"));
+check("package.json exposes check:phase1", pkg.scripts["check:phase1"] === "node scripts/check-phase1.mjs");
+check("package.json exposes test:phase1", Boolean(pkg.scripts["test:phase1"]));
+check("E2E script exists", existsSync(join(root, "scripts/e2e-phase1.mjs")));
+
+// ---------------------------------------------------------------------------
+console.log("");
+if (failures > 0) {
+  console.log(`Phase 1 contract check FAILED (${failures} failure(s))`);
+  process.exit(1);
+}
+console.log("Phase 1 contract check passed");

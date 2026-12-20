@@ -15,6 +15,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { activationConfigFromEnv } from "../_shared/activation/config.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
+import { isFinancialActionEnabled } from "../_shared/phase1.ts";
 
 serve((req) => {
   const corsHeaders = corsHeadersFor(req);
@@ -27,13 +28,18 @@ serve((req) => {
   if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 
   const config = activationConfigFromEnv();
+  // Phase 1: the activation flow is a paid-access action. Do not advertise a
+  // firm or an affiliate link while the paid-access capability is disabled.
+  const enabled = config.enabled && isFinancialActionEnabled("paid_access_subscription");
   return json({
-    enabled: config.enabled,
-    firms: config.firms.map((f) => ({
-      id: f.id,
-      name: f.name,
-      url: f.affiliateUrl,
-    })),
+    enabled,
+    firms: enabled
+      ? config.firms.map((f) => ({
+        id: f.id,
+        name: f.name,
+        url: f.affiliateUrl,
+      }))
+      : [],
     plan: {
       name: config.plan.name,
       priceCents: config.plan.priceCents,

@@ -37,6 +37,7 @@ import {
 import { boundedString, readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 
 const limiter = createRateLimiter({ windowMs: 60_000, max: 60 });
 const MAX_ROWS = 50;
@@ -312,6 +313,18 @@ serve(async (req) => {
   const note = boundedString(parsed.value.note, 500) ?? "";
   if (!paymentId) return json({ error: "missing_payment_id" }, 400);
   if (!isOperatorAction(action)) return json({ error: "invalid_action" }, 400);
+  if (action === "approve_payment" && !isFinancialActionEnabled("paid_access_subscription")) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
+  // Activation/reinstatement is the only paid-access action here. Suspension
+  // and disconnection stay available to an operator even when paid access is
+  // off, so an existing account can always be stopped.
+  if (
+    ["activate", "reinstate"].includes(action) &&
+    !isFinancialActionEnabled("paid_access_subscription")
+  ) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
 
   const needsNote = action === "reject_payment" || action === "request_info" ||
     action === "suspend" || action === "disconnect";

@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import {
   convertFromUSD,
   formatCurrency,
-  formatUsdAmount,
 } from "@/services/currencyService";
 
 interface CurrencyContextType {
@@ -15,7 +14,6 @@ interface CurrencyContextType {
   ratesReady: boolean;
   convertPrice: (amountUSD: number) => string;
   convertPriceValue: (amountUSD: number) => number;
-  formatManagedCapital: (amountUSD: number, fractionDigits?: number) => string;
 }
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
@@ -49,10 +47,6 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     return convertFromUSD(amountUSD, currencyInfo.currency);
   };
 
-  // Managed capital is always USD, regardless of the visitor's local currency.
-  const formatManagedCapital = (amountUSD: number, fractionDigits = 2): string =>
-    formatUsdAmount(amountUSD, fractionDigits);
-
   return (
     <CurrencyContext.Provider
       value={{
@@ -64,7 +58,6 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         ratesReady,
         convertPrice,
         convertPriceValue,
-        formatManagedCapital,
       }}
     >
       {children}

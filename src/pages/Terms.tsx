@@ -5,6 +5,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import LegalOwnerPlaceholders from '@/components/LegalOwnerPlaceholders';
+import { PHASE1 } from '@/content/phase1';
 
 const Terms = () => {
   const { t } = useTranslation();
@@ -43,6 +45,13 @@ const Terms = () => {
             <div className="p-4 border border-yellow-700/40 bg-yellow-950/20 text-yellow-300 text-[10px] font-bold uppercase tracking-widest">
               {t('legalDraftBanner')}
             </div>
+            {PHASE1.legal.termsAdditions.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-4">{section.title}</h2>
+                <p>{section.body}</p>
+              </div>
+            ))}
+            <LegalOwnerPlaceholders />
             {sections.map((section, i) => (
               <div key={i}>
                 <h2 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-4">{section.title}</h2>

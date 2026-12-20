@@ -44,6 +44,13 @@ serve(async (req) => {
     });
   }
 
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify(phase1DisabledBody("paid_access_subscription")), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   if (!isPaymentsEnabled()) {
     return new Response(JSON.stringify(paymentsDisabledBody()), {
       status: 503,

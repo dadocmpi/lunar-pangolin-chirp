@@ -66,7 +66,7 @@ const review = code('supabase/functions/activation-review/index.ts');
 const configFn = code('supabase/functions/activation-config/index.ts');
 check('activation-submit refuses when disabled (503)', /!config\.enabled[\s\S]{0,140}503/.test(submit));
 check('activation-review refuses when disabled (503)', /!config\.enabled[\s\S]{0,140}503/.test(review));
-check('activation-config reports enabled:false', /enabled:\s*config\.enabled/.test(configFn));
+check('activation-config reports enabled:false', /const enabled = config\.enabled && isFinancialActionEnabled/.test(configFn));
 
 console.log('\n[3] No hard-coded affiliate link, price or secret');
 const config = read('supabase/functions/_shared/activation/config.ts');

@@ -7,7 +7,7 @@
 // polite topic change.
 //
 // Rules:
-//   * no price is written here. {{plan}} / {{price}} / {{capital}} are filled
+//   * no price is written here. {{plan}} / {{price}} are filled
 //     at runtime from the canonical server plan table, and {{plans}} is filled
 //     with the canonical plan summary;
 //   * no URL, wallet, IBAN, promise, advice or legal claim;
@@ -43,9 +43,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "I can't give financial advice, but here is the documented comparison: {{plans}} Choose the tier that matches the account size you plan to use. Which tier are you considering?",
     cheapestPlan:
-      "The most affordable plan is {{plan}} at {{price}} USD per month ({{capital}} USD managed-capital reference). It is billed monthly in USD and the checkout shows the official amount. Would you like the full plan list?",
+      "The most affordable plan is {{plan}} at {{price}} USD per month. It is billed monthly in USD and the checkout shows the official amount. Would you like the full plan list?",
     planDetail:
-      "{{plan}} costs {{price}} USD per month ({{capital}} USD managed-capital reference). It is billed monthly in USD and the checkout shows the official amount. Would you like to see all four plans?",
+      "{{plan}} costs {{price}} USD per month. It is billed monthly in USD and the checkout shows the official amount. Would you like to see all four plans?",
     topicChange:
       "Sure, let's switch. What would you like to know about Braxel — plans, payment, activation, the dashboard, or support?",
   },
@@ -58,9 +58,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "Não posso dar conselho financeiro, mas esta é a comparação documentada: {{plans}} Escolha o nível que corresponde ao tamanho da conta que pretende usar. Qual nível está a considerar?",
     cheapestPlan:
-      "O plano mais acessível é o {{plan}}, a {{price}} USD por mês (referência de capital gerenciado de {{capital}} USD). A cobrança é mensal em USD e o checkout mostra o valor oficial. Quer ver a lista completa de planos?",
+      "O plano mais acessível é o {{plan}}, a {{price}} USD por mês. A cobrança é mensal em USD e o checkout mostra o valor oficial. Quer ver a lista completa de planos?",
     planDetail:
-      "O {{plan}} custa {{price}} USD por mês (referência de capital gerenciado de {{capital}} USD). A cobrança é mensal em USD e o checkout mostra o valor oficial. Quer ver os quatro planos?",
+      "O {{plan}} custa {{price}} USD por mês. A cobrança é mensal em USD e o checkout mostra o valor oficial. Quer ver os quatro planos?",
     topicChange:
       "Claro, vamos mudar de assunto. O que quer saber sobre a Braxel: planos, pagamento, ativação, painel ou suporte?",
   },
@@ -73,9 +73,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "No puedo dar asesoramiento financiero, pero esta es la comparación documentada: {{plans}} Elige el nivel que corresponda al tamaño de cuenta que piensas usar. ¿Qué nivel estás considerando?",
     cheapestPlan:
-      "El plan más económico es {{plan}}, a {{price}} USD al mes (referencia de capital gestionado de {{capital}} USD). Se cobra mensualmente en USD y el checkout muestra el importe oficial. ¿Quieres ver la lista completa de planes?",
+      "El plan más económico es {{plan}}, a {{price}} USD al mes. Se cobra mensualmente en USD y el checkout muestra el importe oficial. ¿Quieres ver la lista completa de planes?",
     planDetail:
-      "{{plan}} cuesta {{price}} USD al mes (referencia de capital gestionado de {{capital}} USD). Se cobra mensualmente en USD y el checkout muestra el importe oficial. ¿Quieres ver los cuatro planes?",
+      "{{plan}} cuesta {{price}} USD al mes. Se cobra mensualmente en USD y el checkout muestra el importe oficial. ¿Quieres ver los cuatro planes?",
     topicChange:
       "Claro, cambiemos de tema. ¿Qué quieres saber sobre Braxel: planes, pago, activación, panel o soporte?",
   },
@@ -88,9 +88,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "Non posso dare consigli finanziari, ma questo è il confronto documentato: {{plans}} Scegli il livello adatto alla dimensione dell'account che pensi di usare. Quale livello stai considerando?",
     cheapestPlan:
-      "Il piano più economico è {{plan}}, a {{price}} USD al mese (riferimento di capitale gestito di {{capital}} USD). È fatturato mensilmente in USD e il checkout mostra l'importo ufficiale. Vuoi vedere l'elenco completo dei piani?",
+      "Il piano più economico è {{plan}}, a {{price}} USD al mese. È fatturato mensilmente in USD e il checkout mostra l'importo ufficiale. Vuoi vedere l'elenco completo dei piani?",
     planDetail:
-      "{{plan}} costa {{price}} USD al mese (riferimento di capitale gestito di {{capital}} USD). È fatturato mensilmente in USD e il checkout mostra l'importo ufficiale. Vuoi vedere tutti e quattro i piani?",
+      "{{plan}} costa {{price}} USD al mese. È fatturato mensilmente in USD e il checkout mostra l'importo ufficiale. Vuoi vedere tutti e quattro i piani?",
     topicChange:
       "Certo, cambiamo argomento. Cosa vuoi sapere su Braxel: piani, pagamento, attivazione, dashboard o supporto?",
   },
@@ -103,9 +103,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "Je ne peux pas donner de conseil financier, mais voici la comparaison documentée : {{plans}} Choisissez le niveau correspondant à la taille du compte que vous prévoyez d'utiliser. Quel niveau envisagez-vous ?",
     cheapestPlan:
-      "Le forfait le plus abordable est {{plan}}, à {{price}} USD par mois (référence de capital géré de {{capital}} USD). Il est facturé mensuellement en USD et le paiement affiche le montant officiel. Voulez-vous la liste complète des forfaits ?",
+      "Le forfait le plus abordable est {{plan}}, à {{price}} USD par mois. Il est facturé mensuellement en USD et le paiement affiche le montant officiel. Voulez-vous la liste complète des forfaits ?",
     planDetail:
-      "{{plan}} coûte {{price}} USD par mois (référence de capital géré de {{capital}} USD). Il est facturé mensuellement en USD et le paiement affiche le montant officiel. Voulez-vous voir les quatre forfaits ?",
+      "{{plan}} coûte {{price}} USD par mois. Il est facturé mensuellement en USD et le paiement affiche le montant officiel. Voulez-vous voir les quatre forfaits ?",
     topicChange:
       "Bien sûr, changeons de sujet. Que voulez-vous savoir sur Braxel : forfaits, paiement, activation, tableau de bord ou support ?",
   },
@@ -118,9 +118,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "Ich kann keine Finanzberatung geben, aber hier ist der dokumentierte Vergleich: {{plans}} Wählen Sie die Stufe, die zur geplanten Kontogröße passt. Welche Stufe erwägen Sie?",
     cheapestPlan:
-      "Der günstigste Plan ist {{plan}} für {{price}} USD pro Monat (Referenzkapital {{capital}} USD). Die Abrechnung erfolgt monatlich in USD, und die Kasse zeigt den offiziellen Betrag. Möchten Sie die vollständige Planliste sehen?",
+      "Der günstigste Plan ist {{plan}} für {{price}} USD pro Monat. Die Abrechnung erfolgt monatlich in USD, und die Kasse zeigt den offiziellen Betrag. Möchten Sie die vollständige Planliste sehen?",
     planDetail:
-      "{{plan}} kostet {{price}} USD pro Monat (Referenzkapital {{capital}} USD). Die Abrechnung erfolgt monatlich in USD, und die Kasse zeigt den offiziellen Betrag. Möchten Sie alle vier Pläne sehen?",
+      "{{plan}} kostet {{price}} USD pro Monat. Die Abrechnung erfolgt monatlich in USD, und die Kasse zeigt den offiziellen Betrag. Möchten Sie alle vier Pläne sehen?",
     topicChange:
       "Klar, wechseln wir das Thema. Was möchten Sie über Braxel wissen: Pläne, Zahlung, Aktivierung, Dashboard oder Support?",
   },
@@ -133,9 +133,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "Я не могу давать финансовые советы, но вот документированное сравнение: {{plans}} Выберите уровень под размер счёта, который планируете использовать. Какой уровень вы рассматриваете?",
     cheapestPlan:
-      "Самый доступный тариф — {{plan}}, {{price}} USD в месяц (ориентир управляемого капитала {{capital}} USD). Оплата ежемесячная в USD, официальная сумма показывается при оплате. Показать полный список тарифов?",
+      "Самый доступный тариф — {{plan}}, {{price}} USD в месяц. Оплата ежемесячная в USD, официальная сумма показывается при оплате. Показать полный список тарифов?",
     planDetail:
-      "{{plan}} стоит {{price}} USD в месяц (ориентир управляемого капитала {{capital}} USD). Оплата ежемесячная в USD, официальная сумма показывается при оплате. Показать все четыре тарифа?",
+      "{{plan}} стоит {{price}} USD в месяц. Оплата ежемесячная в USD, официальная сумма показывается при оплате. Показать все четыре тарифа?",
     topicChange:
       "Конечно, сменим тему. Что вы хотите узнать о Braxel: тарифы, оплату, активацию, панель или поддержку?",
   },
@@ -176,9 +176,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "لا أستطيع تقديم نصيحة مالية، لكن هذه هي المقارنة الموثقة: {{plans}} اختر الفئة التي تناسب حجم الحساب الذي تخطط لاستخدامه. أي فئة تفكر فيها؟",
     cheapestPlan:
-      "الخطة الأقل تكلفة هي {{plan}} بسعر {{price}} دولار أمريكي شهريًا (مرجع رأس مال مُدار {{capital}} دولار). تُفوتر شهريًا بالدولار والمبلغ الرسمي يظهر عند الدفع. هل تريد قائمة الخطط كاملة؟",
+      "الخطة الأقل تكلفة هي {{plan}} بسعر {{price}} دولار أمريكي شهريًا. تُفوتر شهريًا بالدولار والمبلغ الرسمي يظهر عند الدفع. هل تريد قائمة الخطط كاملة؟",
     planDetail:
-      "تبلغ تكلفة {{plan}} {{price}} دولار أمريكي شهريًا (مرجع رأس مال مُدار {{capital}} دولار). تُفوتر شهريًا بالدولار والمبلغ الرسمي يظهر عند الدفع. هل تريد رؤية الخطط الأربع؟",
+      "تبلغ تكلفة {{plan}} {{price}} دولار أمريكي شهريًا. تُفوتر شهريًا بالدولار والمبلغ الرسمي يظهر عند الدفع. هل تريد رؤية الخطط الأربع؟",
     topicChange:
       "بالطبع، لنغيّر الموضوع. ماذا تريد أن تعرف عن Braxel: الخطط، الدفع، التفعيل، لوحة التحكم أم الدعم؟",
   },
@@ -191,9 +191,9 @@ export const STRATEGY_REPLIES: Record<SupportedLocale, StrategyTable> = {
     planRecommendation:
       "אני לא יכול לתת ייעוץ פיננסי, אבל זו ההשוואה המתועדת: {{plans}} בחר את הרמה שמתאימה לגודל החשבון שבו אתה מתכנן להשתמש. באיזו רמה אתה שוקל?",
     cheapestPlan:
-      "התוכנית הזולה ביותר היא {{plan}} במחיר {{price}} דולר לחודש (התייחסות להון מנוהל {{capital}} דולר). החיוב חודשי בדולר והסכום הרשמי מוצג בקופה. רוצה את רשימת התוכניות המלאה?",
+      "התוכנית הזולה ביותר היא {{plan}} במחיר {{price}} דולר לחודש. החיוב חודשי בדולר והסכום הרשמי מוצג בקופה. רוצה את רשימת התוכניות המלאה?",
     planDetail:
-      "{{plan}} עולה {{price}} דולר לחודש (התייחסות להון מנוהל {{capital}} דולר). החיוב חודשי בדולר והסכום הרשמי מוצג בקופה. רוצה לראות את ארבע התוכניות?",
+      "{{plan}} עולה {{price}} דולר לחודש. החיוב חודשי בדולר והסכום הרשמי מוצג בקופה. רוצה לראות את ארבע התוכניות?",
     topicChange:
       "בטח, נחליף נושא. מה תרצה לדעת על Braxel: תוכניות, תשלום, הפעלה, לוח הבקרה או תמיכה?",
   },

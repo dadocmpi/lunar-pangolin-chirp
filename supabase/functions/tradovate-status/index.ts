@@ -23,6 +23,7 @@ import {
   markWelcomeSkipped,
 } from "../_shared/tradovate/credentialStore.ts";
 import { isTradovateEnabled } from "../_shared/features.ts";
+import { resolveTradovateMode } from "../_shared/phase1.ts";
 
 serve(async (req) => {
   const corsHeaders = corsHeadersFor(req);
@@ -36,11 +37,16 @@ serve(async (req) => {
     return json({ error: "method_not_allowed" }, 405);
   }
 
+  // Phase 1: Disabled / Demo / Read-only only. Live is never a valid mode.
+  const modeState = resolveTradovateMode();
+
   // When the runtime switch is off, report it so the client hides the welcome
   // screen and the card. 200 (not 503) so the dashboard keeps working.
   if (!isTradovateEnabled()) {
     return json({
       enabled: false,
+      mode: "disabled",
+      liveDisabled: true,
       connected: false,
       integrations: [],
       welcome: { show: false, skipped: false },
@@ -89,6 +95,8 @@ serve(async (req) => {
         return json({
           ok: true,
           enabled: true,
+          mode: modeState.mode,
+          liveDisabled: true,
           connected,
           integrations: serialize(integrations),
           welcome: { show: false, skipped: true },
@@ -98,6 +106,8 @@ serve(async (req) => {
 
     return json({
       enabled: true,
+      mode: modeState.mode,
+      liveDisabled: true,
       connected,
       integrations: serialize(integrations),
       welcome: { show: showWelcome, skipped },

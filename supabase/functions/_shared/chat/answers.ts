@@ -79,7 +79,7 @@ export interface LocaleAnswers {
 export function planSummary(): string {
   return PLAN_IDS.map((id) => {
     const plan = PLANS[id];
-    return `${plan.name}: $${(plan.priceCents / 100).toFixed(2)} USD/month (${plan.managedCapitalUsd.toLocaleString("en-US")} USD managed capital reference).`;
+    return `${plan.name}: $${(plan.priceCents / 100).toFixed(2)} USD/month for software and tool access.`;
   }).join(" ");
 }
 

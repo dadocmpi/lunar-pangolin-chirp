@@ -28,6 +28,7 @@ import {
   type ReviewAction,
 } from "../_shared/activation/status.ts";
 import { ACTIVATION_FIELD_LIMITS, cleanText } from "../_shared/activation/limits.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 import { activationConfigFromEnv } from "../_shared/activation/config.ts";
 import { logAccountLinkEvent } from "../_shared/activation/audit.ts";
 import {
@@ -126,6 +127,12 @@ serve(async (req) => {
   const action = body.action;
   if (!id) return json({ error: "missing_id" }, 400);
   if (!isReviewAction(action)) return json({ error: "invalid_action" }, 400);
+  if (
+    (action === "approve" || action === "reinstate") &&
+    !isFinancialActionEnabled("paid_access_subscription")
+  ) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
 
   const note = cleanText(body.note, ACTIVATION_FIELD_LIMITS.operatorNote);
   if (

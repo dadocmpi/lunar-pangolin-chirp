@@ -16,10 +16,10 @@ import PaymentActivitySection from '@/components/dashboard/PaymentActivitySectio
 import IntegrationsSection from '@/components/dashboard/IntegrationsSection';
 import SupportSection from '@/components/dashboard/SupportSection';
 import OverviewSection from '@/components/dashboard/OverviewSection';
+import Phase1ToolsSection from '@/components/dashboard/Phase1ToolsSection';
 import AccountDetailsPage from '@/components/dashboard/AccountDetailsPage';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
-import WithdrawalKycGate, { type KycStatus as WithdrawalKycStatus } from '@/components/WithdrawalKycGate';
 import {
   User,
   Loader2,
@@ -71,6 +71,7 @@ import { useLatestPaymentStatus } from '@/hooks/usePaymentStatus';
 import { useCustomerAccounts } from '@/hooks/useCustomerAccounts';
 import { useExecutionCapability } from '@/hooks/useExecutionCapability';
 import { useActivationConfig } from '@/lib/activationConfig';
+import { isPaidAccessEnabled, usePhase1Config } from '@/lib/phase1';
 import { useLanguageLocale } from '@/hooks/useLanguageLocale';
 import { computePerformance } from '@/lib/tradovate/performance';
 import type { CustomerAccount } from '@/lib/accounts';
@@ -168,6 +169,8 @@ const DashboardInner = () => {
   const tradovate = useTradovateConnection(true);
   // Account-activation flow config (firms, plan, ACTIVATION_FLOW_ENABLED).
   const activation = useActivationConfig();
+  const phase1 = usePhase1Config();
+  const activationAvailable = activation.config.enabled && isPaidAccessEnabled(phase1.config);
   // Server-authoritative payment lifecycle for the dashboard payment card.
   const paymentStatus = useLatestPaymentStatus(15000);
   // The customer's own account/payment rows, merged for the "My Accounts" view.
@@ -616,7 +619,7 @@ const DashboardInner = () => {
                   className="min-w-[220px] rounded-none border-white/10 bg-[#080B12] p-0 text-white"
                 >
                   {[
-                    ...(activation.config.enabled
+                    ...(activationAvailable
                       ? [{ id: 'activate', label: t('activation.navLabel'), icon: <BadgeCheck size={15} /> }]
                       : []),
                     { id: 'performance', label: t('dashboard.navPerformance'), icon: <BarChart3 size={15} /> },
@@ -647,11 +650,14 @@ const DashboardInner = () => {
 
             {/* Overview — account counts and domain links only. */}
             {activeView === 'overview' && (
-              <OverviewSection
-                accounts={accounts.accounts}
-                loading={accounts.loading}
-                onAccounts={() => setActiveView('accounts')}
-              />
+              <div className="space-y-10">
+                <OverviewSection
+                  accounts={accounts.accounts}
+                  loading={accounts.loading}
+                  onAccounts={() => setActiveView('accounts')}
+                />
+                <Phase1ToolsSection />
+              </div>
             )}
 
             {/* My Accounts — the only content on the accounts home. */}
@@ -734,8 +740,16 @@ const DashboardInner = () => {
 
             {/* Activate account — request activation of the signals plan after
                 buying a prop-firm account, or the "Plan active" onboarding. */}
-            {activeView === 'activate' && activation.config.enabled && (
+            {activeView === 'activate' && activationAvailable && (
               <ActivateAccountView />
+            )}
+            {activeView === 'activate' && !activationAvailable && (
+              <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
+                <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
+                <h2 className="mt-4 text-2xl font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-slate-400">{t('phase1.depositsUnavailable')}</p>
+                <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+              </div>
             )}
 
             {/* My profile — view and edit the saved contact + billing data */}
@@ -774,95 +788,14 @@ const DashboardInner = () => {
               </div>
             )}
 
-            {/* Withdrawal View — KYC gate first, form only when approved */}
+            {/* Phase 1: withdrawals are disabled. No form, no fake balance. */}
             {activeView === 'withdraw' && (
-              kycStatus !== 'approved' ? (
-                <WithdrawalKycGate
-                  status={kycStatus as WithdrawalKycStatus}
-                  reviewReason={kycReviewReason}
-                  onApproved={() => setKycStatus('approved')}
-                />
-              ) : (
-              <div className="space-y-8">
-                <div>
-                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.liquidity')}</span>
-                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.requestWithdraw')}</h2>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <form className="bg-[#0A0E15] border border-white/10 p-8 space-y-6" onSubmit={(e) => e.preventDefault()}>
-                    <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-4">{t('dashboard.newWithdrawalRequest')}</h3>
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.selectAccount')}</label>
-                      <select className="w-full bg-white/5 border border-white/10 h-14 px-4 text-[12px] font-bold uppercase tracking-widest text-white outline-none appearance-none">
-                        <option value="" className="bg-[#0A0E15]">{t('dashboard.selectAccount')}</option>
-                        {services.map(s => (
-                          <option key={s.id} value={s.account_id} className="bg-[#0A0E15]">{s.plan_name}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.amount')}</label>
-                      <Input placeholder={t('dashboard.withdrawalAmountPlaceholder')} className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.walletIban')}</label>
-                      <Input placeholder={t('dashboard.withdrawalWalletPlaceholder')} className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.networkLabel')}</label>
-                      <select className="w-full bg-white/5 border border-white/10 h-14 px-4 text-[12px] font-bold uppercase tracking-widest text-white outline-none appearance-none">
-                        <option className="bg-[#0A0E15]">{t('dashboard.network.erc20')}</option>
-                        <option className="bg-[#0A0E15]">{t('dashboard.network.trc20')}</option>
-                        <option className="bg-[#0A0E15]">{t('dashboard.network.bep20')}</option>
-                        <option className="bg-[#0A0E15]">{t('dashboard.network.bankSwift')}</option>
-                      </select>
-                    </div>
-
-                    <Button className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]">
-                      {t('dashboard.btnWithdraw')}
-                    </Button>
-                  </form>
-
-                  {/* Transaction History */}
-                  <div className="bg-[#0A0E15] border border-white/10 p-8">
-                    <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-6">{t('dashboard.transactionHistory')}</h3>
-                    {transactions.length === 0 ? (
-                      <div className="p-10 border border-dashed border-white/10 text-center">
-                        <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t('dashboard.noTransactions')}</p>
-                      </div>
-                    ) : (
-                    <div className="space-y-4">
-                      {transactions.map((tx) => (
-                        <div key={tx.id} className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5">
-                          <div className="flex items-center gap-4">
-                            {tx.status === 'completed' ? (
-                              <CheckCircle2 size={16} className="text-emerald-500" />
-                            ) : (
-                              <Clock size={16} className="text-yellow-500" />
-                            )}
-                            <div>
-                              <p className="text-[11px] font-bold uppercase tracking-widest">{t('dashboard.withdraw')}</p>
-                              <p className="text-[9px] text-slate-500">{formatDateTime(tx.date)}</p>
-                            </div>
-                          </div>
-                          <div className="text-end">
-                            <p className="text-sm font-bold text-red-400">
-                              -{convertPrice(tx.amount)}
-                            </p>
-                            <p className="text-[9px] text-slate-500 uppercase tracking-widest mt-1">{tx.status}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    )}
-                  </div>
-                </div>
+              <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
+                <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
+                <h2 className="mt-4 text-2xl font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-slate-400">{t('phase1.withdrawalsUnavailable')}</p>
+                <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
               </div>
-              )
             )}
 
             {/* Audit Log View */}
@@ -1250,6 +1183,14 @@ const DashboardInner = () => {
                 )}
               </div>
             )}
+
+            {/* Phase 1 risk disclosure, visible on every dashboard view. */}
+            <section className="mt-12 border-t border-white/[0.06] pt-6" aria-label={t('phase1.riskTitle')}>
+              <p className="text-[10px] font-black uppercase tracking-widest text-yellow-600">{t('phase1.riskTitle')}</p>
+              <p className="mt-2 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.riskText')}</p>
+              <p className="mt-1 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+              <p className="mt-1 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.responsibility')}</p>
+            </section>
         </main>
       </div>
 

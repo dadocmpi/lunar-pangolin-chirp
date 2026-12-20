@@ -10,6 +10,7 @@ import { getCryptoNetwork } from "../_shared/plans.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { safeEqual } from "../_shared/http.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 
 /**
  * Crypto auto-confirm — NOT SCHEDULED.
@@ -56,6 +57,13 @@ serve(async (req) => {
   if (!serviceKey || !safeEqual(provided, serviceKey)) {
     return new Response(JSON.stringify({ error: "service_role_required" }), {
       status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify(phase1DisabledBody("paid_access_subscription")), {
+      status: 503,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }

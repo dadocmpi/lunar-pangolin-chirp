@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import ProfileDetailsFields from '@/components/profile/ProfileDetailsFields';
 import { saveProfile } from '@/lib/profile';
+import { trackEvent } from '@/lib/analytics';
 import {
   hasProfileErrors,
   validateProfile,
@@ -109,6 +110,7 @@ const Register = () => {
 
       if (error) throw error;
       if (!data.session && !data.user) throw new Error('signup_failed');
+      trackEvent('create_account', { source: 'register' });
 
       if (isDuplicateSignup(data.user)) {
         // Supabase answers an existing address with an obfuscated user (empty
@@ -199,6 +201,7 @@ const Register = () => {
         return;
       }
       showSuccess(t('signup.detailsSaved'));
+      trackEvent('complete_registration', { source: 'register' });
       navigate(from, { state: { plan }, replace: true });
     } catch {
       showError(t('signup.saveError'));

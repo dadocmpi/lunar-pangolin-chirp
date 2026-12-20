@@ -22,7 +22,10 @@
     "check:security": "node scripts/check-security-contract.mjs",
     "check:checkout": "node scripts/check-checkout-contract.mjs",
     "check:chatbot": "node scripts/check-chatbot-contract.mjs",
-    "check:accounts": "node scripts/check-accounts-dashboard.mjs"
+    "check:accounts": "node scripts/check-accounts-dashboard.mjs",
+    "check:phase1": "node scripts/check-phase1.mjs",
+    "test:phase1": "node scripts/check-phase1.mjs && node scripts/e2e-phase1.mjs",
+    "e2e:phase1": "node scripts/e2e-phase1.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

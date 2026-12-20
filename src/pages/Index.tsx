@@ -1,95 +1,148 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { ArrowRight, CheckCircle2, Info, ShieldAlert, XCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import FAQ from '@/components/FAQ';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { PHASE1 } from '@/content/phase1';
 
 const Index = () => {
-  const { t } = useTranslation();
   useDocumentMeta('home');
+  const home = PHASE1.home;
 
   return (
-    <div className="min-h-screen bg-black font-sans text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-black font-sans text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
       <SupportChatbotBoundary>
         <SupportChatbot />
       </SupportChatbotBoundary>
 
-      <section className="relative mt-[100px] min-h-[80vh] flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_70%)] pointer-events-none" />
+      <section className="relative mt-[100px] min-h-[78vh] flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.04)_0%,transparent_70%)] pointer-events-none" />
 
-        <div className="relative z-[2] text-center max-w-[1000px] px-8 animate-fadeInUp">
-          <h1 className="font-serif text-[32px] md:text-[54px] font-bold leading-[1.1] mb-8 tracking-[-0.03em] text-white uppercase">
-            {t('hero.title1')}
-            <span className="block text-[#D4AF37] mt-2">{t('hero.title2')}</span>
+        <div className="relative z-[2] max-w-[1000px] px-6 md:px-8 py-20 text-center animate-fadeInUp">
+          <span className="mb-5 block text-[10px] font-bold uppercase tracking-[0.5em] text-[#C5A059]">
+            {home.eyebrow}
+          </span>
+          <h1 className="font-serif text-[32px] md:text-[54px] font-bold leading-[1.08] mb-6 tracking-[-0.03em] text-white uppercase">
+            {home.heroTitle}
           </h1>
-
-          <p className="font-sans text-[14px] md:text-[17px] text-slate-400 mb-12 leading-[1.7] max-w-[680px] mx-auto font-medium">
-            {t('hero.desc')}
+          <p className="mx-auto mb-5 max-w-[760px] font-sans text-[15px] md:text-[19px] leading-[1.6] text-slate-300">
+            {PHASE1.primaryMessage}
+          </p>
+          <p className="mx-auto mb-10 max-w-[680px] font-sans text-[13px] md:text-[14px] leading-[1.7] text-slate-500">
+            {home.heroSubtitle}
           </p>
 
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link to="/contact?topic=access">
-              <button className="bg-[#D4AF37] text-black px-12 py-5 rounded-none font-tech text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white hover:-translate-y-[2px] hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)] transition-all duration-500">
-                {t('hero.getStarted')}
-              </button>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact?topic=early-access"
+              className="inline-flex h-14 items-center gap-2 bg-[#C5A059] px-9 text-[10px] font-black uppercase tracking-[0.22em] text-black transition-all hover:bg-white"
+            >
+              {home.primaryCta}
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
-            <Link to="/how-it-works">
-              <button className="bg-transparent text-white border border-white/10 px-12 py-5 rounded-none font-tech text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white/5 hover:-translate-y-[2px] transition-all duration-500">
-                {t('hero.viewStrategies')}
-              </button>
+            <Link
+              to="/pricing"
+              className="inline-flex h-14 items-center border border-white/15 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-white transition-all hover:bg-white/5"
+            >
+              {home.secondaryCta}
             </Link>
           </div>
+
+          <p className="mx-auto mt-8 max-w-[720px] text-[11px] leading-relaxed text-slate-500">
+            {PHASE1.riskShort}
+          </p>
         </div>
       </section>
 
-      <section className="bg-black py-24 px-8 border-b border-white/5">
-        <div className="max-w-[1100px] mx-auto">
-          <div className="flex items-start gap-5 mb-12">
-            <Info className="text-[#D4AF37] shrink-0 mt-1" size={24} aria-hidden="true" />
+      <section className="border-y border-white/5 bg-black px-6 py-20 md:px-8">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="mb-10 flex items-start gap-4">
+            <Info className="mt-1 shrink-0 text-[#C5A059]" size={22} aria-hidden="true" />
             <div>
-              <h2 className="text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight mb-4">
-                {t('truth.title')}
-              </h2>
-              <p className="text-slate-400 text-[14px] leading-relaxed max-w-3xl">
-                {t('truth.body')}
-              </p>
+              <h2 className="text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">{home.providesTitle}</h2>
+              <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
             </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5">
-            {[t('truth.p1'), t('truth.p2'), t('truth.p3')].map((line, i) => (
-              <div key={i} className="p-8 bg-[#080B12] flex items-start gap-4">
-                <CheckCircle2 className="text-[#D4AF37] shrink-0 mt-0.5" size={18} aria-hidden="true" />
-                <p className="text-slate-300 text-[13px] leading-relaxed">{line}</p>
+          <div className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 md:grid-cols-3">
+            {home.provides.map((item) => (
+              <div key={item} className="flex items-start gap-3 bg-[#080B12] p-6">
+                <CheckCircle2 className="mt-0.5 shrink-0 text-[#C5A059]" size={16} aria-hidden="true" />
+                <p className="text-[12px] leading-relaxed text-slate-300">{item}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <FAQ />
+      <section className="px-6 py-20 md:px-8">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-2">
+          <div className="bg-[#080B12] p-8 md:p-10">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">{home.receiveTitle}</h2>
+            <ul className="mt-5 space-y-3">
+              {home.receive.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-300">
+                  <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C5A059]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-[#080B12] p-8 md:p-10">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-red-400">{home.notReceiveTitle}</h2>
+            <ul className="mt-5 space-y-3">
+              {home.notReceive.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-300">
+                  <XCircle size={14} className="mt-0.5 shrink-0 text-red-400" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
-      <section className="py-28 px-8 relative overflow-hidden border-t border-white/5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(212,175,55,0.05)_0%,transparent_60%)] pointer-events-none" />
-        <div className="max-w-[1000px] mx-auto text-center relative z-10">
-          <ShieldAlert className="text-[#D4AF37] mx-auto mb-6" size={32} aria-hidden="true" />
-          <h2 className="font-serif text-[28px] md:text-[42px] font-bold leading-[1.1] mb-8 tracking-[-0.03em] uppercase">
-            {t('truth.ctaTitle')}
+      <section className="border-y border-white/5 bg-[#05070A] px-6 py-20 md:px-8">
+        <div className="mx-auto max-w-[1100px]">
+          <h2 className="text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">{home.factsTitle}</h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {home.facts.map((fact) => (
+              <div key={fact.q} className="border border-white/5 bg-[#080B12] p-6">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C5A059]">{fact.q}</h3>
+                <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{fact.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20 md:px-8">
+        <div className="mx-auto max-w-[1000px] text-center">
+          <ShieldAlert className="mx-auto mb-5 text-[#C5A059]" size={30} aria-hidden="true" />
+          <h2 className="font-serif text-[26px] md:text-[38px] font-bold leading-[1.1] uppercase tracking-[-0.03em]">
+            {home.primaryCta}
           </h2>
-          <p className="font-sans text-[14px] md:text-[16px] text-slate-400 mb-12 leading-[1.7] max-w-[700px] mx-auto font-medium">
-            {t('truth.ctaDesc')}
+          <p className="mx-auto mt-5 max-w-[720px] text-[13px] leading-relaxed text-slate-400">
+            {PHASE1.phase1Statement} {PHASE1.responsibility}
           </p>
-          <Link to="/contact?topic=access">
-            <button className="bg-[#D4AF37] text-black px-14 py-5 rounded-none font-tech text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white hover:-translate-y-[2px] transition-all duration-500 inline-flex items-center gap-3">
-              {t('truth.ctaBtn')} <ArrowRight size={16} />
-            </button>
-          </Link>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact?topic=early-access"
+              className="inline-flex h-14 items-center gap-2 bg-[#C5A059] px-9 text-[10px] font-black uppercase tracking-[0.22em] text-black transition-all hover:bg-white"
+            >
+              {home.primaryCta}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/faq"
+              className="inline-flex h-14 items-center border border-white/15 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-white transition-all hover:bg-white/5"
+            >
+              Read the FAQ
+            </Link>
+          </div>
         </div>
       </section>
 

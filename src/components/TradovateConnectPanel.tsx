@@ -46,6 +46,7 @@ import {
   type ConnectErrorCode,
 } from "@/lib/tradovateConnectError";
 import { showError, showSuccess } from "@/utils/toast";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
@@ -127,6 +128,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
     setSubmitting(true);
     setErrorCode(null);
     setErrorMessage(null);
+    trackEvent('tradovate_connection_started', { mode: 'demo' });
     // A fresh attempt discards any previous account list.
     if (accountId === undefined) {
       setAccounts([]);
@@ -185,6 +187,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
       setPending(false);
       setAccounts([]);
       setSelectedAccountId(null);
+      trackEvent('tradovate_connection_completed', { mode: 'demo', status: 'connected' });
       showSuccess(t("connectTradovate.connectedToast"));
       await refresh();
       onChanged();

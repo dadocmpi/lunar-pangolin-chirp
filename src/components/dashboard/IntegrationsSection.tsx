@@ -25,6 +25,7 @@ import type { ExecutionCapabilityState } from "@/hooks/useExecutionCapability";
 
 interface TradovateConnectionLike {
   enabled: boolean;
+  mode?: 'disabled' | 'demo' | 'read_only';
   loading: boolean;
   connected: boolean;
   error: string | null;
@@ -152,6 +153,13 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                       integrations: tradovate.integrations as IntegrationRowInput[],
                     }),
                   ))}
+                  {" · "}
+                  {t("phase1.tradovateModeTitle")}:{" "}
+                  {tradovate.mode === 'disabled'
+                    ? t("phase1.tradovateDisabled")
+                    : tradovate.mode === 'read_only'
+                      ? t("phase1.tradovateReadOnly")
+                      : t("phase1.tradovateDemo")}
                 </p>
               </div>
             </div>
@@ -166,6 +174,12 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                 ? t("accountsPage.integrations.manage")
                 : t("accountsPage.integrations.connect")}
             </Button>
+          </div>
+
+          <div className="border-b border-white/[0.06] bg-yellow-950/10 px-5 py-3">
+            <p className="text-[10px] leading-relaxed text-slate-400">
+              {t("phase1.tradovateNotice")} {t("phase1.tradovateLiveDisabled")}.
+            </p>
           </div>
 
           {tradovate.loading && tradovate.integrations.length === 0 ? (

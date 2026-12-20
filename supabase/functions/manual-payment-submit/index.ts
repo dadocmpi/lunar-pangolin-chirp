@@ -21,6 +21,10 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { makeServiceClient } from "../_shared/option_a/payments.ts";
 import {
+  isFinancialActionEnabled,
+  phase1DisabledBody,
+} from "../_shared/phase1.ts";
+import {
   isPaymentsEnabled,
   isTestPaymentMode,
   paymentsDisabledBody,
@@ -78,6 +82,9 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
   if (!isPaymentsEnabled()) return json(paymentsDisabledBody(), 503);
   const testMode = isTestPaymentMode();
 

@@ -10,7 +10,11 @@
 > **Recommended launch config (Edge secrets):** `TRADOVATE_ENABLED=false` and
 > `AI_KYC_ENABLED=false` until the live Tradovate demo test and the AI-provider /
 > ID-data-protection review are done. Leave `WITHDRAWAL_KYC_GATE_ENABLED`
-> **unset** (never `false` in normal operation).
+> **unset** (never `false` in normal operation). For Phase 1 keep every
+> `*_ENABLED` / `*_APPROVED` capital flag false, including
+> `PAID_ACCESS_SUBSCRIPTION_ENABLED=false`, `CUSTOMER_CAPITAL_APPROVED=false`,
+> `WITHDRAWALS_ENABLED=false`, `LIVE_TRADING_APPROVED=false` and
+> `MANAGED_CAPITAL_ENABLED=false`.
 >
 > **Go-live order:** Supabase secrets → `supabase db push` (all migrations,
 > filename order) → `supabase functions deploy` → smoke test no function returns
@@ -78,12 +82,14 @@ automatic deploys.
    | 13 | `20261123000000_payment_lifecycle_status.sql` | Stripe lifecycle statuses + `confirmed_at` |
    | 14 | `20261124000000_plan_activation_lifecycle.sql` | plan activations, public BRX ids, audit actor |
    | 15 | `20261210000000_test_account_archive.sql` | soft `archived_at` marker on dashboard tables |
+   | 16 | `20261220000000_early_access_requests.sql` | Phase 1 early-access requests (no client policy) |
 
    `make test-migrations` (`supabase/functions/_test/migrations/apply-order.sh`)
    applies exactly these, in this order, on a fresh production-baseline Postgres
    and then re-applies them to prove idempotency.
 3. Confirm the migration head matches: `supabase migration list --linked` (the
-   head must be `20261210000000`).
+   head must be `20261220000000`). Run `npm run check:phase1` before the release;
+   it verifies the Phase 1 server gates and the public copy.
 4. **Deploy functions** — the one-click release does this for you: Actions ->
    **Supabase release (migrations + functions + smoke)** -> Run workflow. That
    single manual workflow runs `supabase db push` (step 1) then

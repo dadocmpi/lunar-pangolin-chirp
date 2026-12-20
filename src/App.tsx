@@ -22,6 +22,9 @@ const queryClient = new QueryClient({
 // Lazy load page components with no suspense delay
 const Index = lazy(() => import("./pages/Index"));
 const Pricing = lazy(() => import("./pages/Pricing"));
+const EarlyAccess = lazy(() => import("./pages/EarlyAccess"));
+const Faq = lazy(() => import("./pages/Faq"));
+const TradovateIntegration = lazy(() => import("./pages/TradovateIntegration"));
 const HowItWorks = lazy(() => import("./pages/HowItWorks"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -93,6 +96,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<RouteView><Index /></RouteView>} />
             <Route path="/pricing" element={<RouteView><Pricing /></RouteView>} />
+            <Route path="/early-access" element={<RouteView><EarlyAccess /></RouteView>} />
+            <Route path="/faq" element={<RouteView><Faq /></RouteView>} />
+            <Route path="/tradovate" element={<RouteView><TradovateIntegration /></RouteView>} />
             <Route path="/how-it-works" element={<RouteView><HowItWorks /></RouteView>} />
             <Route path="/about" element={<RouteView><About /></RouteView>} />
             <Route path="/contact" element={<RouteView><Contact /></RouteView>} />
@@ -106,6 +112,7 @@ const App = () => (
             <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
             <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
             <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
+            <Route path="/risk-disclosure" element={<RouteView><Disclaimer /></RouteView>} />
             <Route path="/dashboard/*" element={<RouteView ownMain><Dashboard /></RouteView>} />
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />

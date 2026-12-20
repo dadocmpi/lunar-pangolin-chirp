@@ -5,6 +5,7 @@ import {
   transitionPayment,
 } from "../_shared/option_a/payments.ts";
 import { getPlan, type PaymentStatus } from "../_shared/option_a/plans.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 import { logPaymentEvent } from "../_shared/option_a/audit.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { readJsonBody, safeEqual } from "../_shared/http.ts";
@@ -56,6 +57,16 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
     );
+  }
+
+  // ---------------------------------------------------------------------
+  // Gate 1b — Phase 1: no customer-capital / deposit confirmation.
+  // ---------------------------------------------------------------------
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify(phase1DisabledBody("paid_access_subscription")), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   // ---------------------------------------------------------------------

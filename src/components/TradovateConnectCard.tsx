@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
   const { t } = useTranslation();
-  const { loading, connected, integrations, enabled, refresh } = useTradovateConnection(true);
+  const { loading, connected, integrations, enabled, mode, refresh } = useTradovateConnection(true);
   const [open, setOpen] = useState(defaultOpen);
 
   const active = integrations.filter((i) => i.status === "connected");
@@ -37,16 +37,14 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
                 <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.3em]">
                   {t('tradovate.eyebrow')}
                 </span>
-                {/* "LIVE ACCOUNT" only appears once an account is actually
-                    connected — never on the empty state. */}
-                {connected && (
-                  <span
-                    data-tradovate-badge
-                    className="px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-[8px] font-bold uppercase tracking-widest"
-                  >
-                    {t('tradovate.liveAccountBadge')}
-                  </span>
-                )}
+                {/* Phase 1: the only modes are disabled, demo and read-only.
+                    A "live" badge is never rendered. */}
+                <span
+                  data-tradovate-badge
+                  className="px-2 py-0.5 border border-[#C5A059]/40 bg-[#C5A059]/10 text-[#C5A059] text-[8px] font-bold uppercase tracking-widest"
+                >
+                  {mode === 'read_only' ? t('phase1.tradovateReadOnly') : t('phase1.tradovateDemo')}
+                </span>
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
                 {loading
@@ -57,6 +55,12 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
               </h3>
               <p className="text-[11px] text-slate-400 mt-2 leading-relaxed max-w-lg">
                 {connected ? t('tradovate.cardConnectedBody') : t('tradovate.emptyBody')}
+              </p>
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-500 max-w-lg">
+                {t('phase1.tradovateNotice')} {t('phase1.tradovateLiveDisabled')}.
+              </p>
+              <p className="mt-1 text-[10px] leading-relaxed text-slate-500 max-w-lg">
+                {t('phase1.brokerNotice')}
               </p>
               {connected && active.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
