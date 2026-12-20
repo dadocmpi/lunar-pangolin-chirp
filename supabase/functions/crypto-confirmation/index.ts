@@ -34,6 +34,7 @@ import {
 } from "../_shared/payments-flag.ts";
 import { readJsonBody, safeEqual } from "../_shared/http.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 
 // ---------------------------------------------------------------------------
 // Gate helpers — fail-closed
@@ -66,6 +67,12 @@ serve(async (req) => {
   // -------------------------------------------------------------------------
   // Payments gate — single shared source of truth, fail-closed
   // -------------------------------------------------------------------------
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify(phase1DisabledBody("paid_access_subscription")), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
   if (!isPaymentsEnabled()) {
     return new Response(JSON.stringify(paymentsDisabledBody()), {
       status: 503,

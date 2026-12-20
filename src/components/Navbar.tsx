@@ -70,10 +70,11 @@ const Navbar = () => {
   };
 
   const navLinks = [
+    { name: t('nav.earlyAccess'), path: '/early-access' },
     { name: t('nav.pricing'), path: '/pricing' },
-    { name: t('nav.buyAccount'), path: '/accounts' },
     { name: t('nav.howItWorks'), path: '/how-it-works' },
-    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.tradovateInfo'), path: '/tradovate' },
+    { name: t('nav.faq'), path: '/faq' },
     { name: t('nav.contact'), path: '/contact' },
   ];
 
@@ -118,12 +119,12 @@ const Navbar = () => {
         </div>
       </Link>
 
-      <nav className="hidden lg:flex items-center gap-10">
+      <nav className="hidden lg:flex items-center gap-4 xl:gap-10">
         {navLinks.map((link) => (
           <Link
             key={link.path}
             to={link.path}
-            className="relative text-[10px] font-bold text-slate-400 tracking-[0.25em] uppercase font-tech group hover:text-white transition-colors"
+            className="relative text-[9px] xl:text-[10px] font-bold text-slate-400 tracking-[0.18em] xl:tracking-[0.25em] uppercase font-tech group hover:text-white transition-colors"
           >
             {link.name}
             <span className="absolute bottom-[-6px] left-0 w-0 h-[1px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />
@@ -131,7 +132,7 @@ const Navbar = () => {
         ))}
       </nav>
 
-      <div className="hidden lg:flex items-center gap-6">
+      <div className="hidden lg:flex items-center gap-3 xl:gap-6">
         <DropdownMenu>
           <DropdownMenuTrigger className="flex items-center gap-2 text-[10px] font-bold text-slate-300 tracking-[0.15em] uppercase font-tech hover:text-[#D4AF37] transition-colors outline-none group">
             <Globe size={12} className="group-hover:rotate-12 transition-transform" />
@@ -202,9 +203,9 @@ const Navbar = () => {
               {t('nav.login')}
             </Link>
             
-            <Link to="/contact?topic=access">
-              <button className="bg-[#D4AF37] text-black text-[10px] font-black tracking-[0.25em] uppercase font-tech px-8 py-3.5 rounded-none hover:bg-white hover:-translate-y-[1px] transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
-                {t('nav.openAccount')}
+            <Link to="/contact?topic=early-access">
+              <button className="bg-[#D4AF37] text-black text-[9px] xl:text-[10px] font-black tracking-[0.18em] xl:tracking-[0.25em] uppercase font-tech px-5 xl:px-8 py-3.5 rounded-none hover:bg-white hover:-translate-y-[1px] transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+                {t('nav.requestEarlyAccess')}
               </button>
             </Link>
           </>
@@ -268,9 +269,9 @@ const Navbar = () => {
                 <Link to="/login" onClick={() => setIsOpen(false)} className="block text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech">
                   {t('nav.login')}
                 </Link>
-                <Link to="/contact?topic=access" onClick={() => setIsOpen(false)}>
+                <Link to="/contact?topic=early-access" onClick={() => setIsOpen(false)}>
                   <button className="w-full bg-[#D4AF37] text-black text-[11px] font-black tracking-[0.3em] uppercase font-tech px-6 py-5 rounded-none">
-                    {t('nav.openAccount')}
+                    {t('nav.requestEarlyAccess')}
                   </button>
                 </Link>
               </>

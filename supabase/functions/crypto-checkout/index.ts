@@ -7,6 +7,7 @@ import {
   validateCheckoutInput,
 } from "../_shared/option_a/payments.ts";
 import { getPlan } from "../_shared/option_a/plans.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import {
   isPaymentsEnabled,
@@ -54,6 +55,9 @@ serve(async (req) => {
   // -------------------------------------------------------------------------
   // Gate — single shared source of truth (PAYMENTS_ENABLED || TEST_PAYMENT_MODE)
   // -------------------------------------------------------------------------
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
   if (!isPaymentsEnabled()) return json(paymentsDisabledBody(), 503);
   const testMode = isTestPaymentMode();
 

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { PHASE1 } from '@/content/phase1';
 
 const About = () => {
   const { t } = useTranslation();
@@ -58,6 +59,12 @@ const About = () => {
               <p className="text-slate-500 text-[12px] leading-relaxed">{item.desc}</p>
             </div>
           ))}
+        </section>
+        <section className="border border-[#C5A059]/25 bg-[#C5A059]/5 p-8 md:p-10">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">Phase 1</h2>
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-300">{PHASE1.phase1Statement}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
         </section>
       </div>
 

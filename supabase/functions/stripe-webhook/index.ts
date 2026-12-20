@@ -13,6 +13,7 @@ import {
   sendPaymentLifecycleEmail,
 } from "../_shared/activation/activationService.ts";
 import { CONFIRMED_PAYMENT_STATUS } from "../_shared/activation/lifecycle.ts";
+import { isFinancialActionEnabled } from "../_shared/phase1.ts";
 
 serve(async (req) => {
   const corsHeaders = corsHeadersFor(req);
@@ -23,6 +24,16 @@ serve(async (req) => {
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
       status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  // Phase 1: no payment may be confirmed or activated while the paid-access
+  // capability is off. Acknowledge the event so Stripe does not retry, but do
+  // not write a payment, activation or audit row.
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify({ received: true, ignored: "phase1_paid_access_disabled" }), {
+      status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }

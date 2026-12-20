@@ -14,6 +14,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { requireUser, UnauthorizedError } from "../_shared/tradovate/auth.ts";
 import { checkoutConfigFromEnv, denoEnvReader } from "../_shared/checkout/config.ts";
 import { isPaymentsEnabled, isTestPaymentMode } from "../_shared/payments-flag.ts";
+import { isFinancialActionEnabled } from "../_shared/phase1.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
 
@@ -42,8 +43,13 @@ serve(async (req) => {
 
   // When payments are off the checkout renders the fail-closed notice before
   // it ever asks for this config; report the canonical off state anyway.
-  if (!isPaymentsEnabled()) {
-    return json({ ok: true, enabled: false, config: null });
+  if (!isFinancialActionEnabled("paid_access_subscription") || !isPaymentsEnabled()) {
+    return json({
+      ok: true,
+      enabled: false,
+      config: null,
+      reason: "phase1_access_subscription_not_approved",
+    });
   }
 
   const config = checkoutConfigFromEnv(denoEnvReader, isTestPaymentMode());

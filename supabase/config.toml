@@ -84,3 +84,16 @@ verify_jwt = false
 # body/query user id, and every query is scoped to that id.
 [functions.customer-accounts]
 verify_jwt = true
+
+# phase1-config is the public, value-free Phase 1 capability report. A visitor
+# must be able to read which capabilities are disabled; it contains booleans
+# and the Tradovate mode only — no secret, address, price or user data.
+[functions.phase1-config]
+verify_jwt = false
+
+# early-access-request is the public access-request form endpoint. The visitor
+# is not signed in yet, so no JWT can be required. It validates every field
+# server-side, is rate-limited, has a honeypot and writes only contact and
+# qualification data (never a password, card, bank, wallet or credential).
+[functions.early-access-request]
+verify_jwt = false

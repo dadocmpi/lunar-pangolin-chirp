@@ -7,6 +7,7 @@ import {
   paymentsDisabledBody,
 } from "../_shared/payments-flag.ts";
 import { getPlan } from "../_shared/plans.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 import {
   sanitizeBilling,
   type BillingInput,
@@ -133,6 +134,14 @@ serve(async (req) => {
   // Gate — single shared source of truth (PAYMENTS_ENABLED || TEST_PAYMENT_MODE)
   // Fail closed before any Stripe or DB work when payments are off.
   // -------------------------------------------------------------------------
+  // Phase 1: a software/access subscription is the only payment that may ever
+  // exist, and only after explicit owner approval. Default: disabled.
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return new Response(JSON.stringify(phase1DisabledBody("paid_access_subscription")), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
   if (!isPaymentsEnabled()) {
     return new Response(JSON.stringify(paymentsDisabledBody()), {
       status: 503,

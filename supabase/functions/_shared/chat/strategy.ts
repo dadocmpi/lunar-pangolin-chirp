@@ -54,7 +54,7 @@ export interface StrategyAnswer {
 }
 
 /** Cheapest plan by the canonical price table. Never hard-coded. */
-export function cheapestPlan(): { id: PlanId; name: string; priceCents: number; capitalUsd: number } {
+export function cheapestPlan(): { id: PlanId; name: string; priceCents: number } {
   let best = PLAN_IDS[0];
   for (const id of PLAN_IDS) {
     if (PLANS[id].priceCents < PLANS[best].priceCents) best = id;
@@ -64,7 +64,6 @@ export function cheapestPlan(): { id: PlanId; name: string; priceCents: number; 
     id: best,
     name: plan.name,
     priceCents: plan.priceCents,
-    capitalUsd: plan.managedCapitalUsd,
   };
 }
 
@@ -75,7 +74,6 @@ export function fillPlanPlaceholders(
   return text
     .split("{{plan}}").join(plan.name)
     .split("{{price}}").join(`$${(plan.priceCents / 100).toFixed(2)}`)
-    .split("{{capital}}").join(plan.capitalUsd.toLocaleString("en-US"))
     .split("{{plans}}").join(planSummary());
 }
 
@@ -199,7 +197,6 @@ export function strategyAnswer(input: StrategyInput): StrategyAnswer | null {
           id: plan.id,
           name: plan.name,
           priceCents: plan.priceCents,
-          capitalUsd: plan.managedCapitalUsd,
         }),
         topicIds: ["plans"],
       };

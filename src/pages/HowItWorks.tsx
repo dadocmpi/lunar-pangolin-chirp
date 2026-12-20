@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { PHASE1 } from '@/content/phase1';
 
 const HowItWorks = () => {
   const { t } = useTranslation();
@@ -56,10 +57,27 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
           ))}
         </section>
 
+        <section className="mt-24 grid grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-2">
+          <div className="bg-[#080B12] p-10">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">What Braxel does not do</h2>
+            <ul className="mt-5 space-y-3">
+              {PHASE1.home.notReceive.map((item) => (
+                <li key={item} className="text-[12px] leading-relaxed text-slate-400">— {item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-[#080B12] p-10">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-yellow-600">Risk disclosure</h2>
+            <p className="mt-5 text-[12px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
+            <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{PHASE1.phase1Statement}</p>
+            <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{PHASE1.responsibility}</p>
+          </div>
+        </section>
+
         <section className="mt-24 p-16 border border-white/5 bg-[#080B12] text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)] pointer-events-none" />
           <h2 className="text-[20px] md:text-[28px] font-serif font-bold uppercase tracking-tighter mb-10 relative z-10">{t('howItWorks.cta')}</h2>
-          <Link to="/contact?topic=access" className="relative z-10">
+          <Link to="/contact?topic=early-access" className="relative z-10">
             <Button className="bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-16 h-16 text-[12px] font-black uppercase tracking-[2px] transition-all border-none">
               {t('howItWorks.ctaBtn')}
             </Button>

@@ -1,145 +1,152 @@
 "use client";
 
-import React from 'react';
-import { Zap, Award, ShieldCheck, Crown, Info } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { CheckCircle2, Info, ShieldAlert, Zap, Award, ShieldCheck, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { cn } from '@/lib/utils';
-import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { useCurrency } from '@/hooks/useCurrency';
-import { PLAN_PRICING, formatUsd } from '@/lib/plans';
+import { PLAN_PRICING, PLAN_IDS, formatUsd, type PlanId } from '@/lib/plans';
 import { isPaymentsEnabled } from '@/lib/paymentsFlag';
+import { isPaidAccessEnabled, usePhase1Config } from '@/lib/phase1';
+import { trackEvent } from '@/lib/analytics';
+import { PHASE1 } from '@/content/phase1';
+
+const ICONS: Record<PlanId, React.ReactNode> = {
+  starter: <Zap size={26} aria-hidden="true" />,
+  professional: <Award size={26} aria-hidden="true" />,
+  business: <ShieldCheck size={26} aria-hidden="true" />,
+  enterprise: <Crown size={26} aria-hidden="true" />,
+};
 
 const Pricing = () => {
-  const { t } = useTranslation();
   useDocumentMeta('pricing');
   const navigate = useNavigate();
-  const { isLoading, formatManagedCapital } = useCurrency();
-  const paymentsEnabled = isPaymentsEnabled();
+  const phase1 = usePhase1Config();
+  const paidCheckoutEnabled = isPaymentsEnabled() && isPaidAccessEnabled(phase1.config);
+  const copy = PHASE1.pricing;
 
-  const USD = PLAN_PRICING;
+  useEffect(() => {
+    trackEvent('view_pricing', { route: '/pricing' });
+  }, []);
 
-  const plans = [
-    {
-      id: "starter",
-      name: t('plans.starter'),
-      price: formatUsd(USD.starter.monthlyUsd),
-      managedCapital: formatManagedCapital(USD.starter.managedCapitalUsd),
-      iconType: "zap",
-    },
-    {
-      id: "professional",
-      name: t('plans.professional'),
-      price: formatUsd(USD.professional.monthlyUsd),
-      managedCapital: formatManagedCapital(USD.professional.managedCapitalUsd),
-      iconType: "award",
-      popular: true,
-    },
-    {
-      id: "business",
-      name: t('plans.business'),
-      price: formatUsd(USD.business.monthlyUsd),
-      managedCapital: formatManagedCapital(USD.business.managedCapitalUsd),
-      iconType: "shield",
-    },
-    {
-      id: "enterprise",
-      name: t('plans.enterprise'),
-      price: formatUsd(USD.enterprise.monthlyUsd),
-      managedCapital: formatManagedCapital(USD.enterprise.managedCapitalUsd),
-      iconType: "crown",
-    }
-  ];
-
-  const renderIcon = (type: string) => {
-    switch (type) {
-      case 'zap': return <Zap size={28} />;
-      case 'award': return <Award size={28} />;
-      case 'shield': return <ShieldCheck size={28} />;
-      case 'crown': return <Crown size={28} />;
-      default: return <Zap size={28} />;
-    }
-  };
-
-  const handleSelectPlan = (planId: string) => {
-    // Payments off: the only safe action is an access request that carries the
-    // selected plan. The server still re-derives plan/price for any payment.
-    if (!paymentsEnabled) {
-      navigate(`/contact?topic=access&plan=${encodeURIComponent(planId)}`);
+  const handleSelectPlan = (planId: PlanId) => {
+    trackEvent('select_plan', { plan: planId, source: 'pricing' });
+    if (paidCheckoutEnabled) {
+      navigate(`/checkout?plan=${planId}`, { state: { plan: planId } });
       return;
     }
-    navigate(`/checkout?plan=${planId}`, { state: { plan: planId } });
+    navigate(`/contact?topic=early-access&plan=${encodeURIComponent(planId)}`);
   };
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
-      <section className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)] pointer-events-none" />
-        <div className="container mx-auto px-8">
-          <div className="max-w-3xl animate-fadeInUp">
-            <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">{t('pricing.badge')}</span>
-            <h1 className="font-serif text-[28px] md:text-[48px] font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">
-              {t('pricing.title')} <br />
-              <span className="text-white">{t('pricing.subtitle')}</span>
+      <section className="relative pt-[140px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+        <div className="container mx-auto px-6 md:px-8">
+          <div className="max-w-3xl">
+            <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">{copy.eyebrow}</span>
+            <h1 className="font-serif text-[28px] md:text-[48px] font-bold leading-[1.1] mb-4 tracking-[-0.03em] uppercase">
+              {copy.title} <br />
+              <span className="text-slate-400">{copy.subtitle}</span>
             </h1>
-            <p className="font-sans text-[14px] md:text-[17px] text-slate-400 max-w-xl leading-relaxed">
-              {t('pricing.desc')}
+            <p className="font-sans text-[14px] md:text-[16px] text-slate-400 max-w-2xl leading-relaxed">
+              {copy.intro}
+            </p>
+            <p className="mt-6 border border-[#C5A059]/30 bg-[#C5A059]/5 p-4 text-[11px] leading-relaxed text-[#E4C980]">
+              {PHASE1.primaryMessage}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="container mx-auto px-8">
-          {!isLoading && (
-            <div className="text-center mb-8 text-xs text-slate-500 space-y-2 max-w-3xl mx-auto">
-              <p>{t('pricing.detectedCurrency', 'All prices are charged in USD ({{currency}}) regardless of your location', { currency: 'USD' })}</p>
-              <p className="text-[#D4AF37]/80">{t('pricing.feeNote')}</p>
-              <p className="text-slate-500">{t('pricing.managedCapitalUsdNote')}</p>
-            </div>
-          )}
-
-          {!paymentsEnabled && (
-            <div className="mb-10 flex items-start gap-4 border border-yellow-700/40 bg-yellow-950/20 p-5 text-yellow-200 max-w-3xl mx-auto">
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-6 md:px-8">
+          {!paidCheckoutEnabled && (
+            <div className="mb-10 flex items-start gap-4 border border-yellow-700/40 bg-yellow-950/20 p-5 text-yellow-200 max-w-3xl">
               <Info className="shrink-0 mt-0.5" size={20} aria-hidden="true" />
-              <p className="text-[12px] leading-relaxed">{t('pricing.contactCta')}</p>
+              <p className="text-[12px] leading-relaxed">{copy.paymentsDisabled}</p>
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
-            {plans.map((plan) => (
-              <div key={plan.id} className="p-12 bg-[#080B12] flex flex-col h-full relative hover:bg-white/[0.02] transition-all group">
-                {plan.popular && (
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#D4AF37]" />
-                )}
-                <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">
-                  {renderIcon(plan.iconType)}
+            {PLAN_IDS.map((id, index) => {
+              const plan = PLAN_PRICING[id];
+              const features = copy.planFeatures[id] ?? [];
+              const popular = index === 1;
+              return (
+                <div key={id} className="p-8 md:p-10 bg-[#080B12] flex flex-col h-full relative">
+                  {popular && <div className="absolute top-0 inset-x-0 h-[3px] bg-[#C5A059]" aria-hidden="true" />}
+                  <div className="text-[#C5A059] mb-6">{ICONS[id]}</div>
+                  <h2 className="text-[13px] font-bold uppercase tracking-[0.2em] text-white">{plan.name}</h2>
+                  <p className="mt-2 min-h-[48px] text-[12px] leading-relaxed text-slate-500">{plan.description}</p>
+                  <div className="mt-6">
+                    <span className="text-[32px] font-serif font-bold text-white">{formatUsd(plan.monthlyUsd)}</span>
+                    <span className="text-slate-600 text-[10px] uppercase tracking-widest ms-2">/ month</span>
+                  </div>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-600">USD · monthly software subscription</p>
+
+                  <ul className="mt-6 space-y-3">
+                    {features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-400">
+                        <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C5A059]" aria-hidden="true" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button
+                    onClick={() => handleSelectPlan(id)}
+                    className={cn(
+                      "mt-8 w-full rounded-none h-12 text-[10px] font-black uppercase tracking-[0.18em] transition-all",
+                      popular
+                        ? "bg-[#C5A059] text-black hover:bg-[#D6B874]"
+                        : "bg-white/5 text-white hover:bg-white/10 border border-white/10",
+                    )}
+                  >
+                    {copy.cta}
+                  </Button>
                 </div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[3px] text-slate-500 mb-8">{plan.name}</h3>
-                <div className="mb-10">
-                  <span className="text-[32px] font-serif font-bold text-white">{plan.price}</span>
-                  <span className="text-slate-600 text-[10px] uppercase tracking-widest ml-2">/ {t('pricing.month')}</span>
-                </div>
-                <div className="p-6 bg-white/[0.03] border border-white/5 mb-10">
-                  <p className="text-[9px] text-slate-500 uppercase tracking-widest mb-2">{t('pricing.allocation')}</p>
-                  <p className="text-[22px] font-serif font-bold text-[#D4AF37]">{plan.managedCapital}</p>
-                </div>
-                <Button
-                  onClick={() => handleSelectPlan(plan.id)}
-                  className={cn(
-                    "mt-auto w-full rounded-none h-14 text-[11px] font-black uppercase tracking-[2px] transition-all",
-                    plan.popular ? "bg-[#D4AF37] text-black hover:bg-[#C9A227]" : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
-                  )}
-                >
-                  {t('pricing.select')}
-                </Button>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-white/5">
+            {[
+              [copy.billingLabel, copy.billingValue],
+              [copy.availabilityLabel, copy.availabilityValue],
+              [copy.cancellationLabel, copy.cancellationValue],
+              [copy.refundsLabel, copy.refundsValue],
+              [copy.renewalLabel, copy.renewalValue],
+              [copy.eligibilityLabel, copy.eligibilityValue],
+              [copy.jurisdictionLabel, copy.jurisdictionValue],
+              [copy.riskLabel, copy.riskValue],
+            ].map(([label, value]) => (
+              <div key={label} className="bg-[#080B12] p-6">
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059]">{label}</h3>
+                <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{value}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-12 flex items-start gap-4 border border-yellow-900/30 bg-yellow-950/10 p-6">
+            <ShieldAlert className="shrink-0 text-yellow-600" size={20} aria-hidden="true" />
+            <div>
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-yellow-600">Risk disclosure</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-4 text-[10px] font-bold uppercase tracking-[0.2em]">
+            <Link to="/early-access" className="text-[#C5A059] hover:text-white transition-colors">What early access includes</Link>
+            <Link to="/faq" className="text-[#C5A059] hover:text-white transition-colors">Read the FAQ</Link>
+            <Link to="/risk-disclosure" className="text-[#C5A059] hover:text-white transition-colors">Financial risk disclosure</Link>
+            <Link to="/tradovate" className="text-[#C5A059] hover:text-white transition-colors">Tradovate integration</Link>
           </div>
         </div>
       </section>

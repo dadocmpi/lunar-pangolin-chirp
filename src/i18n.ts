@@ -18,6 +18,50 @@ export const supportedLanguages = [
 
 // Base translations (English)
 const enTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ month",
@@ -73,6 +117,7 @@ const enTranslation = {
       empty: "No new notifications."
     },
     nav: {
+
       "activity": "Activity",
       overview: "Overview",
       "accounts": "My Accounts",
@@ -629,6 +674,11 @@ const enTranslation = {
     calendarNone: "No trades"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "REQUEST ACCESS",
     tradovate: "TRADOVATE",
     pricing: "ACCESS PLANS",
@@ -647,6 +697,8 @@ const enTranslation = {
     closeMenu: "Close menu"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Trading technology and signals for self-directed traders. Braxel Markets does not hold, manage or guarantee customer funds.",
     platform: "Platform",
     company: "Company",
@@ -815,7 +867,6 @@ const enTranslation = {
     allocation: "ACCOUNT-SIZE REFERENCE",
     month: "per month",
     detectedCurrency: "All prices are charged in USD ({{currency}}) regardless of your location",
-    managedCapitalUsdNote: "Managed Capital is an account-size reference tier, not money held or managed by Braxel. It is always quoted in USD.",
     feeNote: "The monthly amount is a subscription/access fee. It is not a deposit, investment or management fee.",
     contactCta: "Payments are disabled. Request access and we will contact you."
   },
@@ -828,7 +879,6 @@ const enTranslation = {
     businessFeatures: "Business Features",
     enterprise: "Enterprise",
     enterpriseFeatures: "Enterprise Features",
-    managedCapital: "Account-size reference"
   },
   howItWorks: {
     badge: "ACCESS",
@@ -871,7 +921,7 @@ const enTranslation = {
     desc: "Braxel Markets is a trading technology and signals provider for self-directed traders.",
     historyTitle: "OUR HISTORY",
     historyDesc1: "Braxel Markets was created to make trading tools and signals easier to access, with clear expectations and honest disclosure.",
-    historyDesc2: "We do not claim institutional infrastructure, guaranteed returns or custody of customer funds. Our focus is transparent access, useful tools and responsive support.",
+    historyDesc2: "We do not claim institutional infrastructure, guaranteed performance or custody of customer funds. Our focus is transparent access, useful tools and responsive support.",
     values: {
       mission: "MISSION",
       missionDesc: "Help self-directed traders access signals and tools with clear terms.",
@@ -1265,8 +1315,8 @@ const enTranslation = {
     limitationTitle: "Limitation of Liability",
     limitationText: "Braxel Markets is not responsible for financial losses resulting from the use of our signals, tools or market fluctuations.",
     capitalAtRiskTitle: "Capital at Risk",
-    capitalAtRiskText: "Your capital is at risk when using our services. You may lose some or all of your investment.",
-    noGuaranteedReturnsTitle: "No Guaranteed Returns",
+    capitalAtRiskText: "Trading your own brokerage account involves risk of loss. Braxel does not hold customer funds, does not manage capital and does not guarantee outcomes. You may lose money on your own trades.",
+    noGuaranteedReturnsTitle: "No Guarantee of Returns",
     noGuaranteedReturnsText: "We do not guarantee any returns or profits. Past performance is not indicative of future results.",
     pastPerformanceTitle: "Past Performance Not Indicative",
     pastPerformanceText: "Any historical performance shown is for illustrative purposes only and does not guarantee future results.",
@@ -1386,6 +1436,23 @@ const enTranslation = {
     disclaimer: "* Disclaimer: Past performance does not guarantee future results. Projections are for illustrative purposes only."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Request Account Access | Braxel Markets",
       description: "Request access to a third-party prop-firm account when an official provider link is configured."
@@ -2012,6 +2079,50 @@ const enTranslation = {
 };
 
 const ptTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ mês",
@@ -2067,6 +2178,7 @@ const ptTranslation = {
       empty: "Nenhuma notificação nova."
     },
     nav: {
+
       "activity": "Atividade",
       overview: "Visão geral",
       "accounts": "Minhas contas",
@@ -2531,7 +2643,7 @@ const ptTranslation = {
     limitationTitle: "Limitação de Responsabilidade",
     limitationText: "A Braxel Markets não é responsável por perdas financeiras resultantes do uso dos nossos sinais, ferramentas ou flutuações de mercado.",
     capitalAtRiskTitle: "Capital em Risco",
-    capitalAtRiskText: "Seu capital está em risco ao usar nossos serviços. Você pode perder parte ou a totalidade do seu investimento.",
+    capitalAtRiskText: "Negociar na sua própria conta de corretora envolve risco de perda. A Braxel não detém fundos de clientes, não gere capital e não garante resultados. Pode perder dinheiro nas suas próprias operações.",
     noGuaranteedReturnsTitle: "Sem Retornos Garantidos",
     noGuaranteedReturnsText: "Não garantimos quaisquer retornos ou lucros. O desempenho passado não é indicativo de resultados futuros.",
     pastPerformanceTitle: "Desempenho Passado Não é Indicativo",
@@ -2678,6 +2790,11 @@ const ptTranslation = {
     calendarNone: "Sem negociações"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "PEDIR ACESSO",
     tradovate: "TRADOVATE",
     pricing: "PLANOS DE ACESSO",
@@ -2696,6 +2813,8 @@ const ptTranslation = {
     closeMenu: "Fechar menu"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Tecnologia e sinais de trading para traders autónomos. A Braxel Markets não detém, gere nem garante fundos de clientes.",
     platform: "Plataforma",
     company: "Empresa",
@@ -2864,14 +2983,12 @@ const ptTranslation = {
     allocation: "REFERÊNCIA DE TAMANHO DE CONTA",
     month: "por mês",
     detectedCurrency: "Todos os preços são cobrados em USD ({{currency}}), independentemente da sua localização",
-    managedCapitalUsdNote: "Capital Gerido é um nível de referência de tamanho de conta, não dinheiro detido ou gerido pela Braxel. É sempre cotado em USD.",
     feeNote: "O valor mensal é uma taxa de assinatura/acesso. Não é um depósito, investimento ou taxa de gestão.",
     contactCta: "Os pagamentos estão desativados. Peça acesso e entraremos em contacto."
   },
   plans: {
     starter: "Inicial",
     starterFeatures: "Recursos do plano Inicial",
-    managedCapital: "Referência de tamanho de conta",
     professional: "Profissional",
     professionalFeatures: "Recursos do plano Profissional",
     business: "Empresarial",
@@ -3382,6 +3499,23 @@ const ptTranslation = {
     disclaimer: "* Aviso: O desempenho passado não garante resultados futuros. As projeções são apenas ilustrativas."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Pedir Acesso a Conta | Braxel Markets",
       description: "Peça acesso a uma conta de prop firm de terceiros quando estiver configurado um link oficial."
@@ -4008,6 +4142,50 @@ const ptTranslation = {
 };
 
 const itTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ mese",
@@ -4063,6 +4241,7 @@ const itTranslation = {
       empty: "Nessuna nuova notifica."
     },
     nav: {
+
       "activity": "Attività",
       overview: "Panoramica",
       "accounts": "I miei conti",
@@ -4527,7 +4706,7 @@ const itTranslation = {
     limitationTitle: "Limitazione di responsabilità",
     limitationText: "Braxel Markets non è responsabile per perdite finanziarie derivanti dall’uso dei nostri segnali, strumenti o fluttuazioni di mercato.",
     capitalAtRiskTitle: "Capitale a rischio",
-    capitalAtRiskText: "Il tuo capitale è a rischio quando utilizzi i nostri servizi. Potresti perdere parte o tutto il tuo investimento.",
+    capitalAtRiskText: "Fare trading sul proprio conto broker comporta il rischio di perdite. Braxel non detiene fondi dei clienti, non gestisce capitale e non garantisce risultati. Puoi perdere denaro nelle tue operazioni.",
     noGuaranteedReturnsTitle: "Nessun rendimento garantito",
     noGuaranteedReturnsText: "Non garantiamo alcun rendimento o profitto. I risultati passati non sono indicativi di quelli futuri.",
     pastPerformanceTitle: "I risultati passati non sono indicativi",
@@ -4674,6 +4853,11 @@ const itTranslation = {
     calendarNone: "Nessuna operazione"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "RICHIEDI ACCESSO",
     tradovate: "TRADOVATE",
     pricing: "PIANI DI ACCESSO",
@@ -4692,6 +4876,8 @@ const itTranslation = {
     closeMenu: "Chiudi menu"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Tecnologia e segnali di trading per trader autonomi. Braxel Markets non detiene, gestisce né garantisce fondi dei clienti.",
     platform: "Piattaforma",
     company: "Azienda",
@@ -4860,14 +5046,12 @@ const itTranslation = {
     allocation: "RIFERIMENTO DIMENSIONE ACCOUNT",
     month: "al mese",
     detectedCurrency: "Tutti i prezzi sono addebitati in USD ({{currency}}), indipendentemente dalla tua posizione",
-    managedCapitalUsdNote: "Il Capitale Gestito è un livello di riferimento della dimensione dell’account, non denaro detenuto o gestito da Braxel. È sempre quotato in USD.",
     feeNote: "L’importo mensile è una quota di abbonamento/accesso. Non è un deposito, un investimento o una commissione di gestione.",
     contactCta: "I pagamenti sono disattivati. Richiedi accesso e ti contatteremo."
   },
   plans: {
     starter: "Base",
     starterFeatures: "Funzionalità del piano Base",
-    managedCapital: "Riferimento dimensione account",
     professional: "Professionale",
     professionalFeatures: "Funzionalità del piano Professionale",
     business: "Business",
@@ -5378,6 +5562,23 @@ const itTranslation = {
     disclaimer: "* Avvertenza: I risultati passati non garantiscono quelli futuri. Le proiezioni sono solo a scopo illustrativo."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Richiedi Accesso Account | Braxel Markets",
       description: "Richiedi accesso a un account prop firm di terzi quando è configurato un link ufficiale."
@@ -6004,6 +6205,50 @@ const itTranslation = {
 };
 
 const esTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ mes",
@@ -6059,6 +6304,7 @@ const esTranslation = {
       empty: "No hay notificaciones nuevas."
     },
     nav: {
+
       "activity": "Actividad",
       overview: "Resumen",
       "accounts": "Mis cuentas",
@@ -6523,7 +6769,7 @@ const esTranslation = {
     limitationTitle: "Limitación de responsabilidad",
     limitationText: "Braxel Markets no es responsable de las pérdidas financieras derivadas del uso de nuestras señales, herramientas o fluctuaciones del mercado.",
     capitalAtRiskTitle: "Capital en riesgo",
-    capitalAtRiskText: "Tu capital está en riesgo al usar nuestros servicios. Puedes perder parte o la totalidad de tu inversión.",
+    capitalAtRiskText: "Operar en su propia cuenta de bróker implica riesgo de pérdida. Braxel no custodia fondos de clientes, no gestiona capital y no garantiza resultados. Puede perder dinero en sus propias operaciones.",
     noGuaranteedReturnsTitle: "Sin rendimientos garantizados",
     noGuaranteedReturnsText: "No garantizamos ningún rendimiento ni beneficio. El rendimiento pasado no es indicativo de resultados futuros.",
     pastPerformanceTitle: "El rendimiento pasado no es indicativo",
@@ -6670,6 +6916,11 @@ const esTranslation = {
     calendarNone: "Sin operaciones"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "SOLICITAR ACCESO",
     tradovate: "TRADOVATE",
     pricing: "PLANES DE ACCESO",
@@ -6688,6 +6939,8 @@ const esTranslation = {
     closeMenu: "Cerrar menú"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Tecnología y señales de trading para traders autónomos. Braxel Markets no posee, gestiona ni garantiza fondos de clientes.",
     platform: "Plataforma",
     company: "Empresa",
@@ -6856,14 +7109,12 @@ const esTranslation = {
     allocation: "REFERENCIA DE TAMAÑO DE CUENTA",
     month: "al mes",
     detectedCurrency: "Todos los precios se cobran en USD ({{currency}}), independientemente de tu ubicación",
-    managedCapitalUsdNote: "El Capital Gestionado es un nivel de referencia del tamaño de la cuenta, no dinero poseído ni gestionado por Braxel. Siempre se cotiza en USD.",
     feeNote: "El importe mensual es una cuota de suscripción/acceso. No es un depósito, una inversión ni una comisión de gestión.",
     contactCta: "Los pagos están desactivados. Solicita acceso y te contactaremos."
   },
   plans: {
     starter: "Inicial",
     starterFeatures: "Funciones del plan Inicial",
-    managedCapital: "Referencia de tamaño de cuenta",
     professional: "Profesional",
     professionalFeatures: "Funciones del plan Profesional",
     business: "Empresarial",
@@ -7374,6 +7625,23 @@ const esTranslation = {
     disclaimer: "* Aviso: El rendimiento pasado no garantiza resultados futuros. Las proyecciones son solo ilustrativas."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Solicitar Acceso a Cuenta | Braxel Markets",
       description: "Solicita acceso a una cuenta de prop firm de terceros cuando haya un enlace oficial configurado."
@@ -8000,6 +8268,50 @@ const esTranslation = {
 };
 
 const frTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ mois",
@@ -8055,6 +8367,7 @@ const frTranslation = {
       empty: "Aucune nouvelle notification."
     },
     nav: {
+
       "activity": "Activité",
       overview: "Aperçu",
       "accounts": "Mes comptes",
@@ -8519,7 +8832,7 @@ const frTranslation = {
     limitationTitle: "Limitation de responsabilité",
     limitationText: "Braxel Markets n’est pas responsable des pertes financières résultant de l’utilisation de nos signaux, outils ou des fluctuations du marché.",
     capitalAtRiskTitle: "Capital à risque",
-    capitalAtRiskText: "Votre capital est exposé à un risque lorsque vous utilisez nos services. Vous pouvez perdre tout ou partie de votre investissement.",
+    capitalAtRiskText: "Trader sur votre propre compte de courtage comporte un risque de perte. Braxel ne détient pas les fonds des clients, ne gère pas de capital et ne garantit aucun résultat. Vous pouvez perdre de l'argent sur vos propres transactions.",
     noGuaranteedReturnsTitle: "Aucun rendement garanti",
     noGuaranteedReturnsText: "Nous ne garantissons aucun rendement ni profit. Les performances passées ne préjugent pas des résultats futurs.",
     pastPerformanceTitle: "Les performances passées ne sont pas indicatives",
@@ -8666,6 +8979,11 @@ const frTranslation = {
     calendarNone: "Aucune transaction"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "DEMANDER L’ACCÈS",
     tradovate: "TRADOVATE",
     pricing: "PLANS D’ACCÈS",
@@ -8684,6 +9002,8 @@ const frTranslation = {
     closeMenu: "Fermer le menu"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Technologie et signaux de trading pour traders autonomes. Braxel Markets ne détient, ne gère et ne garantit pas les fonds des clients.",
     platform: "Plateforme",
     company: "Entreprise",
@@ -8852,14 +9172,12 @@ const frTranslation = {
     allocation: "RÉFÉRENCE DE TAILLE DE COMPTE",
     month: "par mois",
     detectedCurrency: "Tous les prix sont facturés en USD ({{currency}}), quel que soit votre emplacement",
-    managedCapitalUsdNote: "Le Capital Géré est un niveau de référence de la taille du compte, pas de l’argent détenu ou géré par Braxel. Il est toujours libellé en USD.",
     feeNote: "Le montant mensuel est des frais d’abonnement/accès. Ce n’est ni un dépôt, ni un investissement, ni des frais de gestion.",
     contactCta: "Les paiements sont désactivés. Demandez l’accès et nous vous contacterons."
   },
   plans: {
     starter: "Débutant",
     starterFeatures: "Fonctionnalités du forfait Débutant",
-    managedCapital: "Référence de taille de compte",
     professional: "Professionnel",
     professionalFeatures: "Fonctionnalités du forfait Professionnel",
     business: "Entreprise",
@@ -9370,6 +9688,23 @@ const frTranslation = {
     disclaimer: "* Avertissement : Les performances passées ne garantissent pas les résultats futurs. Les projections sont fournies à titre indicatif uniquement."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Demander l’Accès à un Compte | Braxel Markets",
       description: "Demandez l’accès à un compte prop firm tiers lorsqu’un lien officiel est configuré."
@@ -9996,6 +10331,50 @@ const frTranslation = {
 };
 
 const deTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ Monat",
@@ -10051,6 +10430,7 @@ const deTranslation = {
       empty: "Keine neuen Benachrichtigungen."
     },
     nav: {
+
       "activity": "Aktivität",
       overview: "Übersicht",
       "accounts": "Meine Konten",
@@ -10515,7 +10895,7 @@ const deTranslation = {
     limitationTitle: "Haftungsbeschränkung",
     limitationText: "Braxel Markets ist nicht verantwortlich für finanzielle Verluste, die aus der Nutzung unserer Signale, Tools oder Marktschwankungen entstehen.",
     capitalAtRiskTitle: "Kapitalrisiko",
-    capitalAtRiskText: "Bei der Nutzung unserer Dienste ist Ihr Kapital einem Risiko ausgesetzt. Sie können einen Teil oder Ihr gesamtes Investment verlieren.",
+    capitalAtRiskText: "Der Handel über Ihr eigenes Brokerkonto ist mit Verlustrisiken verbunden. Braxel verwahrt keine Kundengelder, verwaltet kein Kapital und garantiert keine Ergebnisse. Sie können bei Ihren eigenen Trades Geld verlieren.",
     noGuaranteedReturnsTitle: "Keine garantierten Renditen",
     noGuaranteedReturnsText: "Wir garantieren keine Renditen oder Gewinne. Frühere Ergebnisse sind kein Hinweis auf zukünftige Resultate.",
     pastPerformanceTitle: "Frühere Ergebnisse nicht aussagekräftig",
@@ -10661,6 +11041,11 @@ const deTranslation = {
     calendarNone: "Keine Trades"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "ZUGANG ANFRAGEN",
     tradovate: "TRADOVATE",
     pricing: "ZUGANGSPLÄNE",
@@ -10679,6 +11064,8 @@ const deTranslation = {
     closeMenu: "Menü schließen"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Trading-Technologie und -Signale für selbstständige Trader. Braxel Markets verwahrt, verwaltet und garantiert keine Kundengelder.",
     platform: "Plattform",
     company: "Unternehmen",
@@ -10847,14 +11234,12 @@ const deTranslation = {
     allocation: "REFERENZ FÜR KONTOGRÖSSE",
     month: "pro Monat",
     detectedCurrency: "Alle Preise werden in USD ({{currency}}) berechnet, unabhängig von Ihrem Standort",
-    managedCapitalUsdNote: "Managed Capital ist eine Referenzstufe für die Kontogröße, kein Geld, das von Braxel gehalten oder verwaltet wird. Es wird immer in USD angegeben.",
     feeNote: "Der Monatsbetrag ist eine Abonnement-/Zugangsgebühr. Er ist keine Einzahlung, Investition oder Verwaltungsgebühr.",
     contactCta: "Zahlungen sind deaktiviert. Fragen Sie Zugang an und wir kontaktieren Sie."
   },
   plans: {
     starter: "Einsteiger",
     starterFeatures: "Funktionen des Einsteiger-Pakets",
-    managedCapital: "Referenz für Kontogröße",
     professional: "Professional",
     professionalFeatures: "Funktionen des Professional-Pakets",
     business: "Business",
@@ -11364,6 +11749,23 @@ const deTranslation = {
     disclaimer: "* Hinweis: Frühere Ergebnisse sind kein Garant für zukünftige Resultate. Projektionen dienen nur zur Veranschaulichung."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Kontozugang anfragen | Braxel Markets",
       description: "Fragen Sie Zugang zu einem Prop-Firm-Konto eines Drittanbieters an, wenn ein offizieller Link konfiguriert ist."
@@ -11990,6 +12392,50 @@ const deTranslation = {
 };
 
 const ruTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ мес.",
@@ -12045,6 +12491,7 @@ const ruTranslation = {
       empty: "Новых уведомлений нет."
     },
     nav: {
+
       "activity": "Активность",
       overview: "Обзор",
       "accounts": "Мои счета",
@@ -12509,7 +12956,7 @@ const ruTranslation = {
     limitationTitle: "Ограничение ответственности",
     limitationText: "Braxel Markets не несёт ответственности за финансовые потери в результате использования наших сигналов, инструментов или рыночных колебаний.",
     capitalAtRiskTitle: "Капитал под риском",
-    capitalAtRiskText: "При использовании наших услуг ваш капитал подвержен риску. Вы можете потерять часть или весь свой инвестированный капитал.",
+    capitalAtRiskText: "Торговля на собственном брокерском счёте связана с риском убытков. Braxel не хранит средства клиентов, не управляет капиталом и не гарантирует результаты. Вы можете потерять деньги в собственных сделках.",
     noGuaranteedReturnsTitle: "Без гарантированной доходности",
     noGuaranteedReturnsText: "Мы не гарантируем никакой доходности или прибыли. Прошлые результаты не показательны для будущих.",
     pastPerformanceTitle: "Прошлые результаты не показательны",
@@ -12657,6 +13104,11 @@ const ruTranslation = {
     calendarNone: "Нет сделок"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "ЗАПРОСИТЬ ДОСТУП",
     tradovate: "TRADOVATE",
     pricing: "ПЛАНЫ ДОСТУПА",
@@ -12675,6 +13127,8 @@ const ruTranslation = {
     closeMenu: "Закрыть меню"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "Торговые технологии и сигналы для самостоятельных трейдеров. Braxel Markets не хранит, не управляет и не гарантирует средства клиентов.",
     platform: "Платформа",
     company: "Компания",
@@ -12843,14 +13297,12 @@ const ruTranslation = {
     allocation: "ОРИЕНТИР РАЗМЕРА СЧЁТА",
     month: "в месяц",
     detectedCurrency: "Все цены указываются в USD ({{currency}}) независимо от вашего местоположения",
-    managedCapitalUsdNote: "Managed Capital — это ориентир размера счёта, а не деньги, которые хранит или которыми управляет Braxel. Он всегда указывается в USD.",
     feeNote: "Ежемесячная сумма — это плата за подписку/доступ. Это не депозит, не инвестиция и не плата за управление.",
     contactCta: "Платежи отключены. Запросите доступ, и мы свяжемся с вами."
   },
   plans: {
     starter: "Стартовый",
     starterFeatures: "Возможности стартового тарифа",
-    managedCapital: "Ориентир размера счёта",
     professional: "Профессиональный",
     professionalFeatures: "Возможности профессионального тарифа",
     business: "Бизнес",
@@ -13362,6 +13814,23 @@ const ruTranslation = {
     disclaimer: "* Отказ от ответственности: прошлые результаты не гарантируют будущих. Прогнозы приведены исключительно в иллюстративных целях."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "Запросить доступ к счёту | Braxel Markets",
       description: "Запросите доступ к счёту prop firm третьей стороны, когда настроена официальная ссылка."
@@ -13988,6 +14457,50 @@ const ruTranslation = {
 };
 
 const zhTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ 月",
@@ -14043,6 +14556,7 @@ const zhTranslation = {
       empty: "没有新通知。"
     },
     nav: {
+
       "activity": "活动",
       overview: "概览",
       "accounts": "我的账户",
@@ -14507,7 +15021,7 @@ const zhTranslation = {
     limitationTitle: "责任限制",
     limitationText: "Braxel Markets 不对因使用我们的信号、工具或市场波动造成的财务损失负责。",
     capitalAtRiskTitle: "资金面临风险",
-    capitalAtRiskText: "使用我们的服务时，您的资金面临风险。您可能损失部分或全部投资。",
+    capitalAtRiskText: "在您自己的经纪账户中交易存在亏损风险。Braxel 不持有客户资金、不管理资金，也不保证任何结果。您可能在自己的交易中亏损。",
     noGuaranteedReturnsTitle: "不保证回报",
     noGuaranteedReturnsText: "我们不保证任何回报或利润。过往表现并不预示未来结果。",
     pastPerformanceTitle: "过往表现不具指示性",
@@ -14652,6 +15166,11 @@ const zhTranslation = {
     calendarNone: "无交易"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "申请访问",
     tradovate: "TRADOVATE",
     pricing: "访问计划",
@@ -14670,6 +15189,8 @@ const zhTranslation = {
     closeMenu: "关闭菜单"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "为自主交易者提供交易技术和信号。Braxel Markets 不持有、管理或担保客户资金。",
     platform: "平台",
     company: "公司",
@@ -14771,14 +15292,12 @@ const zhTranslation = {
     allocation: "账户规模参考",
     month: "每月",
     detectedCurrency: "所有价格均以 USD ({{currency}}) 收取，与您所在的位置无关",
-    managedCapitalUsdNote: "Managed Capital 是账户规模参考层级，不是由 Braxel 持有或管理的资金。始终以 USD 计价。",
     feeNote: "每月金额是订阅/访问费，不是存款、投资或管理费。",
     contactCta: "支付功能已停用。请申请访问，我们会与您联系。"
   },
   plans: {
     starter: "入门版",
     starterFeatures: "入门版功能",
-    managedCapital: "账户规模参考",
     professional: "专业版",
     professionalFeatures: "专业版功能",
     business: "商业版",
@@ -15354,6 +15873,23 @@ const zhTranslation = {
     disclaimer: "* 免责声明：过往表现并不保证未来结果。预测仅供参考。"
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "申请账户访问 | Braxel Markets",
       description: "在已配置官方链接时申请第三方 prop firm 账户访问。"
@@ -15980,6 +16516,50 @@ const zhTranslation = {
 };
 
 const jaTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ 月",
@@ -16035,6 +16615,7 @@ const jaTranslation = {
       empty: "新しい通知はありません。"
     },
     nav: {
+
       "activity": "アクティビティ",
       overview: "概要",
       "accounts": "マイアカウント",
@@ -16499,7 +17080,7 @@ const jaTranslation = {
     limitationTitle: "責任の制限",
     limitationText: "Braxel Markets は、当社のシグナル、ツール、または市場変動の利用に起因する金銭的損失について責任を負いません。",
     capitalAtRiskTitle: "資金のリスク",
-    capitalAtRiskText: "当社のサービスを利用する際、お客様の資金はリスクにさらされます。投資額の一部または全部を失う可能性があります。",
+    capitalAtRiskText: "ご自身のブローカー口座での取引には損失リスクがあります。Braxelは顧客資金を保管せず、資金を運用せず、結果を保証しません。ご自身の取引で損失が生じる可能性があります。",
     noGuaranteedReturnsTitle: "リターンの保証なし",
     noGuaranteedReturnsText: "当社は、いかなるリターンや利益も保証しません。過去の実績は将来の結果を示すものではありません。",
     pastPerformanceTitle: "過去の実績は指標となりません",
@@ -16644,6 +17225,11 @@ const jaTranslation = {
     calendarNone: "取引なし"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "アクセスを申請",
     tradovate: "TRADOVATE",
     pricing: "アクセスプラン",
@@ -16662,6 +17248,8 @@ const jaTranslation = {
     closeMenu: "メニューを閉じる"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "自主的なトレーダー向けのトレードテクノロジーとシグナル。Braxel Markets は顧客資金を保有、管理、保証しません。",
     platform: "プラットフォーム",
     company: "会社",
@@ -16763,14 +17351,12 @@ const jaTranslation = {
     allocation: "口座サイズの参考",
     month: "月額",
     detectedCurrency: "すべての価格はお客様の所在地に関わらず USD ({{currency}}) で請求されます",
-    managedCapitalUsdNote: "Managed Capital は口座サイズの参考階層であり、Braxel が保有または管理する資金ではありません。常に USD で表示されます。",
     feeNote: "月額はサブスクリプション/アクセス料金です。預金、投資、管理手数料ではありません。",
     contactCta: "支払いは無効です。アクセスを申請してください。こちらからご連絡します。"
   },
   plans: {
     starter: "スターター",
     starterFeatures: "スタータープランの機能",
-    managedCapital: "口座サイズの参考",
     professional: "プロフェッショナル",
     professionalFeatures: "プロフェッショナルプランの機能",
     business: "ビジネス",
@@ -17346,6 +17932,23 @@ const jaTranslation = {
     disclaimer: "* 免責事項：過去の実績は将来の結果を保証するものではありません。予測はあくまで例示目的です。"
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "アカウントアクセスを申請 | Braxel Markets",
       description: "公式リンクが設定されている場合、第三者の prop firm アカウントへのアクセスを申請できます。"
@@ -17972,6 +18575,50 @@ const jaTranslation = {
 };
 
 const arTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ شهر",
@@ -18027,6 +18674,7 @@ const arTranslation = {
       empty: "لا توجد إشعارات جديدة."
     },
     nav: {
+
       "activity": "النشاط",
       overview: "نظرة عامة",
       "accounts": "حساباتي",
@@ -18491,7 +19139,7 @@ const arTranslation = {
     limitationTitle: "تحديد المسؤولية",
     limitationText: "Braxel Markets ليست مسؤولة عن الخسائر المالية الناتجة عن استخدام إشاراتنا أو أدواتنا أو تقلبات السوق.",
     capitalAtRiskTitle: "رأس المال معرّض للخطر",
-    capitalAtRiskText: "رأس مالك معرّض للخطر عند استخدام خدماتنا. قد تخسر جزءًا من استثمارك أو كله.",
+    capitalAtRiskText: "تداول في حساب الوسيط الخاص بك ينطوي على مخاطر الخسارة. لا تحتفظ Braxel بأموال العملاء ولا تدير رأس المال ولا تضمن النتائج. قد تخسر أموالاً في صفقاتك الخاصة.",
     noGuaranteedReturnsTitle: "لا عوائد مضمونة",
     noGuaranteedReturnsText: "نحن لا نضمن أي عوائد أو أرباح. الأداء السابق ليس مؤشرًا على النتائج المستقبلية.",
     pastPerformanceTitle: "الأداء السابق غير مؤشر",
@@ -18641,6 +19289,11 @@ const arTranslation = {
     calendarNone: "لا تداولات"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "اطلب الوصول",
     tradovate: "TRADOVATE",
     pricing: "خطط الوصول",
@@ -18659,6 +19312,8 @@ const arTranslation = {
     closeMenu: "إغلاق القائمة"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "تقنية وإشارات تداول للمتداولين المستقلين. لا تحتفظ Braxel Markets بأموال العملاء ولا تديرها ولا تضمنها.",
     platform: "المنصة",
     company: "الشركة",
@@ -18827,14 +19482,12 @@ const arTranslation = {
     allocation: "مرجع حجم الحساب",
     month: "شهريًا",
     detectedCurrency: "يتم تحصيل جميع الأسعار بالدولار الأمريكي ({{currency}}) بغض النظر عن موقعك",
-    managedCapitalUsdNote: "Managed Capital هو مستوى مرجعي لحجم الحساب، وليس أموالًا تحتفظ بها Braxel أو تديرها. يُعرض دائمًا بالدولار الأمريكي.",
     feeNote: "المبلغ الشهري هو رسوم اشتراك/وصول. وليس إيداعًا أو استثمارًا أو رسوم إدارة.",
     contactCta: "المدفوعات معطلة. اطلب الوصول وسنتصل بك."
   },
   plans: {
     starter: "المبتدئ",
     starterFeatures: "مزايا الخطة المبتدئة",
-    managedCapital: "مرجع حجم الحساب",
     professional: "احترافي",
     professionalFeatures: "مزايا الخطة الاحترافية",
     business: "الأعمال",
@@ -19348,6 +20001,23 @@ const arTranslation = {
     disclaimer: "* إخلاء المسؤولية: الأداء السابق لا يضمن النتائج المستقبلية. التوقعات لأغراض توضيحية فقط."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "اطلب الوصول إلى حساب | Braxel Markets",
       description: "اطلب الوصول إلى حساب prop firm طرف ثالث عند تكوين رابط رسمي."
@@ -19974,6 +20644,50 @@ const arTranslation = {
 };
 
 const heTranslation = {
+  phase1: {
+    unavailable: "This feature is not currently available in Phase 1.",
+    withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
+    depositsUnavailable: "Customer deposits and capital contributions are not available in Phase 1.",
+    managedCapitalUnavailable: "Managed capital is not offered. Braxel does not receive or manage customer funds.",
+    liveTradingUnavailable: "Live trading and automated execution are not available in Phase 1.",
+    profitSharingUnavailable: "Profit sharing is not offered in Phase 1.",
+    copyTradingUnavailable: "Copy trading is not available in Phase 1.",
+    toolsTitle: "Tools and methodology",
+    toolsSubtitle: "What is available in your early-access dashboard.",
+    toolPlatform: "Platform and dashboard access",
+    toolSignals: "Signals (only when the signal service is available)",
+    toolAnalytics: "Market analytics",
+    toolMethodology: "Methodology and educational content",
+    toolOnboarding: "Onboarding support",
+    toolIntegration: "Demo or read-only broker integration",
+    availabilityAvailable: "Available",
+    availabilityPending: "Availability confirmed during onboarding",
+    availabilityUnavailable: "Not available in Phase 1",
+    accessStatusTitle: "Access status",
+    accessStatusNone: "No subscription on record. Request early access to start.",
+    accessStatusActive: "Early-access subscription active",
+    accessStatusReview: "Access request under review",
+    riskTitle: "Risk disclosure",
+    riskText: "Trading involves substantial risk of loss. Past performance does not guarantee future results. Braxel Markets does not guarantee profits, returns or capital preservation.",
+    phase1Statement: "Phase 1 provides access to software, signals, analytics and related platform features. It does not accept, hold or manage customer investment capital.",
+    responsibility: "Customers remain responsible for their own brokerage accounts and trading decisions.",
+    tradovateModeTitle: "Tradovate mode",
+    tradovateDisabled: "Disabled",
+    tradovateDemo: "Demo · read-only",
+    tradovateReadOnly: "Read-only",
+    tradovateLiveDisabled: "Live mode disabled",
+    tradovateNotice: "Braxel does not hold customer funds. Trading involves substantial risk of loss. The customer remains responsible for their own brokerage account and trading decisions.",
+    brokerNotice: "Broker integrations may be unavailable, limited to demo mode, or read-only during Phase 1.",
+    disconnect: "Disconnect",
+    notConnected: "Not connected",
+    connecting: "Connecting",
+    connectedDemo: "Connected in demo mode",
+    connectedReadOnly: "Connected read-only",
+    connectionError: "Connection error",
+    disconnected: "Disconnected",
+    ownerPlaceholder: "Owner confirmation required"
+  },
+
   accountsPage: {
     card: {
       perMonth: "/ חודש",
@@ -20029,6 +20743,7 @@ const heTranslation = {
       empty: "אין התראות חדשות."
     },
     nav: {
+
       "activity": "פעילות",
       overview: "סקירה",
       "accounts": "החשבונות שלי",
@@ -20493,7 +21208,7 @@ const heTranslation = {
     limitationTitle: "הגבלת אחריות",
     limitationText: "Braxel Markets אינה אחראית להפסדים כספיים הנובעים משימוש באיתותים, בכלים או בתנודות השוק שלנו.",
     capitalAtRiskTitle: "הון בסיכון",
-    capitalAtRiskText: "ההון שלך חשוף לסיכון בעת השימוש בשירותים שלנו. ייתכן שתאבד חלק מהשקעתך או את כולה.",
+    capitalAtRiskText: "מסחר בחשבון הברוקר שלך כרוך בסיכון להפסד. Braxel אינה מחזיקה בכספי לקוחות, אינה מנהלת הון ואינה מבטיחה תוצאות. ייתכן שתפסיד כסף בעסקאות שלך.",
     noGuaranteedReturnsTitle: "אין תשואה מובטחת",
     noGuaranteedReturnsText: "איננו מתחייבים לכל תשואה או רווח. ביצועי עבר אינם מעידים על תוצאות עתידיות.",
     pastPerformanceTitle: "ביצועי עבר אינם מעידים",
@@ -20640,6 +21355,11 @@ const heTranslation = {
     calendarNone: "אין עסקאות"
   },
   nav: {
+    earlyAccess: "EARLY ACCESS",
+    faq: "FAQ",
+    tradovateInfo: "TRADOVATE",
+    requestEarlyAccess: "REQUEST EARLY ACCESS",
+
     buyAccount: "בקש גישה",
     tradovate: "TRADOVATE",
     pricing: "תוכניות גישה",
@@ -20658,6 +21378,8 @@ const heTranslation = {
     closeMenu: "סגור תפריט"
   },
   footer: {
+    riskDisclosure: "Financial Risk Disclosure",
+
     desc: "טכנולוגיה ואיתותי מסחר לסוחרים עצמאיים. Braxel Markets אינה מחזיקה, מנהלת או מבטיחה כספי לקוחות.",
     platform: "פלטפורמה",
     company: "חברה",
@@ -20826,14 +21548,12 @@ const heTranslation = {
     allocation: "ייחוס גודל חשבון",
     month: "לחודש",
     detectedCurrency: "כל המחירים מחויבים ב-USD ({{currency}}) ללא תלות במיקומך",
-    managedCapitalUsdNote: "Managed Capital הוא רמת ייחוס לגודל החשבון, לא כסף המוחזק או מנוהל על ידי Braxel. הוא תמיד מוצג ב-USD.",
     feeNote: "הסכום החודשי הוא דמי מנוי/גישה. הוא אינו פיקדון, השקעה או דמי ניהול.",
     contactCta: "התשלומים מושבתים. בקש גישה ונצור איתך קשר."
   },
   plans: {
     starter: "בסיסי",
     starterFeatures: "תכונות מסלול בסיסי",
-    managedCapital: "ייחוס גודל חשבון",
     professional: "מקצועי",
     professionalFeatures: "תכונות מסלול מקצועי",
     business: "עסקי",
@@ -21344,6 +22064,23 @@ const heTranslation = {
     disclaimer: "* כתב ויתור: ביצועי עבר אינם מבטיחים תוצאות עתידיות. התחזיות להמחשה בלבד."
   },
   meta: {
+    earlyAccess: {
+      title: "Braxel Early Access | Non-custodial trading tools",
+      description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
+    },
+    faq: {
+      title: "FAQ | Braxel Markets",
+      description: "Answers about Braxel Early Access, custody, payments, signals, Tradovate and risk."
+    },
+    tradovate: {
+      title: "Tradovate Integration | Braxel Markets",
+      description: "Tradovate connects in demo or read-only mode. Live trading is disabled and Braxel never stores a password in plaintext."
+    },
+    riskDisclosure: {
+      title: "Financial Risk Disclosure | Braxel Markets",
+      description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
+    },
+
     "accounts": {
       "title": "בקש גישה לחשבון | Braxel Markets",
       description: "בקש גישה לחשבון prop firm של צד שלישי כאשר מוגדר קישור רשמי."

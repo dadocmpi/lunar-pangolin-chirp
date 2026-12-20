@@ -9,8 +9,6 @@ export interface PlanConfig {
   name: string;
   /** Price is in USD cents to avoid float drift. */
   priceCents: number;
-  /** Bookkeeping label only. */
-  managedCapitalUsd: number;
   /** Human-readable description used in audit / receipts. */
   description: string;
   /** Plans are never "active" until confirmed; this field documents the
@@ -30,42 +28,38 @@ export interface PlanConfig {
 export const PLANS: Record<PlanId, PlanConfig> = {
   starter: {
     id: "starter",
-    name: "Starter",
+    name: "Platform Access",
     priceCents: 200_00, // $200.00
-    managedCapitalUsd: 25_000,
-    description: "Starter service tier.",
+    description: "Early-access platform access.",
     isComingSoon: false,
-    tierReference: "25K",
+    tierReference: "platform",
     interval: "month",
   },
   professional: {
     id: "professional",
-    name: "Professional",
+    name: "Signal Access",
     priceCents: 350_00, // $350.00
-    managedCapitalUsd: 50_000,
-    description: "Professional service tier.",
+    description: "Early-access signal access.",
     isComingSoon: false,
-    tierReference: "50K",
+    tierReference: "signals",
     interval: "month",
   },
   business: {
     id: "business",
-    name: "Business",
+    name: "Analytics Access",
     priceCents: 600_00, // $600.00
-    managedCapitalUsd: 100_000,
-    description: "Business service tier.",
+    description: "Early-access analytics access.",
     isComingSoon: false,
-    tierReference: "100K",
+    tierReference: "analytics",
     interval: "month",
   },
   enterprise: {
     id: "enterprise",
-    name: "Enterprise",
+    name: "Founder Access",
     priceCents: 820_00, // $820.00
-    managedCapitalUsd: 150_000,
-    description: "Enterprise service tier.",
+    description: "Early-access founder access.",
     isComingSoon: false,
-    tierReference: "150K",
+    tierReference: "founder",
     interval: "month",
   },
 };

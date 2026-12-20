@@ -23,6 +23,10 @@ export interface TradovateIntegration {
 
 export interface TradovateConnectionState {
   loading: boolean;
+  /** Server-reported mode: disabled, demo or read_only. Live is never returned. */
+  mode: 'disabled' | 'demo' | 'read_only';
+  /** Always true in Phase 1. */
+  liveDisabled: boolean;
   connected: boolean;
   integrations: TradovateIntegration[];
   /** False when the server says the feature is switched off (TRADOVATE_ENABLED). */
@@ -53,6 +57,8 @@ export function useTradovateConnection(enabled = true): TradovateConnectionState
   const [connected, setConnected] = useState(false);
   const [integrations, setIntegrations] = useState<TradovateIntegration[]>([]);
   const [featureEnabled, setFeatureEnabled] = useState(true);
+  const [mode, setMode] = useState<'disabled' | 'demo' | 'read_only'>('demo');
+  const [liveDisabled, setLiveDisabled] = useState(true);
   const [welcomeShow, setWelcomeShow] = useState(false);
   const [welcomeSkipped, setWelcomeSkipped] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +69,8 @@ export function useTradovateConnection(enabled = true): TradovateConnectionState
     // (TRADOVATE_ENABLED=false) without a frontend redeploy.
     if (data.enabled === false) {
       setFeatureEnabled(false);
+      setMode('disabled');
+      setLiveDisabled(true);
       setIntegrations([]);
       setConnected(false);
       setWelcomeShow(false);
@@ -70,6 +78,8 @@ export function useTradovateConnection(enabled = true): TradovateConnectionState
       return;
     }
     setFeatureEnabled(true);
+    setMode(data.mode === 'read_only' ? 'read_only' : 'demo');
+    setLiveDisabled(true);
     const list: TradovateIntegration[] = Array.isArray(data.integrations)
       ? (data.integrations as TradovateIntegration[])
       : [];
@@ -152,6 +162,8 @@ export function useTradovateConnection(enabled = true): TradovateConnectionState
 
   return {
     loading,
+    mode,
+    liveDisabled,
     connected,
     integrations,
     enabled: featureEnabled,

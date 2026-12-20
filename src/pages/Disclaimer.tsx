@@ -5,10 +5,12 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import LegalOwnerPlaceholders from '@/components/LegalOwnerPlaceholders';
+import { PHASE1 } from '@/content/phase1';
 
 const Disclaimer = () => {
   const { t } = useTranslation();
-  useDocumentMeta('disclaimer');
+  useDocumentMeta('riskDisclosure');
 
   const sections: Array<{ title: string; body: string }> = [
     { title: t('disclaimerPage.importantRiskTitle'), body: t('disclaimerPage.importantRiskText') },
@@ -43,6 +45,13 @@ const Disclaimer = () => {
             <div className="p-4 border border-yellow-700/40 bg-yellow-950/20 text-yellow-300 text-[10px] font-bold uppercase tracking-widest">
               {t('legalDraftBanner')}
             </div>
+            {PHASE1.legal.riskAdditions.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-4">{section.title}</h2>
+                <p>{section.body}</p>
+              </div>
+            ))}
+            <LegalOwnerPlaceholders />
             {sections.map((section, i) => (
               <div key={i} className={i === 0 ? "p-8 border-l-2 border-[#C5A059] bg-white/5" : undefined}>
                 <h2 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-4">{section.title}</h2>

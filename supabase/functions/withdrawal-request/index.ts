@@ -16,6 +16,7 @@ import {
 import { createGateDb } from "../_shared/kyc/supabaseGateDb.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { featureDisabledBody, isWithdrawalKycGateEnabled } from "../_shared/features.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
@@ -31,6 +32,12 @@ serve(async (req) => {
     });
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  // Phase 1: customer withdrawals are disabled by default and are not part of
+  // the non-custodial early-access product.
+  if (!isFinancialActionEnabled("capital_withdrawal")) {
+    return json(phase1DisabledBody("capital_withdrawal"), 503);
+  }
 
   // Runtime kill switch. Off => REFUSE withdrawals (fail closed). Never allow
   // a KYC-less withdrawal just because the gate was switched off.

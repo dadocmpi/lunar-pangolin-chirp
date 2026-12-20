@@ -1,23 +1,45 @@
-// Canonical plan amounts for the front-end, mirroring the server source of
-// truth in supabase/functions/_shared/plans.ts. The server always wins for
-// what is actually charged; these values are display-only.
+// Canonical Phase 1 access plans for the front-end, mirroring the server source
+// of truth in supabase/functions/_shared/plans.ts.
 //
-// Amounts are USD. The monthly fee may be displayed in the visitor's local
-// currency on the pricing page, but the amount due at checkout is always USD
-// so it matches what the payment provider charges.
+// Phase 1 is a NON-CUSTODIAL early-access product. A plan buys access to
+// software, tools, analytics and onboarding support. It is not an investment,
+// a deposit, managed capital or a profit-sharing arrangement. There is no
+// capital amount in this table because Braxel never receives or manages
+// customer capital.
+//
+// Amounts are USD. The server always wins for what is actually charged; these
+// values are display-only.
 
 export interface PlanPricing {
-  /** Canonical monthly service fee in USD. */
+  /** Canonical monthly software/access fee in USD. */
   monthlyUsd: number;
-  /** Managed capital in USD (futures). */
-  managedCapitalUsd: number;
+  /** Short access-tier name shown on the pricing page. */
+  name: string;
+  /** One-line description of what the access tier includes. */
+  description: string;
 }
 
 export const PLAN_PRICING: Record<string, PlanPricing> = {
-  starter: { monthlyUsd: 200, managedCapitalUsd: 25000 },
-  professional: { monthlyUsd: 350, managedCapitalUsd: 50000 },
-  business: { monthlyUsd: 600, managedCapitalUsd: 100000 },
-  enterprise: { monthlyUsd: 820, managedCapitalUsd: 150000 },
+  starter: {
+    monthlyUsd: 200,
+    name: "Platform Access",
+    description: "Dashboard access, market insights and onboarding support.",
+  },
+  professional: {
+    monthlyUsd: 350,
+    name: "Signal Access",
+    description: "Platform access plus signals when the signal service is available.",
+  },
+  business: {
+    monthlyUsd: 600,
+    name: "Analytics Access",
+    description: "Platform access plus analytics and methodology content.",
+  },
+  enterprise: {
+    monthlyUsd: 820,
+    name: "Founder Access",
+    description: "Full early-access toolset, priority onboarding and direct support.",
+  },
 };
 
 export type PlanId = keyof typeof PLAN_PRICING;

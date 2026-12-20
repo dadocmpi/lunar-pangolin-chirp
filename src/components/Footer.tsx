@@ -12,7 +12,7 @@ const Footer = () => {
   return (
     <footer className="bg-black text-slate-400 pt-20 pb-10 border-t border-white/5">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6">
             <Link to="/" className="flex items-center gap-3.5 group">
               <img 
@@ -45,9 +45,10 @@ const Footer = () => {
           <div>
             <h4 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-8">{t('footer.platform')}</h4>
             <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest">
+              <li><Link to="/early-access" className="hover:text-[#D4AF37] transition-colors">{t('nav.earlyAccess')}</Link></li>
               <li><Link to="/pricing" className="hover:text-[#D4AF37] transition-colors">{t('nav.pricing')}</Link></li>
-              <li><Link to="/accounts" className="hover:text-[#D4AF37] transition-colors">{t('nav.buyAccount')}</Link></li>
               <li><Link to="/how-it-works" className="hover:text-[#D4AF37] transition-colors">{t('nav.howItWorks')}</Link></li>
+              <li><Link to="/tradovate" className="hover:text-[#D4AF37] transition-colors">{t('nav.tradovateInfo')}</Link></li>
             </ul>
           </div>
 
@@ -56,6 +57,7 @@ const Footer = () => {
             <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest">
               <li><Link to="/about" className="hover:text-[#D4AF37] transition-colors">{t('nav.about')}</Link></li>
               <li><Link to="/contact" className="hover:text-[#D4AF37] transition-colors">{t('nav.contact')}</Link></li>
+              <li><Link to="/faq" className="hover:text-[#D4AF37] transition-colors">{t('nav.faq')}</Link></li>
               <li><Link to="/terms" className="hover:text-[#D4AF37] transition-colors">{t('footer.terms')}</Link></li>
             </ul>
           </div>
@@ -65,7 +67,7 @@ const Footer = () => {
             <ul className="space-y-6">
               <li className="flex items-start gap-3">
                 <Mail className="text-[#D4AF37] shrink-0" size={16} />
-                <a href="mailto:marketsbraxel@ouvidor.net" className="text-[10px] font-bold uppercase tracking-widest hover:text-[#D4AF37] transition-colors">marketsbraxel@ouvidor.net</a>
+                <a href="mailto:marketsbraxel@ouvidor.net" className="text-[10px] font-bold uppercase tracking-widest hover:text-[#D4AF37] transition-colors break-all">marketsbraxel@ouvidor.net</a>
               </li>
             </ul>
           </div>
@@ -100,7 +102,7 @@ const Footer = () => {
           <div className="flex gap-8">
             <Link to="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
             <Link to="/terms" className="hover:text-white transition-colors">{t('footer.terms')}</Link>
-            <Link to="/disclaimer" className="hover:text-white transition-colors">{t('footer.disclaimer')}</Link>
+            <Link to="/risk-disclosure" className="hover:text-white transition-colors">{t('footer.riskDisclosure')}</Link>
           </div>
         </div>
       </div>

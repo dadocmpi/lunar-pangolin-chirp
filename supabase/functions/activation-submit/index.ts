@@ -41,6 +41,7 @@ import { isTestPaymentMode } from "../_shared/payments-flag.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { requireUser, UnauthorizedError } from "../_shared/tradovate/auth.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
+import { isFinancialActionEnabled, phase1DisabledBody } from "../_shared/phase1.ts";
 
 const BUCKET = "activation-receipts";
 
@@ -55,6 +56,9 @@ serve(async (req) => {
     });
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!isFinancialActionEnabled("paid_access_subscription")) {
+    return json(phase1DisabledBody("paid_access_subscription"), 503);
+  }
 
   const config = activationConfigFromEnv();
   // Runtime kill switch. Off => the whole flow is refused (fail closed).

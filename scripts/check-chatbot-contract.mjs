@@ -593,7 +593,7 @@ check('a customer-interest message is answered', interestReply.type === 'answere
 const switchReply = await chat.handleChat({ message: 'fala português', locale: 'en', history: [] }, DEPS);
 check('a language switch does not list languages', switchReply.locale === 'pt' && !/português.*inglês.*espanhol|english.*spanish.*portuguese/i.test(switchReply.reply));
 const cheapest = await chat.handleChat({ message: 'which one is the cheapest?', locale: 'en', history: [] }, DEPS);
-check('the cheapest plan is the canonical Starter plan', /Starter/.test(cheapest.reply) && cheapest.reply.includes('$200.00'));
+check('the cheapest plan is the canonical Platform Access plan', /Platform Access/.test(cheapest.reply) && cheapest.reply.includes('$200.00'));
 const paymentThen = await chat.handleChat({
   message: 'and then?',
   locale: 'en',
@@ -608,10 +608,10 @@ const planThen = await chat.handleChat({
   locale: 'en',
   history: [
     { role: 'user', content: 'what plans do you have?' },
-    { role: 'assistant', content: 'Starter, Professional, Business and Enterprise.' },
+    { role: 'assistant', content: 'Platform Access, Signal Access, Analytics Access and Founder Access.' },
   ],
 }, DEPS);
-check('an ordinal follow-up resolves to the canonical second plan', /Professional/.test(planThen.reply) && planThen.reply.includes('$350.00'));
+check('an ordinal follow-up resolves to the canonical second plan', /Signal Access/.test(planThen.reply) && planThen.reply.includes('$350.00'));
 
 // Knowledge coverage: every approved article carries a safety classification.
 const safetyMissing = chat.KNOWLEDGE_ARTICLES.filter((a) => !a.safety || typeof a.escalate !== 'boolean');

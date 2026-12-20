@@ -118,7 +118,7 @@ export interface KnowledgeArticle {
 function planFacts(): string {
   return PLAN_IDS.map((id) => {
     const plan = PLANS[id];
-    return `${plan.name}: $${(plan.priceCents / 100).toFixed(2)} USD per month, ${plan.managedCapitalUsd.toLocaleString("en-US")} USD managed capital reference.`;
+    return `${plan.name}: $${(plan.priceCents / 100).toFixed(2)} USD per month for software and tool access.`;
   }).join(" ");
 }
 
