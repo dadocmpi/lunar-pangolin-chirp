@@ -45,6 +45,7 @@ for (const path of routes) {
     const text = document.body.innerText || '';
     return {
       title: document.title,
+      path: location.pathname,
       h1: document.querySelectorAll('h1').length,
       h1Text: document.querySelector('h1')?.innerText || '',
       desc: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
@@ -85,7 +86,10 @@ for (const path of routes) {
     check(`route ${path} is indexable`, /index/.test(info.robots), info.robots);
   }
   const key = info.title;
-  if (path !== '/an-invalid-route') {
+  // Protected routes redirect an anonymous visitor to /login; sharing the
+  // login title is expected and is not a public-route metadata collision.
+  const protectedRedirect = info.path === '/login' && path !== '/login';
+  if (path !== '/an-invalid-route' && !protectedRedirect) {
     check(`route ${path} title is unique`, !titles.has(key), `duplicate with ${titles.get(key)}`);
     titles.set(key, path);
   }
