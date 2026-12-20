@@ -46,6 +46,7 @@ import {
   type CheckoutMethodId,
   type CheckoutResponse,
 } from "@/lib/checkout";
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 interface ApplicationRecord {
   id: string;
@@ -109,6 +110,7 @@ const FIELD_ELEMENT_IDS: Partial<Record<CheckoutFieldKey, string>> = {
 
 const Checkout = () => {
   const { t } = useTranslation();
+  useDocumentMeta('checkout');
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -570,15 +572,18 @@ const Checkout = () => {
     return (
       <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
         <Navbar />
-        <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
+        <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <Link
             to="/pricing"
             className="mb-12 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
             <ArrowLeft size={14} aria-hidden="true" /> {t("nav.pricing")}
           </Link>
+          <h1 className="mb-6 text-3xl font-black uppercase tracking-tight md:text-4xl">
+            {t("checkoutPage.title")}
+          </h1>
           <PaymentsDisabledNotice />
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -612,7 +617,7 @@ const Checkout = () => {
     <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
 
-      <main className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
+      <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <Link
           to="/pricing"
           className="mb-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
@@ -834,7 +839,7 @@ const Checkout = () => {
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       <Footer />
     </div>

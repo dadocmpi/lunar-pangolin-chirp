@@ -1,30 +1,18 @@
 import React from 'react';
-import { Shield, Target, Eye, Users, Award, Globe, Landmark, Zap } from 'lucide-react';
+import { Shield, Target, Eye, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import MarketTicker from '@/components/MarketTicker';
-import TeamCard from '@/components/TeamCard';
 
 const About = () => {
   const { t } = useTranslation();
   useDocumentMeta('about');
 
-  const teamMembers = [
-    {
-      name: t('about.team.0.name'),
-      role: t('about.team.0.role'),
-      bio: t('about.team.0.bio'),
-      photo: t('about.team.0.photo'),
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
-      <MarketTicker />
-      <section className="relative pt-[200px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
             <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
@@ -50,51 +38,26 @@ const About = () => {
               {t('about.historyDesc2')}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-px bg-white/5">
-            {[{ label: t('about.stats.founded'), value: "2026", icon: <Landmark size={20} /> },
-            { label: t('about.stats.users'), value: "500+", icon: <Users size={20} /> },
-            { label: t('about.stats.uptime'), value: "99.9%", icon: <Zap size={20} /> },
-            { label: t('about.stats.support'), value: "24/7", icon: <Globe size={20} /> }].map((stat, i) => (
-              <div key={i} className="p-10 bg-[#080B12] flex flex-col items-center justify-center text-center hover:bg-white/[0.02] transition-all group">
-                <div className="text-[#D4AF37] mb-4 group-hover:scale-110 transition-transform">{stat.icon}</div>
-                <p className="text-[24px] font-serif font-bold text-white mb-1">{stat.value}</p>
-                <p className="text-[10px] font-bold uppercase tracking-[2px] text-slate-500">{stat.label}</p>
-              </div>
-            ))}
+          <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
+            <div className="flex items-start gap-4">
+              <Info className="text-[#D4AF37] shrink-0 mt-1" size={22} aria-hidden="true" />
+              <p className="text-slate-300 text-[13px] leading-relaxed">{t('truth.body')}</p>
+            </div>
           </div>
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5">
-          {[{ icon: <Target size={32} />, title: t('about.values.mission'), desc: t('about.values.missionDesc') },
-          { icon: <Eye size={32} />, title: t('about.values.vision'), desc: t('about.values.visionDesc') },
-          { icon: <Shield size={32} />, title: t('about.values.values'), desc: t('about.values.valuesDesc') }].map((item, i) => (
+          {[
+            { icon: <Target size={32} />, title: t('about.values.mission'), desc: t('about.values.missionDesc') },
+            { icon: <Eye size={32} />, title: t('about.values.vision'), desc: t('about.values.visionDesc') },
+            { icon: <Shield size={32} />, title: t('about.values.values'), desc: t('about.values.valuesDesc') },
+          ].map((item, i) => (
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-center text-center hover:bg-white/[0.02] transition-all group">
               <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">{item.icon}</div>
               <h3 className="text-[11px] font-bold uppercase tracking-[3px] mb-4 text-white">{item.title}</h3>
               <p className="text-slate-500 text-[12px] leading-relaxed">{item.desc}</p>
             </div>
           ))}
-        </section>
-
-        {/* Leadership Team Section */}
-        <section>
-          <div className="mb-16 text-center">
-            <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.teamBadge', 'LEADERSHIP')}</span>
-            <h2 className="font-serif text-[24px] md:text-[32px] font-bold uppercase tracking-tight">{t('about.teamTitle')}</h2>
-            <p className="text-slate-400 text-[14px] mt-6 max-w-[680px] mx-auto leading-relaxed">{t('about.teamDesc')}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
-            {teamMembers.map((member, i) => (
-              <TeamCard 
-                key={i} 
-                name={member.name} 
-                role={member.role} 
-                bio={member.bio} 
-                photo={member.photo} 
-              />
-            ))}
-          </div>
         </section>
       </div>
 

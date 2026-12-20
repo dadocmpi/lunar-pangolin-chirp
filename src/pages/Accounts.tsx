@@ -44,7 +44,7 @@ const Accounts = () => {
         <div className="container mx-auto px-6 md:px-8 pt-[160px] pb-24 max-w-2xl">
           <h1 className="font-serif text-[28px] md:text-[40px] font-bold uppercase tracking-tighter mb-6">{t('accounts.disabledTitle')}</h1>
           <p className="text-slate-400 text-[14px] leading-relaxed mb-8">{t('accounts.disabledBody')}</p>
-          <Link to="/contact">
+          <Link to="/contact?topic=access">
             <Button className="bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-10 h-14 text-[11px] font-black uppercase tracking-[0.2em]">
               {t('accounts.disabledCta')}
             </Button>

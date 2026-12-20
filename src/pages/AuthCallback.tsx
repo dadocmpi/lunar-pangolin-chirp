@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { notifyOwnerInBackground } from '@/lib/notifyOwner';
 import { classifyLinkError, readLinkError } from '@/lib/authFlow';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const LINK_ERROR_KEY = {
   expired: 'authCallback.expiredLink',
@@ -15,6 +16,7 @@ const LINK_ERROR_KEY = {
 
 const AuthCallback = () => {
   const { t } = useTranslation();
+  useDocumentMeta('authCallback');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
@@ -107,7 +109,7 @@ const AuthCallback = () => {
         setStatus('error');
         setErrorMessage(t('authCallback.invalidLink'));
       } catch (error: unknown) {
-        console.error('Auth callback error:', error);
+        // Never log the provider error object; it can contain tokens.
         showLinkError(
           (error as { code?: string } | null)?.code,
           error instanceof Error ? error.message : null,
@@ -124,7 +126,7 @@ const AuthCallback = () => {
         {status === 'loading' && (
           <>
             <div className="w-16 h-16 border-4 border-[#C5A059] border-t-transparent rounded-full animate-spin mx-auto mb-6" />
-            <h2 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmingTitle')}</h2>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmingTitle')}</h1>
             <p className="text-slate-400">{t('authCallback.confirmingDesc')}</p>
           </>
         )}
@@ -136,7 +138,7 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmedTitle')}</h2>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmedTitle')}</h1>
             <p className="text-slate-400 mb-4">{t('authCallback.confirmedDesc')}</p>
             <p className="text-[#C5A059] text-sm">{t('authCallback.redirecting')}</p>
           </>
@@ -149,7 +151,7 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-white mb-2">{t('authCallback.failedTitle')}</h2>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.failedTitle')}</h1>
             <p className="text-slate-400 mb-4">{errorMessage}</p>
             <button
               onClick={() => navigate('/login', { replace: true })}

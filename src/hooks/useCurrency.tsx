@@ -1,13 +1,9 @@
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  getUserCountry,
-  getCurrencyByCountry,
   convertFromUSD,
   formatCurrency,
   formatUsdAmount,
-  fetchLiveExchangeRates,
-  countryCurrencyMap,
 } from "@/services/currencyService";
 
 interface CurrencyContextType {
@@ -36,43 +32,12 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [ratesReady, setRatesReady] = useState(false);
 
+  // Prices are quoted and charged in USD. We intentionally do not call an
+  // external IP-geolocation service: it is rate-limited, unreliable, and a
+  // local-currency estimate could imply a price we do not actually charge.
   useEffect(() => {
-    const detectCountry = async () => {
-      try {
-        const country = await getUserCountry();
-        setCountryCode(country);
-        const info = getCurrencyByCountry(country);
-        setCurrencyInfo(info);
-        try {
-          sessionStorage.setItem("userCountry_v2", country);
-          sessionStorage.setItem(
-            "userCurrency_v2",
-            JSON.stringify(info),
-          );
-        } catch { /* ignore */ }
-      } catch (error) {
-        console.error("Error detecting country:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    // fetchLiveExchangeRates is a no-op in Option A.
-    // To enable live rates, deploy a server-side fx-rates Edge Function.
-    fetchLiveExchangeRates()
-      .then(() => setRatesReady(true))
-      .catch(() => setRatesReady(true));
-
-    const cachedCountry = sessionStorage.getItem("userCountry_v2");
-    const cachedInfo = sessionStorage.getItem("userCurrency_v2");
-
-    if (cachedCountry && cachedInfo) {
-      setCountryCode(cachedCountry);
-      setCurrencyInfo(JSON.parse(cachedInfo));
-      setIsLoading(false);
-    } else {
-      detectCountry();
-    }
+    setIsLoading(false);
+    setRatesReady(true);
   }, []);
 
   const convertPrice = (amountUSD: number): string => {

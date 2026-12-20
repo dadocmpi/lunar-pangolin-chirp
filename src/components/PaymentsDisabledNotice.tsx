@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -17,6 +17,9 @@ import { useTranslation } from 'react-i18next';
  */
 export const PaymentsDisabledNotice = () => {
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
+  const plan = searchParams.get('plan');
+  const contactHref = plan ? `/contact?topic=access&plan=${encodeURIComponent(plan)}` : '/contact?topic=access';
   return (
     <div className="space-y-8 animate-fadeInUp">
       <div className="p-6 border border-yellow-700/50 bg-yellow-950/20 text-yellow-300 text-[10px] font-bold uppercase tracking-widest flex items-start gap-4">
@@ -41,7 +44,13 @@ export const PaymentsDisabledNotice = () => {
           {t('paymentsDisabled.managedBy')}
         </p>
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            to={contactHref}
+            className="inline-block px-8 py-4 bg-[#C5A059] text-[#05070A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#E4C980] transition-colors"
+          >
+            {t('paymentsDisabled.contactCta')}
+          </Link>
           <Link
             to="/pricing"
             className="inline-block px-8 py-4 bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-colors"

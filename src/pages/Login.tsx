@@ -12,9 +12,11 @@ import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { fetchProfile } from '@/lib/profile';
 import { classifyAuthError, isRecoveryRedirect } from '@/lib/authFlow';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const Login = () => {
   const { t } = useTranslation();
+  useDocumentMeta('login');
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,8 +48,8 @@ const Login = () => {
           return { path: '/complete-profile', state: { from, plan } };
         }
       }
-    } catch (err) {
-      console.error('Profile completion check failed:', err);
+    } catch {
+      // A profile read failure must never block the dashboard.
     }
     return { path: from, state: { plan } };
   }, [from, plan]);
@@ -72,8 +74,8 @@ const Login = () => {
           setEmail(savedEmail);
           setRememberMe(true);
         }
-      } catch (err) {
-        console.error('Session check error:', err);
+      } catch {
+        // Fail open to the signed-out form; no provider text is shown.
       } finally {
         setLoading(false);
       }
@@ -92,8 +94,7 @@ const Login = () => {
       });
       if (error) throw error;
       showSuccess(t('auth.resetPasswordSent'));
-    } catch (err) {
-      console.error('Password reset error:', err);
+    } catch {
       showError(t('auth.resetPasswordError'));
     }
   };
@@ -177,8 +178,8 @@ const Login = () => {
 
       const dest = await resolveDestination();
       navigate(dest.path, { state: dest.state });
-    } catch (error: unknown) {
-      showError(error instanceof Error ? error.message : t('auth.loginErrorMessage'));
+    } catch {
+      showError(t('auth.loginErrorMessage'));
     } finally {
       setLoading(false);
     }

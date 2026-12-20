@@ -16,6 +16,7 @@ import {
   type ProfileErrors,
   type ProfileFields,
 } from '@/lib/profileValidation';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const EMPTY: ProfileFields = {
   fullName: '',
@@ -37,6 +38,7 @@ const EMPTY: ProfileFields = {
  */
 const CompleteProfile = () => {
   const { t } = useTranslation();
+  useDocumentMeta('completeProfile');
   const navigate = useNavigate();
   const location = useLocation();
   const [loading, setLoading] = useState(true);

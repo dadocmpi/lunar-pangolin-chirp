@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { CurrencyProvider } from "./hooks/useCurrency";
+import { useTranslation } from "react-i18next";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -43,11 +44,24 @@ const CheckoutSuccess = lazy(() => import("./pages/CheckoutSuccess"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Instant page transition wrapper - no loading delay
-const PageTransition = ({ children }: { children: React.ReactNode }) => (
-  <div className="page-enter">
-    {children}
-  </div>
-);
+const PageTransition = ({ children, ownMain = false }: { children: React.ReactNode; ownMain?: boolean }) => {
+  const { t } = useTranslation();
+  return (
+    <div className="page-enter">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-[200] focus:bg-[#C5A059] focus:px-4 focus:py-2 focus:text-[#05070A]"
+      >
+        {t('a11y.skipToContent')}
+      </a>
+      {ownMain ? children : (
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+      )}
+    </div>
+  );
+};
 
 // Themed fallback shown while a lazy page chunk is fetched. It matches the
 // app's black background so a slow network never flashes an unstyled screen.
@@ -60,10 +74,10 @@ const RouteFallback = () => (
 // Each route is wrapped in its own ErrorBoundary so a failing page — or a
 // failed dynamic-import chunk — is contained instead of unmounting the whole
 // app into a black screen.
-const RouteView = ({ children }: { children: React.ReactNode }) => (
+const RouteView = ({ children, ownMain = false }: { children: React.ReactNode; ownMain?: boolean }) => (
   <ErrorBoundary>
     <Suspense fallback={<RouteFallback />}>
-      <PageTransition>{children}</PageTransition>
+      <PageTransition ownMain={ownMain}>{children}</PageTransition>
     </Suspense>
   </ErrorBoundary>
 );
@@ -92,11 +106,11 @@ const App = () => (
             <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
             <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
             <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
-            <Route path="/dashboard/*" element={<RouteView><Dashboard /></RouteView>} />
+            <Route path="/dashboard/*" element={<RouteView ownMain><Dashboard /></RouteView>} />
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
             <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
-            <Route path="/checkout" element={<RouteView><Checkout /></RouteView>} />
+            <Route path="/checkout" element={<RouteView ownMain><Checkout /></RouteView>} />
             <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
             <Route path="*" element={<RouteView><NotFound /></RouteView>} />
           </Routes>
