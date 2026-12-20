@@ -49,7 +49,8 @@ import {
   Plug,
   BadgeCheck,
   Layers,
-  LifeBuoy
+  LifeBuoy,
+  ShieldAlert
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -80,6 +81,7 @@ import {
   type TradeLike,
   type WithdrawalLike,
 } from '@/lib/dashboardData';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 /** "2026-06" -> a short localized month label, e.g. "Jun 2026". */
 function formatMonthLabel(key: string): string {
@@ -97,7 +99,7 @@ function formatDateTime(iso: string | null | undefined): string {
   return d.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
 }
 
-const Dashboard = () => {
+const DashboardInner = () => {
   const { t, i18n } = useTranslation();
   const { convertPrice, currency } = useCurrency();
   const locale = useLanguageLocale();
@@ -179,6 +181,7 @@ const Dashboard = () => {
   const execution = useExecutionCapability(activation.config.enabled);
   const [settingsTab, setSettingsTab] = useState('profile');
   const [loading, setLoading] = useState(true);
+  const [unauthenticated, setUnauthenticated] = useState(false);
   interface ServiceRecord {
     id: string;
     name?: string | null;
@@ -235,15 +238,11 @@ const Dashboard = () => {
     // Dashboard needs auth to show anything. Without Supabase configured there
     // is no session to read, so fail closed to the unauthenticated state instead
     // of throwing from the client proxy.
-    if (!isSupabaseConfigured()) {
-      setLoading(false);
-      return;
-    }
-
     fetchData();
 
     const setupRealtime = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user ?? null;
       if (!user) return;
 
       // Subscribe to services changes (for portfolio updates)
@@ -297,9 +296,11 @@ const Dashboard = () => {
 
   const fetchData = async () => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user ?? null;
       if (!user) {
-        navigate('/login');
+        setUnauthenticated(true);
+        setLoading(false);
         return;
       }
       setUser(user);
@@ -509,6 +510,10 @@ const Dashboard = () => {
   // KYC no longer blocks the terminal. It is enforced only at withdrawal time
   // (server-side), and remains optional/voluntary in Settings.
 
+  if (unauthenticated) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#05070A]">
@@ -634,7 +639,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <main className="mx-auto max-w-[1480px] px-4 pb-24 pt-8 md:px-8">
+        <main id="main-content" className="mx-auto max-w-[1480px] px-4 pb-24 pt-8 md:px-8">
 
             {/* The bare /dashboard URL lands on the accounts domain. */}
             {routeSegment === '' && <Navigate to="/dashboard/accounts" replace />}
@@ -1260,6 +1265,70 @@ const Dashboard = () => {
       </SupportChatbotBoundary>
     </div>
   );
+};
+
+const DashboardUnavailable = () => {
+  const { t } = useTranslation();
+  return (
+    <main
+      id="main-content"
+      className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#05070A] px-6 text-center"
+    >
+      <ShieldAlert className="text-[#C5A059]" size={40} aria-hidden="true" />
+      <h1 className="text-2xl font-black uppercase tracking-tight text-white">
+        {t('dashboard.authUnavailableTitle')}
+      </h1>
+      <p className="max-w-md text-[12px] leading-relaxed text-slate-400">
+        {t('dashboard.authUnavailableBody')}
+      </p>
+      <Link
+        to="/contact?topic=access"
+        className="bg-[#C5A059] px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#05070A]"
+      >
+        {t('nav.contact')}
+      </Link>
+    </main>
+  );
+};
+
+const DashboardAuthGate = () => {
+  const { t } = useTranslation();
+  const [authState, setAuthState] = useState<'loading' | 'authed' | 'anonymous'>('loading');
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => {
+        if (!cancelled) setAuthState(session ? 'authed' : 'anonymous');
+      })
+      .catch(() => {
+        if (!cancelled) setAuthState('anonymous');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (authState === 'loading') {
+    return (
+      <main id="main-content" className="flex min-h-screen items-center justify-center bg-[#05070A]">
+        <Loader2 className="animate-spin text-[#C5A059]" size={44} aria-hidden="true" />
+        <span className="sr-only">{t('dashboard.loading')}</span>
+      </main>
+    );
+  }
+
+  if (authState === 'anonymous') {
+    return <Navigate to="/login" replace state={{ from: '/dashboard' }} />;
+  }
+
+  return <DashboardInner />;
+};
+
+const Dashboard = () => {
+  useDocumentMeta('dashboard', { noIndex: true });
+  if (!isSupabaseConfigured()) return <DashboardUnavailable />;
+  return <DashboardAuthGate />;
 };
 
 export default Dashboard;

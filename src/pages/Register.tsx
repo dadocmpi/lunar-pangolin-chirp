@@ -20,6 +20,7 @@ import {
   type ProfileErrors,
   type ProfileFields,
 } from '@/lib/profileValidation';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const EMPTY_DETAILS: ProfileFields = {
   fullName: '',
@@ -36,6 +37,7 @@ const EMPTY_DETAILS: ProfileFields = {
 
 const Register = () => {
   const { t } = useTranslation();
+  useDocumentMeta('register');
   const [step, setStep] = useState<1 | 2>(1);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
@@ -69,8 +71,16 @@ const Register = () => {
     e.preventDefault();
     setStepOneError(null);
 
-    if (password.length < 6) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStepOneError(t('auth.invalidEmail'));
+      return;
+    }
+    if (password.length < 8) {
       setStepOneError(t('auth.passwordTooShort'));
+      return;
+    }
+    if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      setStepOneError(t('auth.passwordStrength'));
       return;
     }
     if (password !== confirmPassword) {
@@ -137,13 +147,11 @@ const Register = () => {
       setStep(2);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : '';
-      // With email confirmation off Supabase reports an existing address as an
-      // error. Never echo it: it would confirm that the email is registered.
-      setStepOneError(
-        isExistingAccountError(message)
-          ? t('auth.registerErrorMessage')
-          : message || t('auth.registerErrorMessage'),
-      );
+      // Anti-enumeration: both branches return the same neutral message. The
+      // classification only ensures we never surface the provider's
+      // "already registered" text.
+      const existing = isExistingAccountError(message);
+      setStepOneError(existing ? t('auth.registerErrorMessage') : t('auth.registerErrorMessage'));
     } finally {
       setLoading(false);
     }
@@ -192,8 +200,8 @@ const Register = () => {
       }
       showSuccess(t('signup.detailsSaved'));
       navigate(from, { state: { plan }, replace: true });
-    } catch (error: unknown) {
-      showError(error instanceof Error ? error.message : t('signup.saveError'));
+    } catch {
+      showError(t('signup.saveError'));
     } finally {
       setLoading(false);
     }

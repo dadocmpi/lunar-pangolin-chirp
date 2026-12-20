@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -10,13 +10,17 @@ import { useTranslation } from 'react-i18next';
  *
  * Rendered when the payments flag is off. The rule lives in ONE place:
  * `src/lib/paymentsFlag.ts` — `isPaymentsEnabled()` is true when either
- * `VITE_PAYMENTS_ENABLED` (live) or `VITE_TEST_PAYMENT_MODE` (test) is "true".
+ * `VITE_PAYMENTS_ENABLED` (live) or `VITE_TEST_PAYMENT_MODE` (test) is "true"
+ * AND the owner approval `VITE_PAYMENTS_APPROVED` is "true".
  *
  * No payment buttons, forms, or checkout flow are rendered. This is NOT
  * test-mode UI; it is the production default.
  */
 export const PaymentsDisabledNotice = () => {
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
+  const plan = searchParams.get('plan');
+  const contactHref = plan ? `/contact?topic=access&plan=${encodeURIComponent(plan)}` : '/contact?topic=access';
   return (
     <div className="space-y-8 animate-fadeInUp">
       <div className="p-6 border border-yellow-700/50 bg-yellow-950/20 text-yellow-300 text-[10px] font-bold uppercase tracking-widest flex items-start gap-4">
@@ -41,7 +45,13 @@ export const PaymentsDisabledNotice = () => {
           {t('paymentsDisabled.managedBy')}
         </p>
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            to={contactHref}
+            className="inline-block px-8 py-4 bg-[#C5A059] text-[#05070A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#E4C980] transition-colors"
+          >
+            {t('paymentsDisabled.contactCta')}
+          </Link>
           <Link
             to="/pricing"
             className="inline-block px-8 py-4 bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-colors"

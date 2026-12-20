@@ -46,6 +46,7 @@ import {
   type CheckoutMethodId,
   type CheckoutResponse,
 } from "@/lib/checkout";
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 interface ApplicationRecord {
   id: string;
@@ -109,6 +110,7 @@ const FIELD_ELEMENT_IDS: Partial<Record<CheckoutFieldKey, string>> = {
 
 const Checkout = () => {
   const { t } = useTranslation();
+  useDocumentMeta('checkout', { noIndex: true });
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -154,6 +156,10 @@ const Checkout = () => {
   );
 
   useEffect(() => {
+    if (!paymentsEnabled) {
+      setLoading(false);
+      return;
+    }
     if (!isSupabaseConfigured()) {
       setLoading(false);
       return;
@@ -161,7 +167,8 @@ const Checkout = () => {
 
     let cancelled = false;
     const load = async () => {
-      const { data: { user: authUser } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const authUser = session?.user ?? null;
       if (cancelled) return;
       if (!authUser) {
         // Return to the exact plan after login. The query string survives the
@@ -222,7 +229,7 @@ const Checkout = () => {
     return () => {
       cancelled = true;
     };
-  }, [navigate, resolvedPlanKey, statePlan]);
+  }, [navigate, paymentsEnabled, resolvedPlanKey, statePlan]);
 
   // Provider availability is server-driven. When the endpoint is unreachable we
   // keep every method selectable; the payment functions still enforce the real
@@ -570,15 +577,18 @@ const Checkout = () => {
     return (
       <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
         <Navbar />
-        <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
+        <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <Link
             to="/pricing"
             className="mb-12 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
             <ArrowLeft size={14} aria-hidden="true" /> {t("nav.pricing")}
           </Link>
+          <h1 className="mb-6 text-3xl font-black uppercase tracking-tight md:text-4xl">
+            {t("checkoutPage.title")}
+          </h1>
           <PaymentsDisabledNotice />
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -612,7 +622,7 @@ const Checkout = () => {
     <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
 
-      <main className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
+      <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <Link
           to="/pricing"
           className="mb-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
@@ -834,7 +844,7 @@ const Checkout = () => {
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       <Footer />
     </div>

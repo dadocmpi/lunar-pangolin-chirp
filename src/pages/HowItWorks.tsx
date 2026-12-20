@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import MarketTicker from '@/components/MarketTicker';
 
 const HowItWorks = () => {
   const { t } = useTranslation();
@@ -29,7 +28,6 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
-      <MarketTicker />
 
       <section className="relative pt-[160px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
@@ -61,7 +59,7 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
         <section className="mt-24 p-16 border border-white/5 bg-[#080B12] text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)] pointer-events-none" />
           <h2 className="text-[20px] md:text-[28px] font-serif font-bold uppercase tracking-tighter mb-10 relative z-10">{t('howItWorks.cta')}</h2>
-          <Link to="/register" className="relative z-10">
+          <Link to="/contact?topic=access" className="relative z-10">
             <Button className="bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-16 h-16 text-[12px] font-black uppercase tracking-[2px] transition-all border-none">
               {t('howItWorks.ctaBtn')}
             </Button>

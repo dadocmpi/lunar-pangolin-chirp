@@ -9,6 +9,7 @@ import { isSupabaseConfigured, supabase } from '@/integrations/supabase/client';
 import { showSuccess, showError } from '@/utils/toast';
 import { useTranslation } from 'react-i18next';
 import { classifyLinkError, isRecoveryRedirect, readLinkError } from '@/lib/authFlow';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 type Phase = 'loading' | 'ready' | 'invalid';
 
@@ -57,6 +58,7 @@ const RESET_ERROR_KEY = {
  */
 const ResetPassword = () => {
   const { t } = useTranslation();
+  useDocumentMeta('resetPassword', { noIndex: true });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [phase, setPhase] = useState<Phase>('loading');

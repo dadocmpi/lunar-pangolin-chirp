@@ -25,6 +25,15 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isSupabaseConfigured()) {
       setIsLoggedIn(false);
       setUserEmail('');
@@ -193,7 +202,7 @@ const Navbar = () => {
               {t('nav.login')}
             </Link>
             
-            <Link to="/register">
+            <Link to="/contact?topic=access">
               <button className="bg-[#D4AF37] text-black text-[10px] font-black tracking-[0.25em] uppercase font-tech px-8 py-3.5 rounded-none hover:bg-white hover:-translate-y-[1px] transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
                 {t('nav.openAccount')}
               </button>
@@ -202,12 +211,12 @@ const Navbar = () => {
         )}
       </div>
 
-      <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)}>
+      <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={isOpen} aria-controls="mobile-nav">
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
       {isOpen && (
-        <div className="absolute top-24 left-0 w-full h-[calc(100vh-96px)] bg-black border-b border-white/10 p-10 flex flex-col gap-8 lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 overflow-y-auto">
+        <div id="mobile-nav" className="absolute top-24 left-0 w-full h-[calc(100vh-96px)] bg-black border-b border-white/10 p-10 flex flex-col gap-8 lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 overflow-y-auto">
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -259,7 +268,7 @@ const Navbar = () => {
                 <Link to="/login" onClick={() => setIsOpen(false)} className="block text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech">
                   {t('nav.login')}
                 </Link>
-                <Link to="/register" onClick={() => setIsOpen(false)}>
+                <Link to="/contact?topic=access" onClick={() => setIsOpen(false)}>
                   <button className="w-full bg-[#D4AF37] text-black text-[11px] font-black tracking-[0.3em] uppercase font-tech px-6 py-5 rounded-none">
                     {t('nav.openAccount')}
                   </button>

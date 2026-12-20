@@ -1,27 +1,25 @@
 "use client";
 
 import React from 'react';
-import { Check, Zap, Award, ShieldCheck, Crown } from 'lucide-react';
+import { Zap, Award, ShieldCheck, Crown, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import MarketTicker from '@/components/MarketTicker';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useCurrency } from '@/hooks/useCurrency';
 import { PLAN_PRICING, formatUsd } from '@/lib/plans';
+import { isPaymentsEnabled } from '@/lib/paymentsFlag';
 
 const Pricing = () => {
   const { t } = useTranslation();
   useDocumentMeta('pricing');
   const navigate = useNavigate();
   const { isLoading, formatManagedCapital } = useCurrency();
+  const paymentsEnabled = isPaymentsEnabled();
 
-  // Single source of truth: the canonical client plan table (src/lib/plans.ts),
-  // which mirrors the server table. Prices are rendered in USD, matching the
-  // amount actually charged at checkout.
   const USD = PLAN_PRICING;
 
   const plans = [
@@ -29,55 +27,30 @@ const Pricing = () => {
       id: "starter",
       name: t('plans.starter'),
       price: formatUsd(USD.starter.monthlyUsd),
-      priceUSD: USD.starter.monthlyUsd,
       managedCapital: formatManagedCapital(USD.starter.managedCapitalUsd),
       iconType: "zap",
-      features: [
-        t('plans.features.automation'),
-        t('plans.features.accountManagement'),
-        t('plans.features.emailSupport'),
-        t('plans.features.controlledRisk'),
-      ],
     },
     {
       id: "professional",
       name: t('plans.professional'),
       price: formatUsd(USD.professional.monthlyUsd),
-      priceUSD: USD.professional.monthlyUsd,
       managedCapital: formatManagedCapital(USD.professional.managedCapitalUsd),
       iconType: "award",
-      features: [
-        t('plans.features.starterFeatures'),
-        t('plans.features.prioritySupport'),
-        t('plans.features.detailedLogs'),
-      ],
-      popular: true
+      popular: true,
     },
     {
       id: "business",
       name: t('plans.business'),
       price: formatUsd(USD.business.monthlyUsd),
-      priceUSD: USD.business.monthlyUsd,
       managedCapital: formatManagedCapital(USD.business.managedCapitalUsd),
       iconType: "shield",
-      features: [
-        t('plans.features.proFeatures'),
-        t('plans.features.multiAccount'),
-        t('plans.features.weeklyReports'),
-      ],
     },
     {
       id: "enterprise",
       name: t('plans.enterprise'),
       price: formatUsd(USD.enterprise.monthlyUsd),
-      priceUSD: USD.enterprise.monthlyUsd,
       managedCapital: formatManagedCapital(USD.enterprise.managedCapitalUsd),
       iconType: "crown",
-      features: [
-        t('plans.features.advancedFeatures'),
-        t('plans.features.support247'),
-        t('plans.features.dedicatedManager'),
-      ],
     }
   ];
 
@@ -91,23 +64,21 @@ const Pricing = () => {
     }
   };
 
-  const handleSelectPlan = (plan: {
-    id: string;
-    name: string;
-    price: string;
-    priceUSD: number;
-  }) => {
-    // The query survives a login round-trip and a refresh; the state makes
-    // the first render instant. The server still re-derives the plan/price.
-    navigate(`/checkout?plan=${plan.id}`, { state: { plan } });
+  const handleSelectPlan = (planId: string) => {
+    // Payments off: the only safe action is an access request that carries the
+    // selected plan. The server still re-derives plan/price for any payment.
+    if (!paymentsEnabled) {
+      navigate(`/contact?topic=access&plan=${encodeURIComponent(planId)}`);
+      return;
+    }
+    navigate(`/checkout?plan=${planId}`, { state: { plan: planId } });
   };
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
-      <MarketTicker />
 
-      <section className="relative pt-[200px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)] pointer-events-none" />
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
@@ -126,16 +97,23 @@ const Pricing = () => {
       <section className="py-24">
         <div className="container mx-auto px-8">
           {!isLoading && (
-            <div className="text-center mb-8 text-xs text-slate-500 space-y-1">
-              <p>
-                {t('pricing.detectedCurrency', 'All prices are charged in USD ({{currency}}) regardless of your location', { currency: 'USD' })}
-              </p>
-              <p className="text-[#D4AF37]/70">{t('pricing.managedCapitalUsdNote')}</p>
+            <div className="text-center mb-8 text-xs text-slate-500 space-y-2 max-w-3xl mx-auto">
+              <p>{t('pricing.detectedCurrency', 'All prices are charged in USD ({{currency}}) regardless of your location', { currency: 'USD' })}</p>
+              <p className="text-[#D4AF37]/80">{t('pricing.feeNote')}</p>
+              <p className="text-slate-500">{t('pricing.managedCapitalUsdNote')}</p>
             </div>
           )}
+
+          {!paymentsEnabled && (
+            <div className="mb-10 flex items-start gap-4 border border-yellow-700/40 bg-yellow-950/20 p-5 text-yellow-200 max-w-3xl mx-auto">
+              <Info className="shrink-0 mt-0.5" size={20} aria-hidden="true" />
+              <p className="text-[12px] leading-relaxed">{t('pricing.contactCta')}</p>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
-            {plans.map((plan, i) => (
-              <div key={i} className="p-12 bg-[#080B12] flex flex-col h-full relative hover:bg-white/[0.02] transition-all group">
+            {plans.map((plan) => (
+              <div key={plan.id} className="p-12 bg-[#080B12] flex flex-col h-full relative hover:bg-white/[0.02] transition-all group">
                 {plan.popular && (
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#D4AF37]" />
                 )}
@@ -148,21 +126,13 @@ const Pricing = () => {
                   <span className="text-slate-600 text-[10px] uppercase tracking-widest ml-2">/ {t('pricing.month')}</span>
                 </div>
                 <div className="p-6 bg-white/[0.03] border border-white/5 mb-10">
-                  <p className="text-[9px] text-slate-500 uppercase tracking-widest mb-2">{t('plans.managedCapital')}</p>
+                  <p className="text-[9px] text-slate-500 uppercase tracking-widest mb-2">{t('pricing.allocation')}</p>
                   <p className="text-[22px] font-serif font-bold text-[#D4AF37]">{plan.managedCapital}</p>
                 </div>
-                <ul className="space-y-5 mb-12 flex-grow">
-                  {plan.features.map((f, j) => (
-                    <li key={j} className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                      <Check className="text-[#D4AF37]" size={14} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
                 <Button
-                  onClick={() => handleSelectPlan(plan)}
+                  onClick={() => handleSelectPlan(plan.id)}
                   className={cn(
-                    "w-full rounded-none h-14 text-[11px] font-black uppercase tracking-[2px] transition-all",
+                    "mt-auto w-full rounded-none h-14 text-[11px] font-black uppercase tracking-[2px] transition-all",
                     plan.popular ? "bg-[#D4AF37] text-black hover:bg-[#C9A227]" : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
                   )}
                 >

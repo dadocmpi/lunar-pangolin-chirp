@@ -47,16 +47,24 @@ to work.
 
 ## 1. The single source of truth
 
-The gate is ON when **either** flag is the exact string `"true"`:
+The frontend gate is ON only when a payment mode is enabled **and** the owner
+approval flag is the exact string `"true"`. The server gate only sees its own
+mode flag; the approval flag is the owner sign-off that the legal, custody,
+refund, KYC/AML, jurisdiction and provider-relationship questions are resolved.
 
-| Mode | Frontend (build) | Server (Edge Function secrets) |
-|------|------------------|-------------------------------|
-| **TEST** | `VITE_TEST_PAYMENT_MODE=true` | `TEST_PAYMENT_MODE=true` |
-| **LIVE** | `VITE_PAYMENTS_ENABLED=true` | `PAYMENTS_ENABLED=true` |
-| **OFF** (default) | unset / not `"true"` | unset / not `"true"` |
+| Mode | Frontend mode (build) | Frontend approval (build) | Server (Edge secrets) |
+|------|-----------------------|---------------------------|-----------------------|
+| **TEST** | `VITE_TEST_PAYMENT_MODE=true` | `VITE_PAYMENTS_APPROVED=true` | `TEST_PAYMENT_MODE=true` |
+| **LIVE** | `VITE_PAYMENTS_ENABLED=true` | `VITE_PAYMENTS_APPROVED=true` | `PAYMENTS_ENABLED=true` |
+| **OFF** (default) | unset / not `"true"` | unset / not `"true"` | unset / not `"true"` |
 
-Two small modules implement this rule and **must stay in sync** — `npm run
-check:payments` fails the build if they drift:
+> Do **not** set `VITE_PAYMENTS_APPROVED=true` until the owner has confirmed the
+> legal and operational blockers. Without it, `/pricing` CTAs go to
+> `/contact?topic=access&plan=…` and `/checkout` renders the disabled notice even
+> if a mode flag is accidentally left on.
+
+Two small modules implement the mode rule — `npm run check:payments` fails the
+build if they drift:
 
 - Frontend: `src/lib/paymentsFlag.ts` → `isPaymentsEnabled()`
 - Server: `supabase/functions/_shared/payments-flag.ts` → `isPaymentsEnabled()`
