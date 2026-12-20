@@ -91,6 +91,18 @@ verify_jwt = true
 [functions.phase1-config]
 verify_jwt = false
 
+# provider-config is the public, value-free provider compatibility report. It
+# returns provider records, modes and booleans only — never an affiliate URL,
+# secret, credential, address or customer record.
+[functions.provider-config]
+verify_jwt = false
+
+# provider-onboarding is the authenticated Phase 1 provider onboarding state.
+# The caller is derived from the JWT, every write is scoped to that user, and
+# only an approved provider may be connected.
+[functions.provider-onboarding]
+verify_jwt = true
+
 # early-access-request is the public access-request form endpoint. The visitor
 # is not signed in yet, so no JWT can be required. It validates every field
 # server-side, is rate-limited, has a honeypot and writes only contact and

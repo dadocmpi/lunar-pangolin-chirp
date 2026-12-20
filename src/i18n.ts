@@ -18,6 +18,75 @@ export const supportedLanguages = [
 
 // Base translations (English)
 const enTranslation = {
+  providerOnboarding: {
+    "navLabel": "Provider",
+    "eyebrow": "PROVIDER ONBOARDING",
+    "title": "PROVIDER CONNECTION",
+    "subtitle": "Provider, connection status, mode, permissions and revocation — no fake balances.",
+    "manage": "Manage provider",
+    "loading": "Loading provider status…",
+    "unavailable": "Provider onboarding is unavailable right now. No provider is connected.",
+    "loadError": "Could not load provider status. Nothing was changed.",
+    "noProvider": "No provider selected yet.",
+    "chooseProvider": "Choose a provider",
+    "provider": "Provider",
+    "braxelNotProvider": "Braxel is not the provider and does not provide the external account.",
+    "status": "Connection status",
+    "modeLabel": "Current mode",
+    "permissions": "Granted permissions",
+    "noneGranted": "No account permissions granted.",
+    "lastSync": "Last synchronization",
+    "neverSynced": "Never",
+    "subscription": "Subscription",
+    "noSubscription": "No subscription selected",
+    "availableFeatures": "Available features",
+    "noAvailableFeatures": "None until a provider is connected",
+    "disabledFeaturesTitle": "Disabled features",
+    "revokeTitle": "Disconnect and revoke",
+    "revokeHint": "Revokes every permission and deletes the stored connection.",
+    "disconnect": "Disconnect",
+    "disconnectFailed": "Could not disconnect. Please try again.",
+    "liveDisabled": "Live execution disabled",
+    "noFakeData": "No balance, return, P&L, trade or withdrawal is shown. Braxel does not custody customer funds.",
+    "state": {
+      "supported": "Supported",
+      "planned": "Planned",
+      "not_supported": "Not supported",
+      "integration_unavailable": "Integration unavailable",
+      "demo_only": "Demo only",
+      "read_only": "Read-only",
+      "signals_only": "Signals-only",
+      "live_execution_disabled": "Live execution disabled"
+    },
+    "connection": {
+      "not_connected": "Not connected",
+      "provider_approval_pending": "Pending provider approval",
+      "integration_unavailable": "Integration unavailable",
+      "demo_connected": "Connected in demo mode",
+      "read_only_connected": "Connected read-only",
+      "signals_only": "Signals-only",
+      "disconnected": "Disconnected"
+    },
+    "modes": {
+      "disabled": "Disabled",
+      "demo": "Demo",
+      "read_only": "Read-only",
+      "signals_only": "Signals-only"
+    },
+    "permission": {
+      "signals": "Signals",
+      "read_account": "Read account data",
+      "read_fills": "Read fills",
+      "read_performance": "Read performance",
+      "read_positions": "Read positions"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Live execution",
+      "orderPlacement": "Order placement",
+      "authorizedAutomation": "Authorized automation",
+      "withdrawals": "Withdrawals"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -682,6 +751,7 @@ const enTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "REQUEST ACCESS",
@@ -704,6 +774,7 @@ const enTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Trading technology and signals for self-directed traders. Braxel Markets does not hold, manage or guarantee customer funds.",
     platform: "Platform",
@@ -1458,6 +1529,14 @@ const enTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -2089,6 +2168,75 @@ const enTranslation = {
 };
 
 const ptTranslation = {
+  providerOnboarding: {
+    "navLabel": "Provedor",
+    "eyebrow": "INTEGRAÇÃO DE PROVEDOR",
+    "title": "CONEXÃO DO PROVEDOR",
+    "subtitle": "Provedor, estado da conexão, modo, permissões e revogação — sem saldos falsos.",
+    "manage": "Gerir provedor",
+    "loading": "A carregar o estado do provedor…",
+    "unavailable": "A integração de provedor está indisponível neste momento. Nenhum provedor está ligado.",
+    "loadError": "Não foi possível carregar o estado do provedor. Nada foi alterado.",
+    "noProvider": "Ainda não foi selecionado nenhum provedor.",
+    "chooseProvider": "Escolher um provedor",
+    "provider": "Provedor",
+    "braxelNotProvider": "A Braxel não é o provedor e não fornece a conta externa.",
+    "status": "Estado da conexão",
+    "modeLabel": "Modo atual",
+    "permissions": "Permissões concedidas",
+    "noneGranted": "Nenhuma permissão de conta concedida.",
+    "lastSync": "Última sincronização",
+    "neverSynced": "Nunca",
+    "subscription": "Subscrição",
+    "noSubscription": "Nenhuma subscrição selecionada",
+    "availableFeatures": "Funcionalidades disponíveis",
+    "noAvailableFeatures": "Nenhuma até ligar um provedor",
+    "disabledFeaturesTitle": "Funcionalidades desativadas",
+    "revokeTitle": "Desligar e revogar",
+    "revokeHint": "Revoga todas as permissões e elimina a ligação armazenada.",
+    "disconnect": "Desligar",
+    "disconnectFailed": "Não foi possível desligar. Tente novamente.",
+    "liveDisabled": "Execução ao vivo desativada",
+    "noFakeData": "Não é apresentado qualquer saldo, retorno, P&L, negociação ou levantamento. A Braxel não custodia fundos de clientes.",
+    "state": {
+      "supported": "Suportado",
+      "planned": "Planeado",
+      "not_supported": "Não suportado",
+      "integration_unavailable": "Integração indisponível",
+      "demo_only": "Apenas demo",
+      "read_only": "Apenas leitura",
+      "signals_only": "Apenas sinais",
+      "live_execution_disabled": "Execução ao vivo desativada"
+    },
+    "connection": {
+      "not_connected": "Não ligado",
+      "provider_approval_pending": "A aguardar aprovação do provedor",
+      "integration_unavailable": "Integração indisponível",
+      "demo_connected": "Ligado em modo demo",
+      "read_only_connected": "Ligado em apenas leitura",
+      "signals_only": "Apenas sinais",
+      "disconnected": "Desligado"
+    },
+    "modes": {
+      "disabled": "Desativado",
+      "demo": "Demo",
+      "read_only": "Apenas leitura",
+      "signals_only": "Apenas sinais"
+    },
+    "permission": {
+      "signals": "Sinais",
+      "read_account": "Ler dados da conta",
+      "read_fills": "Ler execuções",
+      "read_performance": "Ler desempenho",
+      "read_positions": "Ler posições"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Execução ao vivo",
+      "orderPlacement": "Colocação de ordens",
+      "authorizedAutomation": "Automação autorizada",
+      "withdrawals": "Levantamentos"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -2808,6 +2956,7 @@ const ptTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "PEDIR ACESSO",
@@ -2830,6 +2979,7 @@ const ptTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Tecnologia e sinais de trading para traders autónomos. A Braxel Markets não detém, gere nem garante fundos de clientes.",
     platform: "Plataforma",
@@ -3531,6 +3681,14 @@ const ptTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -4162,6 +4320,75 @@ const ptTranslation = {
 };
 
 const itTranslation = {
+  providerOnboarding: {
+    "navLabel": "Provider",
+    "eyebrow": "ONBOARDING PROVIDER",
+    "title": "CONNESSIONE PROVIDER",
+    "subtitle": "Provider, stato della connessione, modalità, permessi e revoca — senza saldi falsi.",
+    "manage": "Gestisci provider",
+    "loading": "Caricamento stato provider…",
+    "unavailable": "L'onboarding del provider non è disponibile ora. Nessun provider è connesso.",
+    "loadError": "Impossibile caricare lo stato del provider. Nulla è stato modificato.",
+    "noProvider": "Nessun provider selezionato.",
+    "chooseProvider": "Scegli un provider",
+    "provider": "Provider",
+    "braxelNotProvider": "Braxel non è il provider e non fornisce il conto esterno.",
+    "status": "Stato connessione",
+    "modeLabel": "Modalità attuale",
+    "permissions": "Permessi concessi",
+    "noneGranted": "Nessun permesso sul conto concesso.",
+    "lastSync": "Ultima sincronizzazione",
+    "neverSynced": "Mai",
+    "subscription": "Abbonamento",
+    "noSubscription": "Nessun abbonamento selezionato",
+    "availableFeatures": "Funzioni disponibili",
+    "noAvailableFeatures": "Nessuna finché non colleghi un provider",
+    "disabledFeaturesTitle": "Funzioni disattivate",
+    "revokeTitle": "Disconnetti e revoca",
+    "revokeHint": "Revoca ogni permesso ed elimina la connessione salvata.",
+    "disconnect": "Disconnetti",
+    "disconnectFailed": "Impossibile disconnettersi. Riprova.",
+    "liveDisabled": "Esecuzione live disattivata",
+    "noFakeData": "Non vengono mostrati saldo, rendimento, P&L, operazioni o prelievi. Braxel non custodisce fondi dei clienti.",
+    "state": {
+      "supported": "Supportato",
+      "planned": "Pianificato",
+      "not_supported": "Non supportato",
+      "integration_unavailable": "Integrazione non disponibile",
+      "demo_only": "Solo demo",
+      "read_only": "Solo lettura",
+      "signals_only": "Solo segnali",
+      "live_execution_disabled": "Esecuzione live disattivata"
+    },
+    "connection": {
+      "not_connected": "Non connesso",
+      "provider_approval_pending": "In attesa di approvazione del provider",
+      "integration_unavailable": "Integrazione non disponibile",
+      "demo_connected": "Connesso in modalità demo",
+      "read_only_connected": "Connesso in sola lettura",
+      "signals_only": "Solo segnali",
+      "disconnected": "Disconnesso"
+    },
+    "modes": {
+      "disabled": "Disattivato",
+      "demo": "Demo",
+      "read_only": "Solo lettura",
+      "signals_only": "Solo segnali"
+    },
+    "permission": {
+      "signals": "Segnali",
+      "read_account": "Leggi dati del conto",
+      "read_fills": "Leggi esecuzioni",
+      "read_performance": "Leggi performance",
+      "read_positions": "Leggi posizioni"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Esecuzione live",
+      "orderPlacement": "Invio ordini",
+      "authorizedAutomation": "Automazione autorizzata",
+      "withdrawals": "Prelievi"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -4881,6 +5108,7 @@ const itTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "RICHIEDI ACCESSO",
@@ -4903,6 +5131,7 @@ const itTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Tecnologia e segnali di trading per trader autonomi. Braxel Markets non detiene, gestisce né garantisce fondi dei clienti.",
     platform: "Piattaforma",
@@ -5604,6 +5833,14 @@ const itTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -6235,6 +6472,75 @@ const itTranslation = {
 };
 
 const esTranslation = {
+  providerOnboarding: {
+    "navLabel": "Proveedor",
+    "eyebrow": "ALTA DE PROVEEDOR",
+    "title": "CONEXIÓN DEL PROVEEDOR",
+    "subtitle": "Proveedor, estado de la conexión, modo, permisos y revocación — sin saldos falsos.",
+    "manage": "Gestionar proveedor",
+    "loading": "Cargando el estado del proveedor…",
+    "unavailable": "La alta de proveedor no está disponible ahora. Ningún proveedor está conectado.",
+    "loadError": "No se pudo cargar el estado del proveedor. No se cambió nada.",
+    "noProvider": "Aún no se ha seleccionado ningún proveedor.",
+    "chooseProvider": "Elegir un proveedor",
+    "provider": "Proveedor",
+    "braxelNotProvider": "Braxel no es el proveedor y no proporciona la cuenta externa.",
+    "status": "Estado de la conexión",
+    "modeLabel": "Modo actual",
+    "permissions": "Permisos concedidos",
+    "noneGranted": "No se ha concedido ningún permiso de cuenta.",
+    "lastSync": "Última sincronización",
+    "neverSynced": "Nunca",
+    "subscription": "Suscripción",
+    "noSubscription": "Ninguna suscripción seleccionada",
+    "availableFeatures": "Funciones disponibles",
+    "noAvailableFeatures": "Ninguna hasta conectar un proveedor",
+    "disabledFeaturesTitle": "Funciones desactivadas",
+    "revokeTitle": "Desconectar y revocar",
+    "revokeHint": "Revoca todos los permisos y elimina la conexión almacenada.",
+    "disconnect": "Desconectar",
+    "disconnectFailed": "No se pudo desconectar. Inténtalo de nuevo.",
+    "liveDisabled": "Ejecución en vivo desactivada",
+    "noFakeData": "No se muestra saldo, rentabilidad, P&L, operaciones ni retiradas. Braxel no custodia fondos de clientes.",
+    "state": {
+      "supported": "Compatible",
+      "planned": "Planeado",
+      "not_supported": "No compatible",
+      "integration_unavailable": "Integración no disponible",
+      "demo_only": "Solo demo",
+      "read_only": "Solo lectura",
+      "signals_only": "Solo señales",
+      "live_execution_disabled": "Ejecución en vivo desactivada"
+    },
+    "connection": {
+      "not_connected": "No conectado",
+      "provider_approval_pending": "Pendiente de aprobación del proveedor",
+      "integration_unavailable": "Integración no disponible",
+      "demo_connected": "Conectado en modo demo",
+      "read_only_connected": "Conectado en solo lectura",
+      "signals_only": "Solo señales",
+      "disconnected": "Desconectado"
+    },
+    "modes": {
+      "disabled": "Desactivado",
+      "demo": "Demo",
+      "read_only": "Solo lectura",
+      "signals_only": "Solo señales"
+    },
+    "permission": {
+      "signals": "Señales",
+      "read_account": "Leer datos de la cuenta",
+      "read_fills": "Leer ejecuciones",
+      "read_performance": "Leer rendimiento",
+      "read_positions": "Leer posiciones"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Ejecución en vivo",
+      "orderPlacement": "Envío de órdenes",
+      "authorizedAutomation": "Automatización autorizada",
+      "withdrawals": "Retiradas"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -6954,6 +7260,7 @@ const esTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "SOLICITAR ACCESO",
@@ -6976,6 +7283,7 @@ const esTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Tecnología y señales de trading para traders autónomos. Braxel Markets no posee, gestiona ni garantiza fondos de clientes.",
     platform: "Plataforma",
@@ -7677,6 +7985,14 @@ const esTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -8308,6 +8624,75 @@ const esTranslation = {
 };
 
 const frTranslation = {
+  providerOnboarding: {
+    "navLabel": "Fournisseur",
+    "eyebrow": "INTÉGRATION FOURNISSEUR",
+    "title": "CONNEXION DU FOURNISSEUR",
+    "subtitle": "Fournisseur, état de la connexion, mode, autorisations et révocation — sans soldes fictifs.",
+    "manage": "Gérer le fournisseur",
+    "loading": "Chargement de l'état du fournisseur…",
+    "unavailable": "L'intégration du fournisseur est indisponible pour le moment. Aucun fournisseur n'est connecté.",
+    "loadError": "Impossible de charger l'état du fournisseur. Rien n'a été modifié.",
+    "noProvider": "Aucun fournisseur sélectionné.",
+    "chooseProvider": "Choisir un fournisseur",
+    "provider": "Fournisseur",
+    "braxelNotProvider": "Braxel n'est pas le fournisseur et ne fournit pas le compte externe.",
+    "status": "État de la connexion",
+    "modeLabel": "Mode actuel",
+    "permissions": "Autorisations accordées",
+    "noneGranted": "Aucune autorisation de compte accordée.",
+    "lastSync": "Dernière synchronisation",
+    "neverSynced": "Jamais",
+    "subscription": "Abonnement",
+    "noSubscription": "Aucun abonnement sélectionné",
+    "availableFeatures": "Fonctionnalités disponibles",
+    "noAvailableFeatures": "Aucune avant la connexion d'un fournisseur",
+    "disabledFeaturesTitle": "Fonctionnalités désactivées",
+    "revokeTitle": "Déconnecter et révoquer",
+    "revokeHint": "Révoque toutes les autorisations et supprime la connexion enregistrée.",
+    "disconnect": "Déconnecter",
+    "disconnectFailed": "Impossible de déconnecter. Réessayez.",
+    "liveDisabled": "Exécution en direct désactivée",
+    "noFakeData": "Aucun solde, rendement, P&L, trade ou retrait n'est affiché. Braxel ne détient pas les fonds des clients.",
+    "state": {
+      "supported": "Pris en charge",
+      "planned": "Prévu",
+      "not_supported": "Non pris en charge",
+      "integration_unavailable": "Intégration indisponible",
+      "demo_only": "Démo uniquement",
+      "read_only": "Lecture seule",
+      "signals_only": "Signaux uniquement",
+      "live_execution_disabled": "Exécution en direct désactivée"
+    },
+    "connection": {
+      "not_connected": "Non connecté",
+      "provider_approval_pending": "En attente de l'approbation du fournisseur",
+      "integration_unavailable": "Intégration indisponible",
+      "demo_connected": "Connecté en mode démo",
+      "read_only_connected": "Connecté en lecture seule",
+      "signals_only": "Signaux uniquement",
+      "disconnected": "Déconnecté"
+    },
+    "modes": {
+      "disabled": "Désactivé",
+      "demo": "Démo",
+      "read_only": "Lecture seule",
+      "signals_only": "Signaux uniquement"
+    },
+    "permission": {
+      "signals": "Signaux",
+      "read_account": "Lire les données du compte",
+      "read_fills": "Lire les exécutions",
+      "read_performance": "Lire la performance",
+      "read_positions": "Lire les positions"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Exécution en direct",
+      "orderPlacement": "Passage d'ordres",
+      "authorizedAutomation": "Automatisation autorisée",
+      "withdrawals": "Retraits"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -9027,6 +9412,7 @@ const frTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "DEMANDER L’ACCÈS",
@@ -9049,6 +9435,7 @@ const frTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Technologie et signaux de trading pour traders autonomes. Braxel Markets ne détient, ne gère et ne garantit pas les fonds des clients.",
     platform: "Plateforme",
@@ -9750,6 +10137,14 @@ const frTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -10381,6 +10776,75 @@ const frTranslation = {
 };
 
 const deTranslation = {
+  providerOnboarding: {
+    "navLabel": "Anbieter",
+    "eyebrow": "ANBIETER-ONBOARDING",
+    "title": "ANBIETER-VERBINDUNG",
+    "subtitle": "Anbieter, Verbindungsstatus, Modus, Berechtigungen und Widerruf — keine falschen Salden.",
+    "manage": "Anbieter verwalten",
+    "loading": "Anbieterstatus wird geladen…",
+    "unavailable": "Das Anbieter-Onboarding ist derzeit nicht verfügbar. Kein Anbieter ist verbunden.",
+    "loadError": "Der Anbieterstatus konnte nicht geladen werden. Es wurde nichts geändert.",
+    "noProvider": "Noch kein Anbieter ausgewählt.",
+    "chooseProvider": "Anbieter auswählen",
+    "provider": "Anbieter",
+    "braxelNotProvider": "Braxel ist nicht der Anbieter und stellt das externe Konto nicht bereit.",
+    "status": "Verbindungsstatus",
+    "modeLabel": "Aktueller Modus",
+    "permissions": "Erteilte Berechtigungen",
+    "noneGranted": "Keine Kontoberechtigungen erteilt.",
+    "lastSync": "Letzte Synchronisierung",
+    "neverSynced": "Nie",
+    "subscription": "Abonnement",
+    "noSubscription": "Kein Abonnement ausgewählt",
+    "availableFeatures": "Verfügbare Funktionen",
+    "noAvailableFeatures": "Keine, bis ein Anbieter verbunden ist",
+    "disabledFeaturesTitle": "Deaktivierte Funktionen",
+    "revokeTitle": "Trennen und widerrufen",
+    "revokeHint": "Widerruft alle Berechtigungen und löscht die gespeicherte Verbindung.",
+    "disconnect": "Trennen",
+    "disconnectFailed": "Trennen fehlgeschlagen. Bitte erneut versuchen.",
+    "liveDisabled": "Live-Ausführung deaktiviert",
+    "noFakeData": "Es werden keine Salden, Renditen, P&L, Trades oder Auszahlungen angezeigt. Braxel verwahrt keine Kundengelder.",
+    "state": {
+      "supported": "Unterstützt",
+      "planned": "Geplant",
+      "not_supported": "Nicht unterstützt",
+      "integration_unavailable": "Integration nicht verfügbar",
+      "demo_only": "Nur Demo",
+      "read_only": "Nur Lesen",
+      "signals_only": "Nur Signale",
+      "live_execution_disabled": "Live-Ausführung deaktiviert"
+    },
+    "connection": {
+      "not_connected": "Nicht verbunden",
+      "provider_approval_pending": "Warten auf Anbieterfreigabe",
+      "integration_unavailable": "Integration nicht verfügbar",
+      "demo_connected": "Im Demo-Modus verbunden",
+      "read_only_connected": "Schreibgeschützt verbunden",
+      "signals_only": "Nur Signale",
+      "disconnected": "Getrennt"
+    },
+    "modes": {
+      "disabled": "Deaktiviert",
+      "demo": "Demo",
+      "read_only": "Nur Lesen",
+      "signals_only": "Nur Signale"
+    },
+    "permission": {
+      "signals": "Signale",
+      "read_account": "Kontodaten lesen",
+      "read_fills": "Ausführungen lesen",
+      "read_performance": "Performance lesen",
+      "read_positions": "Positionen lesen"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Live-Ausführung",
+      "orderPlacement": "Ordererteilung",
+      "authorizedAutomation": "Autorisierte Automatisierung",
+      "withdrawals": "Auszahlungen"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -11099,6 +11563,7 @@ const deTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ZUGANG ANFRAGEN",
@@ -11121,6 +11586,7 @@ const deTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Trading-Technologie und -Signale für selbstständige Trader. Braxel Markets verwahrt, verwaltet und garantiert keine Kundengelder.",
     platform: "Plattform",
@@ -11821,6 +12287,14 @@ const deTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -12452,6 +12926,75 @@ const deTranslation = {
 };
 
 const ruTranslation = {
+  providerOnboarding: {
+    "navLabel": "Провайдер",
+    "eyebrow": "ПОДКЛЮЧЕНИЕ ПРОВАЙДЕРА",
+    "title": "СОЕДИНЕНИЕ С ПРОВАЙДЕРОМ",
+    "subtitle": "Провайдер, статус соединения, режим, разрешения и отзыв — без фиктивных балансов.",
+    "manage": "Управлять провайдером",
+    "loading": "Загрузка статуса провайдера…",
+    "unavailable": "Подключение провайдера сейчас недоступно. Ни один провайдер не подключён.",
+    "loadError": "Не удалось загрузить статус провайдера. Ничего не изменено.",
+    "noProvider": "Провайдер ещё не выбран.",
+    "chooseProvider": "Выбрать провайдера",
+    "provider": "Провайдер",
+    "braxelNotProvider": "Braxel не является провайдером и не предоставляет внешний счёт.",
+    "status": "Статус соединения",
+    "modeLabel": "Текущий режим",
+    "permissions": "Предоставленные разрешения",
+    "noneGranted": "Разрешения на счёт не предоставлены.",
+    "lastSync": "Последняя синхронизация",
+    "neverSynced": "Никогда",
+    "subscription": "Подписка",
+    "noSubscription": "Подписка не выбрана",
+    "availableFeatures": "Доступные функции",
+    "noAvailableFeatures": "Нет, пока провайдер не подключён",
+    "disabledFeaturesTitle": "Отключённые функции",
+    "revokeTitle": "Отключить и отозвать",
+    "revokeHint": "Отзывает все разрешения и удаляет сохранённое соединение.",
+    "disconnect": "Отключить",
+    "disconnectFailed": "Не удалось отключить. Повторите попытку.",
+    "liveDisabled": "Живое исполнение отключено",
+    "noFakeData": "Баланс, доходность, P&L, сделки и выводы не отображаются. Braxel не хранит средства клиентов.",
+    "state": {
+      "supported": "Поддерживается",
+      "planned": "Запланировано",
+      "not_supported": "Не поддерживается",
+      "integration_unavailable": "Интеграция недоступна",
+      "demo_only": "Только демо",
+      "read_only": "Только чтение",
+      "signals_only": "Только сигналы",
+      "live_execution_disabled": "Живое исполнение отключено"
+    },
+    "connection": {
+      "not_connected": "Не подключено",
+      "provider_approval_pending": "Ожидает одобрения провайдера",
+      "integration_unavailable": "Интеграция недоступна",
+      "demo_connected": "Подключено в демо-режиме",
+      "read_only_connected": "Подключено только для чтения",
+      "signals_only": "Только сигналы",
+      "disconnected": "Отключено"
+    },
+    "modes": {
+      "disabled": "Отключено",
+      "demo": "Демо",
+      "read_only": "Только чтение",
+      "signals_only": "Только сигналы"
+    },
+    "permission": {
+      "signals": "Сигналы",
+      "read_account": "Чтение данных счёта",
+      "read_fills": "Чтение исполнений",
+      "read_performance": "Чтение результатов",
+      "read_positions": "Чтение позиций"
+    },
+    "disabledFeatures": {
+      "liveExecution": "Живое исполнение",
+      "orderPlacement": "Размещение ордеров",
+      "authorizedAutomation": "Авторизованная автоматизация",
+      "withdrawals": "Выводы"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -13172,6 +13715,7 @@ const ruTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ЗАПРОСИТЬ ДОСТУП",
@@ -13194,6 +13738,7 @@ const ruTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "Торговые технологии и сигналы для самостоятельных трейдеров. Braxel Markets не хранит, не управляет и не гарантирует средства клиентов.",
     platform: "Платформа",
@@ -13896,6 +14441,14 @@ const ruTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -14527,6 +15080,75 @@ const ruTranslation = {
 };
 
 const zhTranslation = {
+  providerOnboarding: {
+    "navLabel": "提供商",
+    "eyebrow": "提供商接入",
+    "title": "连接提供商",
+    "subtitle": "提供商、连接状态、模式、权限与撤销——不显示虚假余额。",
+    "manage": "管理提供商",
+    "loading": "正在加载提供商状态…",
+    "unavailable": "提供商接入当前不可用。未连接任何提供商。",
+    "loadError": "无法加载提供商状态。未做任何更改。",
+    "noProvider": "尚未选择提供商。",
+    "chooseProvider": "选择提供商",
+    "provider": "提供商",
+    "braxelNotProvider": "Braxel 不是提供商，也不提供外部账户。",
+    "status": "连接状态",
+    "modeLabel": "当前模式",
+    "permissions": "已授予权限",
+    "noneGranted": "未授予账户权限。",
+    "lastSync": "上次同步",
+    "neverSynced": "从未",
+    "subscription": "订阅",
+    "noSubscription": "未选择订阅",
+    "availableFeatures": "可用功能",
+    "noAvailableFeatures": "连接提供商前无可用功能",
+    "disabledFeaturesTitle": "已禁用功能",
+    "revokeTitle": "断开并撤销",
+    "revokeHint": "撤销所有权限并删除已存储的连接。",
+    "disconnect": "断开连接",
+    "disconnectFailed": "无法断开连接。请重试。",
+    "liveDisabled": "实盘执行已禁用",
+    "noFakeData": "不显示余额、收益、盈亏、交易或提现。Braxel 不托管客户资金。",
+    "state": {
+      "supported": "已支持",
+      "planned": "计划中",
+      "not_supported": "不支持",
+      "integration_unavailable": "集成不可用",
+      "demo_only": "仅模拟",
+      "read_only": "只读",
+      "signals_only": "仅信号",
+      "live_execution_disabled": "实盘执行已禁用"
+    },
+    "connection": {
+      "not_connected": "未连接",
+      "provider_approval_pending": "等待提供商批准",
+      "integration_unavailable": "集成不可用",
+      "demo_connected": "已连接模拟模式",
+      "read_only_connected": "已连接只读",
+      "signals_only": "仅信号",
+      "disconnected": "已断开"
+    },
+    "modes": {
+      "disabled": "已禁用",
+      "demo": "模拟",
+      "read_only": "只读",
+      "signals_only": "仅信号"
+    },
+    "permission": {
+      "signals": "信号",
+      "read_account": "读取账户数据",
+      "read_fills": "读取成交",
+      "read_performance": "读取表现",
+      "read_positions": "读取持仓"
+    },
+    "disabledFeatures": {
+      "liveExecution": "实盘执行",
+      "orderPlacement": "下单",
+      "authorizedAutomation": "授权自动化",
+      "withdrawals": "提现"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -15244,6 +15866,7 @@ const zhTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "申请访问",
@@ -15266,6 +15889,7 @@ const zhTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "为自主交易者提供交易技术和信号。Braxel Markets 不持有、管理或担保客户资金。",
     platform: "平台",
@@ -15965,6 +16589,14 @@ const zhTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -16596,6 +17228,75 @@ const zhTranslation = {
 };
 
 const jaTranslation = {
+  providerOnboarding: {
+    "navLabel": "プロバイダー",
+    "eyebrow": "プロバイダー連携",
+    "title": "プロバイダー接続",
+    "subtitle": "プロバイダー、接続状態、モード、権限、取り消し — 架空の残高は表示しません。",
+    "manage": "プロバイダーを管理",
+    "loading": "プロバイダー状態を読み込み中…",
+    "unavailable": "プロバイダー連携は現在利用できません。どのプロバイダーも接続されていません。",
+    "loadError": "プロバイダー状態を読み込めませんでした。変更はありません。",
+    "noProvider": "プロバイダーが未選択です。",
+    "chooseProvider": "プロバイダーを選択",
+    "provider": "プロバイダー",
+    "braxelNotProvider": "Braxel はプロバイダーではなく、外部口座を提供しません。",
+    "status": "接続状態",
+    "modeLabel": "現在のモード",
+    "permissions": "付与された権限",
+    "noneGranted": "口座権限は付与されていません。",
+    "lastSync": "最終同期",
+    "neverSynced": "なし",
+    "subscription": "サブスクリプション",
+    "noSubscription": "サブスクリプション未選択",
+    "availableFeatures": "利用可能な機能",
+    "noAvailableFeatures": "プロバイダー接続までなし",
+    "disabledFeaturesTitle": "無効な機能",
+    "revokeTitle": "切断して取り消す",
+    "revokeHint": "すべての権限を取り消し、保存された接続を削除します。",
+    "disconnect": "切断",
+    "disconnectFailed": "切断できませんでした。再試行してください。",
+    "liveDisabled": "ライブ実行は無効です",
+    "noFakeData": "残高、リターン、損益、取引、出金は表示しません。Braxel は顧客資金を保管しません。",
+    "state": {
+      "supported": "対応",
+      "planned": "予定",
+      "not_supported": "非対応",
+      "integration_unavailable": "連携利用不可",
+      "demo_only": "デモのみ",
+      "read_only": "読み取り専用",
+      "signals_only": "シグナルのみ",
+      "live_execution_disabled": "ライブ実行無効"
+    },
+    "connection": {
+      "not_connected": "未接続",
+      "provider_approval_pending": "プロバイダー承認待ち",
+      "integration_unavailable": "連携利用不可",
+      "demo_connected": "デモモードで接続",
+      "read_only_connected": "読み取り専用で接続",
+      "signals_only": "シグナルのみ",
+      "disconnected": "切断済み"
+    },
+    "modes": {
+      "disabled": "無効",
+      "demo": "デモ",
+      "read_only": "読み取り専用",
+      "signals_only": "シグナルのみ"
+    },
+    "permission": {
+      "signals": "シグナル",
+      "read_account": "口座データの読み取り",
+      "read_fills": "約定の読み取り",
+      "read_performance": "パフォーマンスの読み取り",
+      "read_positions": "ポジションの読み取り"
+    },
+    "disabledFeatures": {
+      "liveExecution": "ライブ実行",
+      "orderPlacement": "注文発注",
+      "authorizedAutomation": "承認済み自動化",
+      "withdrawals": "出金"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -17313,6 +18014,7 @@ const jaTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "アクセスを申請",
@@ -17335,6 +18037,7 @@ const jaTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "自主的なトレーダー向けのトレードテクノロジーとシグナル。Braxel Markets は顧客資金を保有、管理、保証しません。",
     platform: "プラットフォーム",
@@ -18034,6 +18737,14 @@ const jaTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -18665,6 +19376,75 @@ const jaTranslation = {
 };
 
 const arTranslation = {
+  providerOnboarding: {
+    "navLabel": "المزود",
+    "eyebrow": "تهيئة المزود",
+    "title": "ربط المزود",
+    "subtitle": "المزود وحالة الاتصال والوضع والأذونات والإلغاء — دون أرصدة وهمية.",
+    "manage": "إدارة المزود",
+    "loading": "جارٍ تحميل حالة المزود…",
+    "unavailable": "تهيئة المزود غير متاحة الآن. لا يوجد مزود متصل.",
+    "loadError": "تعذر تحميل حالة المزود. لم يتم تغيير أي شيء.",
+    "noProvider": "لم يتم اختيار مزود بعد.",
+    "chooseProvider": "اختر مزودًا",
+    "provider": "المزود",
+    "braxelNotProvider": "Braxel ليست المزود ولا توفر الحساب الخارجي.",
+    "status": "حالة الاتصال",
+    "modeLabel": "الوضع الحالي",
+    "permissions": "الأذونات الممنوحة",
+    "noneGranted": "لم تُمنح أي أذونات للحساب.",
+    "lastSync": "آخر مزامنة",
+    "neverSynced": "أبدًا",
+    "subscription": "الاشتراك",
+    "noSubscription": "لم يتم اختيار اشتراك",
+    "availableFeatures": "الميزات المتاحة",
+    "noAvailableFeatures": "لا شيء حتى يتم ربط مزود",
+    "disabledFeaturesTitle": "الميزات المعطلة",
+    "revokeTitle": "قطع الاتصال والإلغاء",
+    "revokeHint": "يلغي كل الأذونات ويحذف الاتصال المخزن.",
+    "disconnect": "قطع الاتصال",
+    "disconnectFailed": "تعذر قطع الاتصال. حاول مرة أخرى.",
+    "liveDisabled": "التنفيذ المباشر معطل",
+    "noFakeData": "لا يتم عرض أي رصيد أو عائد أو أرباح أو صفقات أو سحوبات. Braxel لا تحتفظ بأموال العملاء.",
+    "state": {
+      "supported": "مدعوم",
+      "planned": "مخطط له",
+      "not_supported": "غير مدعوم",
+      "integration_unavailable": "التكامل غير متاح",
+      "demo_only": "تجريبي فقط",
+      "read_only": "قراءة فقط",
+      "signals_only": "إشارات فقط",
+      "live_execution_disabled": "التنفيذ المباشر معطل"
+    },
+    "connection": {
+      "not_connected": "غير متصل",
+      "provider_approval_pending": "بانتظار موافقة المزود",
+      "integration_unavailable": "التكامل غير متاح",
+      "demo_connected": "متصل في الوضع التجريبي",
+      "read_only_connected": "متصل للقراءة فقط",
+      "signals_only": "إشارات فقط",
+      "disconnected": "تم قطع الاتصال"
+    },
+    "modes": {
+      "disabled": "معطل",
+      "demo": "تجريبي",
+      "read_only": "قراءة فقط",
+      "signals_only": "إشارات فقط"
+    },
+    "permission": {
+      "signals": "الإشارات",
+      "read_account": "قراءة بيانات الحساب",
+      "read_fills": "قراءة التنفيذات",
+      "read_performance": "قراءة الأداء",
+      "read_positions": "قراءة المراكز"
+    },
+    "disabledFeatures": {
+      "liveExecution": "التنفيذ المباشر",
+      "orderPlacement": "إرسال الأوامر",
+      "authorizedAutomation": "الأتمتة المصرح بها",
+      "withdrawals": "السحوبات"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -19387,6 +20167,7 @@ const arTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "اطلب الوصول",
@@ -19409,6 +20190,7 @@ const arTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "تقنية وإشارات تداول للمتداولين المستقلين. لا تحتفظ Braxel Markets بأموال العملاء ولا تديرها ولا تضمنها.",
     platform: "المنصة",
@@ -20113,6 +20895,14 @@ const arTranslation = {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
     },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
+    },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",
       description: "Trading involves substantial risk of loss. Braxel does not guarantee profits, returns or capital preservation."
@@ -20744,6 +21534,75 @@ const arTranslation = {
 };
 
 const heTranslation = {
+  providerOnboarding: {
+    "navLabel": "ספק",
+    "eyebrow": "הקמת ספק",
+    "title": "חיבור ספק",
+    "subtitle": "ספק, מצב חיבור, מצב, הרשאות וביטול — ללא יתרות פיקטיביות.",
+    "manage": "ניהול ספק",
+    "loading": "טוען את מצב הספק…",
+    "unavailable": "הקמת הספק אינה זמינה כעת. אין ספק מחובר.",
+    "loadError": "לא ניתן לטעון את מצב הספק. דבר לא שונה.",
+    "noProvider": "לא נבחר ספק עדיין.",
+    "chooseProvider": "בחר ספק",
+    "provider": "ספק",
+    "braxelNotProvider": "Braxel אינה הספק ואינה מספקת את החשבון החיצוני.",
+    "status": "מצב חיבור",
+    "modeLabel": "מצב נוכחי",
+    "permissions": "הרשאות שניתנו",
+    "noneGranted": "לא ניתנו הרשאות חשבון.",
+    "lastSync": "סנכרון אחרון",
+    "neverSynced": "מעולם לא",
+    "subscription": "מנוי",
+    "noSubscription": "לא נבחר מנוי",
+    "availableFeatures": "תכונות זמינות",
+    "noAvailableFeatures": "אין עד לחיבור ספק",
+    "disabledFeaturesTitle": "תכונות מושבתות",
+    "revokeTitle": "נתק ובטל",
+    "revokeHint": "מבטל את כל ההרשאות ומוחק את החיבור השמור.",
+    "disconnect": "נתק",
+    "disconnectFailed": "לא ניתן להתנתק. נסה שוב.",
+    "liveDisabled": "הפעלה חיה מושבתת",
+    "noFakeData": "לא מוצגים יתרה, תשואה, רווח/הפסד, עסקאות או משיכות. Braxel אינה מחזיקה בכספי לקוחות.",
+    "state": {
+      "supported": "נתמך",
+      "planned": "מתוכנן",
+      "not_supported": "לא נתמך",
+      "integration_unavailable": "אינטגרציה לא זמינה",
+      "demo_only": "דמו בלבד",
+      "read_only": "קריאה בלבד",
+      "signals_only": "אותות בלבד",
+      "live_execution_disabled": "הפעלה חיה מושבתת"
+    },
+    "connection": {
+      "not_connected": "לא מחובר",
+      "provider_approval_pending": "ממתין לאישור הספק",
+      "integration_unavailable": "אינטגרציה לא זמינה",
+      "demo_connected": "מחובר במצב דמו",
+      "read_only_connected": "מחובר לקריאה בלבד",
+      "signals_only": "אותות בלבד",
+      "disconnected": "מנותק"
+    },
+    "modes": {
+      "disabled": "מושבת",
+      "demo": "דמו",
+      "read_only": "קריאה בלבד",
+      "signals_only": "אותות בלבד"
+    },
+    "permission": {
+      "signals": "אותות",
+      "read_account": "קריאת נתוני חשבון",
+      "read_fills": "קריאת ביצועים",
+      "read_performance": "קריאת ביצועים",
+      "read_positions": "קריאת פוזיציות"
+    },
+    "disabledFeatures": {
+      "liveExecution": "הפעלה חיה",
+      "orderPlacement": "שליחת פקודות",
+      "authorizedAutomation": "אוטומציה מורשית",
+      "withdrawals": "משיכות"
+    }
+  },
   phase1: {
     unavailable: "This feature is not currently available in Phase 1.",
     withdrawalsUnavailable: "Withdrawals are not available in Phase 1. Braxel does not hold customer funds, so there is no customer balance to withdraw.",
@@ -21463,6 +22322,7 @@ const heTranslation = {
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
+    providers: "PROVIDERS",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "בקש גישה",
@@ -21485,6 +22345,7 @@ const heTranslation = {
   footer: {
     riskDisclosure: "Financial Risk Disclosure",
     providerDisclosure: "Provider Disclosure",
+    providers: "Providers",
 
     desc: "טכנולוגיה ואיתותי מסחר לסוחרים עצמאיים. Braxel Markets אינה מחזיקה, מנהלת או מבטיחה כספי לקוחות.",
     platform: "פלטפורמה",
@@ -22185,6 +23046,14 @@ const heTranslation = {
     providerDisclosure: {
       title: "Provider Disclosure | Braxel Markets",
       description: "Lucid is the external account provider. Braxel is not Lucid, does not custody customer funds and does not process withdrawals."
+    },
+    providers: {
+      title: "Provider Compatibility | Braxel Markets",
+      description: "Only explicitly supported providers are listed. Lucid is planned pending provider approval, Tradovate is demo or read-only, and live execution is disabled."
+    },
+    onboarding: {
+      title: "Provider Onboarding | Braxel Markets",
+      description: "Select a supported provider, review permissions, accept the required consents and choose a Braxel software subscription."
     },
     riskDisclosure: {
       title: "Financial Risk Disclosure | Braxel Markets",

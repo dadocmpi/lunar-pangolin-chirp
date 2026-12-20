@@ -75,6 +75,7 @@ const Navbar = () => {
     { name: t('nav.howItWorks'), path: '/how-it-works' },
     { name: t('nav.tradovateInfo'), path: '/tradovate' },
     { name: t('nav.providerDisclosure'), path: '/provider-disclosure' },
+    { name: t('nav.providers'), path: '/providers' },
     { name: t('nav.faq'), path: '/faq' },
     { name: t('nav.contact'), path: '/contact' },
   ];
