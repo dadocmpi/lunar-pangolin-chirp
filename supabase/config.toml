@@ -103,6 +103,12 @@ verify_jwt = false
 [functions.provider-onboarding]
 verify_jwt = true
 
+# market-data is the public market-quotes endpoint for the homepage ticker.
+# It returns Twelve Data quotes for a fixed symbol list. The API key is
+# server-side only; the response contains no secret and no user data.
+[functions.market-data]
+verify_jwt = false
+
 # early-access-request is the public access-request form endpoint. The visitor
 # is not signed in yet, so no JWT can be required. It validates every field
 # server-side, is rate-limited, has a honeypot and writes only contact and
