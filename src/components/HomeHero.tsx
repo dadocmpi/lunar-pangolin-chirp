@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-const heroCopy: Record<string, { subtitle: string; body: string; access: string; plans: string; warning: string }> = {
+const heroCopy: Record<string, { subtitle: string; body: string; plans: string; warning: string }> = {
   pt: { subtitle: 'Trading algorítmico, sob o seu controle.', body: 'Acompanhe os mercados com sinais e análise em um só lugar. A automação na sua própria conta está em acesso antecipado.', access: 'Solicitar acesso', plans: 'Ver planos', warning: 'Trading envolve risco substancial de perda. Resultados passados não garantem resultados futuros.' },
   en: { subtitle: 'Algorithmic trading, under your control.', body: 'Follow markets with signals and analysis in one place. Automation in your own account is in early access.', access: 'Request access', plans: 'View plans', warning: 'Trading involves substantial risk of loss. Past results do not guarantee future results.' },
   it: { subtitle: 'Trading algoritmico, sotto il tuo controllo.', body: 'Segui i mercati con segnali e analisi in un unico posto. L’automazione sul tuo conto è in accesso anticipato.', access: 'Richiedi accesso', plans: 'Vedi i piani', warning: 'Il trading comporta un rischio sostanziale di perdita. I risultati passati non garantiscono quelli futuri.' },
@@ -25,14 +25,13 @@ export default function HomeHero() {
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(37,99,235,0.18),transparent_58%)]" />
     <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[9%] w-full opacity-[0.16]" viewBox="0 0 1200 420" preserveAspectRatio="none"><path d="M0 390 C95 380 116 400 194 365 S311 356 362 374 S449 345 516 354 S617 326 673 338 S758 310 813 324 S903 298 962 311 S1060 282 1107 295 S1167 274 1200 254" fill="none" stroke="#C5A059" strokeWidth="1.5" /></svg>
     <div className="relative z-[1] mx-auto flex w-full max-w-5xl flex-col items-center" style={{ animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'hero-enter .8s ease-out both' }}>
-      <h1 className="mb-5 whitespace-nowrap font-serif text-[clamp(1.55rem,7vw,5.75rem)] font-bold uppercase leading-none tracking-[-0.035em] text-white">BRAXEL MARKETS</h1>
-      <p className="mb-4 font-sans text-base leading-relaxed text-slate-200 md:text-xl">{copy.subtitle}</p>
-      <p className="mb-8 max-w-2xl font-sans text-sm leading-7 text-slate-400 md:text-base">{copy.body}</p>
+      <h1 className="mb-5 whitespace-normal font-serif text-[44px] font-bold uppercase leading-none tracking-[-0.035em] text-white md:whitespace-nowrap md:text-[80px]">BRAXEL MARKETS</h1>
+      <p className="mb-4 font-sans text-[16px] leading-relaxed text-slate-200">{copy.subtitle}</p>
+      <p className="mb-8 max-w-2xl font-sans text-[16px] leading-7 text-slate-400">{copy.body}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <Link to="/contact?topic=early-access" className="inline-flex min-h-12 items-center gap-2 border border-[#C5A059] bg-[#C5A059] px-7 text-xs font-bold uppercase tracking-[.16em] text-black transition-colors hover:bg-white">{copy.access}<ArrowRight size={15} aria-hidden="true" /></Link>
-        <Link to="/pricing" className="inline-flex min-h-12 items-center border border-white/35 px-7 text-xs font-bold uppercase tracking-[.16em] text-white transition-colors hover:border-[#C5A059] hover:text-[#e3c36a]">{copy.plans}</Link>
+        <Link to="/#plans" className="inline-flex min-h-12 items-center border border-white/35 px-7 text-[14px] font-semibold text-white transition-colors hover:border-[#C5A059] hover:text-[#e3c36a]">{copy.plans}<ArrowRight size={15} aria-hidden="true" /></Link>
       </div>
-      <p className="mt-7 max-w-3xl text-sm font-medium leading-relaxed text-slate-200">{copy.warning}</p>
+      <p className="mt-7 max-w-3xl text-[16px] font-medium leading-relaxed text-slate-200">{copy.warning}</p>
     </div>
     <style>{`@keyframes hero-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>
   </section>;

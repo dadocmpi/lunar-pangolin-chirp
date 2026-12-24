@@ -19,6 +19,10 @@ const AuthCallback = () => {
   useDocumentMeta('authCallback', { noIndex: true });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const requestedReturnTo = searchParams.get('returnTo');
+  const returnTo = requestedReturnTo && /^\/checkout\?plan=[a-z0-9_-]+$/i.test(requestedReturnTo)
+    ? requestedReturnTo
+    : '/dashboard';
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -63,7 +67,7 @@ const AuthCallback = () => {
             setStatus('success');
             // Redirect to login after successful confirmation
             setTimeout(() => {
-              navigate('/login', { replace: true });
+              navigate('/login', { replace: true, state: { from: returnTo } });
             }, 2000);
             return;
           }
@@ -98,7 +102,7 @@ const AuthCallback = () => {
               });
               setStatus('success');
               setTimeout(() => {
-                navigate('/login', { replace: true });
+                navigate('/login', { replace: true, state: { from: returnTo } });
               }, 2000);
               return;
             }

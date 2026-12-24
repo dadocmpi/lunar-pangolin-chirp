@@ -78,12 +78,8 @@ const Navbar = () => {
     { name: t('nav.faq'), path: '/#faq' },
     { name: t('nav.contact'), path: '/contact' },
   ];
-  const accessLabel: Record<string, string> = {
-    en: 'Request access', pt: 'Solicitar acesso', it: 'Richiedi accesso', es: 'Solicitar acceso',
-    fr: 'Demander un accès', de: 'Zugang anfragen', ru: 'Запросить доступ', zh: '申请访问', ja: 'アクセスを申請',
-    ar: 'اطلب الوصول', he: 'בקשת גישה',
-  };
-  const accessText = accessLabel[(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]] || accessLabel.en;
+  const plansLabel: Record<string, string> = { en: 'View plans', pt: 'Ver planos', it: 'Vedi i piani', es: 'Ver planes', fr: 'Voir les offres', de: 'Pläne ansehen', ru: 'Тарифы', zh: '查看方案', ja: 'プランを見る', ar: 'عرض الخطط', he: 'צפייה בתוכניות' };
+  const plansText = plansLabel[languageCode] || plansLabel.en;
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng).then(() => {
@@ -210,13 +206,9 @@ const Navbar = () => {
               {t('nav.login')}
             </Link>
             
-            <Link to="/contact?topic=early-access">
-              <span className="inline-flex items-center bg-[#C5A059] px-4 py-3 text-xs font-bold text-[#06283D] transition-colors hover:bg-white sm:px-5">
-                {accessText}
-              </span>
-            </Link>
           </>
         )}
+        <Link to="/#plans" className="inline-flex min-h-11 items-center border border-[#C5A059] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#C5A059] hover:text-black">{plansText}</Link>
       </div>
 
       <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={isOpen} aria-controls="mobile-nav">
@@ -276,13 +268,9 @@ const Navbar = () => {
                 <Link to="/login" onClick={() => setIsOpen(false)} className="block text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech">
                   {t('nav.login')}
                 </Link>
-                <Link to="/contact?topic=early-access" onClick={() => setIsOpen(false)}>
-                  <span className="block w-full bg-[#C5A059] px-6 py-4 text-center text-sm font-bold text-[#06283D]">
-                    {accessText}
-                  </span>
-                </Link>
               </>
             )}
+            <Link to="/#plans" onClick={() => setIsOpen(false)} className="block border border-[#C5A059] px-6 py-4 text-center text-[14px] font-semibold text-white hover:bg-[#C5A059] hover:text-black">{plansText}</Link>
           </div>
         </div>
       )}

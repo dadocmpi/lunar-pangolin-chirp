@@ -55,6 +55,7 @@ const Register = () => {
   const location = useLocation();
 
   const from = location.state?.from || '/dashboard';
+  const returnTo = typeof from === 'string' && /^\/checkout\?plan=[a-z0-9_-]+$/i.test(from) ? from : '/dashboard';
   const plan = location.state?.plan;
 
   const handleDetailsChange = (field: keyof ProfileFields, value: string) => {
@@ -104,7 +105,7 @@ const Register = () => {
           // terms_accepted rides along so the profile trigger can stamp the
           // consent with the server clock even if the customer abandons step 2.
           data: { full_name: fullName, terms_accepted: true },
-          emailRedirectTo: `${siteUrl}/auth-callback`,
+          emailRedirectTo: `${siteUrl}/auth-callback?returnTo=${encodeURIComponent(returnTo)}`,
         },
       });
 

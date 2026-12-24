@@ -120,3 +120,35 @@ h1, h2, h3, h4 {
 .font-tech {
   letter-spacing: 0.1em;
 }
+
+.landing-home [class*="text-[8px]"],
+.landing-home [class*="text-[9px]"],
+.landing-home [class*="text-[10px]"],
+.landing-home [class*="text-[11px]"],
+.landing-home [class*="text-[12px]"],
+.landing-home [class*="text-[13px]"],
+.landing-home .text-xs {
+  font-size: 14px !important;
+}
+
+.landing-home [class*="text-[15px]"] {
+  font-size: 16px !important;
+}
+
+.landing-home h1,
+.landing-home h2,
+.landing-home h3 {
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.landing-home h1 { font-size: 44px; }
+.landing-home h2 { font-size: 28px; }
+.landing-home h3 { font-size: 18px; }
+
+@media (min-width: 768px) {
+  .landing-home h1 { font-size: 80px; }
+  .landing-home h2 { font-size: 36px; }
+  .landing-home h3 { font-size: 20px; }
+}
