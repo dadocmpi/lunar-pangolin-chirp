@@ -70,7 +70,13 @@ const MarketTicker = () => {
     };
   }, []);
 
-  return <div ref={host} className={`ticker-shell border-b border-white/10 bg-black ${available ? '' : 'hidden'}`} aria-label="Live market quotes" />;
+  return (
+    <div
+      ref={host}
+      className={`ticker-shell border-b border-[#C5A059]/30 bg-black hover:border-[#C5A059] transition-colors duration-300 ${available ? '' : 'hidden'}`}
+      aria-label="Live market quotes"
+    />
+  );
 };
 
 export default MarketTicker;
