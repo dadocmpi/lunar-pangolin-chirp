@@ -20,13 +20,13 @@ const BrandStatusRow = () => {
   const text = copy[lang] || copy.en;
   const brands = [
     ['Lucid Trading', text.lucid],
+    ['Tradeify', text.tradeify],
     ['TradingView', text.charting],
     ['VISA', text.visa],
     ['Mastercard', text.mastercard],
-    ['Tradeify', text.tradeify],
   ];
 
-  return <section className="border-b border-white/10 bg-[#080b12] px-5 py-8 sm:px-8">
+  return <section className="border-b border-white/10 bg-[#0A0A0A] px-5 py-8 sm:px-8">
     <div className="mx-auto max-w-6xl">
       <div className="grid grid-cols-2 items-center gap-x-4 gap-y-7 sm:grid-cols-5 sm:gap-5">
         {brands.map(([name, status]) => <div key={name} className="flex min-h-[58px] flex-col items-center justify-center text-center">

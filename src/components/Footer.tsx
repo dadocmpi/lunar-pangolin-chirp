@@ -12,7 +12,7 @@ const Footer = () => {
   const platformsLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
 
   return (
-    <footer className="bg-black text-slate-400 pt-20 pb-10 border-t border-white/5">
+    <footer className="bg-[#0A0A0A] text-slate-400 pt-20 pb-10 border-t border-white/5">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6">

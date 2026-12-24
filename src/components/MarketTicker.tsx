@@ -34,7 +34,7 @@ const MarketTicker = () => {
     return () => container.replaceChildren();
   }, []);
 
-  return <div ref={host} className="ticker-shell h-[54px] overflow-hidden border-b border-[#C5A059]/25 bg-[#05080d]" aria-label="TradingView market price ticker" />;
+  return <div ref={host} className="ticker-shell h-[54px] overflow-hidden border-b border-[#C5A059]/25 bg-[#0A0A0A]" aria-label="TradingView market price ticker" />;
 };
 
 export default MarketTicker;
