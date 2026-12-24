@@ -6,6 +6,7 @@ import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
 import MarketTicker from '@/components/MarketTicker';
 import HomeHero from '@/components/HomeHero';
 import BrandStatusRow from '@/components/BrandStatusRow';
+import LandingStory from '@/components/LandingStory';
 import BelowHeroSections from '@/components/BelowHeroSections';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +27,7 @@ const Index = () => {
     <main>
       <HomeHero />
       <BrandStatusRow />
+      <LandingStory />
       <BelowHeroSections />
     </main>
     <Footer />
