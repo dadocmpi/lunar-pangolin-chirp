@@ -1,195 +1,53 @@
-import React from 'react';
-import { ArrowRight, CheckCircle2, Info, ShieldAlert, XCircle } from 'lucide-react';
+import { ArrowRight, BarChart3, Check, ChevronDown, CircleDollarSign, Shield, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { PHASE1 } from '@/content/phase1';
+import { PLAN_IDS, PLAN_PRICING, formatUsd } from '@/lib/plans';
+
+const copy: Record<string, string[]> = {
+  en: ['Your strategy, automated. Your account, your control.', 'Tools, market signals and authorized automation designed to work with your own external account. You stay in control.', 'Request early access', 'View plans', 'Illustrative dashboard', 'Non-custodial', 'XAU/USD & US500', '11 languages', 'Compatible platforms', 'Check compatibility', 'How it works', 'Choose your plan', 'Connect your account', 'Authorize and monitor', 'Why Braxel', 'Control stays with you', 'Transparent by design', 'Support when you need it', 'Frequently asked questions', 'Does Braxel hold my funds?', 'No. Your account remains with the external provider. Braxel does not custody customer funds.', 'Does Braxel guarantee results?', 'No. Trading involves substantial risk of loss. No profits or returns are guaranteed.', 'Is Braxel a prop firm?', 'No. Braxel does not provide funded capital, payouts or investment accounts.', 'Ready to explore the platform?', 'Dashboard preview · Illustrative only', 'Trading involves substantial risk of loss. Past performance does not guarantee future results.'],
+  pt: ['Sua estratégia automatizada. Sua conta, seu controle.', 'Ferramentas, sinais de mercado e automação autorizada para sua própria conta externa. Você mantém o controle.', 'Solicitar acesso antecipado', 'Ver planos', 'Painel ilustrativo', 'Não custodial', 'XAU/USD e US500', '11 idiomas', 'Plataformas compatíveis', 'Verificar compatibilidade', 'Como funciona', 'Escolha o plano', 'Conecte sua conta', 'Autorize e acompanhe', 'Por que Braxel', 'O controle é seu', 'Transparência desde o início', 'Suporte quando precisar', 'Perguntas frequentes', 'A Braxel mantém meus fundos?', 'Não. Sua conta permanece com o provedor externo. A Braxel não custodia fundos de clientes.', 'A Braxel garante resultados?', 'Não. Trading envolve risco substancial de perda. Não garantimos lucros nem retornos.', 'A Braxel é uma prop firm?', 'Não. A Braxel não oferece capital financiado, payouts nem contas de investimento.', 'Pronto para conhecer a plataforma?', 'Prévia do painel · Apenas ilustrativa', 'Trading envolve risco substancial de perda. Desempenho passado não garante resultados futuros.'],
+  it: ['La tua strategia automatizzata. Il tuo conto, il tuo controllo.', 'Strumenti, segnali di mercato e automazione autorizzata per il tuo conto esterno. Il controllo resta tuo.', 'Richiedi accesso anticipato', 'Vedi i piani', 'Dashboard illustrativa', 'Non-custodial', 'XAU/USD e US500', '11 lingue', 'Piattaforme compatibili', 'Verifica compatibilità', 'Come funziona', 'Scegli il piano', 'Collega il conto', 'Autorizza e monitora', 'Perché Braxel', 'Il controllo resta tuo', 'Trasparenza per scelta', 'Supporto quando serve', 'Domande frequenti', 'Braxel custodisce i miei fondi?', 'No. Il conto resta presso il provider esterno. Braxel non custodisce fondi dei clienti.', 'Braxel garantisce risultati?', 'No. Il trading comporta un rischio sostanziale di perdita. Nessun profitto è garantito.', 'Braxel è una prop firm?', 'No. Braxel non offre capitale finanziato, payout o conti d’investimento.', 'Pronto a scoprire la piattaforma?', 'Anteprima dashboard · Solo illustrativa', 'Il trading comporta un rischio sostanziale di perdita. I risultati passati non garantiscono quelli futuri.'],
+  es: ['Tu estrategia automatizada. Tu cuenta, tu control.', 'Herramientas, señales de mercado y automatización autorizada para tu propia cuenta externa. Tú mantienes el control.', 'Solicitar acceso anticipado', 'Ver planes', 'Panel ilustrativo', 'No custodial', 'XAU/USD y US500', '11 idiomas', 'Plataformas compatibles', 'Verificar compatibilidad', 'Cómo funciona', 'Elige tu plan', 'Conecta tu cuenta', 'Autoriza y supervisa', 'Por qué Braxel', 'El control es tuyo', 'Transparencia desde el inicio', 'Soporte cuando lo necesites', 'Preguntas frecuentes', '¿Braxel custodia mis fondos?', 'No. Tu cuenta permanece con el proveedor externo. Braxel no custodia fondos de clientes.', '¿Braxel garantiza resultados?', 'No. El trading implica un riesgo sustancial de pérdida. No se garantizan beneficios.', '¿Braxel es una prop firm?', 'No. Braxel no ofrece capital financiado, payouts ni cuentas de inversión.', '¿Listo para conocer la plataforma?', 'Vista previa del panel · Solo ilustrativa', 'El trading implica un riesgo sustancial de pérdida. El rendimiento pasado no garantiza resultados futuros.'],
+  fr: ['Votre stratégie automatisée. Votre compte, votre contrôle.', 'Outils, signaux de marché et automatisation autorisée pour votre compte externe. Vous gardez le contrôle.', 'Demander un accès anticipé', 'Voir les offres', 'Tableau de bord illustratif', 'Non dépositaire', 'XAU/USD et US500', '11 langues', 'Plateformes compatibles', 'Vérifier la compatibilité', 'Comment ça marche', 'Choisissez une offre', 'Connectez votre compte', 'Autorisez et suivez', 'Pourquoi Braxel', 'Vous gardez le contrôle', 'La transparence avant tout', 'Assistance à votre écoute', 'Questions fréquentes', 'Braxel détient-il mes fonds ?', 'Non. Votre compte reste chez le fournisseur externe. Braxel ne conserve pas les fonds des clients.', 'Braxel garantit-il des résultats ?', 'Non. Le trading comporte un risque substantiel de perte. Aucun profit n’est garanti.', 'Braxel est-elle une prop firm ?', 'Non. Braxel ne fournit ni capital financé, ni payouts, ni comptes d’investissement.', 'Prêt à découvrir la plateforme ?', 'Aperçu du tableau de bord · Illustratif', 'Le trading comporte un risque substantiel de perte. Les performances passées ne garantissent pas les résultats futurs.'],
+  de: ['Ihre Strategie automatisiert. Ihr Konto, Ihre Kontrolle.', 'Tools, Marktsignale und autorisierte Automatisierung für Ihr eigenes externes Konto. Sie behalten die Kontrolle.', 'Frühzugang anfragen', 'Pläne ansehen', 'Dashboard-Beispiel', 'Nicht verwahrend', 'XAU/USD & US500', '11 Sprachen', 'Kompatible Plattformen', 'Kompatibilität prüfen', 'So funktioniert es', 'Plan auswählen', 'Konto verbinden', 'Autorisieren und verfolgen', 'Warum Braxel', 'Sie behalten die Kontrolle', 'Transparenz als Prinzip', 'Support, wenn Sie ihn brauchen', 'Häufige Fragen', 'Verwahrt Braxel mein Geld?', 'Nein. Ihr Konto bleibt beim externen Anbieter. Braxel verwahrt keine Kundengelder.', 'Garantiert Braxel Ergebnisse?', 'Nein. Trading birgt ein erhebliches Verlustrisiko. Gewinne werden nicht garantiert.', 'Ist Braxel eine Prop-Firma?', 'Nein. Braxel bietet kein finanziertes Kapital, keine Payouts und keine Anlagekonten.', 'Bereit, die Plattform kennenzulernen?', 'Dashboard-Vorschau · Nur illustrativ', 'Trading birgt ein erhebliches Verlustrisiko. Vergangene Ergebnisse garantieren keine zukünftigen Resultate.'],
+  ru: ['Ваша стратегия автоматизирована. Ваш счёт — под вашим контролем.', 'Инструменты, рыночные сигналы и авторизованная автоматизация для вашего внешнего счёта. Контроль остаётся у вас.', 'Запросить ранний доступ', 'Посмотреть тарифы', 'Иллюстрация панели', 'Без хранения средств', 'XAU/USD и US500', '11 языков', 'Совместимые платформы', 'Проверить совместимость', 'Как это работает', 'Выберите тариф', 'Подключите счёт', 'Разрешите и отслеживайте', 'Почему Braxel', 'Контроль остаётся у вас', 'Прозрачность по умолчанию', 'Поддержка, когда нужна', 'Частые вопросы', 'Хранит ли Braxel мои средства?', 'Нет. Счёт остаётся у внешнего провайдера. Braxel не хранит средства клиентов.', 'Гарантирует ли Braxel результат?', 'Нет. Торговля сопряжена со значительным риском потерь. Прибыль не гарантируется.', 'Braxel — проп-компания?', 'Нет. Braxel не предоставляет финансируемый капитал, выплаты или инвестиционные счета.', 'Готовы познакомиться с платформой?', 'Предпросмотр панели · Только иллюстрация', 'Торговля сопряжена со значительным риском потерь. Прошлые результаты не гарантируют будущих.'],
+  zh: ['策略自动化，账户由您掌控。', '为您自己的外部账户提供工具、市场信号和经授权的自动化服务。控制权始终属于您。', '申请提前访问', '查看方案', '仪表盘示意图', '非托管', 'XAU/USD 与 US500', '11 种语言', '兼容平台', '查看兼容性', '使用方式', '选择方案', '连接账户', '授权并跟踪', '选择 Braxel 的理由', '账户控制权属于您', '透明为先', '需要时提供支持', '常见问题', 'Braxel 会保管我的资金吗？', '不会。您的账户由外部提供商管理。Braxel 不托管客户资金。', 'Braxel 保证交易结果吗？', '不保证。交易存在重大亏损风险，不保证盈利或回报。', 'Braxel 是交易考核公司吗？', '不是。Braxel 不提供资助资金、分成或投资账户。', '准备好了解平台了吗？', '仪表盘预览 · 仅作示意', '交易存在重大亏损风险。过往表现不代表未来结果。'],
+  ja: ['戦略を自動化。口座の管理権はあなたに。', 'ご自身の外部口座で利用するツール、市場シグナル、許可に基づく自動化。管理権はあなたにあります。', '先行アクセスを申請', 'プランを見る', 'ダッシュボードイメージ', 'ノンカストディアル', 'XAU/USD・US500', '11言語', '対応プラットフォーム', '対応状況を確認', 'ご利用の流れ', 'プランを選ぶ', '口座を接続', '許可して確認', 'Braxelを選ぶ理由', '口座の管理権はあなたに', '透明性を重視', '必要なときのサポート', 'よくある質問', 'Braxelは資金を預かりますか？', 'いいえ。口座は外部プロバイダーにあります。Braxelは顧客資金を保管しません。', '成果は保証されますか？', 'いいえ。取引には重大な損失リスクがあり、利益やリターンは保証されません。', 'Braxelはプロップファームですか？', 'いいえ。資金提供、出金報酬、投資口座は提供しません。', 'プラットフォームを確認しませんか？', 'ダッシュボードプレビュー・イメージ', '取引には重大な損失リスクがあります。過去の実績は将来の成果を保証しません。'],
+  ar: ['استراتيجيتك مؤتمتة. حسابك تحت سيطرتك.', 'أدوات وإشارات سوق وأتمتة مصرح بها لحسابك الخارجي. تظل السيطرة لك.', 'اطلب الوصول المبكر', 'عرض الخطط', 'لوحة توضيحية', 'غير وصائي', 'XAU/USD وUS500', '١١ لغة', 'المنصات المتوافقة', 'تحقق من التوافق', 'كيف يعمل', 'اختر الخطة', 'اربط حسابك', 'فوّض وتابع', 'لماذا Braxel', 'السيطرة لك', 'شفافية من البداية', 'دعم عند الحاجة', 'الأسئلة الشائعة', 'هل تحتفظ Braxel بأموالي؟', 'لا. يبقى حسابك لدى المزود الخارجي. لا تحتفظ Braxel بأموال العملاء.', 'هل تضمن Braxel النتائج؟', 'لا. ينطوي التداول على مخاطر خسارة كبيرة ولا تُضمن الأرباح.', 'هل Braxel شركة تداول ممول؟', 'لا. لا توفر Braxel رأس مال ممولاً أو مدفوعات أو حسابات استثمار.', 'هل أنت مستعد لاستكشاف المنصة؟', 'معاينة توضيحية للوحة', 'ينطوي التداول على مخاطر خسارة كبيرة. الأداء السابق لا يضمن النتائج المستقبلية.'],
+  he: ['האסטרטגיה שלך אוטומטית. החשבון שלך בשליטתך.', 'כלים, אותות שוק ואוטומציה מורשית לחשבון החיצוני שלך. השליטה נשארת בידיך.', 'בקשת גישה מוקדמת', 'צפייה בתוכניות', 'המחשת לוח הבקרה', 'ללא משמורת', 'XAU/USD ו-US500', '11 שפות', 'פלטפורמות תואמות', 'בדיקת תאימות', 'איך זה עובד', 'בחירת תוכנית', 'חיבור החשבון', 'אישור ומעקב', 'למה Braxel', 'השליטה נשארת שלך', 'שקיפות כברירת מחדל', 'תמיכה כשצריך', 'שאלות נפוצות', 'האם Braxel מחזיקה בכספים שלי?', 'לא. החשבון נשאר אצל הספק החיצוני. Braxel אינה משמורנית של כספי לקוחות.', 'האם Braxel מבטיחה תוצאות?', 'לא. מסחר כרוך בסיכון משמעותי להפסד. אין הבטחה לרווחים.', 'האם Braxel היא חברת Prop?', 'לא. Braxel אינה מספקת הון ממומן, תשלומים או חשבונות השקעה.', 'מוכנים להכיר את הפלטפורמה?', 'תצוגת לוח בקרה להמחשה בלבד', 'מסחר כרוך בסיכון משמעותי להפסד. ביצועי עבר אינם מבטיחים תוצאות עתידיות.'],
+};
 
 const Index = () => {
   useDocumentMeta('home');
-  const home = PHASE1.home;
-
-  return (
-    <div className="min-h-screen bg-black font-sans text-white selection:bg-[#C5A059] selection:text-black">
-      <Navbar />
-      <SupportChatbotBoundary>
-        <SupportChatbot />
-      </SupportChatbotBoundary>
-
-      <section className="relative mt-[100px] min-h-[78vh] flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.04)_0%,transparent_70%)] pointer-events-none" />
-
-        <div className="relative z-[2] max-w-[1000px] px-6 md:px-8 py-20 text-center animate-fadeInUp">
-          <span className="mb-5 block text-[10px] font-bold uppercase tracking-[0.5em] text-[#C5A059]">
-            {home.eyebrow}
-          </span>
-          <h1 className="font-serif text-[32px] md:text-[54px] font-bold leading-[1.08] mb-6 tracking-[-0.03em] text-white uppercase">
-            {home.heroTitle}
-          </h1>
-          <p className="mx-auto mb-5 max-w-[760px] font-sans text-[15px] md:text-[19px] leading-[1.6] text-slate-300">
-            {PHASE1.primaryMessage}
-          </p>
-          <p className="mx-auto mb-10 max-w-[680px] font-sans text-[13px] md:text-[14px] leading-[1.7] text-slate-500">
-            {home.heroSubtitle}
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact?topic=early-access"
-              className="inline-flex h-14 items-center gap-2 bg-[#C5A059] px-9 text-[10px] font-black uppercase tracking-[0.22em] text-black transition-all hover:bg-white"
-            >
-              {home.primaryCta}
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link
-              to="/pricing"
-              className="inline-flex h-14 items-center border border-white/15 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-white transition-all hover:bg-white/5"
-            >
-              {home.secondaryCta}
-            </Link>
-            <Link
-              to="/providers"
-              className="inline-flex h-14 items-center border border-[#C5A059]/40 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-[#C5A059] transition-all hover:bg-[#C5A059]/10"
-            >
-              {PHASE1.providers.cta}
-            </Link>
-          </div>
-
-          <p className="mx-auto mt-8 max-w-[720px] text-[11px] leading-relaxed text-slate-500">
-            {PHASE1.riskShort}
-          </p>
-        </div>
-      </section>
-
-      <section className="border-y border-white/5 bg-black px-6 py-20 md:px-8">
-        <div className="mx-auto max-w-[1100px]">
-          <div className="mb-10 flex items-start gap-4">
-            <Info className="mt-1 shrink-0 text-[#C5A059]" size={22} aria-hidden="true" />
-            <div>
-              <h2 className="text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">{home.providesTitle}</h2>
-              <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 md:grid-cols-3">
-            {home.provides.map((item) => (
-              <div key={item} className="flex items-start gap-3 bg-[#080B12] p-6">
-                <CheckCircle2 className="mt-0.5 shrink-0 text-[#C5A059]" size={16} aria-hidden="true" />
-                <p className="text-[12px] leading-relaxed text-slate-300">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-16 md:px-8">
-        <div className="mx-auto max-w-[1100px] border border-[#C5A059]/25 bg-[#C5A059]/5 p-8 md:p-10">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.4em] text-[#C5A059]">
-            {PHASE1.provider.eyebrow}
-          </span>
-          <h2 className="mt-3 text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">
-            {PHASE1.provider.title}
-          </h2>
-          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-slate-300">{PHASE1.providerMessage}</p>
-          <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
-          <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-5">
-            <Link
-              to="/providers"
-              className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
-            >
-              {PHASE1.providers.cta}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-            <Link
-              to="/provider-disclosure"
-              className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
-            >
-              {PHASE1.provider.title}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:px-8">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-2">
-          <div className="bg-[#080B12] p-8 md:p-10">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">{home.receiveTitle}</h2>
-            <ul className="mt-5 space-y-3">
-              {home.receive.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-300">
-                  <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C5A059]" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="bg-[#080B12] p-8 md:p-10">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-red-400">{home.notReceiveTitle}</h2>
-            <ul className="mt-5 space-y-3">
-              {home.notReceive.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-300">
-                  <XCircle size={14} className="mt-0.5 shrink-0 text-red-400" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-white/5 bg-[#05070A] px-6 py-20 md:px-8">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="text-[20px] md:text-[26px] font-serif font-bold uppercase tracking-tight">{home.factsTitle}</h2>
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {home.facts.map((fact) => (
-              <div key={fact.q} className="border border-white/5 bg-[#080B12] p-6">
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C5A059]">{fact.q}</h3>
-                <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{fact.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:px-8">
-        <div className="mx-auto max-w-[1000px] text-center">
-          <ShieldAlert className="mx-auto mb-5 text-[#C5A059]" size={30} aria-hidden="true" />
-          <h2 className="font-serif text-[26px] md:text-[38px] font-bold leading-[1.1] uppercase tracking-[-0.03em]">
-            {home.primaryCta}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[720px] text-[13px] leading-relaxed text-slate-400">
-            {PHASE1.phase1Statement} {PHASE1.responsibility}
-          </p>
-          <div className="mx-auto mt-6 max-w-[820px] space-y-2 text-start">
-            {PHASE1.riskDisclosures.map((line) => (
-              <p key={line} className="text-[11px] leading-relaxed text-slate-500">{line}</p>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact?topic=early-access"
-              className="inline-flex h-14 items-center gap-2 bg-[#C5A059] px-9 text-[10px] font-black uppercase tracking-[0.22em] text-black transition-all hover:bg-white"
-            >
-              {home.primaryCta}
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link
-              to="/faq"
-              className="inline-flex h-14 items-center border border-white/15 px-9 text-[10px] font-black uppercase tracking-[0.22em] text-white transition-all hover:bg-white/5"
-            >
-              Read the FAQ
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  );
+  const { i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  const text = copy[lang] || copy.en;
+  useEffect(() => { document.documentElement.dir = ['ar', 'he'].includes(lang) ? 'rtl' : 'ltr'; }, [lang]);
+  const early = '/contact?topic=early-access';
+  const button = (label: string, primary = false) => <Link to={primary ? early : '/pricing'} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition hover:-translate-y-0.5 ${primary ? 'bg-[#D4AF37] text-black hover:bg-[#f1d77d]' : 'border border-white/15 bg-white/[0.03] text-white hover:border-[#D4AF37]/60'}`}>{label}<ArrowRight size={16}/></Link>;
+  const steps = [text[11], text[12], text[13]];
+  const reasons = [text[15], text[16], text[17]];
+  return <div className="min-h-screen overflow-hidden bg-[#08090b] text-white selection:bg-[#d4af37] selection:text-black">
+    <Navbar/><SupportChatbotBoundary><SupportChatbot/></SupportChatbotBoundary>
+    <main>
+      <section className="relative px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28"><div className="pointer-events-none absolute -right-36 top-20 h-[500px] w-[500px] rounded-full bg-[#b98a1c]/10 blur-[130px]"/><div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="animate-fadeInUp"><div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/25 bg-[#d4af37]/[0.06] px-4 py-2 text-xs font-semibold tracking-wide text-[#e4c45f]"><Sparkles size={14}/>{text[5]} · {text[6]}</div><h1 className="max-w-3xl text-4xl font-black leading-[1.04] tracking-[-.045em] sm:text-6xl xl:text-7xl">{text[0]}</h1><p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">{text[1]}</p><div className="mt-8 flex flex-wrap gap-3">{button(text[2], true)}{button(text[3])}</div><p className="mt-6 max-w-xl text-xs leading-5 text-zinc-500">{text[26]}</p></div>
+        <div className="relative mx-auto w-full max-w-[570px] animate-fadeInUp [animation-delay:150ms]"><div className="rounded-2xl border border-white/10 bg-[#111316] p-2 shadow-2xl shadow-black/60"><div className="rounded-xl border border-white/[0.06] bg-[#0b0d0f] p-4 sm:p-6"><div className="flex items-center justify-between border-b border-white/[0.07] pb-5"><div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-lg bg-[#d4af37]/10 text-[#d4af37]"><BarChart3 size={18}/></div><div><p className="text-sm font-bold">Braxel</p><p className="text-[10px] text-zinc-500">{text[27]}</p></div></div><span className="rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-1 text-[10px] text-emerald-400">● {text[5]}</span></div><div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4"><span className="text-xs text-zinc-500">XAU/USD</span><div className="mt-2 text-xl font-bold">— —</div><div className="mt-1 text-[10px] text-zinc-600">{text[27]}</div></div><div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4"><span className="text-xs text-zinc-500">US500</span><div className="mt-2 text-xl font-bold">— —</div><div className="mt-1 text-[10px] text-zinc-600">{text[27]}</div></div></div><div className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4"><div className="mb-4 flex justify-between text-xs"><span className="text-zinc-400">{text[1]}</span><span className="text-[#d4af37]">•••</span></div><div className="flex h-24 items-end gap-2">{[32,45,38,56,47,63,52,75,59,80,69,92,76,88,68,95,80,100,75,90].map((h,i)=><div key={i} style={{height:`${h}%`}} className={`flex-1 rounded-t-sm ${i===17?'bg-[#d4af37]':'bg-[#d4af37]/25'}`}/>)}</div></div><div className="mt-3 flex items-center gap-2 rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/[0.04] px-3 py-2 text-[10px] text-zinc-400"><Shield size={13} className="text-[#d4af37]"/>{text[5]}</div></div></div><span className="mt-3 block text-center text-[10px] tracking-wide text-zinc-500">{text[27]}</span></div>
+      </div></section>
+      <section className="border-y border-white/[0.07] bg-white/[0.015] px-5 py-5"><div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0"><div className="flex items-center justify-center gap-3 py-4 text-sm font-semibold text-zinc-300"><Shield size={17} className="text-[#d4af37]"/>{text[5]}</div><div className="flex items-center justify-center gap-3 py-4 text-sm font-semibold text-zinc-300"><BarChart3 size={17} className="text-[#d4af37]"/>{text[6]}</div><div className="flex items-center justify-center gap-3 py-4 text-sm font-semibold text-zinc-300"><Sparkles size={17} className="text-[#d4af37]"/>{text[7]}</div></div></section>
+      <section id="platforms" className="scroll-mt-28 px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">{text[8]}</p><div className="mt-5 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">{text[8]}</h2><Link to="/providers" className="inline-flex items-center gap-2 text-sm font-semibold text-[#e2c45c] hover:text-white">{text[9]} <ArrowRight size={16}/></Link></div><div className="mt-10 grid gap-4 sm:grid-cols-2"><article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6"><div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-[#d4af37]"><CircleDollarSign/></div><div><h3 className="font-bold">Tradovate</h3><p className="text-xs text-zinc-500">{text[27]}</p></div></div></article><article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6"><div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-[#d4af37]"><Shield/></div><div><h3 className="font-bold">Lucid</h3><p className="text-xs text-zinc-500">{text[27]}</p></div></div></article></div></div></section>
+      <section id="how-it-works" className="scroll-mt-28 border-y border-white/[0.06] bg-[#0b0c0e] px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">{text[10]}</p><h2 className="mt-4 text-3xl font-bold sm:text-5xl">{text[10]}</h2><div className="mt-10 grid gap-4 md:grid-cols-3">{steps.map((s,i)=><article key={s} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"><span className="text-sm font-bold text-[#d4af37]">0{i+1}</span><h3 className="mt-6 text-xl font-bold">{s}</h3><p className="mt-3 text-sm leading-6 text-zinc-500">{i===0?text[3]:i===1?text[5]:text[1]}</p></article>)}</div></div></section>
+      <section id="plans" className="scroll-mt-28 px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">{text[3]}</p><h2 className="mt-4 text-3xl font-bold sm:text-5xl">{text[3]}</h2><div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{PLAN_IDS.map((id,i)=>{const plan=PLAN_PRICING[id];return <article key={id} className={`rounded-2xl border p-6 transition hover:-translate-y-1 ${i===1?'border-[#d4af37]/50 bg-[#d4af37]/[0.05]':'border-white/10 bg-white/[0.02]'}`}><h3 className="text-lg font-bold">{plan.name}</h3><p className="mt-5 text-3xl font-black">{formatUsd(plan.monthlyUsd)}<span className="text-sm font-medium text-zinc-500"> / mo</span></p><p className="mt-4 min-h-12 text-sm leading-6 text-zinc-400">{plan.description}</p><ul className="my-6 space-y-3 text-xs text-zinc-400"><li className="flex gap-2"><Check size={14} className="text-[#d4af37]"/>{text[15]}</li><li className="flex gap-2"><Check size={14} className="text-[#d4af37]"/>{text[16]}</li></ul><Link to={`/checkout?plan=${id}`} className="flex min-h-11 items-center justify-center rounded-full border border-white/15 text-sm font-bold transition hover:border-[#d4af37] hover:text-[#e2c45c]">{text[2]}</Link></article>})}</div><p className="mt-5 text-xs text-zinc-500">USD · {text[26]}</p></div></section>
+      <section className="border-y border-white/[0.06] bg-[#0b0c0e] px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">{text[14]}</p><h2 className="mt-4 text-3xl font-bold sm:text-5xl">{text[14]}</h2><div className="mt-9 grid gap-4 md:grid-cols-3">{reasons.map((r,i)=><article key={r} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6"><div className="mb-5 grid h-10 w-10 place-items-center rounded-xl bg-[#d4af37]/10 text-[#d4af37]"><Check size={18}/></div><h3 className="text-lg font-bold">{r}</h3><p className="mt-3 text-sm leading-6 text-zinc-500">{i===0?text[18]:i===1?text[19]:text[20]}</p></article>)}</div></div></section>
+      <section id="faq" className="scroll-mt-28 px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto max-w-4xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">FAQ</p><h2 className="mt-4 text-3xl font-bold sm:text-5xl">{text[18]}</h2><div className="mt-8 divide-y divide-white/10">{[[text[18],text[19]],[text[20],text[21]],[text[22],text[23]]].map(([q,a])=><details key={q} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><span>{q}</span><ChevronDown size={18} className="shrink-0 text-[#d4af37] transition group-open:rotate-180"/></summary><p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-400">{a}</p></details>)}</div></div></section>
+      <section className="px-5 pb-20 sm:px-8 lg:pb-28"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-3xl border border-[#d4af37]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,.12),transparent_55%),#101113] p-7 sm:p-12 lg:flex-row lg:items-center"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d4af37]">BRAXEL MARKETS</p><h2 className="mt-4 max-w-2xl text-3xl font-bold sm:text-5xl">{text[24]}</h2></div><div className="flex flex-wrap gap-3">{button(text[2],true)}{button(text[3])}</div></div></section>
+    </main><Footer/>
+  </div>;
 };
-
 export default Index;
