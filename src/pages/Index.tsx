@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
+import MarketTicker from '@/components/MarketTicker';
 import HomeHero from '@/components/HomeHero';
 import BrandStatusRow from '@/components/BrandStatusRow';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -34,7 +35,7 @@ const Index = () => {
   const accessLabel: Record<string, string> = { pt: 'Solicitar acesso', en: 'Request access', it: 'Richiedi accesso', es: 'Solicitar acceso', fr: 'Demander un accès', de: 'Zugang anfragen', ru: 'Запросить доступ', zh: '申请访问', ja: 'アクセスを申請', ar: 'اطلب الوصول', he: 'בקשת גישה' };
   const accessText = accessLabel[lang] || accessLabel.en;
   const button = (label: string, primary = false) => <Link to={primary ? '/contact?topic=early-access' : '/pricing'} className={`inline-flex min-h-12 items-center justify-center gap-3 border px-7 text-sm font-semibold transition-colors rounded-none ${primary ? 'border-[#C5A059] bg-[#C5A059] text-[#06283D] hover:bg-[#dfbd6b]' : 'border-white/35 text-white hover:border-[#C5A059] hover:text-[#e3c36a]'}`}>{label}{primary && <ArrowRight size={16}/>}</Link>;
-  return <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-[#C5A059] selection:text-black"><Navbar/><SupportChatbotBoundary><SupportChatbot/></SupportChatbotBoundary><main>
+  return <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-[#C5A059] selection:text-black"><Navbar/><MarketTicker/><SupportChatbotBoundary><SupportChatbot/></SupportChatbotBoundary><main>
     <HomeHero />
     <BrandStatusRow />
     <section id="how-it-works" className="scroll-mt-24 border-y border-white/10 bg-[#0A0A0A] px-5 py-20 sm:px-8 lg:py-24"><div className="mx-auto max-w-7xl"><h2 className="font-serif text-3xl font-bold sm:text-5xl">{text[10]}</h2><div className="mt-9 grid gap-0 border-y border-white/15 md:grid-cols-3 md:divide-x md:divide-white/15">{[text[11],text[12],text[13]].map((step,i)=><div key={step} className="border-b border-white/15 py-7 md:border-b-0 md:px-7 first:md:ps-0"><span className="text-xs tracking-[.2em] text-[#C5A059]">0{i+1}</span><h3 className="mt-3 font-serif text-xl font-bold">{step}</h3><p className="mt-2 text-sm leading-6 text-white/55">{i===0?text[3]:i===1?text[5]:text[28]}</p></div>)}</div></div></section>
