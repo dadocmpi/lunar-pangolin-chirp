@@ -70,15 +70,17 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { name: t('nav.earlyAccess'), path: '/early-access' },
-    { name: t('nav.pricing'), path: '/pricing' },
-    { name: t('nav.howItWorks'), path: '/how-it-works' },
-    { name: t('nav.tradovateInfo'), path: '/tradovate' },
-    { name: t('nav.providerDisclosure'), path: '/provider-disclosure' },
-    { name: t('nav.providers'), path: '/providers' },
-    { name: t('nav.faq'), path: '/faq' },
-    { name: t('nav.contact'), path: '/contact' },
+    { name: t('nav.pricing'), path: '/#plans' },
+    { name: t('nav.howItWorks'), path: '/#how-it-works' },
+    { name: t('nav.providers'), path: '/#platforms' },
+    { name: t('nav.faq'), path: '/#faq' },
   ];
+  const accessLabel: Record<string, string> = {
+    en: 'Early access', pt: 'Acesso antecipado', it: 'Accesso anticipato', es: 'Acceso anticipado',
+    fr: 'Accès anticipé', de: 'Frühzugang', ru: 'Ранний доступ', zh: '提前访问', ja: '先行アクセス',
+    ar: 'الوصول المبكر', he: 'גישה מוקדמת',
+  };
+  const accessText = accessLabel[(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]] || accessLabel.en;
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng).then(() => {
@@ -102,8 +104,8 @@ const Navbar = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full h-24 bg-black/90 backdrop-blur-xl border-b border-white/5 z-[1000] px-6 md:px-12 flex items-center justify-between">
-      <Link 
+    <header className="fixed top-0 left-0 w-full h-20 bg-[#06283D]/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+      <Link
         to="/" 
         onClick={handleLogoClick}
         className="flex items-center gap-3.5 group"
@@ -206,9 +208,9 @@ const Navbar = () => {
             </Link>
             
             <Link to="/contact?topic=early-access">
-              <button className="bg-[#D4AF37] text-black text-[9px] xl:text-[10px] font-black tracking-[0.18em] xl:tracking-[0.25em] uppercase font-tech px-5 xl:px-8 py-3.5 rounded-none hover:bg-white hover:-translate-y-[1px] transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
-                {t('nav.requestEarlyAccess')}
-              </button>
+              <span className="inline-flex items-center bg-[#C5A059] px-4 py-3 text-xs font-bold text-[#06283D] transition-colors hover:bg-white sm:px-5">
+                {accessText}
+              </span>
             </Link>
           </>
         )}
@@ -272,9 +274,9 @@ const Navbar = () => {
                   {t('nav.login')}
                 </Link>
                 <Link to="/contact?topic=early-access" onClick={() => setIsOpen(false)}>
-                  <button className="w-full bg-[#D4AF37] text-black text-[11px] font-black tracking-[0.3em] uppercase font-tech px-6 py-5 rounded-none">
-                    {t('nav.requestEarlyAccess')}
-                  </button>
+                  <span className="block w-full bg-[#C5A059] px-6 py-4 text-center text-sm font-bold text-[#06283D]">
+                    {accessText}
+                  </span>
                 </Link>
               </>
             )}
