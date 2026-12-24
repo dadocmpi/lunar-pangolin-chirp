@@ -6,8 +6,10 @@ import { Mail, MapPin, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentYear = new Date().getFullYear();
+  const languageCode = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  const platformsLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
 
   return (
     <footer className="bg-black text-slate-400 pt-20 pb-10 border-t border-white/5">
@@ -50,7 +52,7 @@ const Footer = () => {
               <li><Link to="/how-it-works" className="hover:text-[#D4AF37] transition-colors">{t('nav.howItWorks')}</Link></li>
               <li><Link to="/tradovate" className="hover:text-[#D4AF37] transition-colors">{t('nav.tradovateInfo')}</Link></li>
               <li><Link to="/provider-disclosure" className="hover:text-[#D4AF37] transition-colors">{t('footer.providerDisclosure')}</Link></li>
-              <li><Link to="/providers" className="hover:text-[#D4AF37] transition-colors">{t('footer.providers')}</Link></li>
+              <li><Link to="/providers" className="hover:text-[#D4AF37] transition-colors">{platformsLabel[languageCode] || platformsLabel.en}</Link></li>
             </ul>
           </div>
 

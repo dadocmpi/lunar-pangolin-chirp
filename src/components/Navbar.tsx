@@ -69,17 +69,19 @@ const Navbar = () => {
     navigate('/');
   };
 
+  const languageCode = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  const providerLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
   const navLinks = [
     { name: t('nav.pricing'), path: '/#plans' },
     { name: t('nav.howItWorks'), path: '/#how-it-works' },
-    { name: t('nav.providers'), path: '/providers' },
+    { name: providerLabel[languageCode] || providerLabel.en, path: '/providers' },
     { name: t('nav.faq'), path: '/#faq' },
     { name: t('nav.contact'), path: '/contact' },
   ];
   const accessLabel: Record<string, string> = {
-    en: 'Early access', pt: 'Acesso antecipado', it: 'Accesso anticipato', es: 'Acceso anticipado',
-    fr: 'Accès anticipé', de: 'Frühzugang', ru: 'Ранний доступ', zh: '提前访问', ja: '先行アクセス',
-    ar: 'الوصول المبكر', he: 'גישה מוקדמת',
+    en: 'Request access', pt: 'Solicitar acesso', it: 'Richiedi accesso', es: 'Solicitar acceso',
+    fr: 'Demander un accès', de: 'Zugang anfragen', ru: 'Запросить доступ', zh: '申请访问', ja: 'アクセスを申請',
+    ar: 'اطلب الوصول', he: 'בקשת גישה',
   };
   const accessText = accessLabel[(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]] || accessLabel.en;
 
