@@ -7,6 +7,7 @@ const MarketTicker = () => {
   useEffect(() => {
     const container = host.current;
     if (!container) return;
+
     const widget = document.createElement('div');
     widget.className = 'tradingview-widget-container__widget';
     const attribution = document.createElement('a');
@@ -15,18 +16,10 @@ const MarketTicker = () => {
     attribution.rel = 'noopener noreferrer';
     attribution.className = 'block px-3 py-1 text-end text-[9px] text-white/40';
     attribution.textContent = 'Market data by TradingView';
+
     const script = document.createElement('script');
-    let timeout: number;
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
     script.async = true;
-    script.onerror = () => {
-      window.clearTimeout(timeout);
-      setAvailable(false);
-    };
-    script.onload = () => {
-      window.clearTimeout(timeout);
-      setAvailable(true);
-    };
     script.innerHTML = JSON.stringify({
       symbols: [
         { proName: 'FX:EURUSD', title: 'EUR/USD' },
@@ -46,15 +39,38 @@ const MarketTicker = () => {
       colorTheme: 'dark',
       locale: 'en',
     });
+
+    let frameCheck = 0;
+    let loadTimeout = 0;
+    script.onload = () => {
+      frameCheck = window.setInterval(() => {
+        if (container.querySelector('iframe')) {
+          window.clearInterval(frameCheck);
+          window.clearTimeout(loadTimeout);
+          setAvailable(true);
+        }
+      }, 200);
+    };
+    script.onerror = () => {
+      window.clearInterval(frameCheck);
+      window.clearTimeout(loadTimeout);
+      setAvailable(false);
+    };
+
     container.append(widget, attribution, script);
-    timeout = window.setTimeout(() => setAvailable(false), 12000);
+    loadTimeout = window.setTimeout(() => {
+      window.clearInterval(frameCheck);
+      setAvailable(false);
+    }, 12000);
+
     return () => {
-      window.clearTimeout(timeout);
+      window.clearInterval(frameCheck);
+      window.clearTimeout(loadTimeout);
       container.replaceChildren();
     };
   }, []);
 
-  return <div ref={host} className={`ticker-shell border-y border-white/10 bg-[#06283D] ${available ? '' : 'hidden'}`} aria-label="Live market quotes" />;
+  return <div ref={host} className={`ticker-shell border-b border-white/10 bg-black ${available ? '' : 'hidden'}`} aria-label="Live market quotes" />;
 };
 
 export default MarketTicker;

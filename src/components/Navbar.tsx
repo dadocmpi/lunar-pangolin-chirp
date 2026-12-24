@@ -72,8 +72,9 @@ const Navbar = () => {
   const navLinks = [
     { name: t('nav.pricing'), path: '/#plans' },
     { name: t('nav.howItWorks'), path: '/#how-it-works' },
-    { name: t('nav.providers'), path: '/#platforms' },
+    { name: t('nav.providers'), path: '/providers' },
     { name: t('nav.faq'), path: '/#faq' },
+    { name: t('nav.contact'), path: '/contact' },
   ];
   const accessLabel: Record<string, string> = {
     en: 'Early access', pt: 'Acesso antecipado', it: 'Accesso anticipato', es: 'Acceso anticipado',
@@ -104,7 +105,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full h-20 bg-[#06283D]/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+    <header className="sticky top-0 left-0 w-full h-20 bg-black/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
       <Link
         to="/" 
         onClick={handleLogoClick}
@@ -221,7 +222,7 @@ const Navbar = () => {
       </button>
 
       {isOpen && (
-        <div id="mobile-nav" className="absolute top-24 left-0 w-full h-[calc(100vh-96px)] bg-black border-b border-white/10 p-10 flex flex-col gap-8 lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 overflow-y-auto">
+        <div id="mobile-nav" className="absolute top-20 left-0 w-full h-[calc(100dvh-80px)] bg-black border-b border-white/10 p-10 flex flex-col gap-8 lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 overflow-y-auto">
           {navLinks.map((link) => (
             <Link
               key={link.path}
