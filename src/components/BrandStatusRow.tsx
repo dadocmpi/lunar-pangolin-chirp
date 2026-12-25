@@ -20,19 +20,20 @@ const BrandStatusRow = () => {
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
   const text = copy[lang] || copy.en;
   const brands = [
-    ['Lucid Trading', text.lucid],
-    ['Tradeify', text.tradeify],
-    ['TradingView', text.charting],
-    ['VISA', text.visa],
-    ['Mastercard', text.mastercard],
+    { name: 'Lucid Trading', status: text.lucid, logo: '/logos/lucid-trading.webp' },
+    { name: 'Tradeify', status: text.tradeify, logo: '/logos/tradeify.png' },
+    { name: 'TradingView', status: text.charting, logo: '/logos/tradingview.png' },
+    { name: 'VISA', status: text.visa, logo: '/logos/visa.png' },
+    { name: 'Mastercard', status: text.mastercard, logo: '/logos/mastercard.png' },
   ];
 
   return <section className="border-b border-white/10 bg-[#0A0A0A] px-5 py-8 sm:px-8">
     <div className="landing-brand-row mx-auto">
       <div className="grid grid-cols-2 items-center gap-x-4 gap-y-7 sm:grid-cols-5 sm:gap-5">
-        {brands.map(([name, status]) => <div key={name} className="flex min-h-[58px] flex-col items-center justify-center text-center">
-          <span className="font-sans text-sm font-bold tracking-wide text-white md:text-base">{name}</span>
-          <span className="landing-small mt-1.5 leading-4 text-slate-400">{status}</span>
+        {brands.map(({ name, status, logo }) => <div key={name} className="flex min-h-[90px] flex-col items-center justify-center text-center">
+          <img src={logo} alt={`${name} logo`} className="landing-brand-logo" />
+          <span className="mt-1 font-sans font-bold tracking-wide text-white">{name}</span>
+          <span className="landing-small mt-1 leading-4 text-slate-400">{status}</span>
         </div>)}
       </div>
       <p className="landing-small mt-6 text-center leading-5 text-slate-500">{text.note}</p>
