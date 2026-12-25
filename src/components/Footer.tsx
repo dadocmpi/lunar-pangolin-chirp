@@ -92,8 +92,8 @@ const Footer = () => {
           <div className="flex items-start gap-4">
             <AlertTriangle className="text-yellow-600 shrink-0 mt-0.5" size={16} />
             <div>
-              <h5 className="text-yellow-600 text-[10px] font-bold uppercase tracking-[0.3em] mb-3">{t('footer.riskTitle')}</h5>
-              <p className="text-slate-500 text-[11px] leading-relaxed">{t('footer.riskText')}</p>
+              <h5 className="text-yellow-500 text-[14px] font-semibold uppercase tracking-[0.08em] mb-3">{t('footer.riskTitle')}</h5>
+              <p className="text-slate-300 text-[16px] leading-relaxed">{t('footer.riskText')}</p>
             </div>
           </div>
         </div>

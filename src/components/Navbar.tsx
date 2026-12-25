@@ -71,8 +71,9 @@ const Navbar = () => {
 
   const languageCode = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
   const providerLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
+  const plansMenuLabel: Record<string, string> = { en: 'Plans', pt: 'Planos', it: 'Piani', es: 'Planes', fr: 'Offres', de: 'Pläne', ru: 'Тарифы', zh: '方案', ja: 'プラン', ar: 'الخطط', he: 'תוכניות' };
   const navLinks = [
-    { name: t('nav.pricing'), path: '/#plans' },
+    { name: plansMenuLabel[languageCode] || plansMenuLabel.en, path: '/#plans' },
     { name: t('nav.howItWorks'), path: '/#how-it-works' },
     { name: providerLabel[languageCode] || providerLabel.en, path: '/providers' },
     { name: t('nav.faq'), path: '/#faq' },
@@ -127,7 +128,7 @@ const Navbar = () => {
           <Link
             key={link.path}
             to={link.path}
-            className="relative text-[9px] xl:text-[10px] font-bold text-slate-400 tracking-[0.18em] xl:tracking-[0.25em] uppercase font-tech group hover:text-white transition-colors"
+            className="relative text-[14px] font-medium text-slate-400 tracking-[0.04em] uppercase font-tech group hover:text-white transition-colors"
           >
             {link.name}
             <span className="absolute bottom-[-6px] left-0 w-0 h-[1px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />
@@ -221,7 +222,7 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className="text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech"
+              className="text-[14px] font-medium text-white tracking-[0.04em] uppercase font-tech"
               onClick={() => setIsOpen(false)}
             >
               {link.name}
