@@ -14,6 +14,7 @@ const copy: Record<string, { lucid: string; charting: string; visa: string; mast
   he: { lucid: 'ממתין לאישור', charting: 'פלטפורמת גרפים', visa: 'בקרוב', mastercard: 'בקרוב', tradeify: 'עדיין לא משולב', note: 'הסימנים המסחריים שייכים לבעליהם. הצגתם אינה מעידה על שותפות או תמיכה.' },
 };
 
+
 const BrandStatusRow = () => {
   const { i18n } = useTranslation();
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
@@ -31,10 +32,10 @@ const BrandStatusRow = () => {
       <div className="grid grid-cols-2 items-center gap-x-4 gap-y-7 sm:grid-cols-5 sm:gap-5">
         {brands.map(([name, status]) => <div key={name} className="flex min-h-[58px] flex-col items-center justify-center text-center">
           <span className="font-sans text-sm font-bold tracking-wide text-white md:text-base">{name}</span>
-          <span className="mt-1.5 text-[10px] leading-4 text-slate-400">{status}</span>
+          <span className="landing-small mt-1.5 leading-4 text-slate-400">{status}</span>
         </div>)}
       </div>
-      <p className="mt-6 text-center text-[10px] leading-4 text-slate-500">{text.note}</p>
+      <p className="landing-small mt-6 text-center leading-5 text-slate-500">{text.note}</p>
     </div>
   </section>;
 };

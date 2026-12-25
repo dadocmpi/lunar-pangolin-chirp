@@ -64,7 +64,7 @@ export default function LandingStory() {
   const text = copy[lang] || copy.en;
 
   return (
-    <section className="border-t border-white/10 px-5 py-16 text-center sm:px-8 lg:py-20">
+    <section className="landing-center-section border-t border-white/10 px-5 py-16 text-center sm:px-8 lg:py-20">
       <div className="mx-auto max-w-[720px]">
         <h2>{text.title}</h2>
         <p className="landing-lead mt-5 text-slate-200">{text.lead}</p>

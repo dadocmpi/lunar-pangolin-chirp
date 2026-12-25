@@ -30,7 +30,7 @@ export default function HomeHero() {
         <p className="landing-lead mb-4 text-slate-200">{copy.subtitle}</p>
         <p className="mb-8 text-[16px] leading-7 text-slate-300">{copy.body}</p>
         <Link to="/#plans" className="inline-flex min-h-12 items-center gap-2 bg-[#C5A059] px-7 text-[14px] font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{copy.plans}<ArrowRight size={15} aria-hidden="true" /></Link>
-        <p className="mt-7 max-w-[720px] text-[14px] leading-6 text-slate-500">{copy.warning}</p>
+        <p className="landing-small mt-7 max-w-[720px] leading-6 text-slate-500">{copy.warning}</p>
       </div>
     </section>
   );

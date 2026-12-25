@@ -208,7 +208,7 @@ const Navbar = () => {
             
           </>
         )}
-        <Link to="/#plans" className="inline-flex min-h-11 items-center border border-[#C5A059] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#C5A059] hover:text-black">{plansText}</Link>
+        <Link to="/#plans" className="inline-flex min-h-11 items-center bg-[#C5A059] px-5 text-[14px] font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
       </div>
 
       <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={isOpen} aria-controls="mobile-nav">
@@ -270,7 +270,7 @@ const Navbar = () => {
                 </Link>
               </>
             )}
-            <Link to="/#plans" onClick={() => setIsOpen(false)} className="block border border-[#C5A059] px-6 py-4 text-center text-[14px] font-semibold text-white hover:bg-[#C5A059] hover:text-black">{plansText}</Link>
+            <Link to="/#plans" onClick={() => setIsOpen(false)} className="block bg-[#C5A059] px-6 py-4 text-center text-[14px] font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
           </div>
         </div>
       )}
