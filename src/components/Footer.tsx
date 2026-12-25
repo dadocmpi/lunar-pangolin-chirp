@@ -20,7 +20,7 @@ const Footer = () => {
               <img 
                 src="/logo-white.svg" 
                 alt="Braxel Markets" 
-                className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                className="landing-logo"
               />
               <div className="flex flex-col leading-none">
                 <span className="text-[18px] font-black text-white tracking-tighter font-sans">

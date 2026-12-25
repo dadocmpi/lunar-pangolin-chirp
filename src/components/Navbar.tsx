@@ -113,7 +113,7 @@ const Navbar = () => {
         <img 
           src="/logo-white.svg" 
           alt="Braxel Markets" 
-          className="h-10 md:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+          className="landing-logo"
         />
         <div className="flex flex-col leading-none">
           <span className="text-[18px] md:text-[20px] font-black text-white tracking-tighter font-sans">
@@ -209,7 +209,7 @@ const Navbar = () => {
             
           </>
         )}
-        <Link to="/#plans" className="inline-flex min-h-11 items-center bg-[#C5A059] px-5 text-[14px] font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
+        <Link to="/#plans" className="landing-button inline-flex items-center bg-[#C5A059] px-5 font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
       </div>
 
       <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={isOpen} aria-controls="mobile-nav">
@@ -271,7 +271,7 @@ const Navbar = () => {
                 </Link>
               </>
             )}
-            <Link to="/#plans" onClick={() => setIsOpen(false)} className="block bg-[#C5A059] px-6 py-4 text-center text-[14px] font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
+            <Link to="/#plans" onClick={() => setIsOpen(false)} className="landing-button block bg-[#C5A059] px-6 text-center font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
           </div>
         </div>
       )}

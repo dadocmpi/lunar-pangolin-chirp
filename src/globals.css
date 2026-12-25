@@ -27,6 +27,27 @@
   --foreground: 0 0% 100%;
   --primary: 45 65% 52%;
   --primary-foreground: 0 0% 0%;
+
+  --landing-h1: 40px;
+  --landing-h2: 26px;
+  --landing-h3: 18px;
+  --landing-lead: 17px;
+  --landing-body: 16px;
+  --landing-small: 14px;
+  --landing-plan-price: 28px;
+  --landing-section-space: 48px;
+  --landing-content-width: 1100px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --landing-h1: 64px;
+    --landing-h2: 32px;
+    --landing-h3: 20px;
+    --landing-lead: 18px;
+    --landing-plan-price: 32px;
+    --landing-section-space: 80px;
+  }
 }
 
 * {
@@ -37,7 +58,6 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 90%;
 }
 
 body {
@@ -113,27 +133,13 @@ body {
   animation: pageEnter 0.3s ease-out;
 }
 
-/* Refinamentos de Tipografia */
+/* Landing page sizing tokens and shared component rules. */
 h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
 .font-tech {
   letter-spacing: 0.1em;
-}
-
-.landing-home [class*="text-[8px]"],
-.landing-home [class*="text-[9px]"],
-.landing-home [class*="text-[10px]"],
-.landing-home [class*="text-[11px]"],
-.landing-home [class*="text-[12px]"],
-.landing-home [class*="text-[13px]"],
-.landing-home .text-xs {
-  font-size: 14px !important;
-}
-
-.landing-home [class*="text-[15px]"] {
-  font-size: 16px !important;
 }
 
 .landing-home h1,
@@ -145,19 +151,45 @@ h1, h2, h3, h4 {
   line-height: 1.15;
 }
 
-.landing-home h1 { font-size: 42px; }
-.landing-home h2 { font-size: 28px; }
-.landing-home h3 { font-size: 18px; }
-.landing-home .landing-lead { font-size: 17px; line-height: 1.55; }
-.landing-home p { font-size: 16px; }
+.landing-home h1 { font-size: var(--landing-h1); }
+.landing-home h2 { font-size: var(--landing-h2); }
+.landing-home h3 { font-size: var(--landing-h3); }
+.landing-home p { font-size: var(--landing-body); }
+.landing-home .landing-lead { font-size: var(--landing-lead); line-height: 1.55; }
 .landing-home small,
-.landing-home .landing-small { font-size: 14px; }
-.landing-home .landing-center-section { text-align: center; }
-.landing-home .landing-center-section > div { max-width: 720px; margin-inline: auto; }
-
-@media (min-width: 768px) {
-  .landing-home h1 { font-size: 76px; }
-  .landing-home h2 { font-size: 34px; }
-  .landing-home h3 { font-size: 20px; }
-  .landing-home .landing-lead { font-size: 19px; }
+.landing-home .landing-small,
+.landing-home nav a,
+.landing-home button,
+.landing-home :not(p):not(h1):not(h2):not(h3)[class*="text-["],
+.landing-home :not(p):not(h1):not(h2):not(h3).text-base,
+.landing-home :not(p):not(h1):not(h2):not(h3).text-lg,
+.landing-home :not(p):not(h1):not(h2):not(h3).text-xl,
+.landing-home :not(p):not(h1):not(h2):not(h3).text-2xl,
+.landing-home .text-xs,
+.landing-home .text-sm {
+  font-size: var(--landing-small) !important;
 }
+
+.landing-home .landing-plan-price,
+.landing-home #plans p.mt-5 { font-size: var(--landing-plan-price) !important; }
+.landing-home .landing-center-section { text-align: center; padding-block: var(--landing-section-space); }
+.landing-home main section:not(.landing-hero) { padding-block: var(--landing-section-space); }
+.landing-home .landing-center-section > div,
+.landing-home .landing-content { max-width: var(--landing-content-width); margin-inline: auto; }
+.landing-home #plans > div { max-width: var(--landing-content-width) !important; }
+.landing-home #plans a { min-height: 48px; height: 48px; }
+.landing-home .landing-brand-row { max-width: var(--landing-content-width); margin-inline: auto; }
+.landing-home .landing-brand-logo { height: 28px; width: auto; object-fit: contain; }
+.landing-home .landing-logo { height: 28px; width: auto; object-fit: contain; }
+.landing-home a.landing-button,
+.landing-home button.landing-button {
+  min-height: 48px;
+  height: 48px;
+  font-size: var(--landing-small) !important;
+}
+.landing-home button { min-height: 48px; height: 48px; }
+.landing-home footer {
+  font-size: var(--landing-small);
+  padding-block-start: var(--landing-section-space);
+}
+.landing-home footer > .container { max-width: var(--landing-content-width); }

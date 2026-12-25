@@ -28,7 +28,7 @@ const BrandStatusRow = () => {
   ];
 
   return <section className="border-b border-white/10 bg-[#0A0A0A] px-5 py-8 sm:px-8">
-    <div className="mx-auto max-w-6xl">
+    <div className="landing-brand-row mx-auto">
       <div className="grid grid-cols-2 items-center gap-x-4 gap-y-7 sm:grid-cols-5 sm:gap-5">
         {brands.map(([name, status]) => <div key={name} className="flex min-h-[58px] flex-col items-center justify-center text-center">
           <span className="font-sans text-sm font-bold tracking-wide text-white md:text-base">{name}</span>
