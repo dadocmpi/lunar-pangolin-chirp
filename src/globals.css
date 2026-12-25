@@ -158,7 +158,6 @@ h1, h2, h3, h4 {
 .landing-home .landing-lead { font-size: var(--landing-lead); line-height: 1.55; }
 .landing-home small,
 .landing-home .landing-small,
-.landing-home nav a,
 .landing-home button,
 .landing-home :not(p):not(h1):not(h2):not(h3)[class*="text-["],
 .landing-home :not(p):not(h1):not(h2):not(h3).text-base,
@@ -168,6 +167,12 @@ h1, h2, h3, h4 {
 .landing-home .text-xs,
 .landing-home .text-sm {
   font-size: var(--landing-small) !important;
+}
+
+.landing-home header nav a {
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 
 .landing-home .landing-plan-price,
