@@ -128,7 +128,7 @@ const Navbar = () => {
           <Link
             key={link.path}
             to={link.path}
-            className="relative font-bold text-slate-400 uppercase font-tech group hover:text-white transition-colors"
+            className="relative text-[14px] font-medium text-slate-400 tracking-[0.04em] uppercase font-tech group hover:text-white transition-colors"
           >
             {link.name}
             <span className="absolute bottom-[-6px] left-0 w-0 h-[1px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />

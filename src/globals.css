@@ -188,12 +188,6 @@ h1, h2, h3, h4 {
   font-size: var(--landing-small) !important;
 }
 .landing-home button { min-height: 48px; height: 48px; }
-.landing-home header nav a {
-  font-family: var(--font-tech);
-  font-size: 11px !important;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
 .landing-home footer {
   font-size: var(--landing-small);
   padding-block-start: var(--landing-section-space);
