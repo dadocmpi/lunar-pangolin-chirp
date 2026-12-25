@@ -3,9 +3,10 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
+import MarketTicker from '@/components/MarketTicker';
 import HomeHero from '@/components/HomeHero';
 import BrandStatusRow from '@/components/BrandStatusRow';
-import LandingWhy from '@/components/LandingWhy';
+import LandingStory from '@/components/LandingStory';
 import BelowHeroSections from '@/components/BelowHeroSections';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useTranslation } from 'react-i18next';
@@ -21,11 +22,12 @@ const Index = () => {
 
   return <div className="landing-home min-h-screen bg-[#0A0A0A] text-white selection:bg-[#C5A059] selection:text-black">
     <Navbar />
+    <MarketTicker />
     <SupportChatbotBoundary><SupportChatbot /></SupportChatbotBoundary>
     <main>
       <HomeHero />
       <BrandStatusRow />
-      <LandingWhy />
+      <LandingStory />
       <BelowHeroSections />
     </main>
     <Footer />
