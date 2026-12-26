@@ -20,7 +20,7 @@ const Index = () => {
     document.documentElement.dir = ['ar', 'he'].includes(lang) ? 'rtl' : 'ltr';
   }, [lang]);
 
-  return <div className="landing-home min-h-screen bg-[#0A0A0A] text-white selection:bg-[#C5A059] selection:text-black">
+  return <div className="landing-home min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
     <Navbar />
     <MarketTicker />
     <SupportChatbotBoundary><SupportChatbot /></SupportChatbotBoundary>
