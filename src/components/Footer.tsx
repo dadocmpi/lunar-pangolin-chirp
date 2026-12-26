@@ -108,6 +108,7 @@ const Footer = () => {
             <Link to="/risk-disclosure" className="hover:text-white transition-colors">{t('footer.riskDisclosure')}</Link>
           </div>
         </div>
+        <p className="mt-5 text-center text-xs text-slate-500">Trademarks belong to their owners and do not imply partnership.</p>
       </div>
     </footer>
   );
