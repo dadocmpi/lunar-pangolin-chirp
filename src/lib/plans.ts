@@ -22,22 +22,22 @@ export interface PlanPricing {
 export const PLAN_PRICING: Record<string, PlanPricing> = {
   starter: {
     monthlyUsd: 200,
-    name: "Platform Access",
+    name: "Starter",
     description: "Dashboard access, market insights and onboarding support.",
   },
   professional: {
     monthlyUsd: 350,
-    name: "Signal Access",
+    name: "Professional",
     description: "Platform access plus signals when the signal service is available.",
   },
   business: {
     monthlyUsd: 600,
-    name: "Analytics Access",
+    name: "Business",
     description: "Platform access plus analytics and methodology content.",
   },
   enterprise: {
     monthlyUsd: 820,
-    name: "Founder Access",
+    name: "Enterprise",
     description: "Full early-access toolset, priority onboarding and direct support.",
   },
 };

@@ -10,11 +10,6 @@
 .landing-below .step-illustration { display: block; width: min(100%, 22rem); height: 12.5rem; margin-inline: auto; color: #c5a059; }
 .landing-below .signal-path { stroke-dasharray: 6 8; animation: connection-flow 3.2s linear infinite; }
 .landing-below .perk-icon { display: inline-flex; height: 3rem; width: 3rem; align-items: center; justify-content: center; border: 1px solid #c5a059; color: #c5a059; font-size: 1.5rem; }
-.landing-below .risk-panel { border: 1px solid #a33232; background: #000; }
-.landing-below .risk-title { display: flex; align-items: center; gap: 1rem; color: #e25b5b; }
-.landing-below .risk-title h2 { color: #e25b5b; }
-.landing-below .risk-title span { display: inline-flex; height: 2rem; width: 2rem; align-items: center; justify-content: center; border: 1px solid #e25b5b; border-radius: 9999px; font-weight: 700; }
-.landing-below .risk-panel p { margin-top: 1rem; color: #fff; }
 .landing-below details summary::-webkit-details-marker { display: none; }
 .landing-below details[open] summary { color: #d7bd85; }
 .landing-below details { transition: background-color 180ms ease; }

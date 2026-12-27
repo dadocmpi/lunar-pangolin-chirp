@@ -787,7 +787,7 @@ const enTranslation = {
     address: "Business Address",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, Spain",
     riskTitle: "RISK WARNING",
-    riskText: "Trading in financial markets involves a substantial risk of loss and is not suitable for all investors. Past performance is not indicative of future results. The value of investments may go down as well as up. Do not invest money you cannot afford to lose. Braxel Markets does not guarantee specific returns.",
+    riskText: "Trading involves substantial risk of loss. Profits, returns, account approval and results are not guaranteed. Past performance does not indicate future results. Braxel does not hold client funds.",
     emailAria: "Email",
     xAria: "X (Twitter)"
   },
@@ -2992,7 +2992,7 @@ const ptTranslation = {
     address: "Endereço Comercial",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, España",
     riskTitle: "AVISO DE RISCO",
-    riskText: "A negociação nos mercados financeiros envolve risco substancial de perda e não é adequada para todos os investidores. Desempenhos passados não são indicativos de resultados futuros. O valor dos investimentos pode diminuir ou aumentar. Não invista dinheiro que você não pode se dar ao luxo de perder. Braxel Markets não garante retornos específicos.",
+    riskText: "A negociação envolve risco substancial de perda. Lucros, retornos, aprovação de conta e resultados não são garantidos. O desempenho passado não indica resultados futuros. A Braxel não detém fundos de clientes.",
     emailAria: "E-mail",
     xAria: "X (Twitter)"
   },
@@ -3153,14 +3153,14 @@ const ptTranslation = {
     contactCta: "Os pagamentos estão desativados. Peça acesso e entraremos em contacto."
   },
   plans: {
-    starter: "Inicial",
-    starterFeatures: "Recursos do plano Inicial",
-    professional: "Profissional",
-    professionalFeatures: "Recursos do plano Profissional",
-    business: "Empresarial",
-    businessFeatures: "Recursos do plano Empresarial",
-    enterprise: "Corporativo",
-    enterpriseFeatures: "Recursos do plano Corporativo"
+    starter: "Starter",
+    starterFeatures: "Recursos do plano Starter",
+    professional: "Professional",
+    professionalFeatures: "Recursos do plano Professional",
+    business: "Business",
+    businessFeatures: "Recursos do plano Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Recursos do plano Enterprise"
   },
   howItWorks: {
     badge: "ACESSO",
@@ -5144,7 +5144,7 @@ const itTranslation = {
     address: "Indirizzo Commerciale",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, Spagna",
     riskTitle: "AVVISO DI RISCHIO",
-    riskText: "Il trading nei mercati finanziari comporta un rischio sostanziale di perdita e non è adatto a tutti gli investitori. Le performance passate non sono indicative dei risultati futuri. Il valore degli investimenti può diminuire o aumentare. Non investire denaro che non puoi permetterti di perdere. Braxel Markets non garantisce rendimenti specifici.",
+    riskText: "Il trading comporta un rischio sostanziale di perdita. Profitti, rendimenti, approvazione del conto e risultati non sono garantiti. Le performance passate non indicano risultati futuri. Braxel non detiene fondi dei clienti.",
     emailAria: "Email",
     xAria: "X (Twitter)"
   },
@@ -5305,10 +5305,10 @@ const itTranslation = {
     contactCta: "I pagamenti sono disattivati. Richiedi accesso e ti contatteremo."
   },
   plans: {
-    starter: "Base",
-    starterFeatures: "Funzionalità del piano Base",
-    professional: "Professionale",
-    professionalFeatures: "Funzionalità del piano Professionale",
+    starter: "Starter",
+    starterFeatures: "Funzionalità del piano Starter",
+    professional: "Professional",
+    professionalFeatures: "Funzionalità del piano Professional",
     business: "Business",
     businessFeatures: "Funzionalità del piano Business",
     enterprise: "Enterprise",
@@ -7296,7 +7296,7 @@ const esTranslation = {
     address: "Dirección Comercial",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, España",
     riskTitle: "AVISO DE RIESGO",
-    riskText: "El trading en mercados financieros implica un riesgo sustancial de pérdida y no es apto para todos los inversores. El rendimiento pasado no es indicativo de resultados futuros. El valor de las inversiones puede disminuir o aumentar. No invierta dinero que no pueda permitirse perder. Braxel Markets no garantiza rendimientos específicos.",
+    riskText: "El trading implica un riesgo sustancial de pérdida. Las ganancias, rendimientos, aprobación de cuenta y resultados no están garantizados. El rendimiento pasado no indica resultados futuros. Braxel no custodia fondos de clientes.",
     emailAria: "Correo electrónico",
     xAria: "X (Twitter)"
   },
@@ -7457,14 +7457,14 @@ const esTranslation = {
     contactCta: "Los pagos están desactivados. Solicita acceso y te contactaremos."
   },
   plans: {
-    starter: "Inicial",
-    starterFeatures: "Funciones del plan Inicial",
-    professional: "Profesional",
-    professionalFeatures: "Funciones del plan Profesional",
-    business: "Empresarial",
-    businessFeatures: "Funciones del plan Empresarial",
-    enterprise: "Corporativo",
-    enterpriseFeatures: "Funciones del plan Corporativo"
+    starter: "Starter",
+    starterFeatures: "Funciones del plan Starter",
+    professional: "Professional",
+    professionalFeatures: "Funciones del plan Professional",
+    business: "Business",
+    businessFeatures: "Funciones del plan Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Funciones del plan Enterprise"
   },
   howItWorks: {
     badge: "ACCESO",
@@ -9448,7 +9448,7 @@ const frTranslation = {
     address: "Adresse Commerciale",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, Espagne",
     riskTitle: "AVERTISSEMENT SUR LES RISQUES",
-    riskText: "Le trading sur les marchés financiers comporte un risque substantiel de perte et ne convient pas à tous les investisseurs. Les performances passées ne préjugent pas des résultats futurs. La valeur des investissements peut baisser ou augmenter. N'investissez pas d'argent que vous ne pouvez pas vous permettre de perdre. Braxel Markets ne garantit aucun rendement spécifique.",
+    riskText: "Le trading comporte un risque substantiel de perte. Les profits, rendements, approbation de compte et résultats ne sont pas garantis. Les performances passées n'indiquent pas les résultats futurs. Braxel ne détient pas les fonds des clients.",
     emailAria: "E-mail",
     xAria: "X (Twitter)"
   },
@@ -9609,14 +9609,14 @@ const frTranslation = {
     contactCta: "Les paiements sont désactivés. Demandez l’accès et nous vous contacterons."
   },
   plans: {
-    starter: "Débutant",
-    starterFeatures: "Fonctionnalités du forfait Débutant",
-    professional: "Professionnel",
-    professionalFeatures: "Fonctionnalités du forfait Professionnel",
-    business: "Entreprise",
-    businessFeatures: "Fonctionnalités du forfait Entreprise",
-    enterprise: "Entreprise Plus",
-    enterpriseFeatures: "Fonctionnalités du forfait Entreprise Plus"
+    starter: "Starter",
+    starterFeatures: "Fonctionnalités du forfait Starter",
+    professional: "Professional",
+    professionalFeatures: "Fonctionnalités du forfait Professional",
+    business: "Business",
+    businessFeatures: "Fonctionnalités du forfait Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Fonctionnalités du forfait Enterprise"
   },
   howItWorks: {
     badge: "ACCÈS",
@@ -11599,7 +11599,7 @@ const deTranslation = {
     address: "Geschäftsadresse",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, Spanien",
     riskTitle: "RISIKOHINWEIS",
-    riskText: "Der Handel an Finanzmärkten birgt ein erhebliches Verlustrisiko und ist nicht für alle Anleger geeignet. Vergangene Ergebnisse sind kein Indikator für zukünftige Ergebnisse. Der Wert von Anlagen kann steigen oder fallen. Investieren Sie kein Geld, dessen Verlust Sie sich nicht leisten können. Braxel Markets garantiert keine bestimmten Renditen.",
+    riskText: "Trading birgt ein erhebliches Verlustrisiko. Gewinne, Renditen, Kontofreigaben und Ergebnisse sind nicht garantiert. Vergangene Ergebnisse deuten nicht auf zukünftige hin. Braxel verwahrt keine Kundengelder.",
     emailAria: "E-Mail",
     xAria: "X (Twitter)"
   },
@@ -11760,8 +11760,8 @@ const deTranslation = {
     contactCta: "Zahlungen sind deaktiviert. Fragen Sie Zugang an und wir kontaktieren Sie."
   },
   plans: {
-    starter: "Einsteiger",
-    starterFeatures: "Funktionen des Einsteiger-Pakets",
+    starter: "Starter",
+    starterFeatures: "Funktionen des Starter-Pakets",
     professional: "Professional",
     professionalFeatures: "Funktionen des Professional-Pakets",
     business: "Business",
@@ -13751,7 +13751,7 @@ const ruTranslation = {
     address: "Коммерческий Адрес",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, Испания",
     riskTitle: "ПРЕДУПРЕЖДЕНИЕ О РИСКАХ",
-    riskText: "Торговля на финансовых рынках сопряжена со значительным риском убытков и подходит не всем инвесторам. Прошлые результаты не гарантируют будущих. Стоимость инвестиций может как расти, так и падать. Не инвестируйте средства, потерю которых вы не можете себе позволить. Braxel Markets не гарантирует конкретной доходности.",
+    riskText: "Торговля сопряжена со значительным риском потерь. Прибыль, доходность, одобрение счёта и результаты не гарантируются. Прошлые результаты не указывают на будущие. Braxel не хранит средства клиентов.",
     emailAria: "Эл. почта",
     xAria: "X (Twitter)"
   },
@@ -13912,14 +13912,14 @@ const ruTranslation = {
     contactCta: "Платежи отключены. Запросите доступ, и мы свяжемся с вами."
   },
   plans: {
-    starter: "Стартовый",
-    starterFeatures: "Возможности стартового тарифа",
-    professional: "Профессиональный",
-    professionalFeatures: "Возможности профессионального тарифа",
-    business: "Бизнес",
-    businessFeatures: "Возможности бизнес-тарифа",
-    enterprise: "Корпоративный",
-    enterpriseFeatures: "Возможности корпоративного тарифа"
+    starter: "Starter",
+    starterFeatures: "Возможности тарифа Starter",
+    professional: "Professional",
+    professionalFeatures: "Возможности тарифа Professional",
+    business: "Business",
+    businessFeatures: "Возможности тарифа Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Возможности тарифа Enterprise"
   },
   howItWorks: {
     badge: "ДОСТУП",
@@ -15902,7 +15902,7 @@ const zhTranslation = {
     address: "商业地址",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, 西班牙",
     riskTitle: "风险免责声明",
-    riskText: "金融市场交易涉及重大损失风险，并非适合所有投资者。过往业绩不代表未来表现。投资价值可能上升或下降。请勿投资您无法承受损失的资金。Braxel Markets不保证任何特定回报。",
+    riskText: "交易存在重大亏损风险。利润、回报、账户批准和结果不予保证。过往表现不代表未来结果。Braxel 不持有客户资金。",
     emailAria: "电子邮件",
     xAria: "X（推特）"
   },
@@ -15996,14 +15996,14 @@ const zhTranslation = {
     contactCta: "支付功能已停用。请申请访问，我们会与您联系。"
   },
   plans: {
-    starter: "入门版",
-    starterFeatures: "入门版功能",
-    professional: "专业版",
-    professionalFeatures: "专业版功能",
-    business: "商业版",
-    businessFeatures: "商业版功能",
-    enterprise: "企业版",
-    enterpriseFeatures: "企业版功能"
+    starter: "Starter",
+    starterFeatures: "Starter 功能",
+    professional: "Professional",
+    professionalFeatures: "Professional 功能",
+    business: "Business",
+    businessFeatures: "Business 功能",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Enterprise 功能"
   },
   howItWorks: {
     badge: "访问",
@@ -18050,7 +18050,7 @@ const jaTranslation = {
     address: "本社所在地",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, スペイン",
     riskTitle: "リスク免責事項",
-    riskText: "金融市場での取引には重大な損失リスクが伴い、すべての投資家に適しているわけではありません。過去の実績は将来の結果を保証するものではありません。投資の価値は上下する可能性があります。失っても構わない資金以外は投資しないでください。Braxel Marketsは特定のリターンを保証しません。",
+    riskText: "取引には重大な損失リスクがあります。利益、収益、口座承認、結果は保証されません。過去の実績は将来の結果を示すものではありません。Braxelは顧客資金を保管しません。",
     emailAria: "メール",
     xAria: "X（旧Twitter）"
   },
@@ -18144,14 +18144,14 @@ const jaTranslation = {
     contactCta: "支払いは無効です。アクセスを申請してください。こちらからご連絡します。"
   },
   plans: {
-    starter: "スターター",
-    starterFeatures: "スタータープランの機能",
-    professional: "プロフェッショナル",
-    professionalFeatures: "プロフェッショナルプランの機能",
-    business: "ビジネス",
-    businessFeatures: "ビジネスプランの機能",
-    enterprise: "エンタープライズ",
-    enterpriseFeatures: "エンタープライズプランの機能"
+    starter: "Starter",
+    starterFeatures: "Starter プランの機能",
+    professional: "Professional",
+    professionalFeatures: "Professional プランの機能",
+    business: "Business",
+    businessFeatures: "Business プランの機能",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "Enterprise プランの機能"
   },
   howItWorks: {
     badge: "アクセス",
@@ -20203,7 +20203,7 @@ const arTranslation = {
     address: "العنوان التجاري",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, Madrid, إسبانيا",
     riskTitle: "إخلاء مسؤولية المخاطر",
-    riskText: "التداول في الأسواق المالية ينطوي على مخاطر كبيرة للخسارة وليس مناسبًا لجميع المستثمرين. الأداء السابق لا يضمن النتائج المستقبلية. قيمة الاستثمارات قد ترتفع أو تنخفض. لا تستثمر أموالاً لا يمكنك تحمل خسارتها. Braxel Markets لا تضمن عوائد محددة.",
+    riskText: "ينطوي التداول على مخاطر خسارة كبيرة. الأرباح، العوائد، الموافقة على الحساب والنتائج غير مضمونة. الأداء السابق لا يشير إلى نتائج مستقبلية. Braxel لا تحتفظ بأموال العملاء.",
     emailAria: "البريد الإلكتروني",
     xAria: "إكس (تويتر)"
   },
@@ -20364,14 +20364,14 @@ const arTranslation = {
     contactCta: "المدفوعات معطلة. اطلب الوصول وسنتصل بك."
   },
   plans: {
-    starter: "المبتدئ",
-    starterFeatures: "مزايا الخطة المبتدئة",
-    professional: "احترافي",
-    professionalFeatures: "مزايا الخطة الاحترافية",
-    business: "الأعمال",
-    businessFeatures: "مزايا خطة الأعمال",
-    enterprise: "المؤسسات",
-    enterpriseFeatures: "مزايا خطة المؤسسات"
+    starter: "Starter",
+    starterFeatures: "مزايا خطة Starter",
+    professional: "Professional",
+    professionalFeatures: "مزايا خطة Professional",
+    business: "Business",
+    businessFeatures: "مزايا خطة Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "مزايا خطة Enterprise"
   },
   howItWorks: {
     badge: "الوصول",
@@ -22358,7 +22358,7 @@ const heTranslation = {
     address: "כתובת מסחרית",
     addressValue: "Calle de la Haya, 28935, Parque Coimbra, מדריד, ספרד",
     riskTitle: "הצהרת סיכונים",
-    riskText: "מסחר בשווקים פיננסיים כרוך בסיכון משמעותי להפסד ואינו מתאים לכל המשקיעים. ביצועי עבר אינם מעידים על תוצאות עתידיות. ערך ההשקעות יכול לעלות או לרדת. אל תשקיע כסף שאינך יכול להרשות לעצמך להפסיד. Braxel Markets אינה מבטיחה תשואות ספציפיות.",
+    riskText: "מסחר כרוך בסיכון משמעותי להפסד. רווחים, תשואות, אישור חשבון ותוצאות אינם מובטחים. ביצועי עבר אינם מעידים על תוצאות עתידיות. Braxel אינה מחזיקה בכספי לקוחות.",
     emailAria: "דוא\"ל",
     xAria: "X (טוויטר)"
   },
@@ -22519,14 +22519,14 @@ const heTranslation = {
     contactCta: "התשלומים מושבתים. בקש גישה ונצור איתך קשר."
   },
   plans: {
-    starter: "בסיסי",
-    starterFeatures: "תכונות מסלול בסיסי",
-    professional: "מקצועי",
-    professionalFeatures: "תכונות מסלול מקצועי",
-    business: "עסקי",
-    businessFeatures: "תכונות מסלול עסקי",
-    enterprise: "ארגוני",
-    enterpriseFeatures: "תכונות מסלול ארגוני"
+    starter: "Starter",
+    starterFeatures: "תכונות מסלול Starter",
+    professional: "Professional",
+    professionalFeatures: "תכונות מסלול Professional",
+    business: "Business",
+    businessFeatures: "תכונות מסלול Business",
+    enterprise: "Enterprise",
+    enterpriseFeatures: "תכונות מסלול Enterprise"
   },
   howItWorks: {
     badge: "גישה",

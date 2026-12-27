@@ -172,17 +172,17 @@ export const PHASE1 = {
         "Demo or read-only provider connection",
       ],
       professional: [
-        "Everything in Platform Access",
+        "Everything in Starter",
         "Signals when the signal service is available",
         "Signal methodology notes",
       ],
       business: [
-        "Everything in Signal Access",
+        "Everything in Professional",
         "Analytics and performance tools",
         "Methodology library",
       ],
       enterprise: [
-        "Everything in Analytics Access",
+        "Everything in Business",
         "Priority onboarding",
         "Direct support channel",
       ],
