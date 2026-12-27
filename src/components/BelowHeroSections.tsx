@@ -35,14 +35,14 @@ const whyCopy: Record<string, { intro: string; points: [string, string][] }> = {
 };
 
 function Illustration({ index, label, fundsLabel }: { index: number; label: string; fundsLabel: string }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  return <svg viewBox="0 0 400 220" role="img" aria-label={index === 1 ? `${label}: ${fundsLabel}` : label} className="step-illustration mt-6">
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  return <svg viewBox="0 0 360 200" role="img" aria-label={index === 1 ? `${label}: ${fundsLabel}` : label} className="step-illustration mt-4">
     {index === 0 ? <g {...common}>
-      <rect x="140" y="30" width="220" height="140" rx="6" strokeWidth="2.5"/><rect x="160" y="50" width="180" height="20" rx="2"/><rect x="160" y="80" width="140" height="16" rx="2"/><rect x="160" y="105" width="100" height="16" rx="2"/><rect x="160" y="130" width="120" height="16" rx="2"/><circle cx="90" cy="100" r="22" strokeWidth="2.5"/><path d="M75 100h15" strokeWidth="2.5"/><path d="M90 85v15" strokeWidth="2.5"/><path d="M90 115v15" strokeWidth="2.5"/><path d="M105 100h15" strokeWidth="2.5"/><path className="signal-path" d="M120 140h40"/>
+      <rect x="133" y="23" width="180" height="112" rx="3"/><path d="M153 48h97m-97 17h134m-134 17h61m52 33h26m-49 10v17m-30 0h60"/><circle cx="72" cy="70" r="18"/><path d="M35 155c3-35 16-52 37-52s34 17 37 52m-7-49 17 21m-43-13 25 15m149-25 9 9 19-22"/><path className="signal-path" d="M108 119h25"/>
     </g> : index === 1 ? <g {...common}>
-      <rect x="200" y="40" width="160" height="140" rx="6" strokeWidth="2.5"/><rect x="220" y="60" width="120" height="20" rx="2"/><rect x="220" y="90" width="100" height="16" rx="2"/><rect x="220" y="115" width="80" height="16" rx="2"/><path d="M240 140h80" strokeWidth="2.5"/><circle cx="100" cy="110" r="18" strokeWidth="2.5"/><rect x="85" y="100" width="30" height="20" rx="3" strokeWidth="2.5"/><path d="M100 92v-10" strokeWidth="2.5"/><path d="M100 128v10" strokeWidth="2.5"/><path d="M82 110h10" strokeWidth="2.5"/><path d="M118 110h10" strokeWidth="2.5"/><path d="M118 110L140 130" strokeWidth="2.5"/><path d="M118 110L140 90" strokeWidth="2.5"/><path className="signal-path" d="M160 160h50"/>
+      <path d="M35 76h110v78H35zM48 89h84v52H48z"/><path d="M72 76V62c0-12 9-21 21-21s21 9 21 21v14"/><path d="M78 112h25m-19-9c2-4 12-4 14 1 3 6-14 5-13 12 1 6 11 6 15 1"/><path className="signal-path" d="M145 115h45m0 0-8-7m8 7-8 7"/><path d="M218 155V68h105v87m-116 0h127M235 88h15m17 0h23m-55 20h15m17 0h23m-55 20h15m17 0h23"/><path d="M207 68l63-39 64 39"/>
     </g> : <g {...common}>
-      <rect x="30" y="30" width="300" height="140" rx="6" strokeWidth="2.5"/><rect x="50" y="50" width="200" height="16" rx="2"/><rect x="50" y="80" width="160" height="16" rx="2"/><path d="M60 110L90 80L120 100L150 70L180 110" strokeWidth="2.5"/><circle cx="200" cy="110" r="6" fill="currentColor"/><circle cx="220" cy="110" r="6" fill="currentColor"/><circle cx="240" cy="110" r="6" fill="currentColor"/><rect x="270" y="80" width="40" height="40" rx="4" strokeWidth="2.5"/><path d="M285 100l8 12 20-20" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><path className="signal-path" d="M100 180h60"/>
+      <rect x="27" y="24" width="230" height="142" rx="3"/><path d="M48 139h188M48 122l32-26 28 14 35-43 27 19 42-38"/><path d="M48 47h76M48 62h48"/><path className="signal-path" d="M108 105h18m25-38h17m25 18h18"/><circle cx="293" cy="124" r="35"/><path d="m275 124 12 12 24-27"/>
     </g>}
   </svg>;
 }
