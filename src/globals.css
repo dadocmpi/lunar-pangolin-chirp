@@ -185,12 +185,22 @@ h1, h2, h3, h4 {
 .landing-home #plans a { min-height: 48px; height: 48px; }
 .landing-home .landing-brand-row { max-width: var(--landing-content-width); margin-inline: auto; }
 .landing-home .landing-brand-logo { height: 28px; width: auto; object-fit: contain; }
-.landing-home .landing-logo { height: 28px; width: auto; object-fit: contain; }
+/* The Navbar and Footer render on pages that are not wrapped in .landing-home
+   (contact, FAQ, providers, checkout, accounts…). These two rules must apply
+   there as well, otherwise the logo falls back to its natural 150px size and
+   pushes the header past the viewport on mobile. */
+.landing-logo { height: 28px; width: auto; object-fit: contain; }
+.landing-home .landing-logo { height: 28px; width: auto; }
 .landing-home a.landing-button,
 .landing-home button.landing-button {
   min-height: 48px;
   height: 48px;
   font-size: var(--landing-small) !important;
+}
+a.landing-button,
+button.landing-button {
+  min-height: 48px;
+  height: 48px;
 }
 .landing-home button { min-height: 48px; height: 48px; }
 .landing-home footer {

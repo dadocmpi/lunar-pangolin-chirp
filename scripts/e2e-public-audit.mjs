@@ -112,17 +112,17 @@ const home = await page.evaluate(() => document.body.innerText);
 for (const claim of ['500+', '99.97', '1.8ms', 'SOC 2', 'Equinix', 'AWS', 'Azure', 'neural network', 'global liquidity', '24/7']) {
   check(`homepage excludes "${claim}"`, !home.includes(claim));
 }
-check('homepage states no custody', /do not hold|do not manage|do not hold, manage or guarantee/i.test(home));
+check('homepage states no custody', /do not hold|do not manage|does not custody|do not hold, manage or guarantee|stays? with (them|your provider)/i.test(home));
 
 // Pricing CTA preserves plan and routes to contact when payments are off
 await visit('/pricing');
 await page.evaluate(() => {
-  const b = [...document.querySelectorAll('button')].find(x => x.className.includes('mt-auto') && /REQUEST ACCESS|ZUGANG|SOLICITAR|DEMANDER|ЗАПРОС|申请|アクセス/i.test(x.innerText));
+  const b = [...document.querySelectorAll('button')].find(x => /GET STARTED|COMEÇAR|INIZIA|EMPEZAR|COMMENCER|LOSLEGEN|НАЧАТЬ|开始|始める|ابدأ|מתחילים|REQUEST ACCESS/i.test(x.innerText));
   b?.click();
 });
 await new Promise(r => setTimeout(r, 600));
 const ctaUrl = page.url();
-check('pricing CTA links to contact with plan', ctaUrl.includes('/contact?topic=access&plan='), ctaUrl);
+check('pricing CTA links to contact with plan', /\/contact\?topic=(access|early-access)&plan=/.test(ctaUrl), ctaUrl);
 await page.screenshot({ path: `${OUT}/audit-pricing-cta.png`, fullPage: false });
 
 // Contact prefill
@@ -130,7 +130,9 @@ await visit('/contact?topic=access&plan=Starter');
 const contact = await page.evaluate(() => ({
   text: document.body.innerText,
   subject: document.querySelector('input[aria-label]')?.value,
-  inputs: [...document.querySelectorAll('input,textarea')].map(i => i.getAttribute('aria-label')).filter(Boolean),
+  inputs: [...document.querySelectorAll('input,textarea')]
+    .map((i) => i.getAttribute('aria-label') || (i.labels && i.labels.length ? i.labels[0].innerText.trim() : '') || i.getAttribute('placeholder') || '')
+    .filter(Boolean),
   privacy: !!document.querySelector('[role="checkbox"], input[type="checkbox"]'),
 }));
 check('contact identifies selected plan', /Selected plan/i.test(contact.text) && /Starter/i.test(contact.text), contact.text.slice(0, 200));
@@ -181,7 +183,7 @@ const checkout = await page.evaluate(() => ({
   contactLink: [...document.querySelectorAll('a')].map(a => a.getAttribute('href')).find(h => h && h.includes('/contact?topic=access') && h.includes('plan=')),
 }));
 check('checkout shows payments-disabled notice', /payments are currently disabled|not accepting payments|payment is taken/i.test(checkout.text), checkout.text.slice(0, 300));
-check('checkout preserves plan in contact CTA', !!checkout.contactLink && checkout.contactLink.includes('plan=Starter'), checkout.contactLink);
+check('checkout preserves plan in contact CTA', !!checkout.contactLink && /plan=starter/i.test(checkout.contactLink), checkout.contactLink);
 check('checkout does not fake success', !/payment successful|payment confirmed|thank you for your payment/i.test(checkout.text));
 
 // Accounts is not a dead end

@@ -55,15 +55,19 @@ export function formatUsd(amount: number): string {
   }).format(amount);
 }
 
+/** Normalises a user-supplied plan key ("Starter", " STARTER ") to its canonical id. */
+export function normalizePlanKey(planKey: string | null | undefined): string {
+  return typeof planKey === "string" ? planKey.trim().toLowerCase() : "";
+}
+
 /** Resolves plan pricing by key (case-insensitive), falling back to Starter. */
 export function getPlanPricing(
   planKey: string | null | undefined,
 ): PlanPricing {
-  const key = (planKey ?? "").toLowerCase();
-  return PLAN_PRICING[key] ?? PLAN_PRICING.starter;
+  return PLAN_PRICING[normalizePlanKey(planKey)] ?? PLAN_PRICING.starter;
 }
 
-/** True when `planKey` is one of the canonical plan keys. */
+/** True when `planKey` is one of the canonical plan keys (case-insensitive). */
 export function isKnownPlanKey(planKey: string | null | undefined): boolean {
-  return typeof planKey === "string" && planKey in PLAN_PRICING;
+  return Object.prototype.hasOwnProperty.call(PLAN_PRICING, normalizePlanKey(planKey));
 }

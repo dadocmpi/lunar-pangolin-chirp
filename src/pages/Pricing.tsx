@@ -39,6 +39,12 @@ const Pricing = () => {
 
   const handleSelectPlan = (planId: PlanId) => {
     trackEvent('select_plan', { plan: planId, source: 'pricing' });
+    if (!paidCheckoutEnabled) {
+      // Paid checkout is off: send the request form so the plan (and its price)
+      // is carried into the early-access request instead of a dead end.
+      navigate(`/contact?topic=early-access&plan=${planId}`);
+      return;
+    }
     navigate(`/checkout?plan=${planId}`, { state: { plan: planId } });
   };
 
@@ -66,7 +72,7 @@ const Pricing = () => {
 
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-6 md:px-8">
-          {!paidCheckoutEnabled && <div className="mb-10 max-w-3xl"><PaymentsDisabledNotice /></div>}
+          {!paidCheckoutEnabled && <div className="mb-10 max-w-3xl"><PaymentsDisabledNotice compact /></div>}
 
           <div className="mb-10 max-w-3xl border border-white/10 bg-[#080B12] p-5">
             <p className="text-[11px] leading-relaxed text-slate-300">{PHASE1.providers.notEveryBroker}</p>
