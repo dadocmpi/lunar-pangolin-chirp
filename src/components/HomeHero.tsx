@@ -22,7 +22,7 @@ export default function HomeHero() {
   const copy = heroCopy[lang] || heroCopy.en;
 
   return (
-    <section className="landing-hero relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] px-5 py-20 text-center md:px-8">
+    <section className="landing-hero relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#05080d_0%,#091321_54%,#080b12_100%)] px-5 py-20 text-center md:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(37,99,235,0.18),transparent_58%)]" />
       <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[9%] w-full opacity-[0.16]" viewBox="0 0 1200 420" preserveAspectRatio="none"><path d="M0 390 C95 380 116 400 194 365 S311 356 362 374 S449 345 516 354 S617 326 673 338 S758 310 813 324 S903 298 962 311 S1060 282 1107 295 S1167 274 1200 254" fill="none" stroke="#C5A059" strokeWidth="1.5" /></svg>
       <div className="landing-content relative z-[1] flex w-full flex-col items-center">

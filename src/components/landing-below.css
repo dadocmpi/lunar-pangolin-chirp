@@ -1,6 +1,4 @@
 .landing-home { background: #000; }
-.landing-hero { background: #000 !important; }
-.landing-hero > div:first-child { display: none; }
 .landing-below { background: #000; }
 .landing-below .landing-center-section { text-align: left; }
 .landing-below h2 { font-size: clamp(2rem, 4vw, 3.25rem); max-width: 860px; }
