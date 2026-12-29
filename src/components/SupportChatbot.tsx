@@ -247,22 +247,38 @@ const SupportChatbot = () => {
         aria-controls="braxel-support-panel"
         data-open={isOpen}
         className={cn(
-          "group fixed bottom-5 end-4 z-[999] flex h-14 w-14 items-center justify-center rounded-full border shadow-[0_18px_40px_rgba(0,0,0,0.55)] transition-all duration-200",
+          "group fixed bottom-5 end-4 z-[999] !h-14 w-14 transition-all duration-200",
           "motion-reduce:transition-none motion-reduce:transform-none",
           "hover:scale-[1.04] active:scale-95",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A]",
-          isOpen
-            ? "border-[#D4AF37]/60 bg-[#05070A] text-[#D4AF37]"
-            : "border-[#D4AF37] bg-[#D4AF37] text-black hover:bg-[#C9A227]",
-          isOpen ? "hidden sm:flex" : "flex",
+          isOpen ? "hidden sm:block text-[#D4AF37]" : "block text-black",
           "sm:bottom-6 sm:end-6",
         )}
       >
-        {isOpen ? (
-          <X size={22} aria-hidden="true" />
-        ) : (
-          <Headset size={24} aria-hidden="true" />
-        )}
+        {/* Speech bubble drawn as an SVG so the launcher keeps its size,
+            position and shadow while the shape changes from a circle. */}
+        <svg
+          viewBox="0 0 56 56"
+          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3h32a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9H31l-9 9v-9h-10a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z"
+            strokeWidth="2"
+            className={cn(
+              isOpen
+                ? "fill-[#05070A] stroke-[#D4AF37]/60"
+                : "fill-[#D4AF37] stroke-[#D4AF37] group-hover:fill-[#C9A227] group-hover:stroke-[#C9A227]",
+            )}
+          />
+        </svg>
+        <span className="relative z-10 flex h-full w-full -translate-y-1 items-center justify-center">
+          {isOpen ? (
+            <X size={22} aria-hidden="true" />
+          ) : (
+            <Headset size={24} aria-hidden="true" />
+          )}
+        </span>
         {!isOpen && !hasConversation && (
           <span
             className="absolute -top-0.5 -end-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#05070A] bg-red-500 motion-safe:animate-pulse"
