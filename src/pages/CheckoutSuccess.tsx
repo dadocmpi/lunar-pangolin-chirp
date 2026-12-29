@@ -170,6 +170,9 @@ const CheckoutSuccess = () => {
       <div className="min-h-screen bg-[#05070A] text-white">
         <Navbar />
         <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
+          <h1 className="mb-8 text-3xl font-black uppercase tracking-tight md:text-4xl">
+            {t("checkoutPage.title")}
+          </h1>
           <PaymentsDisabledNotice />
         </div>
         <Footer />

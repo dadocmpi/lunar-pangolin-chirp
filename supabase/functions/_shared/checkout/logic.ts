@@ -153,7 +153,12 @@ export function resolveCheckoutPlanKey(args: {
 }): CheckoutPlanKey | null {
   const fromState = planKeyFromState(args.statePlan);
   if (fromState) return fromState;
-  const fromQuery = typeof args.queryPlan === "string" ? args.queryPlan.trim() : "";
+  // Plan keys are canonical lower-case ids; a hand-written or legacy link may
+  // use "Starter", so normalise before validating. The server still re-derives
+  // the price from its own table.
+  const fromQuery = typeof args.queryPlan === "string"
+    ? args.queryPlan.trim().toLowerCase()
+    : "";
   return isCheckoutPlanKey(fromQuery) ? fromQuery : null;
 }
 

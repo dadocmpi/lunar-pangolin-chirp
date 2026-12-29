@@ -13,7 +13,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { showError, showSuccess } from '@/utils/toast';
 import { sendSupportMessage, SUPPORT_EMAIL } from '@/lib/support';
 import { COUNTRIES } from '@/lib/countries';
-import { PLAN_IDS, PLAN_PRICING, isKnownPlanKey } from '@/lib/plans';
+import { PLAN_IDS, PLAN_PRICING, formatUsd, isKnownPlanKey, normalizePlanKey } from '@/lib/plans';
 import {
   submitEarlyAccessRequest,
   validateEarlyAccess,
@@ -39,6 +39,8 @@ const Contact = () => {
   const [searchParams] = useSearchParams();
   const topic = (searchParams.get('topic') ?? '').toLowerCase();
   const planParam = searchParams.get('plan') ?? '';
+  const planId = normalizePlanKey(planParam);
+  const hasPlan = isKnownPlanKey(planId);
   const isAccess = topic === 'early-access' || topic === 'access' || Boolean(planParam);
 
   const [status, setStatus] = useState<Status>('idle');
@@ -53,7 +55,7 @@ const Contact = () => {
   const [form, setForm] = useState({
     fullName: '',
     email: '',
-    planId: isKnownPlanKey(planParam) ? planParam : '',
+    planId: hasPlan ? planId : '',
     country: '',
     experienceLevel: '',
     message: '',
@@ -68,8 +70,8 @@ const Contact = () => {
   }, []);
 
   useEffect(() => {
-    if (isKnownPlanKey(planParam)) setForm((prev) => ({ ...prev, planId: planParam }));
-  }, [planParam]);
+    if (hasPlan) setForm((prev) => ({ ...prev, planId }));
+  }, [hasPlan, planId]);
 
   function generateCaptcha() {
     const a = Math.floor(Math.random() * 9) + 1;
@@ -86,11 +88,6 @@ const Contact = () => {
     if (submittingRef.current) return;
     if (form.website.trim() !== '') return; // honeypot
 
-    if (!privacyAccepted) {
-      showError('Please accept the Privacy Policy to continue.');
-      setFieldErrors(['privacyAccepted']);
-      return;
-    }
     if (Number(answer) !== captcha.a) {
       showError('Incorrect security answer. Please try again.');
       generateCaptcha();
@@ -109,7 +106,11 @@ const Contact = () => {
     });
     if (!validation.ok) {
       setFieldErrors(validation.fields);
-      showError('Please complete the highlighted fields.');
+      showError(
+        validation.fields.length === 1 && validation.fields[0] === 'privacyAccepted'
+          ? 'Please accept the Privacy Policy to continue.'
+          : 'Please complete the highlighted fields.',
+      );
       return;
     }
 
@@ -153,6 +154,22 @@ const Contact = () => {
     event.preventDefault();
     if (submittingRef.current) return;
     if (support.website.trim() !== '') return;
+    if (support.name.trim().length < 2) {
+      showError('Enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(support.email.trim())) {
+      showError('Enter a valid email address.');
+      return;
+    }
+    if (support.subject.trim().length < 3) {
+      showError('Enter a subject.');
+      return;
+    }
+    if (support.message.trim().length < 10) {
+      showError('Enter a message with at least 10 characters.');
+      return;
+    }
     if (!privacyAccepted) {
       showError('Please accept the Privacy Policy to continue.');
       return;
@@ -260,9 +277,11 @@ const Contact = () => {
             {isAccess && status !== 'success' && status !== 'duplicate' && (
               <>
                 <h2 className="text-[18px] font-serif font-bold uppercase tracking-tight mb-2">EARLY ACCESS REQUEST</h2>
-                {isKnownPlanKey(planParam) && (
+                {hasPlan && (
                   <p className="mb-6 border border-[#C5A059]/30 bg-[#C5A059]/5 p-3 text-[11px] uppercase tracking-[0.18em] text-[#C5A059]">
-                    Selected plan: <span className="text-white">{PLAN_PRICING[planParam].name}</span>
+                    Selected plan: <span className="text-white">{PLAN_PRICING[planId].name}</span>
+                    {' — '}
+                    <span className="text-white">{formatUsd(PLAN_PRICING[planId].monthlyUsd)}</span> / month
                   </p>
                 )}
 
