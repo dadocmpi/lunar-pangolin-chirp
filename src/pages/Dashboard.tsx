@@ -20,6 +20,7 @@ import OverviewSection from '@/components/dashboard/OverviewSection';
 import Phase1ToolsSection from '@/components/dashboard/Phase1ToolsSection';
 import AccountDetailsPage from '@/components/dashboard/AccountDetailsPage';
 import SupportChatbot from '@/components/SupportChatbot';
+import { AUTH_SESSION_WAIT_MS, getSessionBounded } from '@/lib/authSession';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
 import {
   User,
@@ -251,7 +252,7 @@ const DashboardInner = () => {
     fetchData();
 
     const setupRealtime = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await getSessionBounded();
       const user = session?.user ?? null;
       if (!user) return;
 
@@ -306,7 +307,7 @@ const DashboardInner = () => {
 
   const fetchData = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await getSessionBounded();
       const user = session?.user ?? null;
       if (!user) {
         setUnauthenticated(true);
@@ -1259,15 +1260,26 @@ const DashboardAuthGate = () => {
 
   useEffect(() => {
     let cancelled = false;
-    supabase.auth.getSession()
-      .then(({ data: { session } }) => {
-        if (!cancelled) setAuthState(session ? 'authed' : 'anonymous');
-      })
-      .catch(() => {
-        if (!cancelled) setAuthState('anonymous');
-      });
+    const settle = (next: 'authed' | 'anonymous') => {
+      if (!cancelled) setAuthState((current) => (current === 'loading' ? next : current));
+    };
+
+    // An auth event is authoritative and arrives without waiting for a network
+    // refresh, so a dead session lands on the sign-in screen instead of a spinner.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!cancelled) setAuthState(session ? 'authed' : 'anonymous');
+    });
+
+    const timeout = window.setTimeout(() => settle('anonymous'), AUTH_SESSION_WAIT_MS);
+    getSessionBounded()
+      .then(({ data: { session } }) => settle(session ? 'authed' : 'anonymous'))
+      .catch(() => settle('anonymous'))
+      .finally(() => window.clearTimeout(timeout));
+
     return () => {
       cancelled = true;
+      window.clearTimeout(timeout);
+      subscription.unsubscribe();
     };
   }, []);
 

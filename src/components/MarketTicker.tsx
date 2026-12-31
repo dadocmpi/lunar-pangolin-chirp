@@ -26,7 +26,7 @@ const MarketTicker = () => {
       ],
       showSymbolLogo: false,
       isTransparent: true,
-      displayMode: 'adaptive',
+      displayMode: 'regular',
       colorTheme: 'dark',
       locale: 'en',
     });

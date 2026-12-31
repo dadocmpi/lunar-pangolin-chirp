@@ -86,7 +86,10 @@ async function measure(page, route, width, locale) {
       if (fs < 11.5) out.small.push(`${tag} ${fs}px "${txt}"`);
       if (["h1", "h2", "h3"].includes(tag) && !out.headings[tag]) out.headings[tag] = Math.round(fs * 10) / 10;
       const cs = getComputedStyle(el);
-      if (["p", "li", "td", "dd", "blockquote"].includes(tag) && fs < 13.5 && cs.textTransform !== "uppercase") {
+      // A caption explicitly marked with the meta role (t-small/t-label) is
+      // allowed below body size; every other paragraph must stay readable.
+      const metaRole = el.closest(".t-small, .t-label");
+      if (["p", "li", "td", "dd", "blockquote"].includes(tag) && fs < 13.5 && cs.textTransform !== "uppercase" && !(metaRole && fs >= 11.5)) {
         out.body.push(`${tag} ${fs}px "${txt}"`);
       }
       if (el.scrollWidth > el.clientWidth + 2 && ["hidden", "clip"].includes(cs.overflowX) && txt.length > 3) {

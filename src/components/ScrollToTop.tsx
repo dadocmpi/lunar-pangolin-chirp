@@ -3,12 +3,18 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/** Height of the sticky site header, so anchors are not hidden behind it. */
-const HEADER_OFFSET = 80;
+/** The sticky header shrinks on desktop, so measure it instead of guessing. */
+const headerOffset = () => document.querySelector('header')?.getBoundingClientRect().height ?? 80;
 const MAX_ATTEMPTS = 20;
 
-const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+type ScrollToTopProps = { pathname?: string; hash?: string };
+
+// The router can render a location that lags the URL by a transition, so the
+// rendered location is passed in and wins over the context one.
+const ScrollToTop = ({ pathname: shownPathname, hash: shownHash }: ScrollToTopProps = {}) => {
+  const location = useLocation();
+  const pathname = shownPathname ?? location.pathname;
+  const hash = shownHash ?? location.hash;
 
   useEffect(() => {
     if (!hash) {
@@ -27,7 +33,7 @@ const ScrollToTop = () => {
       if (cancelled) return;
       const target = document.getElementById(id);
       if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
         window.scrollTo({ top: Math.max(top, 0), behavior: "auto" });
         return;
       }

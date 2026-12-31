@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { fetchProfile } from '@/lib/profile';
 import { classifyAuthError, isRecoveryRedirect } from '@/lib/authFlow';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { getSessionBounded } from '@/lib/authSession';
 
 const Login = () => {
   const { t } = useTranslation();
@@ -63,7 +64,7 @@ const Login = () => {
           navigate('/reset-password', { state: { from, plan }, replace: true });
           return;
         }
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session } } = await getSessionBounded();
         if (session) {
           const dest = await resolveDestination();
           navigate(dest.path, { state: dest.state, replace: true });

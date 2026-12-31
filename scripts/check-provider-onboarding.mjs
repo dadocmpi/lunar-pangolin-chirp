@@ -150,7 +150,7 @@ check("compatibility page shows the notice", /externalProviderNotice/.test(compa
 check("content does not claim every broker", /does not claim support for every broker/.test(read("src/content/phase1.ts")));
 check("compatibility page links to onboarding", /\/onboarding\?provider=/.test(compat));
 const onboarding = read("src/pages/ProviderOnboarding.tsx");
-check("onboarding requires a session", /supabase\.auth\.getSession\(\)/.test(onboarding) && /\/login\?from=/.test(onboarding));
+check("onboarding requires a session", /getSessionBounded\(|supabase\.auth\.getSession\(\)/.test(onboarding) && /\/login\?from=/.test(onboarding));
 check("onboarding selects a provider", /selectProvider\(/.test(onboarding));
 check("onboarding connects through the server", /await connect\(\)/.test(onboarding));
 check("onboarding accepts six consents", /CONSENT_KEYS\.map/.test(onboarding) && /acceptConsents\(consents\)/.test(onboarding));
@@ -226,8 +226,24 @@ section("[10] 11 locales carry the providerOnboarding namespace");
 const i18n = read("src/i18n.ts");
 const namespaceCount = (i18n.match(/providerOnboarding: \{/g) ?? []).length;
 check("providerOnboarding exists in all 11 locales", namespaceCount === 11, `found ${namespaceCount}`);
+// Per-locale key lookup. The old assertion counted the English string, which
+// breaks as soon as a locale is actually translated.
+const LOCALES = ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar", "he"];
+const localeBody = (name) => {
+  const start = i18n.indexOf(`const ${name}Translation = {`);
+  if (start === -1) return "";
+  const next = LOCALES.map((n) => i18n.indexOf(`const ${n}Translation = {`, start + 1)).filter((i) => i > start).sort((a, b) => a - b)[0];
+  return i18n.slice(start, next ?? i18n.length);
+};
+const localeHasKey = (ns, key) =>
+  LOCALES.every((name) => {
+    const block = localeBody(name);
+    const m = block.match(new RegExp(`\\n  ${ns}: \\{([\\s\\S]*?)\\n  \\},`));
+    return !!m && new RegExp(`\\n    ${key}: "`).test(m[1]);
+  });
+
 check("nav.providers exists in every locale", (i18n.match(/providers: "PROVIDERS",/g) ?? []).length >= 11);
-check("footer.providers exists in every locale", (i18n.match(/providers: "Providers",/g) ?? []).length >= 11);
+check("footer.providers exists in every locale", localeHasKey("footer", "providers"));
 for (const key of ["navLabel", "title", "permissions", "lastSync", "disconnect", "liveDisabled"]) {
   check(`providerOnboarding.${key} is localized`, (i18n.match(new RegExp(`"?${key}"?:`, "g")) ?? []).length >= 11);
 }

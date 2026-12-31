@@ -75,27 +75,30 @@
   --landing-content-width: var(--content-width);
 }
 
-/* Wider, airier layout on desktop (the "80% zoom" composition) without
-   touching zoom/transform: bigger container, more section spacing, controls
-   a touch shorter so the page reads lighter. */
+/* Desktop composition. These are the sizes the site used to need an 80%
+   browser zoom to reach, now applied at 100%: type, container, section rhythm
+   and controls are all ~0.8 of the previous desktop values. Mobile keeps the
+   readable 16px body and 48px controls. */
 @media (min-width: 768px) {
   :root {
-    --type-hero: 52px;
-    --type-section: 34px;
-    --type-card: 20px;
-    --type-price: 30px;
-    --content-width: 1360px;
-    --section-space: 96px;
-    --control-h: 44px;
-    --card-pad: 24px;
+    --type-hero: 42px;
+    --type-section: 27px;
+    --type-card: 16px;
+    --type-body: 14px;
+    --type-small: 12px;
+    --type-price: 24px;
+    --content-width: 1120px;
+    --section-space: 72px;
+    --control-h: 38px;
+    --card-pad: 20px;
   }
 }
 
 @media (min-width: 1536px) {
   :root {
-    --content-width: 1560px;
-    --type-hero: 56px;
-    --section-space: 112px;
+    --content-width: 1280px;
+    --type-hero: 46px;
+    --section-space: 84px;
   }
 }
 
@@ -196,6 +199,13 @@ body {
   .t-label { font-size: var(--type-label); line-height: 1.25; }
 }
 
+/* A list inside a role-sized container keeps that size. Without this the
+   element rule on <li> (body size) overrides the container, so footer and
+   table lists could never be smaller than body copy. */
+.t-hero li, .t-section li, .t-card li, .t-body li, .t-small li, .t-label li {
+  font-size: inherit;
+}
+
 /* Element defaults so nothing can fall below the readability floors. */
 body { font-size: var(--type-body); line-height: var(--lh-body); }
 p, li, dd, dt, blockquote, td, th { font-size: var(--type-body); }
@@ -245,7 +255,7 @@ h1, h2, h3, h4 {
 .landing-home header nav a {
   font-size: var(--type-label) !important;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
 }
 
 .landing-home .landing-plan-price,
