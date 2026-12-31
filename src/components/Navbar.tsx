@@ -169,7 +169,7 @@ const Navbar = () => {
 
         {isLoggedIn ? (
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center justify-center w-10 h-10 bg-[#1a1f2e] border border-white/10 rounded-full hover:border-[#D4AF37] transition-all outline-none">
+            <DropdownMenuTrigger className="landing-avatar flex items-center justify-center bg-[#1a1f2e] border border-white/10 rounded-full hover:border-[#D4AF37] transition-all outline-none">
               <User size={18} className="text-[#D4AF37]" />
             </DropdownMenuTrigger>
             <DropdownMenuContent 

@@ -129,6 +129,17 @@ body {
   animation: scroll-ticker 60s linear infinite;
 }
 
+/* The band is read-only: hovering pauses the marquee, nothing is clickable. */
+.ticker-shell:hover .ticker-scroll,
+.ticker-shell:focus-within .ticker-scroll {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-scroll { animation: none; }
+  .ticker-shell { overflow-x: auto; }
+}
+
 .page-enter {
   animation: pageEnter 0.3s ease-out;
 }
@@ -203,6 +214,20 @@ button.landing-button {
   height: 48px;
 }
 .landing-home button { min-height: 48px; height: 48px; }
+/* The header avatar must stay a perfect circle: the 48px landing button rule
+   above would otherwise stretch a 40px-wide circle into an ellipse. */
+.landing-avatar {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+}
+.landing-home .landing-avatar {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+}
 .landing-home footer {
   font-size: var(--landing-small);
   padding-block-start: var(--landing-section-space);
