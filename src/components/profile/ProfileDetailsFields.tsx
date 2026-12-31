@@ -56,9 +56,9 @@ export default function ProfileDetailsFields({
   );
 
   const inputClass =
-    "bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]";
+    "t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]";
   const labelClass =
-    "text-[10px] font-bold text-slate-400 uppercase tracking-widest";
+    "t-label font-bold text-slate-400 uppercase tracking-widest";
 
   const field = (
     key: keyof ProfileFields,
@@ -74,7 +74,7 @@ export default function ProfileDetailsFields({
         aria-invalid={Boolean(errors[key])}
       />
       {errorFor(errors[key]) && (
-        <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">
+        <p className="t-label text-red-400 font-bold uppercase tracking-widest">
           {errorFor(errors[key])}
         </p>
       )}
@@ -96,7 +96,7 @@ export default function ProfileDetailsFields({
             aria-invalid={Boolean(errors.fullName)}
           />
           {errorFor(errors.fullName) && (
-            <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">
+            <p className="t-label text-red-400 font-bold uppercase tracking-widest">
               {errorFor(errors.fullName)}
             </p>
           )}
@@ -169,12 +169,12 @@ export default function ProfileDetailsFields({
           </div>
         </div>
         {errorFor(errors.phoneCountryCode) && (
-          <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">
+          <p className="t-label text-red-400 font-bold uppercase tracking-widest">
             {errorFor(errors.phoneCountryCode)}
           </p>
         )}
         {errorFor(errors.phone) && (
-          <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">
+          <p className="t-label text-red-400 font-bold uppercase tracking-widest">
             {errorFor(errors.phone)}
           </p>
         )}
@@ -236,7 +236,7 @@ export default function ProfileDetailsFields({
           </PopoverContent>
         </Popover>
         {errorFor(errors.country) && (
-          <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">
+          <p className="t-label text-red-400 font-bold uppercase tracking-widest">
             {errorFor(errors.country)}
           </p>
         )}

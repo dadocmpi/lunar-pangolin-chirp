@@ -54,10 +54,10 @@ function KpiTile({ label, value, icon, tone }: KpiTileProps) {
   return (
     <div className="flex items-center justify-between gap-3 bg-[#0A0E15] px-5 py-4">
       <div>
-        <span className="block text-[9px] font-black uppercase tracking-[0.22em] text-slate-500">
+        <span className="t-label block font-black uppercase tracking-[0.22em] text-slate-500">
           {label}
         </span>
-        <span className="mt-1 block text-2xl font-black leading-none tabular-nums tracking-tight text-white">
+        <span className="t-card mt-1 block font-black leading-none tabular-nums tracking-tight text-white">
           {value}
         </span>
       </div>
@@ -93,14 +93,14 @@ const MyAccountsSection = ({
     <section className={cn("space-y-6", className)} aria-labelledby="my-accounts-title" aria-busy={loading}>
       <div className="flex flex-col gap-5 border-b border-white/[0.06] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+          <span className="t-label flex items-center gap-2 font-black uppercase tracking-[0.4em] text-[#C5A059]">
             <span aria-hidden="true" className="h-px w-6 bg-[#C5A059]/60" />
             {t("accountsPage.overview.eyebrow")}
           </span>
-          <h1 id="my-accounts-title" className="mt-3 text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
+          <h1 id="my-accounts-title" className="t-hero mt-3 font-black uppercase tracking-tight text-white">
             {t("accountsPage.section.title")}
           </h1>
-          <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-400">
+          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("accountsPage.header.subtitle")}
           </p>
         </div>
@@ -110,7 +110,7 @@ const MyAccountsSection = ({
             variant="outline"
             onClick={onRefresh}
             disabled={refreshing}
-            className="h-10 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
+            className="t-label h-10 rounded-none border-white/15 bg-transparent px-4 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
           >
             {refreshing
               ? <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -119,7 +119,7 @@ const MyAccountsSection = ({
           </Button>
           <Button
             asChild
-            className="h-10 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+            className="t-label h-10 rounded-none bg-[#C5A059] px-4 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
           >
             <Link to="/pricing">
               {t("accountsPage.section.browsePlans")}
@@ -160,7 +160,7 @@ const MyAccountsSection = ({
       {error && hasAccounts && (
         <div className="flex items-start gap-3 border border-amber-500/25 bg-amber-500/[0.06] p-4 text-amber-300">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-          <p className="text-[11px] leading-relaxed text-slate-400">
+          <p className="t-body leading-relaxed text-slate-400">
             {t("accountsPage.states.serverErrorBody")}
           </p>
         </div>
@@ -176,17 +176,17 @@ const MyAccountsSection = ({
       {!loading && error && accounts.length === 0 && (
         <div className="border border-amber-500/25 bg-amber-500/[0.06] p-10 text-center">
           <AlertTriangle className="mx-auto text-amber-300" size={32} aria-hidden="true" />
-          <h3 className="mt-4 text-lg font-black uppercase tracking-tight text-white">
+          <h3 className="t-card mt-4 font-black uppercase tracking-tight text-white">
             {t("accountsPage.states.serverErrorTitle")}
           </h3>
-          <p className="mx-auto mt-2 max-w-lg text-[11px] leading-relaxed text-slate-400">
+          <p className="t-body mx-auto mt-2 max-w-lg leading-relaxed text-slate-400">
             {t("accountsPage.states.serverErrorBody")}
           </p>
           <Button
             type="button"
             variant="outline"
             onClick={onRefresh}
-            className="mt-6 h-10 rounded-none border-white/15 bg-transparent px-6 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
+            className="t-label mt-6 h-10 rounded-none border-white/15 bg-transparent px-6 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
           >
             <RefreshCw size={14} aria-hidden="true" />
             {t("accountsPage.section.retry")}
@@ -199,15 +199,15 @@ const MyAccountsSection = ({
           <span className="mx-auto flex h-14 w-14 items-center justify-center border border-[#C5A059]/25 bg-[#C5A059]/[0.06]">
             <Layers className="text-[#C5A059]" size={24} aria-hidden="true" />
           </span>
-          <h3 className="mt-5 text-xl font-black uppercase tracking-tight text-white">
+          <h3 className="t-card mt-5 font-black uppercase tracking-tight text-white">
             {t("accountsPage.section.emptyTitle")}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-[12px] leading-relaxed text-slate-500">
+          <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">
             {t("accountsPage.section.emptyBody")}
           </p>
           <Button
             asChild
-            className="mt-6 h-10 rounded-none bg-[#C5A059] px-6 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+            className="t-label mt-6 h-10 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
           >
             <Link to="/pricing">
               {t("accountsPage.section.browsePlans")}

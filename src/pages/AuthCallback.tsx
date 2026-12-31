@@ -130,7 +130,7 @@ const AuthCallback = () => {
         {status === 'loading' && (
           <>
             <div className="w-16 h-16 border-4 border-[#C5A059] border-t-transparent rounded-full animate-spin mx-auto mb-6" />
-            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmingTitle')}</h1>
+            <h1 className="t-hero font-bold text-white mb-2">{t('authCallback.confirmingTitle')}</h1>
             <p className="text-slate-400">{t('authCallback.confirmingDesc')}</p>
           </>
         )}
@@ -142,9 +142,9 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.confirmedTitle')}</h1>
+            <h1 className="t-hero font-bold text-white mb-2">{t('authCallback.confirmedTitle')}</h1>
             <p className="text-slate-400 mb-4">{t('authCallback.confirmedDesc')}</p>
-            <p className="text-[#C5A059] text-sm">{t('authCallback.redirecting')}</p>
+            <p className="t-body text-[#C5A059]">{t('authCallback.redirecting')}</p>
           </>
         )}
 
@@ -155,11 +155,11 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">{t('authCallback.failedTitle')}</h1>
+            <h1 className="t-hero font-bold text-white mb-2">{t('authCallback.failedTitle')}</h1>
             <p className="text-slate-400 mb-4">{errorMessage}</p>
             <button
               onClick={() => navigate('/login', { replace: true })}
-              className="px-6 py-3 bg-[#C5A059] text-white font-bold text-sm uppercase tracking-wider rounded-none hover:bg-[#B08D48] transition-colors"
+              className="t-body px-6 py-3 bg-[#C5A059] text-white font-bold uppercase tracking-wider rounded-none hover:bg-[#B08D48] transition-colors"
             >
               {t('authCallback.goToLogin')}
             </button>

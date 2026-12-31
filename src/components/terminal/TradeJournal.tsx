@@ -57,7 +57,7 @@ const TradeJournal = ({
           <table className="w-full min-w-[860px]">
             <caption className="sr-only">{t("terminal.journalTitle")}</caption>
             <thead>
-              <tr className="border-b border-white/10 text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-500">
                 <th scope="col" className="text-start py-3">{t("terminal.colInstrument")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colSide")}</th>
                 <th scope="col" className="text-end py-3">{t("terminal.colQty")}</th>
@@ -74,43 +74,43 @@ const TradeJournal = ({
                 const secs = durationSec(tr);
                 return (
                   <tr key={tr.id} className="border-b border-white/5">
-                    <td className="py-3 text-[11px] font-bold uppercase tracking-widest text-white">
+                    <td className="t-label py-3 font-bold uppercase tracking-widest text-white">
                       {tr.symbol || tr.root_symbol}
                     </td>
                     <td className="py-3">
                       <span
                         className={cn(
-                          "text-[9px] font-bold uppercase tracking-widest",
+                          "t-label font-bold uppercase tracking-widest",
                           tr.side === "long" ? "text-emerald-400" : "text-red-400",
                         )}
                       >
                         {t(`tradovate.side.${tr.side}`)}
                       </span>
                     </td>
-                    <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                    <td className="t-small py-3 text-end tabular-nums text-slate-300">
                       {formatNumber(tr.quantity, locale)}
                     </td>
-                    <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                    <td className="t-small py-3 text-end tabular-nums text-slate-300">
                       {formatPrice(tr.entry_price, locale)}
                     </td>
-                    <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                    <td className="t-small py-3 text-end tabular-nums text-slate-300">
                       {formatPrice(tr.exit_price, locale)}
                     </td>
-                    <td className="py-3 text-end text-[11px] tabular-nums text-slate-400">
+                    <td className="t-small py-3 text-end tabular-nums text-slate-400">
                       {secs === null ? "—" : formatDuration(secs, locale, units)}
                     </td>
-                    <td className="py-3 text-end text-[11px] tabular-nums text-slate-400">
+                    <td className="t-small py-3 text-end tabular-nums text-slate-400">
                       {formatSignedUsd(-Math.abs(Number(tr.commission)), locale)}
                     </td>
                     <td
                       className={cn(
-                        "py-3 text-end text-[11px] font-bold tabular-nums",
+                        "t-small py-3 text-end font-bold tabular-nums",
                         Number(tr.net_pnl) >= 0 ? "text-emerald-400" : "text-red-400",
                       )}
                     >
                       {formatSignedUsd(Number(tr.net_pnl), locale)}
                     </td>
-                    <td className="py-3 text-[10px] text-slate-500">
+                    <td className="t-small py-3 text-slate-500">
                       {formatDateTime(tr.closed_at, locale)}
                     </td>
                   </tr>

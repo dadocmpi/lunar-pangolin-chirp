@@ -484,3 +484,22 @@ Vite + React + TS SPA. Single-page app with client-side routing.
 - **Do not swap it for a custom marquee.** A first-party Twelve Data marquee (`market-data` + `_shared/market/twelveData.ts` + `src/lib/marketQuotes.ts` + `ticker.*` i18n keys) was built and then reverted at the owner's request; that code is gone and `supabase/functions/market-data/index.ts` is back to the `main` version.
 - **Hero has two CTAs and one new paragraph.** `src/components/HomeHero.tsx` keeps "View plans" (gold) and adds "How it works" (white 1px outline, no fill) that scrolls to `#how-it-works` on the homepage and links to `/#how-it-works` from elsewhere. The hero copy lives per locale in that file (`heroCopy`, 11 locales) and the hero height/empty space below it are unchanged.
 - **Launchers keep their exact size and position.** The account trigger is `.landing-avatar` (40×40, `border-radius: 9999px`; the `.landing-home button { height: 48px }` rule is overridden so it cannot become an ellipse). The support launcher is a gold speech bubble drawn as an inline SVG with the `Headset` icon inside, `!h-14 w-14`, same fixed bottom/end offsets, same open/close/`aria-expanded` behaviour and red help badge.
+
+## Typography and sizing scale (2026-12-29, `feat/typography-scale`)
+
+- **One type scale, six roles.** `src/globals.css` defines the only font sizes the app uses, as CSS variables in `:root` plus a `@layer utilities` block of role classes. Never write a raw `text-[Npx]` again: pick the role.
+  | role | class | mobile | desktop ≥768 | ≥1536 | line-height |
+  | --- | --- | --- | --- | --- | --- |
+  | hero / page title (h1) | `t-hero` | 34 | 52 | 56 | `--lh-hero` 1.08 |
+  | section title (h2) | `t-section` | 26 | 34 | 34 | `--lh-section` 1.15 |
+  | card title (h3/h4) | `t-card` | 18 | 20 | 20 | `--lh-card` 1.3 |
+  | body copy | `t-body` | 16 | 16 | 16 | `--lh-body` 1.7 |
+  | small / meta | `t-small` | 13 | 13 | 13 | `--lh-small` 1.5 |
+  | label / eyebrow (uppercase) | `t-label` | 12 | 12 | 12 | `--lh-label` 1.4 |
+- **Same role, same size, everywhere.** A page `<h1>` is `t-hero` on every route; an `<h2>` section title is `t-section`; a title inside a card is `t-card`. `src/components/landing-below.css` and `.landing-home` rules now consume the same variables, so the homepage, marketing pages, legal pages and the dashboard cannot drift.
+- **Floors.** No text renders below 12px (`t-label` is the floor). Body copy (`p`, `li`, `td`) is 16px unless it is an uppercase label. Form fields are 16px everywhere and a `@media (max-width: 767px)` rule pins them with `!important` so mobile Safari never zooms on focus.
+- **Controls.** `--control-h` (44px) is the height for buttons, inputs, selects and textareas; `--icon-size` (14px) is the icon floor. `.landing-button` uses the token, so a primary CTA is the same height in the navbar, the hero, the plan cards and the dashboard.
+- **Section rhythm.** `--section-space` (56px mobile / 80px desktop) is the vertical padding for page sections, and `--content-width` (1360px) with `--content-narrow` (760px) is the measure. `tailwind.config.ts` `container` is 1560px with 1.25rem padding so a 1440px viewport still shows the gutter.
+- **Long-word safety.** Uppercase headings with wide tracking need `break-words`, and flex rows of links need `flex-wrap`; otherwise a long Russian/German word or a 0.3em-tracked heading overflows a 390px viewport.
+- **Contract gate.** `npm run check:typography` (`scripts/qa-typography.mjs`) needs a served build and `puppeteer-core`. It walks 26 routes at 1920/1440/1024/768/390 plus de/ru/ar/he at 1440/390 and fails on horizontal overflow, text below 12px, body text below 14px, mobile fields below 16px, clipped text, console errors, failed requests, and any heading whose size differs from its role across pages. Screenshots: `docs/assets/typography/`.
+- **Not changed by this work:** fonts (Playfair Display / Inter / Manrope), colours, copy, illustrations, routes and features.

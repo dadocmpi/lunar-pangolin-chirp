@@ -31,10 +31,10 @@ const AccountSelector = ({
     return (
       <div className="inline-flex items-center gap-2 px-3 h-10 border border-white/10 bg-white/[0.02]">
         <Layers size={13} className="text-[#D4AF37]" aria-hidden="true" />
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
+        <span className="t-label font-bold uppercase tracking-widest text-slate-300">
           {labelOf(accounts[0])}
         </span>
-        <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+        <span className="t-label font-bold uppercase tracking-widest text-slate-500">
           {t(`connectTradovate.environment.${accounts[0].environment}`)}
         </span>
       </div>
@@ -53,7 +53,7 @@ const AccountSelector = ({
         value={selected?.integrationId ?? ""}
         onChange={(e) => onSelect(e.target.value)}
         disabled={disabled}
-        className="appearance-none h-10 ps-8 pe-9 bg-white/[0.02] border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-200 outline-none focus:border-[#D4AF37]/60 disabled:opacity-50"
+        className="t-label appearance-none h-10 ps-8 pe-9 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest text-slate-200 outline-none focus:border-[#D4AF37]/60 disabled:opacity-50"
       >
         {accounts.map((a) => (
           <option key={a.integrationId} value={a.integrationId} className="bg-[#1A1A1A]">

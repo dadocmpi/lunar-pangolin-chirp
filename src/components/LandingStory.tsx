@@ -64,11 +64,11 @@ export default function LandingStory() {
   const text = copy[lang] || copy.en;
 
   return (
-    <section className="landing-center-section border-t border-white/10 px-5 py-16 text-center sm:px-8 lg:py-20">
+    <section className="landing-center-section border-t border-white/10 px-5 py-[var(--section-space)] text-center sm:px-8 py-[var(--section-space)]">
       <div className="mx-auto max-w-[720px]">
         <h2>{text.title}</h2>
         <p className="landing-lead mt-5 text-slate-200">{text.lead}</p>
-        <p className="mt-4 text-[16px] leading-7 text-slate-400">{text.body}</p>
+        <p className="t-body mt-4 leading-7 text-slate-400">{text.body}</p>
       </div>
     </section>
   );

@@ -20,17 +20,17 @@ export default function CardPaymentPanel({ busy, disabled, onContinue }: Props) 
     <div className="space-y-4 border border-white/10 bg-white/[0.02] p-5">
       <div className="flex items-center gap-3">
         <CreditCard size={18} className="text-[#C5A059]" aria-hidden="true" />
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+        <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">
           {t("checkout.card")}
         </h3>
       </div>
 
-      <p className="flex items-start gap-2 text-[10px] leading-relaxed text-slate-400">
+      <p className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
         <Lock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-500" />
         {t("checkoutPage.card.secureNote")}
       </p>
 
-      <p className="text-[9px] font-bold uppercase tracking-widest text-slate-600">
+      <p className="t-label font-bold uppercase tracking-widest text-slate-600">
         {t("checkout.securePayment")}
       </p>
 
@@ -39,7 +39,7 @@ export default function CardPaymentPanel({ busy, disabled, onContinue }: Props) 
         onClick={onContinue}
         disabled={busy || disabled}
         aria-busy={busy}
-        className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
+        className="t-label h-12 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
         {busy ? t("checkout.redirecting") : t("checkoutPage.card.continue")}

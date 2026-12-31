@@ -13,15 +13,15 @@ const NotFound = () => {
       <Navbar />
       <div className="container mx-auto px-8 pt-[200px] pb-32 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="font-serif text-[72px] md:text-[96px] font-bold text-[#D4AF37] leading-none mb-6">
+          <h1 className="t-hero font-serif font-bold text-[#D4AF37] leading-none mb-6">
             {t('notFound.title')}
           </h1>
-          <p className="text-slate-400 text-[14px] md:text-[16px] mb-10">
+          <p className="t-body text-slate-400 mb-10">
             {t('notFound.message')}
           </p>
           <Link
             to="/"
-            className="inline-block bg-[#D4AF37] text-black px-10 py-4 rounded-none font-tech text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white transition-all duration-500"
+            className="t-label inline-block bg-[#D4AF37] text-black px-10 py-4 rounded-none font-tech font-black tracking-[0.25em] uppercase hover:bg-white transition-all duration-500"
           >
             {t('notFound.returnHome')}
           </Link>

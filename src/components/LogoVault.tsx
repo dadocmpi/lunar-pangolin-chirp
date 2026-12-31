@@ -6,7 +6,7 @@ import React from 'react';
 export const LogoVault = () => (
   <div className="flex items-center gap-2">
     <div className="w-8 h-8 bg-[#D4AF37] rounded flex items-center justify-center">
-      <span className="text-black font-bold text-lg">B</span>
+      <span className="t-card text-black font-bold">B</span>
     </div>
     <div className="text-white font-bold tracking-wider">VAULT</div>
   </div>
@@ -15,9 +15,9 @@ export const LogoVault = () => (
 // MetaTrader 5 - Logo clean só com escrita
 export const LogoMetatrader = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
   const sizes = {
-    sm: { text: 'text-[10px]' },
-    md: { text: 'text-[11px]' },
-    lg: { text: 'text-[12px]' },
+    sm: { text: 't-small' },
+    md: { text: 't-small' },
+    lg: { text: 't-small' },
   };
   const s = sizes[size];
   
@@ -31,9 +31,9 @@ export const LogoMetatrader = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) =
 // Visa - Logo clean só com escrita
 export const LogoVisa = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
   const sizes = {
-    sm: { text: 'text-[10px]' },
-    md: { text: 'text-[11px]' },
-    lg: { text: 'text-[12px]' },
+    sm: { text: 't-small' },
+    md: { text: 't-small' },
+    lg: { text: 't-small' },
   };
   const s = sizes[size];
   
@@ -47,9 +47,9 @@ export const LogoVisa = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
 // Mastercard - Logo clean só com escrita
 export const LogoMastercard = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
   const sizes = {
-    sm: { text: 'text-[10px]' },
-    md: { text: 'text-[11px]' },
-    lg: { text: 'text-[12px]' },
+    sm: { text: 't-small' },
+    md: { text: 't-small' },
+    lg: { text: 't-small' },
   };
   const s = sizes[size];
   
@@ -69,7 +69,7 @@ export const LogoAES = () => (
       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       <circle cx="12" cy="16" r="1" fill="currentColor" />
     </svg>
-    <span className="text-green-400/90 text-[9px] font-black tracking-widest">AES-256</span>
+    <span className="t-label text-green-400/90 font-black tracking-widest">AES-256</span>
   </div>
 );
 

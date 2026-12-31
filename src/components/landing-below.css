@@ -1,10 +1,10 @@
 .landing-home { background: #000; }
 .landing-below { background: #000; }
 .landing-below .landing-center-section { text-align: left; }
-.landing-below h2 { font-size: clamp(2rem, 4vw, 3.25rem); max-width: 860px; }
-.landing-below h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
-.landing-below p { max-width: 900px; font-size: 1rem; line-height: 1.7; }
-.landing-below .landing-kicker { color: #c5a059; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.landing-below h2 { font-size: var(--type-section); line-height: var(--lh-section); max-width: 860px; }
+.landing-below h3 { font-size: var(--type-card); line-height: var(--lh-card); }
+.landing-below p { max-width: 900px; font-size: var(--type-body); line-height: var(--lh-body); }
+.landing-below .landing-kicker { color: #c5a059; font-size: var(--type-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 .landing-below .step-illustration { display: block; width: min(100%, 22rem); height: 12.5rem; margin-inline: auto; color: #c5a059; }
 .landing-below .signal-path { stroke-dasharray: 6 8; animation: connection-flow 3.2s linear infinite; }
 .landing-below .perk-icon { display: inline-flex; height: 3rem; width: 3rem; align-items: center; justify-content: center; border: 1px solid #c5a059; color: #c5a059; font-size: 1.5rem; }

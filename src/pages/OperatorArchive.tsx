@@ -238,20 +238,20 @@ const OperatorArchive = () => {
       <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.3em] text-[#C5A059]">
+            <p className="t-label flex items-center gap-2 font-black uppercase tracking-[0.3em] text-[#C5A059]">
               <ShieldAlert size={14} aria-hidden="true" />
               {t("operatorArchive.eyebrow")}
             </p>
-            <h1 className="mt-2 text-2xl font-black uppercase tracking-tighter md:text-3xl">
+            <h1 className="t-hero mt-2 font-black uppercase tracking-tighter">
               {t("operatorArchive.title")}
             </h1>
-            <p className="mt-2 max-w-3xl text-[10px] uppercase leading-relaxed tracking-widest text-slate-400">
+            <p className="t-label mt-2 max-w-3xl uppercase leading-relaxed tracking-widest text-slate-400">
               {t("operatorArchive.subtitle")}
             </p>
           </div>
           <Button
             onClick={load}
-            className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20"
+            className="t-label h-11 rounded-none bg-white/10 px-5 font-black uppercase tracking-widest text-white hover:bg-white/20"
           >
             <RefreshCw size={14} className="me-2" aria-hidden="true" />
             {t("operatorArchive.refresh")}
@@ -259,12 +259,12 @@ const OperatorArchive = () => {
         </div>
 
         <div className="mb-6 grid gap-3 border border-yellow-500/25 bg-yellow-500/[0.06] p-4 text-yellow-200 sm:grid-cols-[1fr_auto] sm:items-end">
-          <p className="text-[10px] uppercase leading-relaxed tracking-widest">
+          <p className="t-label uppercase leading-relaxed tracking-widest">
             {t("operatorArchive.warning")}
           </p>
           <Link
             to="/operator/payments"
-            className="inline-flex h-11 items-center justify-center gap-2 border border-white/15 px-4 text-[9px] font-black uppercase tracking-widest text-white hover:bg-white/5"
+            className="t-label inline-flex h-11 items-center justify-center gap-2 border border-white/15 px-4 font-black uppercase tracking-widest text-white hover:bg-white/5"
           >
             {t("operatorArchive.viewPayments")}
             <ExternalLink size={13} aria-hidden="true" />
@@ -273,17 +273,17 @@ const OperatorArchive = () => {
 
         <div className="mb-6 grid gap-4 border border-white/10 bg-[#0C0F16] p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end">
           <label className="space-y-1">
-            <span className="block text-[9px] font-black uppercase tracking-widest text-slate-500">
+            <span className="t-label block font-black uppercase tracking-widest text-slate-500">
               {t("operatorArchive.userIdLabel")}
             </span>
             <Input
               value={userId}
               onChange={(event) => setUserId(event.target.value)}
               placeholder={t("operatorArchive.userIdPlaceholder")}
-              className="h-11 rounded-none border-white/10 bg-white/5 font-mono text-[11px] text-white"
+              className="t-small h-11 rounded-none border-white/10 bg-white/5 font-mono text-white"
             />
           </label>
-          <label className="flex h-11 items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+          <label className="t-label flex h-11 items-center gap-2 font-bold uppercase tracking-widest text-slate-300">
             <input
               type="checkbox"
               checked={includeArchived}
@@ -294,21 +294,21 @@ const OperatorArchive = () => {
           </label>
           <Button
             onClick={load}
-            className="h-11 rounded-none bg-[#C5A059] px-5 text-[10px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+            className="t-label h-11 rounded-none bg-[#C5A059] px-5 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
           >
             {t("operatorArchive.preview")}
           </Button>
         </div>
 
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <span className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t("operatorArchive.eligibleCount", { count: eligibleCount })}
           </span>
           <Button
             type="button"
             variant="outline"
             onClick={selectAllEligible}
-            className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5"
+            className="t-label h-11 rounded-none border-white/15 bg-transparent px-4 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5"
           >
             {t("operatorArchive.selectAll")}
           </Button>
@@ -316,11 +316,11 @@ const OperatorArchive = () => {
             type="button"
             variant="outline"
             onClick={() => setSelected(new Set())}
-            className="h-11 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5"
+            className="t-label h-11 rounded-none border-white/15 bg-transparent px-4 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5"
           >
             {t("operatorArchive.clear")}
           </Button>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#E4C980]">
+          <span className="t-label font-bold uppercase tracking-widest text-[#E4C980]">
             {t("operatorArchive.selectedCount", { count: selectedRows.length })}
           </span>
         </div>
@@ -331,10 +331,10 @@ const OperatorArchive = () => {
           </div>
         ) : error ? (
           <div className="border border-red-500/25 bg-red-500/[0.06] p-8 text-center text-red-300">
-            <p className="text-[11px] uppercase tracking-widest">{error}</p>
+            <p className="t-label uppercase tracking-widest">{error}</p>
             <Button
               onClick={load}
-              className="mt-5 h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20"
+              className="t-label mt-5 h-11 rounded-none bg-white/10 px-5 font-black uppercase tracking-widest text-white hover:bg-white/20"
             >
               <RefreshCw size={14} className="me-2" aria-hidden="true" />
               {t("operatorArchive.refresh")}
@@ -343,7 +343,7 @@ const OperatorArchive = () => {
         ) : rows.length === 0 ? (
           <div className="border border-dashed border-white/10 p-10 text-center text-slate-500">
             <Archive className="mx-auto" size={36} aria-hidden="true" />
-            <p className="mt-4 text-[11px] uppercase tracking-widest">
+            <p className="t-label mt-4 uppercase tracking-widest">
               {t("operatorArchive.empty")}
             </p>
           </div>
@@ -354,7 +354,7 @@ const OperatorArchive = () => {
               if (items.length === 0) return null;
               return (
                 <section key={entity} aria-labelledby={`archive-${entity}`}>
-                  <h2 id={`archive-${entity}`} className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#C5A059]">
+                  <h2 id={`archive-${entity}`} className="t-section mb-3 font-black uppercase tracking-[0.25em] text-[#C5A059]">
                     {t(`operatorArchive.entity.${entity}`)}
                   </h2>
                   <ul className="divide-y divide-white/5 border border-white/10">
@@ -373,17 +373,17 @@ const OperatorArchive = () => {
                             className="h-4 w-4 accent-[#C5A059]"
                           />
                           <div className="min-w-0">
-                            <p className="truncate text-[11px] font-bold text-white">
+                            <p className="t-body truncate font-bold text-white">
                               {row.label ?? t("operatorArchive.unknownLabel")}
                             </p>
-                            <p className="mt-1 break-all font-mono text-[9px] text-slate-500">
+                            <p className="t-body mt-1 break-all font-mono text-slate-500">
                               {row.id}
                             </p>
-                            <p className="mt-1 break-all font-mono text-[9px] text-slate-600">
+                            <p className="t-body mt-1 break-all font-mono text-slate-600">
                               {t("operatorArchive.user")}: {row.userId ?? "—"}
                             </p>
                           </div>
-                          <div className="text-[9px] uppercase tracking-widest text-slate-400">
+                          <div className="t-label uppercase tracking-widest text-slate-400">
                             <p>{row.status ?? "—"}</p>
                             <p className="mt-1 text-slate-600">{formatDateTime(row.createdAt)}</p>
                             {row.amountCents !== null && (
@@ -392,7 +392,7 @@ const OperatorArchive = () => {
                           </div>
                           <div className="flex flex-wrap gap-2">
                             <span className={cn(
-                              "inline-flex items-center gap-1 border px-2 py-1 text-[8px] font-black uppercase tracking-widest",
+                              "t-label inline-flex items-center gap-1 border px-2 py-1 font-black uppercase tracking-widest",
                               row.eligible
                                 ? "border-emerald-500/30 text-emerald-300"
                                 : "border-yellow-500/30 text-yellow-300",
@@ -403,7 +403,7 @@ const OperatorArchive = () => {
                                 : t("operatorArchive.noEvidence")}
                             </span>
                             {row.archivedAt && (
-                              <span className="border border-white/15 px-2 py-1 text-[8px] font-black uppercase tracking-widest text-slate-400">
+                              <span className="t-label border border-white/15 px-2 py-1 font-black uppercase tracking-widest text-slate-400">
                                 {t("operatorArchive.archived")}
                               </span>
                             )}
@@ -419,15 +419,15 @@ const OperatorArchive = () => {
         )}
 
         <div className="mt-10 border border-white/10 bg-[#0C0F16] p-5">
-          <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-white">
+          <h2 className="t-section font-black uppercase tracking-[0.25em] text-white">
             {t("operatorArchive.confirmTitle")}
           </h2>
-          <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
+          <p className="t-body mt-2 leading-relaxed text-slate-400">
             {t("operatorArchive.confirmBody", { count: selectedRows.length })}
           </p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <label className="space-y-1">
-              <span className="block text-[9px] font-black uppercase tracking-widest text-slate-500">
+              <span className="t-label block font-black uppercase tracking-widest text-slate-500">
                 {t("operatorArchive.reasonLabel")}
               </span>
               <Input
@@ -435,25 +435,25 @@ const OperatorArchive = () => {
                 onChange={(event) => setReason(event.target.value)}
                 placeholder={t("operatorArchive.reasonPlaceholder")}
                 maxLength={200}
-                className="h-11 rounded-none border-white/10 bg-white/5 text-[11px] text-white"
+                className="t-small h-11 rounded-none border-white/10 bg-white/5 text-white"
               />
             </label>
             <label className="space-y-1">
-              <span className="block text-[9px] font-black uppercase tracking-widest text-slate-500">
+              <span className="t-label block font-black uppercase tracking-widest text-slate-500">
                 {t("operatorArchive.confirmationLabel", { value: ARCHIVE_CONFIRMATION })}
               </span>
               <Input
                 value={confirmation}
                 onChange={(event) => setConfirmation(event.target.value)}
                 placeholder={ARCHIVE_CONFIRMATION}
-                className="h-11 rounded-none border-white/10 bg-white/5 font-mono text-[11px] text-white"
+                className="t-small h-11 rounded-none border-white/10 bg-white/5 font-mono text-white"
               />
             </label>
           </div>
           <Button
             onClick={archive}
             disabled={busy || selectedRows.length === 0}
-            className="mt-5 h-11 rounded-none bg-red-600 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="t-label mt-5 h-11 rounded-none bg-red-600 px-5 font-black uppercase tracking-widest text-white hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy
               ? <Loader2 size={14} className="me-2 animate-spin" aria-hidden="true" />

@@ -34,32 +34,32 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
             </div>
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.3em]">
+                <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.3em]">
                   {t('tradovate.eyebrow')}
                 </span>
                 {/* Phase 1: the only modes are disabled, demo and read-only.
                     A "live" badge is never rendered. */}
                 <span
                   data-tradovate-badge
-                  className="px-2 py-0.5 border border-[#C5A059]/40 bg-[#C5A059]/10 text-[#C5A059] text-[8px] font-bold uppercase tracking-widest"
+                  className="t-label px-2 py-0.5 border border-[#C5A059]/40 bg-[#C5A059]/10 text-[#C5A059] font-bold uppercase tracking-widest"
                 >
                   {mode === 'read_only' ? t('phase1.tradovateReadOnly') : t('phase1.tradovateDemo')}
                 </span>
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-white">
+              <h3 className="t-card font-black uppercase tracking-tight text-white">
                 {loading
                   ? t('tradovate.emptyTitle')
                   : connected
                   ? t('tradovate.cardConnectedTitle')
                   : t('tradovate.emptyTitle')}
               </h3>
-              <p className="text-[11px] text-slate-400 mt-2 leading-relaxed max-w-lg">
+              <p className="t-body text-slate-400 mt-2 leading-relaxed max-w-lg">
                 {connected ? t('tradovate.cardConnectedBody') : t('tradovate.emptyBody')}
               </p>
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-500 max-w-lg">
+              <p className="t-body mt-2 leading-relaxed text-slate-500 max-w-lg">
                 {t('phase1.tradovateNotice')} {t('phase1.tradovateLiveDisabled')}.
               </p>
-              <p className="mt-1 text-[10px] leading-relaxed text-slate-500 max-w-lg">
+              <p className="t-body mt-1 leading-relaxed text-slate-500 max-w-lg">
                 {t('phase1.brokerNotice')}
               </p>
               {connected && active.length > 0 && (
@@ -67,7 +67,7 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
                   {active.map((i) => (
                     <span
                       key={i.id}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[9px] font-bold uppercase tracking-widest"
+                      className="t-label inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-bold uppercase tracking-widest"
                     >
                       <CheckCircle2 size={11} />
                       {i.label || i.accountSpec || i.accountId} · {i.environment}
@@ -82,7 +82,7 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
             onClick={() => setOpen(true)}
             disabled={loading}
             className={cn(
-              "shrink-0 h-12 px-6 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 transition-colors",
+              "t-label shrink-0 h-12 px-6 font-black uppercase tracking-widest flex items-center gap-2 transition-colors",
               connected
                 ? "bg-transparent border border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059]/10"
                 : "bg-[#C5A059] text-black hover:bg-[#C5A059]/85",

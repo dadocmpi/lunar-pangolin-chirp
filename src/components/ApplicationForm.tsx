@@ -127,7 +127,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.full_name')}
         </label>
         <input
@@ -138,12 +138,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           placeholder={t('application.full_name_placeholder')}
         />
         {errors.full_name && (
-          <p className="text-red-400 text-sm mt-1">{errors.full_name}</p>
+          <p className="t-body text-red-400 mt-1">{errors.full_name}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.email')}
         </label>
         <input
@@ -154,12 +154,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           placeholder={t('application.email_placeholder')}
         />
         {errors.email && (
-          <p className="text-red-400 text-sm mt-1">{errors.email}</p>
+          <p className="t-body text-red-400 mt-1">{errors.email}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.address_line1')}
         </label>
         <input
@@ -170,12 +170,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           placeholder={t('application.address_line1_placeholder')}
         />
         {errors.residential_address_line1 && (
-          <p className="text-red-400 text-sm mt-1">{errors.residential_address_line1}</p>
+          <p className="t-body text-red-400 mt-1">{errors.residential_address_line1}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.address_line2')}
         </label>
         <input
@@ -189,7 +189,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">
+          <label className="t-body block font-medium text-slate-400 mb-2">
             {t('application.city')}
           </label>
           <input
@@ -200,12 +200,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
             placeholder={t('application.city_placeholder')}
           />
           {errors.city && (
-            <p className="text-red-400 text-sm mt-1">{errors.city}</p>
+            <p className="t-body text-red-400 mt-1">{errors.city}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">
+          <label className="t-body block font-medium text-slate-400 mb-2">
             {t('application.region')}
           </label>
           <input
@@ -220,7 +220,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">
+          <label className="t-body block font-medium text-slate-400 mb-2">
             {t('application.postal_code')}
           </label>
           <input
@@ -231,12 +231,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
             placeholder={t('application.postal_code_placeholder')}
           />
           {errors.postal_code && (
-            <p className="text-red-400 text-sm mt-1">{errors.postal_code}</p>
+            <p className="t-body text-red-400 mt-1">{errors.postal_code}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">
+          <label className="t-body block font-medium text-slate-400 mb-2">
             {t('application.country')}
           </label>
           <input
@@ -247,13 +247,13 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
             placeholder={t('application.country_placeholder')}
           />
           {errors.country && (
-            <p className="text-red-400 text-sm mt-1">{errors.country}</p>
+            <p className="t-body text-red-400 mt-1">{errors.country}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.phone')}
         </label>
         <input
@@ -274,7 +274,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
             onChange={(e) => setFormData({ ...formData, terms_accepted: e.target.checked })}
             className="mt-1 w-4 h-4 text-[#C5A059]"
           />
-          <label htmlFor="terms" className="ml-3 text-slate-400 text-sm leading-none">
+          <label htmlFor="terms" className="t-body ml-3 text-slate-400 leading-none">
             {t('application.terms_accepted')}{' '}
             <a
               href="/terms"
@@ -287,7 +287,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           </label>
         </div>
         {errors.terms_accepted && (
-          <p className="text-red-400 text-sm mt-1 ml-5">{errors.terms_accepted}</p>
+          <p className="t-body text-red-400 mt-1 ml-5">{errors.terms_accepted}</p>
         )}
         <div className="flex items-start">
           <input
@@ -297,7 +297,7 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
             onChange={(e) => setFormData({ ...formData, privacy_accepted: e.target.checked })}
             className="mt-1 w-4 h-4 text-[#C5A059]"
           />
-          <label htmlFor="privacy" className="ml-3 text-slate-400 text-sm leading-none">
+          <label htmlFor="privacy" className="t-body ml-3 text-slate-400 leading-none">
             {t('application.privacy_accepted')}{' '}
             <a
               href="/privacy"
@@ -310,12 +310,12 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           </label>
         </div>
         {errors.privacy_accepted && (
-          <p className="text-red-400 text-sm mt-1 ml-5">{errors.privacy_accepted}</p>
+          <p className="t-body text-red-400 mt-1 ml-5">{errors.privacy_accepted}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">
+        <label className="t-body block font-medium text-slate-400 mb-2">
           {t('application.customer_note')}
         </label>
         <textarea
@@ -326,9 +326,9 @@ const ApplicationForm = ({ onSubmit, plan }: ApplicationFormProps) => {
           maxLength={500}
         />
         {errors.customer_note && (
-          <p className="text-red-400 text-sm mt-1">{errors.customer_note}</p>
+          <p className="t-body text-red-400 mt-1">{errors.customer_note}</p>
         )}
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="t-body text-slate-400 mt-1">
           {t('application.note_limit', { count: 500 })}
         </p>
       </div>

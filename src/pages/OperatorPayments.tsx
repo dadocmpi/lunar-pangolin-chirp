@@ -269,31 +269,31 @@ const OperatorPayments = () => {
       <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black uppercase tracking-tighter md:text-3xl">
+            <h1 className="t-hero font-black uppercase tracking-tighter">
               {t("operatorPayments.title")}
             </h1>
-            <p className="mt-2 text-[10px] uppercase tracking-widest text-slate-400">
+            <p className="t-label mt-2 uppercase tracking-widest text-slate-400">
               {t("operatorPayments.subtitle")}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button asChild className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">
+            <Button asChild className="t-label h-11 rounded-none bg-white/10 px-5 font-black uppercase tracking-widest text-white hover:bg-white/20">
               <Link to="/operator/archive">{t("operatorArchive.title")}</Link>
             </Button>
-            <Button onClick={load} className="h-11 rounded-none bg-white/10 px-5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">
+            <Button onClick={load} className="t-label h-11 rounded-none bg-white/10 px-5 font-black uppercase tracking-widest text-white hover:bg-white/20">
               <RefreshCw size={14} className="me-2" aria-hidden="true" /> {t("operatorPayments.refresh")}
             </Button>
           </div>
         </div>
 
         <div className="mb-8 space-y-1">
-          <label className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+          <label className="t-label font-bold uppercase tracking-widest text-slate-500">
             {t("operatorPayments.filterStatus")}
           </label>
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="h-11 border border-white/10 bg-white/5 px-3 text-[11px] font-bold uppercase tracking-widest text-white outline-none"
+            className="t-label h-11 border border-white/10 bg-white/5 px-3 font-bold uppercase tracking-widest text-white outline-none"
           >
             <option value="all" className="bg-[#080B12]">{t("operatorPayments.allStatuses")}</option>
             {lifecycleOptions.map((state) => (
@@ -310,14 +310,14 @@ const OperatorPayments = () => {
           </div>
         ) : visibleRows.length === 0 ? (
           <div className="border border-dashed border-white/10 py-16 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
               {t("operatorPayments.noRows")}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto border border-white/10">
             <table className="min-w-full text-start">
-              <thead className="bg-white/5 text-[9px] uppercase tracking-widest text-slate-400">
+              <thead className="t-label bg-white/5 uppercase tracking-widest text-slate-400">
                 <tr>
                   <Th>{t("operatorPayments.customer")}</Th>
                   <Th>{t("operatorPayments.plan")}</Th>
@@ -332,16 +332,16 @@ const OperatorPayments = () => {
               </thead>
               <tbody>
                 {visibleRows.map((row) => (
-                  <tr key={row.id} className="border-t border-white/5 text-[11px] text-slate-300">
+                  <tr key={row.id} className="t-small border-t border-white/5 text-slate-300">
                     <Td>
                       <div className="font-bold text-white">{row.customer_name ?? row.user_id.slice(0, 8)}</div>
-                      <div className="text-[10px] text-slate-500">{row.customer_email ?? "—"}</div>
+                      <div className="t-small text-slate-500">{row.customer_email ?? "—"}</div>
                     </Td>
                     <Td>{row.plan_name ?? row.plan_id ?? "—"}</Td>
                     <Td>{t(methodLabelKey(row.method))}</Td>
                     <Td>{formatPaymentAmount(row.amount_cents, row.currency)}</Td>
                     <Td>
-                      <span className={cn("inline-block border px-2 py-1 text-[9px] font-bold uppercase tracking-widest", TONE_CLASSES[lifecycleTone(row.lifecycle)])}>
+                      <span className={cn("t-label inline-block border px-2 py-1 font-bold uppercase tracking-widest", TONE_CLASSES[lifecycleTone(row.lifecycle)])}>
                         {t(lifecycleLabelKey(row.lifecycle))}
                       </span>
                     </Td>
@@ -351,7 +351,7 @@ const OperatorPayments = () => {
                     <Td>
                       <Button
                         onClick={() => openDetail(row)}
-                        className="h-9 rounded-none bg-white/10 px-3 text-[9px] font-black uppercase tracking-widest text-white hover:bg-white/20"
+                        className="t-label h-9 rounded-none bg-white/10 px-3 font-black uppercase tracking-widest text-white hover:bg-white/20"
                       >
                         {t("operatorPayments.open")}
                       </Button>
@@ -368,7 +368,7 @@ const OperatorPayments = () => {
         <div className="fixed inset-0 z-[1200] flex items-start justify-center overflow-y-auto bg-black/80 p-4">
           <div className="mt-16 w-full max-w-3xl border border-white/10 bg-[#0B0E14]">
             <div className="flex items-center justify-between border-b border-white/10 p-5">
-              <h2 className="text-[11px] font-bold uppercase tracking-widest">
+              <h2 className="t-section font-bold uppercase tracking-widest">
                 {t("operatorPayments.detailTitle")}
               </h2>
               <button onClick={() => setDetail(null)} aria-label={t("operatorPayments.close")}>
@@ -387,17 +387,17 @@ const OperatorPayments = () => {
                 if (!mr) return null;
                 return (
                   <div className="space-y-1 border border-white/10 bg-white/[0.02] p-3">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-[#C5A059]">
+                    <p className="t-label font-bold uppercase tracking-widest text-[#C5A059]">
                       {t("operatorPayments.manualReviewSubmission")}
                     </p>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="t-body text-slate-300">
                       {t("operatorPayments.reference")}: {mr.reference ?? "—"}
                     </p>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="t-body text-slate-300">
                       {t("operatorPayments.note")}: {mr.note ?? "—"}
                     </p>
                     {mr.submittedAt && (
-                      <p className="text-[9px] uppercase tracking-widest text-slate-500">
+                      <p className="t-label uppercase tracking-widest text-slate-500">
                         {formatDateTime(mr.submittedAt)}
                       </p>
                     )}
@@ -412,13 +412,13 @@ const OperatorPayments = () => {
               <Detail label={t("operatorPayments.updated")} value={formatDateTime(detail.payment.updated_at)} />
 
               <div className="space-y-2">
-                <label className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+                <label className="t-label font-bold uppercase tracking-widest text-slate-500">
                   {t("operatorPayments.note")}
                 </label>
                 <Textarea
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
-                  className="rounded-none border-white/10 bg-white/5 text-[13px] text-white"
+                  className="t-small rounded-none border-white/10 bg-white/5 text-white"
                   placeholder={t("operatorPayments.notePlaceholder")}
                 />
               </div>
@@ -429,7 +429,7 @@ const OperatorPayments = () => {
                     key={action}
                     disabled={busy === detail.payment.id}
                     onClick={() => review(detail.payment, action)}
-                    className={cn("h-11 rounded-none px-5 text-[10px] font-black uppercase tracking-widest", ACTION_STYLE[action])}
+                    className={cn("t-label h-11 rounded-none px-5 font-black uppercase tracking-widest", ACTION_STYLE[action])}
                   >
                     {t(ACTION_LABEL_KEY[action])}
                   </Button>
@@ -437,21 +437,21 @@ const OperatorPayments = () => {
               </div>
 
               <div className="space-y-2 border-t border-white/10 pt-4">
-                <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+                <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                   {t("operatorPayments.audit")}
                 </p>
                 {detail.audit.length === 0 ? (
-                  <p className="text-[11px] text-slate-500">{t("operatorPayments.auditEmpty")}</p>
+                  <p className="t-body text-slate-500">{t("operatorPayments.auditEmpty")}</p>
                 ) : (
                   <ul className="space-y-2">
                     {detail.audit.map((event) => (
                       <li key={event.id} className="border border-white/5 bg-white/[0.02] p-3">
-                        <div className="flex flex-wrap justify-between gap-2 text-[10px] uppercase tracking-widest text-slate-400">
+                        <div className="t-label flex flex-wrap justify-between gap-2 uppercase tracking-widest text-slate-400">
                           <span className="font-bold text-slate-200">{event.event_id}</span>
                           <span>{formatDateTime(event.created_at)}</span>
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-400">{event.reason}</p>
-                        <p className="mt-1 text-[9px] uppercase tracking-widest text-slate-600">
+                        <p className="t-body mt-1 text-slate-400">{event.reason}</p>
+                        <p className="t-label mt-1 uppercase tracking-widest text-slate-600">
                           {event.actor}{event.actor_id ? ` (${event.actor_id})` : ""} · {event.source} · {event.previous_status ?? "—"} → {event.new_status ?? "—"}
                         </p>
                       </li>
@@ -477,8 +477,8 @@ const Td = ({ children, className }: { children: React.ReactNode; className?: st
 );
 const Detail = ({ label, value }: { label: string; value: string }) => (
   <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-    <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500">{label}</span>
-    <span className="break-all text-end text-[11px] text-slate-200">{value}</span>
+    <span className="t-label font-bold uppercase tracking-widest text-slate-500">{label}</span>
+    <span className="t-small break-all text-end text-slate-200">{value}</span>
   </div>
 );
 

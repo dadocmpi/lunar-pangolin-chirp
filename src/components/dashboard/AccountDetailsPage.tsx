@@ -53,8 +53,8 @@ function formatDateTime(iso: string | null, locale: string): string {
 function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="bg-[#080B12] px-4 py-3">
-      <dt className="text-[8px] font-black uppercase tracking-[0.25em] text-slate-600">{label}</dt>
-      <dd className={`mt-1 break-all text-[12px] font-bold tabular-nums ${accent ? "text-[#E4C980]" : "text-slate-200"}`}>
+      <dt className="t-label font-black uppercase tracking-[0.25em] text-slate-600">{label}</dt>
+      <dd className={`t-small mt-1 break-all font-bold tabular-nums ${accent ? "text-[#E4C980]" : "text-slate-200"}`}>
         {value}
       </dd>
     </div>
@@ -73,13 +73,13 @@ const AccountDetailsPage = ({
   const { t } = useTranslation();
   const locale = useLanguageLocale();
   const outlineButton =
-    "h-10 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white";
+    "t-label h-10 rounded-none border-white/15 bg-transparent px-4 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white";
 
   if (loading && !account) {
     return (
       <div className="flex items-center gap-3 border border-white/[0.06] bg-[#0A0E15] p-10 text-slate-400">
         <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-        <span className="text-[11px] font-bold uppercase tracking-widest">{t("accountsPage.details.loading")}</span>
+        <span className="t-label font-bold uppercase tracking-widest">{t("accountsPage.details.loading")}</span>
       </div>
     );
   }
@@ -87,13 +87,13 @@ const AccountDetailsPage = ({
   if (!account) {
     return (
       <div className="border border-dashed border-white/10 bg-[#0A0E15] px-6 py-14 text-center">
-        <h1 className="text-xl font-black uppercase tracking-tight text-white">
+        <h1 className="t-hero font-black uppercase tracking-tight text-white">
           {t("accountsPage.details.notFoundTitle")}
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-[12px] leading-relaxed text-slate-500">
+        <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">
           {t("accountsPage.details.notFoundBody")}
         </p>
-        <Button asChild className="mt-6 h-10 rounded-none bg-[#C5A059] px-6 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
+        <Button asChild className="t-label mt-6 h-10 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
           <Link to="/dashboard/accounts">
             <ArrowLeft size={14} aria-hidden="true" />
             {t("accountsPage.details.back")}
@@ -108,7 +108,7 @@ const AccountDetailsPage = ({
       <div>
         <Link
           to="/dashboard/accounts"
-          className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-[#C5A059] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+          className="t-label inline-flex items-center gap-1.5 font-black uppercase tracking-widest text-[#C5A059] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
         >
           <ArrowLeft size={13} aria-hidden="true" />
           {t("accountsPage.details.back")}
@@ -119,14 +119,14 @@ const AccountDetailsPage = ({
         <header className="border-b border-white/[0.06] p-6">
           <div className="flex items-center gap-2">
             <Fingerprint size={16} className="text-[#C5A059]" aria-hidden="true" />
-            <span className="break-all text-[10px] font-black uppercase tracking-[0.25em] text-[#C5A059]">
+            <span className="t-label break-all font-black uppercase tracking-[0.25em] text-[#C5A059]">
               {account.accountId ?? t("accountsPage.section.noAccountId")}
             </span>
           </div>
-          <h1 id="account-details-title" className="mt-2 text-2xl font-black uppercase tracking-tight text-white md:text-3xl">
+          <h1 id="account-details-title" className="t-hero mt-2 font-black uppercase tracking-tight text-white">
             {account.planName ?? t("paymentCard.planFallback")}
           </h1>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+          <p className="t-body mt-2 leading-relaxed text-slate-400">
             {t("accountsPage.details.subtitle")}
           </p>
         </header>
@@ -169,13 +169,13 @@ const AccountDetailsPage = ({
 
           <AccountLifecycleTimeline steps={account.lifecycle} />
 
-          <div className="flex items-start gap-2 border border-dashed border-white/10 bg-[#0A0E15] p-3 text-[9px] uppercase leading-relaxed tracking-widest text-slate-500">
+          <div className="t-label flex items-start gap-2 border border-dashed border-white/10 bg-[#0A0E15] p-3 uppercase leading-relaxed tracking-widest text-slate-500">
             <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
             {t("accountsPage.details.serverTruthNote")}
           </div>
 
           <div className="space-y-3 border-t border-white/10 pt-5">
-            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-500">
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">
               {t("accountsPage.details.links")}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -183,7 +183,7 @@ const AccountDetailsPage = ({
                 type="button"
                 onClick={onRefresh}
                 disabled={refreshing}
-                className="h-10 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+                className="t-label h-10 rounded-none bg-[#C5A059] px-4 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
               >
                 {refreshing
                   ? <Loader2 size={14} className="animate-spin" aria-hidden="true" />

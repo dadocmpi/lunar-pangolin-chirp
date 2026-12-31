@@ -164,17 +164,17 @@ interface ApplicationsRow {
       <Navbar />
       <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
         <div className="mb-6">
-          <h1 className="text-3xl font-black uppercase tracking-tighter">
+          <h1 className="t-hero font-black uppercase tracking-tighter">
             {t('operator.title')} <span className="text-[#C5A059]">{t('operator.subtitle')}</span>
           </h1>
-          <p className="mt-2 text-[10px] text-slate-400">
+          <p className="t-body mt-2 text-slate-400">
             {t('operator.description')}
           </p>
         </div>
 
         {applications.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-[10px] text-slate-400">
+            <p className="t-body text-slate-400">
               {t('operator.no_pending_applications')}
             </p>
           </div>

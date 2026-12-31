@@ -23,13 +23,13 @@ const Footer = () => {
                 className="landing-logo"
               />
               <div className="flex flex-col leading-none">
-                <span className="text-[18px] font-black text-white tracking-tighter font-sans">
+                <span className="t-card font-black text-white tracking-tighter font-sans">
                   BRAXEL
                 </span>
-                <span className="text-[#D4AF37] text-[8px] font-bold tracking-[0.3em]">MARKETS</span>
+                <span className="t-label text-[#D4AF37] font-bold tracking-[0.3em]">MARKETS</span>
               </div>
             </Link>
-            <p className="text-slate-500 text-[10px] leading-relaxed uppercase tracking-wider font-bold">
+            <p className="t-label text-slate-500 leading-relaxed uppercase tracking-wider font-bold">
               {t('footer.desc')}
             </p>
             <div className="flex items-center gap-4">
@@ -45,8 +45,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-8">{t('footer.platform')}</h4>
-            <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest">
+            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.platform')}</h4>
+            <ul className="t-label space-y-4 font-bold uppercase tracking-widest">
               <li><Link to="/pricing" className="hover:text-[#D4AF37] transition-colors">{t('nav.pricing')}</Link></li>
               <li><Link to="/how-it-works" className="hover:text-[#D4AF37] transition-colors">{t('nav.howItWorks')}</Link></li>
               <li><Link to="/tradovate" className="hover:text-[#D4AF37] transition-colors">{t('nav.tradovateInfo')}</Link></li>
@@ -56,8 +56,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-8">{t('footer.company')}</h4>
-            <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest">
+            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.company')}</h4>
+            <ul className="t-label space-y-4 font-bold uppercase tracking-widest">
               <li><Link to="/about" className="hover:text-[#D4AF37] transition-colors">{t('nav.about')}</Link></li>
               <li><Link to="/contact" className="hover:text-[#D4AF37] transition-colors">{t('nav.contact')}</Link></li>
               <li><Link to="/faq" className="hover:text-[#D4AF37] transition-colors">{t('nav.faq')}</Link></li>
@@ -66,11 +66,11 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-8">{t('footer.support')}</h4>
+            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.support')}</h4>
             <ul className="space-y-6">
               <li className="flex items-start gap-3">
                 <Mail className="text-[#D4AF37] shrink-0" size={16} />
-                <a href="mailto:marketsbraxel@ouvidor.net" className="text-[10px] font-bold uppercase tracking-widest hover:text-[#D4AF37] transition-colors break-all">marketsbraxel@ouvidor.net</a>
+                <a href="mailto:marketsbraxel@ouvidor.net" className="t-label font-bold uppercase tracking-widest hover:text-[#D4AF37] transition-colors break-all">marketsbraxel@ouvidor.net</a>
               </li>
             </ul>
           </div>
@@ -81,8 +81,8 @@ const Footer = () => {
           <div className="flex items-start gap-4">
             <MapPin className="text-[#D4AF37] shrink-0 mt-1" size={16} />
             <div>
-              <h5 className="text-white text-[10px] font-bold uppercase tracking-[0.2em] mb-2">{t('footer.address')}</h5>
-              <p className="text-slate-500 text-[11px] leading-relaxed">{t('footer.addressValue')}</p>
+              <h5 className="t-label text-white font-bold uppercase tracking-[0.2em] mb-2">{t('footer.address')}</h5>
+              <p className="t-body text-slate-500 leading-relaxed">{t('footer.addressValue')}</p>
             </div>
           </div>
         </div>
@@ -92,23 +92,23 @@ const Footer = () => {
           <div className="flex items-start gap-4">
             <AlertTriangle className="text-yellow-600 shrink-0 mt-0.5" size={16} />
             <div>
-              <h5 className="text-yellow-500 text-[14px] font-semibold uppercase tracking-[0.08em] mb-3">{t('footer.riskTitle')}</h5>
-              <p className="text-slate-300 text-[16px] leading-relaxed">{t('footer.riskText')}</p>
+              <h5 className="t-body text-yellow-500 font-semibold uppercase tracking-[0.08em] mb-3">{t('footer.riskTitle')}</h5>
+              <p className="t-body text-slate-300 leading-relaxed">{t('footer.riskText')}</p>
             </div>
           </div>
         </div>
 
         <hr className="border-white/5 mb-10" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">
+        <div className="t-label flex flex-col md:flex-row justify-between items-center gap-6 font-bold uppercase tracking-[0.2em] text-slate-600">
           <p>© {currentYear} Braxel Markets. {t('footer.rights')}</p>
-          <div className="flex gap-8">
+          <div className="flex flex-wrap gap-x-8 gap-y-2">
             <Link to="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
             <Link to="/terms" className="hover:text-white transition-colors">{t('footer.terms')}</Link>
             <Link to="/risk-disclosure" className="hover:text-white transition-colors">{t('footer.riskDisclosure')}</Link>
           </div>
         </div>
-        <p className="mt-5 text-center text-xs text-slate-500">Trademarks belong to their owners and do not imply partnership.</p>
+        <p className="t-body mt-5 text-center text-slate-500">Trademarks belong to their owners and do not imply partnership.</p>
       </div>
     </footer>
   );

@@ -20,10 +20,10 @@ interface Props {
 }
 
 const inputClass =
-  "bg-white/5 border-white/10 rounded-none h-12 text-[13px] font-medium text-white placeholder:text-slate-700 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
+  "t-small bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-700 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
 const selectClass =
-  "h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
-const labelClass = "text-[10px] font-bold uppercase tracking-widest text-slate-400";
+  "t-small h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
+const labelClass = "t-label font-bold uppercase tracking-widest text-slate-400";
 
 const LABEL_KEYS: Partial<Record<CheckoutFieldKey, string>> = {
   firstName: "checkoutPage.firstName",
@@ -50,7 +50,7 @@ function FieldError({ id, code }: { id: string; code?: CheckoutErrorCode }) {
   return (
     <p
       id={id}
-      className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-red-400"
+      className="t-label flex items-center gap-1.5 font-bold uppercase tracking-widest text-red-400"
     >
       <AlertCircle size={12} aria-hidden="true" />
       {t(errorKey(code))}
@@ -111,14 +111,14 @@ export default function CheckoutCustomerForm({
       <div className="space-y-2">
         <h2
           id="checkout-customer-title"
-          className="text-[11px] font-bold uppercase tracking-[0.3em] text-white"
+          className="t-label font-bold uppercase tracking-[0.3em] text-white"
         >
           {t("checkoutPage.customerTitle")}
         </h2>
-        <p className="text-[10px] leading-relaxed text-slate-500">
+        <p className="t-body leading-relaxed text-slate-500">
           {t("checkoutBilling.description")}
         </p>
-        <p className="text-[10px] uppercase tracking-widest text-slate-600">
+        <p className="t-label uppercase tracking-widest text-slate-600">
           {t("checkoutPage.requiredNote")}
         </p>
       </div>
@@ -209,13 +209,13 @@ export default function CheckoutCustomerForm({
         </legend>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_9rem]">
           <div className="space-y-2">
-            <label htmlFor="checkout-street" className="text-[10px] text-slate-500">
+            <label htmlFor="checkout-street" className="t-small text-slate-500">
               {t("profileFields.street")}
             </label>
             {field("street", { autoComplete: "address-line1", required: true })}
           </div>
           <div className="space-y-2">
-            <label htmlFor="checkout-number" className="text-[10px] text-slate-500">
+            <label htmlFor="checkout-number" className="t-small text-slate-500">
               {t("profileFields.number")}
             </label>
             {field("number", { required: true })}
@@ -251,7 +251,7 @@ export default function CheckoutCustomerForm({
           onCheckedChange={(value) => onUpdateProfileChange(value === true)}
           className="mt-0.5 border-white/20 data-[state=checked]:border-[#C5A059] data-[state=checked]:bg-[#C5A059]"
         />
-        <span className="text-[10px] leading-relaxed text-slate-400">
+        <span className="t-small leading-relaxed text-slate-400">
           {t("checkoutBilling.updateProfile")}
         </span>
       </label>

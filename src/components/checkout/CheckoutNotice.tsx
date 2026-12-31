@@ -38,7 +38,7 @@ export default function CheckoutNotice({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-3 border p-4 text-[11px] leading-relaxed",
+        "t-small flex items-start gap-3 border p-4 leading-relaxed",
         toneClass,
         className,
       )}

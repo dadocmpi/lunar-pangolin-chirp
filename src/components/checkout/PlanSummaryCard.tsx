@@ -32,7 +32,7 @@ export default function PlanSummaryCard({
       <div className="flex items-center justify-between gap-4">
         <h2
           id="checkout-summary-title"
-          className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#C5A059]"
+          className="t-label font-bold uppercase tracking-[0.3em] text-[#C5A059]"
         >
           {t("checkout.summary")}
         </h2>
@@ -41,48 +41,48 @@ export default function PlanSummaryCard({
 
       <dl className="mt-6 space-y-4 border-b border-white/5 pb-6">
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
             {t("checkoutPage.planLabel")}
           </dt>
-          <dd className="text-sm font-bold uppercase tracking-wide text-white">
+          <dd className="t-body font-bold uppercase tracking-wide text-white">
             {planName}
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
             {t("checkoutPage.intervalLabel")}
           </dt>
-          <dd className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-300">
+          <dd className="t-label inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-300">
             <RefreshCw size={12} aria-hidden="true" />
             {t("checkout.billedMonthly")}
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
             {t("checkoutPage.currencyLabel")}
           </dt>
-          <dd className="text-[11px] font-bold uppercase tracking-widest text-slate-300">
+          <dd className="t-label font-bold uppercase tracking-widest text-slate-300">
             {currency}
           </dd>
         </div>
       </dl>
 
       <div className="mt-6 flex items-baseline justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <span className="t-label font-bold uppercase tracking-widest text-slate-500">
           {t("checkout.amountToPay")}
         </span>
-        <span className="font-serif text-3xl font-bold text-[#C5A059]">
+        <span className="t-section font-serif font-bold text-[#C5A059]">
           {formatUsd(amountUsd)}
         </span>
       </div>
 
-      <p className="mt-4 text-[10px] leading-relaxed text-slate-500">
+      <p className="t-body mt-4 leading-relaxed text-slate-500">
         {t("checkoutPage.recurringDisclosure")}
       </p>
 
       <Link
         to={changePlanTo}
-        className="mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 underline-offset-4 transition-colors hover:text-[#C5A059] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B12]"
+        className="t-label mt-6 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-400 underline-offset-4 transition-colors hover:text-[#C5A059] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B12]"
       >
         {t("checkoutPage.changePlan")}
         <ArrowRight size={14} aria-hidden="true" />

@@ -120,19 +120,19 @@ const CompleteProfile = () => {
         <Link to="/" className="flex items-center gap-3.5 relative z-10">
           <img src="/logo-white.svg" alt="Braxel Markets" className="h-12 w-auto object-contain" />
           <div className="flex flex-col leading-none">
-            <span className="text-xl font-black tracking-tighter text-white">BRAXEL</span>
-            <span className="text-[#C5A059] text-[8px] font-bold tracking-[0.2em]">MARKETS</span>
+            <span className="t-card font-black tracking-tighter text-white">BRAXEL</span>
+            <span className="t-label text-[#C5A059] font-bold tracking-[0.2em]">MARKETS</span>
           </div>
         </Link>
         <div className="relative z-10">
-          <h2 className="text-5xl font-black text-white mb-8 leading-tight uppercase tracking-tighter">
+          <h2 className="t-section font-black text-white mb-8 leading-tight uppercase tracking-tighter">
             {t('signup.step2Title')}
           </h2>
-          <p className="text-slate-400 text-xs font-bold uppercase tracking-widest max-w-xs leading-relaxed">
+          <p className="t-small text-slate-400 font-bold uppercase tracking-widest max-w-xs leading-relaxed">
             {t('signup.step2SideDescription')}
           </p>
         </div>
-        <div className="relative z-10 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+        <div className="t-label relative z-10 text-slate-600 font-bold uppercase tracking-widest">
           © 2026 Braxel Markets. {t('auth.registerSideFooter')}
         </div>
       </div>
@@ -140,16 +140,16 @@ const CompleteProfile = () => {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           <div className="flex items-center gap-3 mb-8">
-            <span className="w-7 h-7 flex items-center justify-center text-[11px] font-black border bg-[#C5A059] border-[#C5A059] text-black">2</span>
-            <span className="text-[9px] font-bold uppercase tracking-widest text-white">
+            <span className="t-small w-7 h-7 flex items-center justify-center font-black border bg-[#C5A059] border-[#C5A059] text-black">2</span>
+            <span className="t-label font-bold uppercase tracking-widest text-white">
               {t('signup.stepLabel', { current: 2, total: 2 })}
             </span>
           </div>
 
           <div className="mb-10">
-            <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('auth.accessBadge')}</span>
-            <h1 className="text-3xl font-black text-white uppercase tracking-tighter">{t('signup.step2Title')}</h1>
-            <p className="text-slate-500 text-xs mt-2">{t('signup.step2Subtitle')}</p>
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('auth.accessBadge')}</span>
+            <h1 className="t-hero font-black text-white uppercase tracking-tighter">{t('signup.step2Title')}</h1>
+            <p className="t-body text-slate-500 mt-2">{t('signup.step2Subtitle')}</p>
           </div>
 
           <form className="space-y-5" onSubmit={handleSubmit}>
@@ -161,11 +161,11 @@ const CompleteProfile = () => {
             <Button
               type="submit"
               disabled={saving}
-              className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {saving ? <Loader2 className="animate-spin" /> : t('signup.finish')}
             </Button>
-            <p className="text-[9px] text-slate-600 text-center leading-relaxed">{t('signup.requiredHint')}</p>
+            <p className="t-body text-slate-600 text-center leading-relaxed">{t('signup.requiredHint')}</p>
           </form>
         </div>
       </div>

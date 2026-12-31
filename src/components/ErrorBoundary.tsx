@@ -25,23 +25,23 @@ function ErrorFallback({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#05070A] text-white px-6">
       <div className="w-full max-w-md text-center border border-white/10 bg-[#080B12] p-10">
-        <h1 className="text-2xl font-black uppercase tracking-tighter mb-4 text-[#C5A059]">
+        <h1 className="t-hero font-black uppercase tracking-tighter mb-4 text-[#C5A059]">
           {t("errorBoundary.title")}
         </h1>
-        <p className="text-[12px] text-slate-400 leading-relaxed mb-8">
+        <p className="t-body text-slate-400 leading-relaxed mb-8">
           {t("errorBoundary.message")}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             type="button"
             onClick={onRetry}
-            className="bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 text-[11px] font-black uppercase tracking-[0.2em] transition-colors"
+            className="t-label bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] transition-colors"
           >
             {t("errorBoundary.retry")}
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-none h-12 px-6 text-[11px] font-black uppercase tracking-[0.2em] border border-white/10 text-white hover:bg-white/5 transition-colors"
+            className="t-label inline-flex items-center justify-center rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] border border-white/10 text-white hover:bg-white/5 transition-colors"
           >
             {t("errorBoundary.home")}
           </a>

@@ -312,16 +312,16 @@ const SupportChatbot = () => {
                 <Headset size={17} />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[8px] font-bold uppercase tracking-[0.3em] text-slate-500">
+                <p className="t-label truncate font-bold uppercase tracking-[0.3em] text-slate-500">
                   {t("chatbot.brandName")}
                 </p>
                 <h2
                   id="braxel-chatbot-title"
-                  className="truncate text-[13px] font-bold tracking-tight text-white"
+                  className="t-small truncate font-bold tracking-tight text-white"
                 >
                   {t("chatbot.title")}
                 </h2>
-                <p className="mt-0.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
+                <p className="t-label mt-0.5 flex items-center gap-1.5 font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse"
                     aria-hidden="true"
@@ -371,14 +371,14 @@ const SupportChatbot = () => {
                   {greetingVisible && !hasConversation && (
                     <p
                       data-chatbot-greeting="visible"
-                      className="text-[10px] leading-relaxed text-slate-300"
+                      className="t-small leading-relaxed text-slate-300"
                     >
                       {t("chatbot.greeting")}
                     </p>
                   )}
                   <p
                     className={cn(
-                      "flex items-start gap-1.5 text-[9px] leading-relaxed text-slate-500",
+                      "t-small flex items-start gap-1.5 leading-relaxed text-slate-500",
                       greetingVisible && !hasConversation && "mt-2",
                     )}
                   >
@@ -389,7 +389,7 @@ const SupportChatbot = () => {
 
                 {!hasConversation && (
                   <div>
-                    <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-slate-600">
+                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
                       {t("chatbot.suggestionsTitle")}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -398,7 +398,7 @@ const SupportChatbot = () => {
                           key={key}
                           type="button"
                           onClick={() => send(t(key))}
-                          className="border border-white/10 bg-white/[0.03] px-3 py-2 text-start text-[10px] leading-snug text-slate-300 transition-colors hover:border-[#D4AF37]/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                          className="t-small border border-white/10 bg-white/[0.03] px-3 py-2 text-start leading-snug text-slate-300 transition-colors hover:border-[#D4AF37]/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
                         >
                           {t(key)}
                         </button>
@@ -434,7 +434,7 @@ const SupportChatbot = () => {
                       </p>
                       <div
                         className={cn(
-                          "inline-block whitespace-pre-line px-3.5 py-2.5 text-[11px] leading-relaxed",
+                          "t-small inline-block whitespace-pre-line px-3.5 py-2.5 leading-relaxed",
                           message.role === "user"
                             ? "rounded-2xl rounded-te-sm bg-[#D4AF37] text-black"
                             : message.type === "error" || message.type === "timeout"
@@ -447,12 +447,12 @@ const SupportChatbot = () => {
 
                       {message.role === "assistant" && message.type === "unknown" && (
                         <div className="border border-white/10 bg-white/[0.03] p-3 text-start">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-white">
+                          <p className="t-label font-bold uppercase tracking-widest text-white">
                             {t("chatbot.unknownTitle")}
                           </p>
                           <a
                             href={`mailto:${SUPPORT_EMAIL}`}
-                            className="mt-2 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-[#D4AF37] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                            className="t-label mt-2 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-[#D4AF37] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                           >
                             <Mail size={12} aria-hidden="true" />
                             {t("chatbot.handoffCta")}
@@ -462,22 +462,22 @@ const SupportChatbot = () => {
 
                       {message.role === "assistant" && message.type === "escalated" && message.escalation && (
                         <div className="border border-[#D4AF37]/30 bg-[#D4AF37]/[0.06] p-3 text-start">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
+                          <p className="t-label font-bold uppercase tracking-widest text-[#D4AF37]">
                             {t("chatbot.handoffTitle")}
                           </p>
                           {message.escalation.category && (
-                            <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-slate-500">
+                            <p className="t-label mt-1 uppercase tracking-[0.18em] text-slate-500">
                               {t(CATEGORY_KEY[message.escalation.category] ?? "chatbot.category.human_request")}
                             </p>
                           )}
                           <a
                             href={`mailto:${message.escalation.email}`}
-                            className="mt-3 inline-flex items-center gap-2 bg-[#D4AF37] px-3 py-2 text-[9px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                            className="t-label mt-3 inline-flex items-center gap-2 bg-[#D4AF37] px-3 py-2 font-black uppercase tracking-widest text-black transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                           >
                             <Mail size={12} aria-hidden="true" />
                             {t("chatbot.handoffCta")}
                           </a>
-                          <p className="mt-2 break-all text-[9px] text-slate-500">
+                          <p className="t-body mt-2 break-all text-slate-500">
                             {t("chatbot.handoffEmailLabel")} {message.escalation.email}
                           </p>
                         </div>
@@ -485,7 +485,7 @@ const SupportChatbot = () => {
 
                       {message.role === "assistant" && message.sources && message.sources.length > 0 && (
                         <div className="text-start">
-                          <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-slate-600">
+                          <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
                             {t("chatbot.sourcesTitle")}
                           </p>
                           <ul className="mt-1 space-y-1">
@@ -495,7 +495,7 @@ const SupportChatbot = () => {
                                   href={source.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[9px] text-[#D4AF37] underline decoration-[#D4AF37]/30 underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                                  className="t-small inline-flex items-center gap-1 text-[#D4AF37] underline decoration-[#D4AF37]/30 underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                                 >
                                   {source.title}
                                   <ExternalLink size={9} aria-hidden="true" />
@@ -511,7 +511,7 @@ const SupportChatbot = () => {
 
                 {followUpKeys.length > 0 && (
                   <div data-chatbot-followups="visible">
-                    <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-slate-600">
+                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
                       {t("chatbot.suggestionsTitle")}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -520,7 +520,7 @@ const SupportChatbot = () => {
                           key={key}
                           type="button"
                           onClick={() => send(t(key))}
-                          className="border border-white/10 bg-white/[0.03] px-3 py-2 text-start text-[10px] leading-snug text-slate-300 transition-colors hover:border-[#D4AF37]/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                          className="t-small border border-white/10 bg-white/[0.03] px-3 py-2 text-start leading-snug text-slate-300 transition-colors hover:border-[#D4AF37]/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
                         >
                           {t(key)}
                         </button>
@@ -550,20 +550,20 @@ const SupportChatbot = () => {
 
                 {showHumanCard && (
                   <div className="border border-[#D4AF37]/30 bg-[#D4AF37]/[0.06] p-3 text-start">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
+                    <p className="t-label font-bold uppercase tracking-widest text-[#D4AF37]">
                       {t("chatbot.humanHandoffTitle")}
                     </p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-slate-300">
+                    <p className="t-body mt-1 leading-relaxed text-slate-300">
                       {t("chatbot.humanHandoffBody")}
                     </p>
                     <a
                       href={`mailto:${SUPPORT_EMAIL}`}
-                      className="mt-3 inline-flex items-center gap-2 bg-[#D4AF37] px-3 py-2 text-[9px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                      className="t-label mt-3 inline-flex items-center gap-2 bg-[#D4AF37] px-3 py-2 font-black uppercase tracking-widest text-black transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                     >
                       <Mail size={12} aria-hidden="true" />
                       {t("chatbot.handoffCta")}
                     </a>
-                    <p className="mt-2 break-all text-[9px] text-slate-500">
+                    <p className="t-body mt-2 break-all text-slate-500">
                       {t("chatbot.handoffEmailLabel")} {SUPPORT_EMAIL}
                     </p>
                   </div>
@@ -571,17 +571,17 @@ const SupportChatbot = () => {
 
                 {error && (
                   <div role="alert" className="border border-red-500/30 bg-red-500/10 p-3">
-                    <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-red-300">
+                    <p className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-red-300">
                       <AlertCircle size={13} aria-hidden="true" />
                       {t("chatbot.errorTitle")}
                     </p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-slate-300">
+                    <p className="t-body mt-1 leading-relaxed text-slate-300">
                       {error.reply ?? t(ERROR_KEY[error.code])}
                     </p>
                     <button
                       type="button"
                       onClick={handleRetry}
-                      className="mt-2 inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-white hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                      className="t-label mt-2 inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-bold uppercase tracking-widest text-white hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     >
                       <Loader2 size={11} aria-hidden="true" />
                       {t("chatbot.errorRetry")}
@@ -612,14 +612,14 @@ const SupportChatbot = () => {
                     maxLength={MAX_INPUT}
                     placeholder={t("chatbot.placeholder")}
                     aria-label={t("chatbot.inputLabel")}
-                    className="max-h-24 min-h-[40px] flex-1 resize-none border border-white/10 bg-white/5 px-3 py-2.5 text-[11px] text-white outline-none placeholder:text-slate-600 focus:border-[#D4AF37] focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+                    className="t-small max-h-24 min-h-[40px] flex-1 resize-none border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none placeholder:text-slate-600 focus:border-[#D4AF37] focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
                   />
                   <button
                     type="button"
                     onClick={() => send(inputValue)}
                     disabled={!inputValue.trim() || isLoading}
                     aria-label={t("chatbot.send")}
-                    className="flex h-10 items-center gap-2 bg-[#D4AF37] px-3 text-[9px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                    className="t-label flex h-10 items-center gap-2 bg-[#D4AF37] px-3 font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                   >
                     {isLoading ? (
                       <Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />
@@ -634,17 +634,17 @@ const SupportChatbot = () => {
                     type="button"
                     onClick={() => setShowHumanCard((v) => !v)}
                     aria-expanded={showHumanCard}
-                    className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                    className="t-label inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.18em] text-[#D4AF37] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
                   >
                     <Headset size={12} aria-hidden="true" />
                     {t("chatbot.talkToHuman")}
                   </button>
                 </div>
 
-                <p className="mt-2 text-center text-[8px] leading-relaxed text-slate-600">
+                <p className="t-body mt-2 text-center leading-relaxed text-slate-600">
                   {t("chatbot.disclaimer")}
                 </p>
-                <p className="mt-1 text-center text-[8px] leading-relaxed text-slate-600">
+                <p className="t-body mt-1 text-center leading-relaxed text-slate-600">
                   {t("chatbot.privacyNote")}
                 </p>
               </div>

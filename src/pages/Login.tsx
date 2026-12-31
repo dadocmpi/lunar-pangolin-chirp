@@ -201,21 +201,21 @@ const Login = () => {
         <Link to="/" className="flex items-center gap-3.5 relative z-10">
           <img src="/logo-white.svg" alt="Braxel Markets" className="h-12 w-auto object-contain" />
           <div className="flex flex-col leading-none">
-            <span className="text-xl font-black tracking-tighter text-white">BRAXEL</span>
-            <span className="text-[#C5A059] text-[8px] font-bold tracking-[0.2em]">MARKETS</span>
+            <span className="t-card font-black tracking-tighter text-white">BRAXEL</span>
+            <span className="t-label text-[#C5A059] font-bold tracking-[0.2em]">MARKETS</span>
           </div>
         </Link>
 
         <div className="relative z-10">
-          <h2 className="text-5xl font-black text-white mb-8 leading-tight uppercase tracking-tighter">
+          <h2 className="t-section font-black text-white mb-8 leading-tight uppercase tracking-tighter">
             {t('auth.welcomeBackTitle')} <br /><span className="text-[#C5A059]">{t('auth.welcomeBackHighlight')}</span>
           </h2>
-          <p className="text-slate-400 text-xs font-bold uppercase tracking-widest max-w-xs leading-relaxed">
+          <p className="t-small text-slate-400 font-bold uppercase tracking-widest max-w-xs leading-relaxed">
             {t('auth.loginSideDescription')}
           </p>
         </div>
 
-        <div className="relative z-10 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+        <div className="t-label relative z-10 text-slate-600 font-bold uppercase tracking-widest">
           © 2026 Braxel Markets. {t('auth.loginSideFooter')}
         </div>
       </div>
@@ -223,13 +223,13 @@ const Login = () => {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           <div className="mb-10">
-            <h1 className="text-3xl font-black text-white uppercase tracking-tighter">{t('auth.loginTitle')}</h1>
-            <p className="text-slate-500 text-xs mt-2">{t('auth.loginSubtitle')}</p>
+            <h1 className="t-hero font-black text-white uppercase tracking-tighter">{t('auth.loginTitle')}</h1>
+            <p className="t-body text-slate-500 mt-2">{t('auth.loginSubtitle')}</p>
           </div>
 
           <form className="space-y-6" onSubmit={handleLogin}>
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.email')}</label>
+              <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.email')}</label>
               <div className="relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
                 <Input
@@ -238,15 +238,15 @@ const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t('auth.emailPlaceholder')}
-                  className="pl-12 bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.password')}</label>
-                <button type="button" onClick={handleForgotPassword} className="text-[9px] text-[#C5A059] hover:underline font-bold uppercase tracking-widest">{t('auth.forgotPassword')}</button>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.password')}</label>
+                <button type="button" onClick={handleForgotPassword} className="t-label text-[#C5A059] hover:underline font-bold uppercase tracking-widest">{t('auth.forgotPassword')}</button>
               </div>
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
@@ -256,7 +256,7 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('auth.password')}
-                  className="pl-12 bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
                 />
               </div>
             </div>
@@ -278,12 +278,12 @@ const Login = () => {
                   </svg>
                 )}
               </button>
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{t('auth.rememberMe')}</span>
+              <span className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('auth.rememberMe')}</span>
             </div>
 
             <Button
               disabled={loading}
-              className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {loading ? <Loader2 className="animate-spin" /> : t('auth.btnAccess')}
             </Button>
@@ -291,7 +291,7 @@ const Login = () => {
 
           {confirmationRequired && (
             <div className="mt-6 border border-white/10 bg-white/[0.02] p-4 space-y-3 text-center">
-              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
+              <p className="t-label text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
                 {t('auth.emailNotConfirmedHint')}
               </p>
               <Button
@@ -299,7 +299,7 @@ const Login = () => {
                 variant="outline"
                 disabled={resending}
                 onClick={handleResendConfirmation}
-                className="w-full rounded-none h-12 border-white/15 bg-transparent text-slate-300 hover:bg-white/5 hover:text-white font-bold text-[10px] uppercase tracking-[0.2em]"
+                className="t-label w-full rounded-none h-12 border-white/15 bg-transparent text-slate-300 hover:bg-white/5 hover:text-white font-bold uppercase tracking-[0.2em]"
               >
                 {resending ? <Loader2 className="animate-spin" size={16} /> : t('auth.resendConfirmation')}
               </Button>
@@ -307,7 +307,7 @@ const Login = () => {
           )}
 
           <div className="mt-8 text-center">
-            <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">
               {t('auth.noAccount')} <Link to="/register" state={{ from, plan }} className="text-[#C5A059] hover:underline">{t('auth.registerLink')}</Link>
             </p>
           </div>

@@ -249,14 +249,14 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-[#C5A059]/30 bg-[#C5A059]/5 mb-4">
               <ShieldCheck size={14} className="text-[#C5A059]" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#C5A059]">
+              <span className="t-label font-bold uppercase tracking-[0.2em] text-[#C5A059]">
                 {t("connectTradovate.badge")}
               </span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">
+            <h2 className="t-section font-black uppercase tracking-tighter leading-none">
               {t("connectTradovate.title")}
             </h2>
-            <p className="text-slate-400 text-[12px] mt-3 max-w-xl leading-relaxed">
+            <p className="t-body text-slate-400 mt-3 max-w-xl leading-relaxed">
               {t("connectTradovate.subtitle")}
             </p>
           </div>
@@ -274,16 +274,16 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
           <div className="lg:col-span-2 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/10">
             {/* Environment: DEMO ONLY. No selector — the server enforces this too. */}
             <div className="mb-7">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <label className="t-label font-bold text-slate-400 uppercase tracking-widest">
                 {t("connectTradovate.environmentLabel")}
               </label>
               <div className="mt-3 p-4 border border-[#C5A059]/30 bg-[#C5A059]/5 flex items-start gap-3">
                 <ShieldCheck size={16} className="text-[#C5A059] mt-0.5 shrink-0" />
                 <div>
-                  <span className="text-[11px] font-black uppercase tracking-widest block text-[#C5A059]">
+                  <span className="t-label font-black uppercase tracking-widest block text-[#C5A059]">
                     {t("connectTradovate.environment.demo")}
                   </span>
-                  <span className="text-[10px] text-slate-400 mt-1 block leading-relaxed">
+                  <span className="t-small text-slate-400 mt-1 block leading-relaxed">
                     {t("connectTradovate.demoOnlyNotice")}
                   </span>
                 </div>
@@ -327,7 +327,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced((v) => !v)}
-                  className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-slate-500 hover:text-slate-300"
+                  className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 hover:text-slate-300"
                   aria-expanded={showAdvanced}
                 >
                   <ChevronDown
@@ -357,7 +357,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                         className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
                       />
                     </Field>
-                    <p className="md:col-span-2 text-[10px] text-slate-500 leading-relaxed">
+                    <p className="t-body md:col-span-2 text-slate-500 leading-relaxed">
                       {t("connectTradovate.advancedHint")}
                     </p>
                   </div>
@@ -382,7 +382,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <div>
                   <p
                     className={cn(
-                      "text-[11px] font-bold uppercase tracking-widest",
+                      "t-label font-bold uppercase tracking-widest",
                       errorCode === "not_enabled" ? "text-amber-300" : "text-red-300",
                     )}
                   >
@@ -390,9 +390,9 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                       defaultValue: t("connectTradovate.errors.title"),
                     })}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-1">{errorText}</p>
+                  <p className="t-body text-slate-400 mt-1">{errorText}</p>
                   {(errorCode === "invalid_credentials" || errorCode === "api_disabled") && (
-                    <p className="text-[10px] text-slate-500 mt-2">
+                    <p className="t-body text-slate-500 mt-2">
                       {t("connectTradovate.errors.retryHint")}
                     </p>
                   )}
@@ -405,7 +405,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 user never types an account id. */}
             {pending && accounts.length > 0 && (
               <div className="mt-6 space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                   {t("connectTradovate.selectAccount")}
                 </p>
                 {accounts.map((a) => (
@@ -426,9 +426,9 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                       {selectedAccountId === a.id
                         ? <CheckCircle2 size={14} className="text-[#C5A059]" />
                         : <span className="inline-block w-[14px]" />}
-                      <span className="text-[12px] font-bold uppercase tracking-widest">{a.name}</span>
+                      <span className="t-small font-bold uppercase tracking-widest">{a.name}</span>
                     </span>
-                    <span className="text-[9px] text-slate-500">
+                    <span className="t-small text-slate-500">
                       {a.active === false
                         ? t("connectTradovate.accountInactive")
                         : t("connectTradovate.accountActive")}
@@ -438,7 +438,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <Button
                   onClick={() => selectedAccountId !== null && submit(selectedAccountId)}
                   disabled={submitting || selectedAccountId === null}
-                  className="w-full mt-2 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
+                  className="t-label w-full mt-2 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black uppercase tracking-[0.2em] disabled:opacity-50"
                 >
                   {submitting
                     ? <Loader2 className="animate-spin" />
@@ -451,7 +451,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
               <Button
                 onClick={() => submit()}
                 disabled={submitting}
-                className="w-full mt-7 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] disabled:opacity-50"
+                className="t-label w-full mt-7 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black uppercase tracking-[0.2em] disabled:opacity-50"
               >
                 {submitting
                   ? <Loader2 className="animate-spin" />
@@ -462,7 +462,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
             {/* Trust notice */}
             <div className="mt-5 p-4 bg-[#C5A059]/[0.04] border border-[#C5A059]/20 flex items-start gap-3">
               <ShieldCheck size={16} className="text-[#C5A059] mt-0.5 shrink-0" />
-              <p className="text-[10px] text-slate-400 leading-relaxed">
+              <p className="t-body text-slate-400 leading-relaxed">
                 {t("connectTradovate.trustNotice")}
               </p>
             </div>
@@ -470,28 +470,28 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
 
           {/* Existing connections */}
           <div className="p-6 md:p-8">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] mb-5">
+            <h3 className="t-card font-bold uppercase tracking-[0.2em] mb-5">
               {t("connectTradovate.connectionsTitle")}
             </h3>
             {integrations.length === 0 ? (
-              <p className="text-[11px] text-slate-500">{t("connectTradovate.noConnections")}</p>
+              <p className="t-body text-slate-500">{t("connectTradovate.noConnections")}</p>
             ) : (
               <div className="space-y-3">
                 {integrations.map((i) => (
                   <div key={i.id} className="p-4 bg-white/[0.02] border border-white/5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-widest">
+                      <span className="t-label font-bold uppercase tracking-widest">
                         {i.label || i.accountSpec || `#${i.accountId}`}
                       </span>
                       <StatusPill status={i.status} />
                     </div>
-                    <p className="text-[9px] text-slate-500 mt-2 uppercase tracking-widest">
+                    <p className="t-label text-slate-500 mt-2 uppercase tracking-widest">
                       {t(`connectTradovate.environment.${i.environment}`)} · {i.accountSpec}
                     </p>
                     <button
                       onClick={() => handleDisconnect(i.id)}
                       disabled={disconnecting}
-                      className="mt-3 flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-red-400 hover:text-red-300 disabled:opacity-50"
+                      className="t-label mt-3 flex items-center gap-2 font-bold uppercase tracking-widest text-red-400 hover:text-red-300 disabled:opacity-50"
                     >
                       <Unplug size={12} /> {t("connectTradovate.disconnect")}
                     </button>
@@ -517,7 +517,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+      <label className="t-label font-bold text-slate-400 uppercase tracking-widest">
         {label}
       </label>
       <div className="relative">
@@ -563,7 +563,7 @@ function StatusPill({ status }: { status: string }) {
     key: "statusPending",
   };
   return (
-    <span className={cn("inline-flex items-center gap-1 px-2 py-1 border text-[8px] font-bold uppercase tracking-widest", cfg.color)}>
+    <span className={cn("t-label inline-flex items-center gap-1 px-2 py-1 border font-bold uppercase tracking-widest", cfg.color)}>
       {cfg.icon} {t(`connectTradovate.${cfg.key}`)}
     </span>
   );

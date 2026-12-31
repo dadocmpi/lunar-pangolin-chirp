@@ -212,13 +212,13 @@ const ProviderOnboarding = () => {
 
       <section className="border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] pb-12 pt-[140px]">
         <div className="container mx-auto px-6 md:px-8">
-          <span className="mb-4 block text-[10px] font-bold uppercase tracking-[0.5em] text-[#C5A059]">PROVIDER ONBOARDING</span>
-          <h1 className="font-serif text-[26px] font-bold uppercase leading-[1.1] tracking-[-0.03em] md:text-[42px]">
+          <span className="t-label mb-4 block font-bold uppercase tracking-[0.5em] text-[#C5A059]">PROVIDER ONBOARDING</span>
+          <h1 className="t-hero font-serif font-bold uppercase leading-[1.1] tracking-[-0.03em]">
             CONNECT YOUR PROVIDER
             <span className="mt-2 block text-slate-400">Explicitly supported providers only.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-slate-400">{PHASE1.providers.intro}</p>
-          <ol className="mt-6 flex flex-wrap gap-2 text-[9px] font-bold uppercase tracking-[0.18em]">
+          <p className="t-body mt-4 max-w-2xl leading-relaxed text-slate-400">{PHASE1.providers.intro}</p>
+          <ol className="t-label mt-6 flex flex-wrap gap-2 font-bold uppercase tracking-[0.18em]">
             {STEPS.map((item, index) => (
               <li
                 key={item}
@@ -232,23 +232,23 @@ const ProviderOnboarding = () => {
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
+      <section className="py-12 py-[var(--section-space)]">
         <div className="container mx-auto max-w-4xl px-6 md:px-8">
           <div className="flex items-start gap-4 border border-[#C5A059]/25 bg-[#C5A059]/5 p-5">
             <AlertTriangle className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
-            <p className="text-[11px] leading-relaxed text-slate-300">{PHASE1.externalProviderNotice}</p>
+            <p className="t-body leading-relaxed text-slate-300">{PHASE1.externalProviderNotice}</p>
           </div>
 
           {message && (
             <div className="mt-5 flex items-start gap-3 border border-yellow-900/40 bg-yellow-950/10 p-4" role="status">
               <ShieldAlert className="shrink-0 text-yellow-500" size={16} aria-hidden="true" />
-              <p className="text-[11px] leading-relaxed text-slate-300">{message}</p>
+              <p className="t-body leading-relaxed text-slate-300">{message}</p>
             </div>
           )}
 
           {unavailable && (
             <div className="mt-5 border border-yellow-900/40 bg-yellow-950/10 p-4" role="status">
-              <p className="text-[11px] leading-relaxed text-slate-300">
+              <p className="t-body leading-relaxed text-slate-300">
                 Provider onboarding is unavailable right now. Nothing was connected or changed.
               </p>
             </div>
@@ -256,12 +256,12 @@ const ProviderOnboarding = () => {
 
           {notConfigured ? (
             <div className="mt-10 border border-yellow-900/40 bg-yellow-950/10 p-5" role="status">
-              <p className="text-[11px] leading-relaxed text-slate-300">
+              <p className="t-body leading-relaxed text-slate-300">
                 Provider onboarding is unavailable in this build. No provider is connected and no consent was recorded.
               </p>
             </div>
           ) : !sessionReady ? (
-            <div className="mt-10 flex items-center gap-3 text-[12px] text-slate-400">
+            <div className="t-small mt-10 flex items-center gap-3 text-slate-400">
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
               Checking your session…
             </div>
@@ -269,8 +269,8 @@ const ProviderOnboarding = () => {
             <div className="mt-8 space-y-8">
               {step === "provider" && (
                 <div data-step="provider" className="space-y-5">
-                  <h2 className="text-[18px] font-bold uppercase tracking-tight">1. Select a supported provider</h2>
-                  <p className="text-[12px] leading-relaxed text-slate-400">
+                  <h2 className="t-section font-bold uppercase tracking-tight">1. Select a supported provider</h2>
+                  <p className="t-body leading-relaxed text-slate-400">
                     {PHASE1.providers.notEveryBroker} {PHASE1.providers.noLucidClaim}
                   </p>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -290,18 +290,18 @@ const ProviderOnboarding = () => {
                           }`}
                         >
                           <div className="flex items-start justify-between gap-3">
-                            <span className="text-[14px] font-bold uppercase tracking-[0.12em] text-white">{record.name}</span>
-                            <span className="text-[9px] font-bold uppercase tracking-widest text-[#C5A059]">{STATE_LABEL[record.state]}</span>
+                            <span className="t-body font-bold uppercase tracking-[0.12em] text-white">{record.name}</span>
+                            <span className="t-label font-bold uppercase tracking-widest text-[#C5A059]">{STATE_LABEL[record.state]}</span>
                           </div>
-                          <p className="mt-2 text-[11px] leading-relaxed text-slate-400">{record.explanation}</p>
-                          <p className="mt-3 text-[10px] uppercase tracking-widest text-slate-500">
+                          <p className="t-body mt-2 leading-relaxed text-slate-400">{record.explanation}</p>
+                          <p className="t-label mt-3 uppercase tracking-widest text-slate-500">
                             Modes: {record.availableModes.join(", ").replace(/_/g, "-")}
                           </p>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="t-body text-slate-500">
                     Don&apos;t see your provider? <Link to="/contact?topic=early-access" className="text-[#C5A059] hover:text-white">Request access</Link> — Braxel does not claim support for every broker.
                   </p>
                 </div>
@@ -309,44 +309,44 @@ const ProviderOnboarding = () => {
 
               {step === "connection" && (
                 <div data-step="connection" className="space-y-5">
-                  <h2 className="text-[18px] font-bold uppercase tracking-tight">2. Connect with an official method</h2>
+                  <h2 className="t-section font-bold uppercase tracking-tight">2. Connect with an official method</h2>
                   {!onboarding ? (
-                    <p className="text-[12px] text-slate-400">Select a provider first.</p>
+                    <p className="t-body text-slate-400">Select a provider first.</p>
                   ) : (
                     <>
                       <div className="border border-white/10 bg-[#080B12] p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Selected provider</p>
-                            <p className="mt-1 text-[14px] font-bold text-white">{provider?.name ?? onboarding.providerName}</p>
+                            <p className="t-label uppercase tracking-[0.25em] text-slate-500">Selected provider</p>
+                            <p className="t-body mt-1 font-bold text-white">{provider?.name ?? onboarding.providerName}</p>
                           </div>
                           <div className="text-end">
-                            <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Status</p>
-                            <p className="mt-1 text-[12px] font-bold text-white">{STATE_LABEL[providerState]}</p>
+                            <p className="t-label uppercase tracking-[0.25em] text-slate-500">Status</p>
+                            <p className="t-body mt-1 font-bold text-white">{STATE_LABEL[providerState]}</p>
                           </div>
                         </div>
-                        <p className="mt-3 text-[11px] leading-relaxed text-slate-400">{provider?.explanation}</p>
+                        <p className="t-body mt-3 leading-relaxed text-slate-400">{provider?.explanation}</p>
                       </div>
 
                       {connectionUnavailable ? (
                         <div className="border border-yellow-900/40 bg-yellow-950/10 p-5">
-                          <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-yellow-500">
+                          <p className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-yellow-500">
                             <Lock size={14} aria-hidden="true" />
                             Connection unavailable
                           </p>
-                          <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
+                          <p className="t-body mt-2 leading-relaxed text-slate-300">
                             No official connection method is approved for this provider yet. Nothing will be connected, no credential is requested and no password is ever stored. You can continue with signals-only access and connect later when the provider approves the integration.
                           </p>
                         </div>
                       ) : provider?.id === "tradovate" ? (
                         <div className="border border-white/10 bg-[#080B12] p-5">
-                          <p className="text-[11px] leading-relaxed text-slate-300">
+                          <p className="t-body leading-relaxed text-slate-300">
                             Tradovate connects through the official demo integration. Braxel never asks for a plaintext broker password on this page; credentials are handled server-side and encrypted. No live orders and no real funds.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
                             <Link
                               to="/dashboard/integrations"
-                              className="inline-flex h-11 items-center gap-2 border border-[#C5A059]/50 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:bg-[#C5A059]/10"
+                              className="t-label inline-flex h-11 items-center gap-2 border border-[#C5A059]/50 px-5 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:bg-[#C5A059]/10"
                             >
                               Open Integrations
                               <ArrowRight size={14} aria-hidden="true" />
@@ -355,26 +355,26 @@ const ProviderOnboarding = () => {
                               type="button"
                               onClick={handleConnect}
                               disabled={busy}
-                              className="inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 text-[10px] font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874] disabled:opacity-60"
+                              className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874] disabled:opacity-60"
                             >
                               {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <BadgeCheck size={14} aria-hidden="true" />}
                               I have connected — verify
                             </button>
                           </div>
-                          <p className="mt-3 text-[10px] leading-relaxed text-slate-500">
+                          <p className="t-body mt-3 leading-relaxed text-slate-500">
                             Verification reads the server-side integration only. It never invents a connection, balance or trade.
                           </p>
                         </div>
                       ) : (
                         <div className="border border-yellow-900/40 bg-yellow-950/10 p-5">
-                          <p className="text-[11px] leading-relaxed text-slate-300">
+                          <p className="t-body leading-relaxed text-slate-300">
                             No Lucid API integration is implemented in this release. Even if the relationship and API flags are approved, the server refuses the connection until the integration ships. Nothing will be connected and no credential is requested.
                           </p>
                           <button
                             type="button"
                             onClick={handleConnect}
                             disabled={busy}
-                            className="mt-4 inline-flex h-11 items-center gap-2 border border-white/15 px-6 text-[10px] font-black uppercase tracking-[0.18em] text-white hover:bg-white/5 disabled:opacity-60"
+                            className="t-label mt-4 inline-flex h-11 items-center gap-2 border border-white/15 px-6 font-black uppercase tracking-[0.18em] text-white hover:bg-white/5 disabled:opacity-60"
                           >
                             {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <BadgeCheck size={14} aria-hidden="true" />}
                             Verify provider approval
@@ -387,7 +387,7 @@ const ProviderOnboarding = () => {
                           type="button"
                           onClick={handleDisconnect}
                           disabled={busy}
-                          className="inline-flex h-10 items-center gap-2 border border-red-900/40 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-red-300 hover:bg-red-950/30"
+                          className="t-label inline-flex h-10 items-center gap-2 border border-red-900/40 px-5 font-black uppercase tracking-[0.18em] text-red-300 hover:bg-red-950/30"
                         >
                           <Unplug size={14} aria-hidden="true" />
                           Disconnect and revoke
@@ -398,7 +398,7 @@ const ProviderOnboarding = () => {
                         <button
                           type="button"
                           onClick={() => go("consents")}
-                          className="inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 text-[10px] font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
+                          className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                         >
                           Continue with {onboarding.mode === "disabled" ? "signals-only" : onboarding.mode.replace("_", "-")} access
                           <ArrowRight size={14} aria-hidden="true" />
@@ -406,7 +406,7 @@ const ProviderOnboarding = () => {
                         <button
                           type="button"
                           onClick={() => go("provider")}
-                          className="inline-flex h-11 items-center gap-2 border border-white/15 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
+                          className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                         >
                           <ArrowLeft size={14} aria-hidden="true" />
                           Change provider
@@ -419,29 +419,29 @@ const ProviderOnboarding = () => {
 
               {step === "consents" && (
                 <div data-step="consents" className="space-y-5">
-                  <h2 className="text-[18px] font-bold uppercase tracking-tight">3. Review permissions and accept</h2>
+                  <h2 className="t-section font-bold uppercase tracking-tight">3. Review permissions and accept</h2>
                   <div className="border border-white/10 bg-[#080B12] p-5">
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Permissions requested</p>
+                    <p className="t-label uppercase tracking-[0.25em] text-slate-500">Permissions requested</p>
                     {availableFeatures.length === 0 ? (
-                      <p className="mt-2 text-[12px] text-slate-300">No account permissions are requested. Signals-only access needs no account access.</p>
+                      <p className="t-body mt-2 text-slate-300">No account permissions are requested. Signals-only access needs no account access.</p>
                     ) : (
                       <ul className="mt-2 space-y-1">
                         {availableFeatures.map((feature) => (
-                          <li key={feature} className="flex items-center gap-2 text-[12px] text-slate-300">
+                          <li key={feature} className="t-body flex items-center gap-2 text-slate-300">
                             <CheckCircle2 size={13} className="text-emerald-400" aria-hidden="true" />
                             {feature.replace(/_/g, " ")}
                           </li>
                         ))}
                       </ul>
                     )}
-                    <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                    <p className="t-body mt-3 leading-relaxed text-slate-500">
                       No order placement, no modification or cancellation, no withdrawals and no live execution is requested or granted.
                     </p>
                   </div>
 
                   <div className="space-y-3">
                     {CONSENT_KEYS.map((key) => (
-                      <label key={key} className="flex items-start gap-3 border border-white/10 bg-[#080B12] p-4 text-[12px] leading-relaxed text-slate-300">
+                      <label key={key} className="t-small flex items-start gap-3 border border-white/10 bg-[#080B12] p-4 leading-relaxed text-slate-300">
                         <input
                           type="checkbox"
                           checked={consents[key]}
@@ -464,7 +464,7 @@ const ProviderOnboarding = () => {
                       type="button"
                       onClick={handleAcceptConsents}
                       disabled={busy || !allConsents}
-                      className="inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 text-[10px] font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874] disabled:opacity-50"
+                      className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874] disabled:opacity-50"
                     >
                       {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <CheckCircle2 size={14} aria-hidden="true" />}
                       Accept and continue
@@ -472,31 +472,31 @@ const ProviderOnboarding = () => {
                     <button
                       type="button"
                       onClick={() => go("connection")}
-                      className="inline-flex h-11 items-center gap-2 border border-white/15 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
+                      className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
                       <ArrowLeft size={14} aria-hidden="true" />
                       Back
                     </button>
                   </div>
-                  {!allConsents && <p className="text-[10px] text-slate-500">All six confirmations are required.</p>}
+                  {!allConsents && <p className="t-body text-slate-500">All six confirmations are required.</p>}
                 </div>
               )}
 
               {step === "subscription" && (
                 <div data-step="subscription" className="space-y-5">
-                  <h2 className="text-[18px] font-bold uppercase tracking-tight">4. Choose a Braxel subscription</h2>
+                  <h2 className="t-section font-bold uppercase tracking-tight">4. Choose a Braxel subscription</h2>
                   <div className="border border-yellow-900/40 bg-yellow-950/10 p-5">
-                    <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-yellow-500">
+                    <p className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-yellow-500">
                       <AlertTriangle size={14} aria-hidden="true" />
                       What you are paying for
                     </p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
+                    <p className="t-body mt-2 leading-relaxed text-slate-300">
                       A subscription pays only for Braxel software, platform access, signals, analytics, reports and — only when approved — authorized automation. It is not an investment, deposit, managed capital, capital allocation, profit-sharing contribution, fund contribution or customer balance.
                     </p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
+                    <p className="t-body mt-2 leading-relaxed text-slate-300">
                       Your selected provider is <strong className="text-white">{STATE_LABEL[providerState]}</strong>. Features that are unavailable for your provider are disabled and shown honestly. You can cancel at any time or request a refund through support.
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-4 text-[10px] font-bold uppercase tracking-widest">
+                    <div className="t-label mt-3 flex flex-wrap gap-4 font-bold uppercase tracking-widest">
                       <Link to="/terms" className="text-[#C5A059] hover:text-white">Cancellation and refunds</Link>
                       <Link to="/contact?topic=support" className="text-[#C5A059] hover:text-white">Contact support</Link>
                     </div>
@@ -517,10 +517,10 @@ const ProviderOnboarding = () => {
                           }`}
                         >
                           <div className="flex items-baseline justify-between gap-3">
-                            <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-white">{pricing.name}</span>
-                            <span className="text-[13px] font-bold text-[#C5A059]">{formatUsd(pricing.monthlyUsd)}/mo</span>
+                            <span className="t-small font-bold uppercase tracking-[0.1em] text-white">{pricing.name}</span>
+                            <span className="t-small font-bold text-[#C5A059]">{formatUsd(pricing.monthlyUsd)}/mo</span>
                           </div>
-                          <p className="mt-2 text-[11px] leading-relaxed text-slate-400">{pricing.description}</p>
+                          <p className="t-body mt-2 leading-relaxed text-slate-400">{pricing.description}</p>
                         </button>
                       );
                     })}
@@ -530,7 +530,7 @@ const ProviderOnboarding = () => {
                     <Link
                       to={checkoutHref}
                       onClick={() => { if (selectedPlan) void selectPlan(selectedPlan); }}
-                      className="inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 text-[10px] font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
+                      className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                     >
                       {paymentsEnabled ? "Continue to payment" : "Request access"}
                       <ArrowRight size={14} aria-hidden="true" />
@@ -538,21 +538,21 @@ const ProviderOnboarding = () => {
                     <button
                       type="button"
                       onClick={() => go("summary")}
-                      className="inline-flex h-11 items-center gap-2 border border-white/15 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
+                      className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
                       Review summary
                     </button>
                     <button
                       type="button"
                       onClick={() => go("consents")}
-                      className="inline-flex h-11 items-center gap-2 border border-white/15 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
+                      className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
                       <ArrowLeft size={14} aria-hidden="true" />
                       Back
                     </button>
                   </div>
                   {!paymentsEnabled && (
-                    <p className="text-[10px] leading-relaxed text-slate-500">
+                    <p className="t-body leading-relaxed text-slate-500">
                       Paid checkout is disabled. Your request keeps the selected plan and opens an access request; no payment is taken.
                     </p>
                   )}
@@ -561,43 +561,43 @@ const ProviderOnboarding = () => {
 
               {step === "summary" && (
                 <div data-step="summary" className="space-y-5">
-                  <h2 className="text-[18px] font-bold uppercase tracking-tight">5. Review and enter the dashboard</h2>
+                  <h2 className="t-section font-bold uppercase tracking-tight">5. Review and enter the dashboard</h2>
                   <div className="grid grid-cols-1 gap-px border border-white/10 bg-white/10 md:grid-cols-2">
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Provider</p>
-                      <p className="mt-1 text-[13px] font-bold text-white">{provider?.name ?? "Not selected"}</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Provider</p>
+                      <p className="t-body mt-1 font-bold text-white">{provider?.name ?? "Not selected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Connection status</p>
-                      <p className="mt-1 text-[13px] font-bold text-white">{onboarding ? onboarding.status.replace(/_/g, " ") : "not connected"}</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Connection status</p>
+                      <p className="t-body mt-1 font-bold text-white">{onboarding ? onboarding.status.replace(/_/g, " ") : "not connected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Current mode</p>
-                      <p className="mt-1 text-[13px] font-bold text-white">{onboarding ? onboarding.mode.replace(/_/g, "-") : "signals-only"}</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Current mode</p>
+                      <p className="t-body mt-1 font-bold text-white">{onboarding ? onboarding.mode.replace(/_/g, "-") : "signals-only"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Subscription</p>
-                      <p className="mt-1 text-[13px] font-bold text-white">{selectedPlan ? PLAN_PRICING[selectedPlan].name : "Not selected"}</p>
-                      <p className="mt-1 text-[10px] text-slate-500">{paymentsEnabled ? "Payment status is shown in Activity." : "No payment taken — access request only."}</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Subscription</p>
+                      <p className="t-body mt-1 font-bold text-white">{selectedPlan ? PLAN_PRICING[selectedPlan].name : "Not selected"}</p>
+                      <p className="t-body mt-1 text-slate-500">{paymentsEnabled ? "Payment status is shown in Activity." : "No payment taken — access request only."}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Available features</p>
-                      <p className="mt-1 text-[12px] text-slate-300">{availableFeatures.length ? availableFeatures.map((f) => f.replace(/_/g, " ")).join(", ") : "None until a provider is connected"}</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Available features</p>
+                      <p className="t-body mt-1 text-slate-300">{availableFeatures.length ? availableFeatures.map((f) => f.replace(/_/g, " ")).join(", ") : "None until a provider is connected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">Disabled features</p>
-                      <p className="mt-1 text-[12px] text-slate-400">Live execution, order placement, authorized automation, withdrawals</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Disabled features</p>
+                      <p className="t-body mt-1 text-slate-400">Live execution, order placement, authorized automation, withdrawals</p>
                     </div>
                   </div>
 
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="t-body leading-relaxed text-slate-500">
                     No balance, return, profit, P&amp;L, trade or withdrawal is shown because Braxel does not custody funds and no provider connection is live. The dashboard shows only real, server-confirmed state.
                   </p>
 
                   <div className="flex flex-wrap gap-3">
                     <Link
                       to="/dashboard/provider"
-                      className="inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 text-[10px] font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
+                      className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                     >
                       Go to dashboard
                       <ArrowRight size={14} aria-hidden="true" />
@@ -605,7 +605,7 @@ const ProviderOnboarding = () => {
                     <button
                       type="button"
                       onClick={() => go("subscription")}
-                      className="inline-flex h-11 items-center gap-2 border border-white/15 px-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
+                      className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
                       <ArrowLeft size={14} aria-hidden="true" />
                       Back to plans
@@ -617,11 +617,11 @@ const ProviderOnboarding = () => {
           )}
 
           <div className="mt-12 border border-white/10 bg-[#080B12] p-5">
-            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059]">
+            <p className="t-label flex items-center gap-2 font-bold uppercase tracking-[0.25em] text-[#C5A059]">
               <XCircle size={13} aria-hidden="true" />
               Live execution is disabled
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+            <p className="t-body mt-2 leading-relaxed text-slate-400">
               Authorized automation and live execution remain server-side disabled by default. Braxel does not place, modify or cancel orders and does not hold customer funds.
             </p>
           </div>
