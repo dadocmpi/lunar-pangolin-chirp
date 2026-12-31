@@ -162,13 +162,22 @@ check(
 );
 const pricing = read("src/pages/Pricing.tsx");
 check(
-  "pricing navigates to /checkout with the plan query",
-  pricing.includes("/checkout?plan=${plan.id}"),
+  "pricing sends the plan through the shared buy destination",
+  pricing.includes("resolveBuyDestination(planId, signedIn)"),
+);
+const checkoutAccess = read("src/lib/checkoutAccess.ts");
+check(
+  "the plan reaches the application form before payment",
+  checkoutAccess.includes("`/apply?plan=${encodeURIComponent(planKey)}`"),
+);
+check(
+  "the payment step still takes the plan query",
+  checkoutAccess.includes("`/checkout?plan=${encodeURIComponent(planKey)}`"),
 );
 const legacy = read("src/pages/RegisterApplication.tsx");
 check(
-  "legacy /register-application redirects to /checkout",
-  legacy.includes("<Navigate") && legacy.includes("/checkout?plan=${planKey}"),
+  "legacy /register-application redirects to the form",
+  legacy.includes("<Navigate") && legacy.includes("/apply?plan=${planKey}"),
 );
 
 // ---------------------------------------------------------------------------

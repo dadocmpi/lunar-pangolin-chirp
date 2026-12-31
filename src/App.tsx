@@ -35,6 +35,8 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const CompleteProfile = lazy(() => import("./pages/CompleteProfile"));
+const Apply = lazy(() => import("./pages/Apply"));
+const ApplicationReceived = lazy(() => import("./pages/ApplicationReceived"));
 const RegisterApplication = lazy(() => import("./pages/RegisterApplication"));
 const AuthCallback = lazy(() => import("./pages/AuthCallback"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
@@ -124,6 +126,8 @@ const App = () => (
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
             <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
+            <Route path="/apply" element={<RouteView><RequireSession><Apply /></RequireSession></RouteView>} />
+            <Route path="/application-received" element={<RouteView><ApplicationReceived /></RouteView>} />
             <Route path="/checkout" element={<RouteView ownMain><RequireSession><Checkout /></RequireSession></RouteView>} />
             <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
             <Route path="*" element={<RouteView><NotFound /></RouteView>} />
