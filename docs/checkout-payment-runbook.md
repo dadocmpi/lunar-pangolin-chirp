@@ -29,20 +29,60 @@ server-side from the canonical tables and the JWT user.
 ## 2. Flow
 
 ```
-/pricing → select plan → /checkout?plan=<key>
-        → authenticated checkout (profile prefill)
-        → choose method: card | crypto | bank
+/pricing → select plan → /login (sign in or sign up, plan preserved)
+        → /apply?plan=<key>   application form (profile prefill)
+        → application-ensure   saves the application + emails the team
+        → /checkout?plan=<key> choose method: card | crypto | bank
         → payment status (polled, server-authoritative)
         → dashboard / onboarding / activation
 ```
 
 - Unauthenticated visitors are sent to `/login` with the plan preserved in
-  router state; login returns them to `/checkout?plan=<key>`.
-- `/register-application` redirects into `/checkout`; it never renders a second
+  router state and in the return path (`/apply?plan=<key>`); login and register
+  return them to that exact path.
+- `/register-application` redirects into `/apply`; it never renders a second
   empty form.
+- `/apply` is wrapped in `<RequireSession>`; the form (`src/pages/Apply.tsx`)
+  reuses the checkout field components and the shared validator
+  (`validateCheckoutCustomer`), saves through `application-ensure` (JWT,
+  rate-limited, re-validated server-side) and then continues straight to the
+  payment step. There is no confirmation screen in between: the application row
+  is saved and `notifyOwnerInBackground` sends the team notification in the same
+  request, before the redirect.
 - `application-ensure` (JWT, rate-limited) reuses the latest open application
-  instead of inserting a duplicate on refresh or retry. Each method keeps one
-  stable idempotency key.
+  instead of inserting a duplicate on refresh or retry, so resubmitting the form
+  does not create a second row or a second email. Each method keeps one stable
+  idempotency key.
+- A customer who already has an open application for the plan sees a short
+  "your details are already saved" card with the button to the payment step
+  instead of the empty form.
+
+### 2.1 When online checkout is closed
+
+`paid_access_subscription` in `phase1-config` (and the `VITE_PAYMENTS_*`
+build flags) decide the destination after the form:
+
+- paid access on → `/checkout?plan=<key>`;
+- paid access off → `/application-received?plan=<key>`, a static confirmation
+  screen (`src/pages/ApplicationReceived.tsx`) that never renders a payment form.
+  The application is still saved and the team is still notified, so the request
+  is not lost. `/checkout` keeps its `PaymentsDisabledNotice` in that state.
+
+### 2.2 Copy
+
+Access follows payment, not a manual review, so the form and the payment
+screens no longer promise a human review of a completed purchase:
+
+- `application.subtitle` = "YOUR DETAILS", `application.submit` =
+  "CONTINUE TO PAYMENT" (11 locales);
+- `application.paymentNotice` states that access starts when the payment is
+  confirmed — automatically for card, after the team verifies a bank transfer;
+- `checkoutSuccess.securityNotice` no longer says accounts are activated
+  manually by an operator after review;
+- `applicationReceived.*` is the closed-checkout confirmation copy.
+
+Manual review still exists where it is real (bank transfer and crypto
+verification); only the promise that *paying* needs review was removed.
 
 ---
 
@@ -404,11 +444,56 @@ Never use live keys or live payments.
 - No automated crypto or Wise integration exists; both are manual review.
 - In test mode the crypto/Wise destinations are safe placeholders, not real
   addresses or bank details.
-- The `applications` row (terms/privacy consent) is still created by the
-  checkout ensure step; legal consent copy is unchanged.
+- The `applications` row (terms/privacy consent) is created by
+  `application-ensure` from the `/apply` form; legal consent copy is unchanged.
 - Refund/dispute/cancellation handling for an already-active customer is an
   operator/business decision (see `docs/account-lifecycle-runbook.md`); it is
   not fully automated.
 - Production deploy requires applying migrations, deploying the new
   `manual-payment-submit` function and configuring the Stripe webhook endpoint
   with the seven events above.
+
+---
+
+## 14. What is still missing to enable payments
+
+Checked against project `ymzdxifedtjwkxkzfwqu` on 2026-12-31. Nothing in this
+section was changed by the funnel PR: it is the gap list between the current
+code and a live purchase.
+
+### 14.1 Already in place (needed, and set)
+
+| Item | Where | State |
+| --- | --- | --- |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Edge secrets | set (mode unverified from outside — must be `sk_test_…` until go-live) |
+| `STRIPE_PRICE_STARTER_USD`, `STRIPE_PRICE_PROFESSIONAL_USD`, `STRIPE_PRICE_BUSINESS_USD`, `STRIPE_PRICE_ENTERPRISE_USD` | Edge secrets | set (IDs unverified from outside) |
+| `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL`, `STRIPE_PORTAL_RETURN_URL` | Edge secrets | set |
+| `PAYMENTS_ENABLED`, `TEST_PAYMENT_MODE` | Edge secrets | set (values not readable through the API) |
+| `CRYPTO_ALLOWED_ASSETS`, `CRYPTO_ALLOWED_NETWORKS`, 7 `CRYPTO_DESTINATION_*` | Edge secrets | set |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`, `OPERATOR_EMAIL` | Edge secrets | set |
+| Session requirement on every order/payment function | deployed | verified: all seven endpoints answer `401` without a token |
+| `order_owner_integrity` migration | database | applied |
+
+### 14.2 Missing — server will refuse to sell until these are set
+
+| Missing | Effect today | To enable |
+| --- | --- | --- |
+| `PAID_ACCESS_SUBSCRIPTION_ENABLED` | `phase1-config` reports `paid_access_subscription: false`, so every CTA routes to `/contact?topic=early-access` and the funnel lands on `/application-received` | set to `true` in Edge secrets **after** legal sign-off |
+| `LEGAL_ENTITY_CONFIRMED` | second flag the same action requires (`_shared/phase1.ts` `ACTION_REQUIREMENTS`) | set to `true` only with a confirmed legal entity |
+| `WISE_PAYMENT_LINK` **or** the bank fields (`WISE_HOLDER_NAME`, `WISE_BANK_NAME`, `WISE_ACCOUNT_NUMBER`/`WISE_IBAN`, optional `WISE_ROUTING_NUMBER`, `WISE_SWIFT`) plus `WISE_RECIPIENT_NAME`, `WISE_REFERENCE_INSTRUCTIONS`, `WISE_CURRENCY` | `wise-checkout` answers `wise_destination_unconfigured`; bank transfer falls back to manual review | supply the approved Wise link or real bank details |
+| `CRYPTO_DESTINATION_BTC_BITCOIN`, `CRYPTO_DESTINATION_USDT_TRC20`, `CRYPTO_DESTINATION_USDT_ETHEREUM`, `CRYPTO_DESTINATION_USDC_POLYGON`, `CRYPTO_DESTINATION_SOL_SOLANA` (the 7 that exist are BNB/BSC, ETH Arbitrum/Base/Ethereum/Linea, POL Polygon, MON Monad) | those five networks stay hidden in the checkout | add the remaining real addresses |
+| `APP_URL` | dashboard links inside emails fall back to a default | set to `https://braxelmarkets.com` |
+| Stripe test-mode objects | cannot be verified without dashboard access | confirm `STRIPE_SECRET_KEY` is `sk_test_…`, the four price IDs belong to test-mode monthly prices (USD: $200 / $350 / $600 / $820), and the webhook endpoint is `https://ymzdxifedtjwkxkzfwqu.supabase.co/functions/v1/stripe-webhook` subscribed to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`, `charge.refunded` |
+
+Run `deno run -A scripts/check-payment-config.ts` with the production env to
+confirm the crypto/Wise matrix (`MISSING` → `READY`) without printing any
+destination value. Run it with `--strict` in CI once the destinations exist.
+
+### 14.3 Settings already verified
+
+- Auth: `external_email_enabled = true`, `mailer_autoconfirm = false`,
+  `disable_signup = false`, no OAuth provider — email sign-up works and a
+  customer can complete the funnel unaided.
+- Payments-disabled copy: `paymentsDisabled.*` still renders on `/checkout` and
+  `phase1.managedBy` on the pricing page; both remain correct while the flags
+  above are off.

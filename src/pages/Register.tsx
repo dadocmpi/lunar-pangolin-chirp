@@ -55,7 +55,12 @@ const Register = () => {
   const location = useLocation();
 
   const from = location.state?.from || '/dashboard';
-  const returnTo = typeof from === 'string' && /^\/checkout\?plan=[a-z0-9_-]+$/i.test(from) ? from : '/dashboard';
+  // The paid funnel returns the customer to the step they left: the form
+  // (/apply) or, from the confirmation screen, the payment step (/checkout).
+  const returnTo =
+    typeof from === 'string' && /^\/(apply|checkout)\?plan=[a-z0-9_-]+$/i.test(from)
+      ? from
+      : '/dashboard';
   const plan = location.state?.plan;
 
   const handleDetailsChange = (field: keyof ProfileFields, value: string) => {

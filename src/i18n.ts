@@ -1302,10 +1302,13 @@ const enTranslation = {
   },
   application: {
     "title": "APPLICATION",
-    "subtitle": "SUBMISSION",
+    "subtitle": "YOUR DETAILS",
     plan_selected: "Selected Plan",
     billed_monthly: "Billed monthly",
     plan_description: "You are about to purchase the {{plan}} service subscription.",
+    paymentNotice: "Your details are saved when you continue. Access starts only after the payment is confirmed — automatically for card payments, and after our team verifies a bank transfer.",
+    savedTitle: "Your details are already saved",
+    savedBody: "You already started this plan. Continue to the payment step to finish, or contact support to change your details.",
     plan_price_detail: "Monthly fee: {{price}} (paid monthly)",
     full_name: "Full Name",
     full_name_placeholder: "Enter your full name",
@@ -1333,8 +1336,8 @@ const enTranslation = {
     customer_note_placeholder: "Any additional information you would like us to know",
     note_limit_one: "Maximum {{count}} character",
     note_limit_other: "Maximum {{count}} characters",
-    submitting: "Submitting...",
-    submit: "SUBMIT APPLICATION",
+    submitting: "Saving…",
+    submit: "CONTINUE TO PAYMENT",
     errors: {
       full_name_required: "Full name is required",
       email_required: "Email is required",
@@ -1348,6 +1351,11 @@ const enTranslation = {
       submit_failed: "Submission failed. Please try again."
     }
   },
+  applicationReceived: {
+    "title": "Application received",
+    body: "Your application is saved and our team has been notified. Online checkout is not open yet, so we will email you the next steps.",
+    reference: "Application reference"
+  },
   checkoutSuccess: {
     checkAgain: "Check payment again",
     checkAgainNote: "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
@@ -1360,7 +1368,7 @@ const enTranslation = {
     activationNotice: "Your account will be activated within a few minutes.",
     paymentId: "Payment ID",
     applicationId: "Application ID",
-    securityNotice: "For your security, accounts are activated manually by an operator after payment verification. You will receive access as soon as the review is complete.",
+    securityNotice: "Access is activated automatically once the payment provider confirms your payment. A bank transfer is confirmed manually by our team.",
     goToDashboard: "Go to dashboard",
     contactSupport: "Contact support",
     verifyingBadge: "Verifying",
@@ -3508,10 +3516,13 @@ const ptTranslation = {
   },
   application: {
     "title": "INSCRIÇÃO",
-    "subtitle": "ENVIO",
+    "subtitle": "OS SEUS DADOS",
     plan_selected: "Plano Selecionado",
     billed_monthly: "Cobrado mensalmente",
     plan_description: "Você está prestes a comprar a assinatura do serviço {{plan}}.",
+    paymentNotice: "Os seus dados são guardados ao continuar. O acesso só começa depois de o pagamento ser confirmado — automaticamente para cartão e após a verificação da transferência bancária pela nossa equipa.",
+    savedTitle: "Os seus dados já estão guardados",
+    savedBody: "Já iniciou este plano. Continue para o pagamento para concluir, ou contacte o suporte para alterar os seus dados.",
     plan_price_detail: "Taxa mensal: {{price}} (cobrada mensalmente)",
     full_name: "Nome Completo",
     full_name_placeholder: "Digite seu nome completo",
@@ -3540,8 +3551,8 @@ const ptTranslation = {
     note_limit_one: "Máximo de {{count}} caractere",
     note_limit_many: "Máximo de {{count}} caracteres",
     note_limit_other: "Máximo de {{count}} caracteres",
-    submitting: "Enviando...",
-    submit: "ENVIAR INSCRIÇÃO",
+    submitting: "A guardar...",
+    submit: "CONTINUAR PARA O PAGAMENTO",
     errors: {
       full_name_required: "O nome completo é obrigatório",
       email_required: "O e-mail é obrigatório",
@@ -3555,6 +3566,11 @@ const ptTranslation = {
       submit_failed: "Falha no envio. Tente novamente."
     }
   },
+  applicationReceived: {
+    "title": "Candidatura recebida",
+    body: "A sua candidatura está guardada e a nossa equipa foi notificada. O pagamento online ainda não está aberto, por isso enviaremos os próximos passos por e-mail.",
+    reference: "Referência da candidatura"
+  },
   checkoutSuccess: {
     checkAgain: "Verificar pagamento novamente",
     checkAgainNote: "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
@@ -3567,7 +3583,7 @@ const ptTranslation = {
     activationNotice: "A sua conta será ativada em poucos minutos.",
     paymentId: "ID do Pagamento",
     applicationId: "ID da Inscrição",
-    securityNotice: "Por segurança, as contas são ativadas manualmente por um operador após a verificação do pagamento. Você receberá o acesso assim que a revisão for concluída.",
+    securityNotice: "O acesso é ativado automaticamente assim que o fornecedor de pagamento confirmar o pagamento. Uma transferência bancária é confirmada manualmente pela nossa equipa.",
     goToDashboard: "Ir para o painel",
     contactSupport: "Falar com o suporte",
     verifyingBadge: "Verificando",
@@ -5669,10 +5685,13 @@ const itTranslation = {
   },
   application: {
     "title": "DOMANDA",
-    "subtitle": "INVIO",
+    "subtitle": "I TUOI DATI",
     plan_selected: "Piano Selezionato",
     billed_monthly: "Fatturato mensilmente",
     plan_description: "Stai per acquistare l'abbonamento al servizio {{plan}}.",
+    paymentNotice: "I tuoi dati vengono salvati quando continui. L'accesso inizia solo dopo la conferma del pagamento: automaticamente per la carta e dopo la verifica del bonifico da parte del nostro team.",
+    savedTitle: "I tuoi dati sono già salvati",
+    savedBody: "Hai già avviato questo piano. Continua al pagamento per completare, oppure contatta il supporto per modificare i tuoi dati.",
     plan_price_detail: "Quota mensile: {{price}} (pagata mensilmente)",
     full_name: "Nome Completo",
     full_name_placeholder: "Inserisci il tuo nome completo",
@@ -5701,8 +5720,8 @@ const itTranslation = {
     note_limit_one: "Massimo {{count}} carattere",
     note_limit_many: "Massimo {{count}} caratteri",
     note_limit_other: "Massimo {{count}} caratteri",
-    submitting: "Invio in corso...",
-    submit: "INVIA DOMANDA",
+    submitting: "Salvataggio...",
+    submit: "CONTINUA AL PAGAMENTO",
     errors: {
       full_name_required: "Il nome completo è obbligatorio",
       email_required: "L'email è obbligatoria",
@@ -5716,6 +5735,11 @@ const itTranslation = {
       submit_failed: "Invio non riuscito. Riprova."
     }
   },
+  applicationReceived: {
+    "title": "Domanda ricevuta",
+    body: "La tua domanda è salvata e il nostro team è stato avvisato. Il pagamento online non è ancora aperto, quindi ti invieremo i prossimi passi via e-mail.",
+    reference: "Riferimento della domanda"
+  },
   checkoutSuccess: {
     checkAgain: "Controlla di nuovo il pagamento",
     checkAgainNote: "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
@@ -5728,7 +5752,7 @@ const itTranslation = {
     activationNotice: "Il tuo account verrà attivato entro pochi minuti.",
     paymentId: "ID Pagamento",
     applicationId: "ID Domanda",
-    securityNotice: "Per la tua sicurezza, gli account vengono attivati manualmente da un operatore dopo la verifica del pagamento. Riceverai l'accesso appena la revisione sarà completata.",
+    securityNotice: "L'accesso viene attivato automaticamente quando il fornitore di pagamento conferma il pagamento. Un bonifico bancario viene confermato manualmente dal nostro team.",
     goToDashboard: "Vai al pannello",
     contactSupport: "Contatta il supporto",
     verifyingBadge: "Verifica in corso",
@@ -7830,10 +7854,13 @@ const esTranslation = {
   },
   application: {
     "title": "SOLICITUD",
-    "subtitle": "ENVÍO",
+    "subtitle": "TUS DATOS",
     plan_selected: "Plan Seleccionado",
     billed_monthly: "Facturado mensualmente",
     plan_description: "Está a punto de comprar la suscripción al servicio {{plan}}.",
+    paymentNotice: "Sus datos se guardan al continuar. El acceso solo comienza cuando se confirma el pago: automáticamente con tarjeta y tras la verificación de la transferencia por nuestro equipo.",
+    savedTitle: "Sus datos ya están guardados",
+    savedBody: "Ya inició este plan. Continúe al pago para terminar o contacte con soporte para cambiar sus datos.",
     plan_price_detail: "Cuota mensual: {{price}} (se paga mensualmente)",
     full_name: "Nombre Completo",
     full_name_placeholder: "Introduzca su nombre completo",
@@ -7862,8 +7889,8 @@ const esTranslation = {
     note_limit_one: "Máximo {{count}} carácter",
     note_limit_many: "Máximo {{count}} caracteres",
     note_limit_other: "Máximo {{count}} caracteres",
-    submitting: "Enviando...",
-    submit: "ENVIAR SOLICITUD",
+    submitting: "Guardando...",
+    submit: "CONTINUAR AL PAGO",
     errors: {
       full_name_required: "El nombre completo es obligatorio",
       email_required: "El correo electrónico es obligatorio",
@@ -7877,6 +7904,11 @@ const esTranslation = {
       submit_failed: "Error en el envío. Inténtelo de nuevo."
     }
   },
+  applicationReceived: {
+    "title": "Solicitud recibida",
+    body: "Su solicitud está guardada y nuestro equipo ha sido notificado. El pago en línea aún no está abierto, así que le enviaremos los siguientes pasos por correo.",
+    reference: "Referencia de la solicitud"
+  },
   checkoutSuccess: {
     checkAgain: "Comprobar el pago de nuevo",
     checkAgainNote: "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
@@ -7889,7 +7921,7 @@ const esTranslation = {
     activationNotice: "Su cuenta se activará en unos minutos.",
     paymentId: "ID del Pago",
     applicationId: "ID de la Solicitud",
-    securityNotice: "Por su seguridad, las cuentas se activan manualmente por un operador tras la verificación del pago. Recibirá el acceso en cuanto se complete la revisión.",
+    securityNotice: "El acceso se activa automáticamente cuando el proveedor de pagos confirma el pago. Una transferencia bancaria la confirma manualmente nuestro equipo.",
     goToDashboard: "Ir al panel",
     contactSupport: "Contactar con soporte",
     verifyingBadge: "Verificando",
@@ -9991,10 +10023,13 @@ const frTranslation = {
   },
   application: {
     "title": "CANDIDATURE",
-    "subtitle": "SOUMISSION",
+    "subtitle": "VOS COORDONNÉES",
     plan_selected: "Formule sélectionnée",
     billed_monthly: "Facturé mensuellement",
     plan_description: "Vous êtes sur le point d'acheter l'abonnement au service {{plan}}.",
+    paymentNotice: "Vos coordonnées sont enregistrées lorsque vous continuez. L'accès ne commence qu'après confirmation du paiement : automatiquement par carte et après vérification du virement par notre équipe.",
+    savedTitle: "Vos coordonnées sont déjà enregistrées",
+    savedBody: "Vous avez déjà commencé cette formule. Continuez vers le paiement pour terminer, ou contactez le support pour modifier vos coordonnées.",
     plan_price_detail: "Frais mensuels : {{price}} (payés chaque mois)",
     full_name: "Nom complet",
     full_name_placeholder: "Saisissez votre nom complet",
@@ -10023,8 +10058,8 @@ const frTranslation = {
     note_limit_one: "Maximum {{count}} caractère",
     note_limit_many: "Maximum {{count}} caractères",
     note_limit_other: "Maximum {{count}} caractères",
-    submitting: "Envoi en cours...",
-    submit: "SOUMETTRE LA CANDIDATURE",
+    submitting: "Enregistrement...",
+    submit: "CONTINUER VERS LE PAIEMENT",
     errors: {
       full_name_required: "Le nom complet est obligatoire",
       email_required: "L'adresse e-mail est obligatoire",
@@ -10038,6 +10073,11 @@ const frTranslation = {
       submit_failed: "Échec de l'envoi. Veuillez réessayer."
     }
   },
+  applicationReceived: {
+    "title": "Candidature reçue",
+    body: "Votre candidature est enregistrée et notre équipe a été prévenue. Le paiement en ligne n'est pas encore ouvert, nous vous enverrons donc les prochaines étapes par e-mail.",
+    reference: "Référence de la candidature"
+  },
   checkoutSuccess: {
     checkAgain: "Vérifier à nouveau le paiement",
     checkAgainNote: "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
@@ -10050,7 +10090,7 @@ const frTranslation = {
     activationNotice: "Votre compte sera activé dans quelques minutes.",
     paymentId: "ID de paiement",
     applicationId: "ID de candidature",
-    securityNotice: "Pour votre sécurité, les comptes sont activés manuellement par un opérateur après vérification du paiement. Vous recevrez l'accès dès que la revue sera terminée.",
+    securityNotice: "L'accès est activé automatiquement dès que le prestataire de paiement confirme le paiement. Un virement bancaire est confirmé manuellement par notre équipe.",
     goToDashboard: "Aller au tableau de bord",
     contactSupport: "Contacter le support",
     verifyingBadge: "Vérification",
@@ -12151,10 +12191,13 @@ const deTranslation = {
   },
   application: {
     "title": "ANTRAG",
-    "subtitle": "EINREICHUNG",
+    "subtitle": "IHRE DATEN",
     plan_selected: "Ausgewählter Plan",
     billed_monthly: "Monatlich abgerechnet",
     plan_description: "Sie sind im Begriff, das Abonnement für den Dienst {{plan}} zu erwerben.",
+    paymentNotice: "Ihre Daten werden beim Fortfahren gespeichert. Der Zugang beginnt erst nach Bestätigung der Zahlung – automatisch bei Karte und nach Prüfung der Überweisung durch unser Team.",
+    savedTitle: "Ihre Daten sind bereits gespeichert",
+    savedBody: "Sie haben diesen Tarif bereits begonnen. Fahren Sie mit der Zahlung fort, um abzuschließen, oder kontaktieren Sie den Support, um Ihre Daten zu ändern.",
     plan_price_detail: "Monatliche Gebühr: {{price}} (monatlich zu zahlen)",
     full_name: "Vollständiger Name",
     full_name_placeholder: "Geben Sie Ihren vollständigen Namen ein",
@@ -12182,8 +12225,8 @@ const deTranslation = {
     customer_note_placeholder: "Zusätzliche Informationen, die Sie uns mitteilen möchten",
     note_limit_one: "Maximal {{count}} Zeichen",
     note_limit_other: "Maximal {{count}} Zeichen",
-    submitting: "Wird gesendet...",
-    submit: "ANTRAG EINREICHEN",
+    submitting: "Wird gespeichert...",
+    submit: "WEITER ZUR ZAHLUNG",
     errors: {
       full_name_required: "Der vollständige Name ist erforderlich",
       email_required: "Die E-Mail-Adresse ist erforderlich",
@@ -12197,6 +12240,11 @@ const deTranslation = {
       submit_failed: "Übermittlung fehlgeschlagen. Bitte versuchen Sie es erneut."
     }
   },
+  applicationReceived: {
+    "title": "Antrag erhalten",
+    body: "Ihr Antrag ist gespeichert und unser Team wurde benachrichtigt. Der Online-Checkout ist noch nicht geöffnet, daher senden wir Ihnen die nächsten Schritte per E-Mail.",
+    reference: "Antragsreferenz"
+  },
   checkoutSuccess: {
     checkAgain: "Zahlung erneut prüfen",
     checkAgainNote: "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
@@ -12209,7 +12257,7 @@ const deTranslation = {
     activationNotice: "Ihr Konto wird in wenigen Minuten aktiviert.",
     paymentId: "Zahlungs-ID",
     applicationId: "Antrags-ID",
-    securityNotice: "Aus Sicherheitsgründen werden Konten nach der Zahlungsprüfung manuell durch einen Operator aktiviert. Sie erhalten den Zugriff, sobald die Prüfung abgeschlossen ist.",
+    securityNotice: "Der Zugang wird automatisch aktiviert, sobald der Zahlungsanbieter die Zahlung bestätigt. Eine Banküberweisung wird von unserem Team manuell bestätigt.",
     goToDashboard: "Zum Dashboard",
     contactSupport: "Support kontaktieren",
     verifyingBadge: "Wird geprüft",
@@ -14312,10 +14360,13 @@ const ruTranslation = {
   },
   application: {
     "title": "ЗАЯВКА",
-    "subtitle": "ОТПРАВКА",
+    "subtitle": "ВАШИ ДАННЫЕ",
     plan_selected: "Выбранный план",
     billed_monthly: "Ежемесячная оплата",
     plan_description: "Вы собираетесь приобрести подписку на услугу {{plan}}.",
+    paymentNotice: "Ваши данные сохраняются при переходе дальше. Доступ начинается только после подтверждения оплаты — автоматически для карты и после проверки перевода нашей командой.",
+    savedTitle: "Ваши данные уже сохранены",
+    savedBody: "Вы уже начали этот тариф. Перейдите к оплате, чтобы завершить, или обратитесь в поддержку, чтобы изменить данные.",
     plan_price_detail: "Ежемесячный взнос: {{price}} (оплачивается ежемесячно)",
     full_name: "Полное имя",
     full_name_placeholder: "Введите ваше полное имя",
@@ -14345,8 +14396,8 @@ const ruTranslation = {
     note_limit_few: "Максимум {{count}} символа",
     note_limit_many: "Максимум {{count}} символов",
     note_limit_other: "Максимум {{count}} символа",
-    submitting: "Отправка...",
-    submit: "ОТПРАВИТЬ ЗАЯВКУ",
+    submitting: "Сохранение...",
+    submit: "ПЕРЕЙТИ К ОПЛАТЕ",
     errors: {
       full_name_required: "Полное имя обязательно",
       email_required: "Электронная почта обязательна",
@@ -14360,6 +14411,11 @@ const ruTranslation = {
       submit_failed: "Сбой отправки. Попробуйте ещё раз."
     }
   },
+  applicationReceived: {
+    "title": "Заявка получена",
+    body: "Ваша заявка сохранена, и наша команда уведомлена. Онлайн-оплата пока не открыта, поэтому следующие шаги мы отправим по электронной почте.",
+    reference: "Номер заявки"
+  },
   checkoutSuccess: {
     checkAgain: "Проверить платёж снова",
     checkAgainNote: "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
@@ -14372,7 +14428,7 @@ const ruTranslation = {
     activationNotice: "Ваша учётная запись будет активирована в течение нескольких минут.",
     paymentId: "ID платежа",
     applicationId: "ID заявки",
-    securityNotice: "В целях безопасности учётные записи активируются вручную оператором после проверки платежа. Вы получите доступ сразу после завершения проверки.",
+    securityNotice: "Доступ активируется автоматически, как только платёжный провайдер подтвердит оплату. Банковский перевод подтверждается нашей командой вручную.",
     goToDashboard: "Перейти в панель",
     contactSupport: "Связаться с поддержкой",
     verifyingBadge: "Проводится проверка",
@@ -16472,10 +16528,13 @@ const zhTranslation = {
   },
   application: {
     "title": "申请",
-    "subtitle": "提交",
+    "subtitle": "您的资料",
     plan_selected: "已选择方案",
     billed_monthly: "按月计费",
     plan_description: "您即将购买{{plan}}服务订阅。",
+    paymentNotice: "继续后您的资料将被保存。只有在付款确认后才会开通访问权限——银行卡自动确认，银行转账由我们的团队核实后确认。",
+    savedTitle: "您的资料已保存",
+    savedBody: "您已开始此方案。继续付款即可完成，或联系客服修改资料。",
     plan_price_detail: "月费：{{price}}（按月支付）",
     full_name: "全名",
     full_name_placeholder: "输入您的全名",
@@ -16502,8 +16561,8 @@ const zhTranslation = {
     customer_note: "客户备注（可选）",
     customer_note_placeholder: "您希望我们了解的任何其他信息",
     note_limit_other: "最多 {{count}} 个字符",
-    submitting: "正在提交...",
-    submit: "提交申请",
+    submitting: "正在保存...",
+    submit: "继续付款",
     errors: {
       full_name_required: "全名为必填项",
       email_required: "电子邮箱为必填项",
@@ -16517,6 +16576,11 @@ const zhTranslation = {
       submit_failed: "提交失败，请重试。"
     }
   },
+  applicationReceived: {
+    "title": "已收到申请",
+    body: "您的申请已保存，我们的团队已收到通知。在线支付尚未开放，我们将通过电子邮件发送后续步骤。",
+    reference: "申请编号"
+  },
   checkoutSuccess: {
     checkAgain: "再次检查付款",
     checkAgainNote: "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
@@ -16529,7 +16593,7 @@ const zhTranslation = {
     activationNotice: "您的账户将在几分钟内激活。",
     paymentId: "付款编号",
     applicationId: "申请编号",
-    securityNotice: "出于安全考虑，账户在付款验证后由操作员手动激活。您将在审核完成后获得访问权限。",
+    securityNotice: "支付服务商确认付款后，访问权限会自动开通。银行转账由我们的团队人工确认。",
     goToDashboard: "前往控制台",
     contactSupport: "联系支持",
     verifyingBadge: "正在验证",
@@ -18629,10 +18693,13 @@ const jaTranslation = {
   },
   application: {
     "title": "申込",
-    "subtitle": "提出",
+    "subtitle": "お客様の情報",
     plan_selected: "選択中のプラン",
     billed_monthly: "月額請求",
     plan_description: "{{plan}}サービスのサブスクリプションをご購入しようとしています。",
+    paymentNotice: "次へ進むと情報が保存されます。アクセスは支払いの確認後にのみ開始されます。カードは自動、銀行振込は当社チームの確認後に有効になります。",
+    savedTitle: "情報は既に保存されています",
+    savedBody: "このプランは既に開始されています。支払いに進んで完了するか、サポートに連絡して情報を変更してください。",
     plan_price_detail: "月額料金：{{price}}（毎月支払い）",
     full_name: "氏名",
     full_name_placeholder: "氏名を入力してください",
@@ -18659,8 +18726,8 @@ const jaTranslation = {
     customer_note: "お客様メモ（任意）",
     customer_note_placeholder: "当社に知らせたいその他の情報",
     note_limit_other: "最大 {{count}} 文字",
-    submitting: "送信中...",
-    submit: "申込を送信",
+    submitting: "保存中...",
+    submit: "支払いへ進む",
     errors: {
       full_name_required: "氏名は必須です",
       email_required: "メールアドレスは必須です",
@@ -18674,6 +18741,11 @@ const jaTranslation = {
       submit_failed: "送信に失敗しました。もう一度お試しください。"
     }
   },
+  applicationReceived: {
+    "title": "申請を受け付けました",
+    body: "申請は保存され、当社チームに通知されました。オンライン決済はまだ開始されていないため、次の手順をメールでお送りします。",
+    reference: "申請番号"
+  },
   checkoutSuccess: {
     checkAgain: "支払いを再確認",
     checkAgainNote: "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
@@ -18686,7 +18758,7 @@ const jaTranslation = {
     activationNotice: "アカウントは数分以内に有効化されます。",
     paymentId: "支払いID",
     applicationId: "申込ID",
-    securityNotice: "安全のため、アカウントは支払い確認後に担当者が手動で有効化します。審査が完了次第、アクセスが付与されます。",
+    securityNotice: "決済プロバイダーが支払いを確認すると、アクセスは自動的に有効になります。銀行振込は当社チームが手動で確認します。",
     goToDashboard: "ダッシュボードへ",
     contactSupport: "サポートに連絡",
     verifyingBadge: "確認中",
@@ -20791,10 +20863,13 @@ const arTranslation = {
   },
   application: {
     "title": "الطلب",
-    "subtitle": "الإرسال",
+    "subtitle": "بياناتك",
     plan_selected: "الخطة المحددة",
     billed_monthly: "يُفوتر شهرياً",
     plan_description: "أنت على وشك شراء اشتراك خدمة {{plan}}.",
+    paymentNotice: "تُحفظ بياناتك عند المتابعة. لا يبدأ الوصول إلا بعد تأكيد الدفع: تلقائياً للبطاقة، وبعد تحقق فريقنا من التحويل البنكي.",
+    savedTitle: "بياناتك محفوظة بالفعل",
+    savedBody: "لقد بدأت هذه الخطة بالفعل. تابع إلى الدفع لإكمال العملية، أو تواصل مع الدعم لتعديل بياناتك.",
     plan_price_detail: "الرسوم الشهرية: {{price}} (تُدفع شهرياً)",
     full_name: "الاسم الكامل",
     full_name_placeholder: "أدخل اسمك الكامل",
@@ -20826,8 +20901,8 @@ const arTranslation = {
     note_limit_few: "بحد أقصى {{count}} أحرف",
     note_limit_many: "بحد أقصى {{count}} حرفًا",
     note_limit_other: "بحد أقصى {{count}} حرف",
-    submitting: "جارٍ الإرسال...",
-    submit: "إرسال الطلب",
+    submitting: "جارٍ الحفظ...",
+    submit: "المتابعة إلى الدفع",
     errors: {
       full_name_required: "الاسم الكامل مطلوب",
       email_required: "البريد الإلكتروني مطلوب",
@@ -20841,6 +20916,11 @@ const arTranslation = {
       submit_failed: "فشل الإرسال. يرجى المحاولة مرة أخرى."
     }
   },
+  applicationReceived: {
+    "title": "تم استلام الطلب",
+    body: "تم حفظ طلبك وإبلاغ فريقنا. الدفع الإلكتروني غير مفتوح بعد، وسنرسل لك الخطوات التالية بالبريد الإلكتروني.",
+    reference: "مرجع الطلب"
+  },
   checkoutSuccess: {
     checkAgain: "تحقق من الدفع مرة أخرى",
     checkAgainNote: "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
@@ -20853,7 +20933,7 @@ const arTranslation = {
     activationNotice: "سيتم تفعيل حسابك خلال بضع دقائق.",
     paymentId: "معرّف الدفع",
     applicationId: "معرّف الطلب",
-    securityNotice: "لأمانك، يتم تفعيل الحسابات يدوياً بواسطة مشغّل بعد التحقق من الدفع. ستحصل على الوصول بمجرد اكتمال المراجعة.",
+    securityNotice: "يتم تفعيل الوصول تلقائياً بمجرد أن يؤكد مزوّد الدفع عملية الدفع. أما التحويل البنكي فيؤكده فريقنا يدوياً.",
     goToDashboard: "الانتقال إلى لوحة التحكم",
     contactSupport: "الاتصال بالدعم",
     verifyingBadge: "جارٍ التحقق",
@@ -22955,10 +23035,13 @@ const heTranslation = {
   },
   application: {
     "title": "בקשה",
-    "subtitle": "שליחה",
+    "subtitle": "הפרטים שלך",
     plan_selected: "התוכנית שנבחרה",
     billed_monthly: "חיוב חודשי",
     plan_description: "אתה עומד לרכוש את מנוי השירות {{plan}}.",
+    paymentNotice: "הפרטים שלך נשמרים כשממשיכים. הגישה מתחילה רק לאחר אישור התשלום — אוטומטית בכרטיס, ולאחר שהצוות שלנו מאמת העברה בנקאית.",
+    savedTitle: "הפרטים שלך כבר שמורים",
+    savedBody: "כבר התחלת את התוכנית הזו. המשך לתשלום כדי לסיים, או צור קשר עם התמיכה כדי לשנות את הפרטים.",
     plan_price_detail: "תשלום חודשי: {{price}} (משולם מדי חודש)",
     full_name: "שם מלא",
     full_name_placeholder: "הזן את שמך המלא",
@@ -22987,8 +23070,8 @@ const heTranslation = {
     note_limit_one: "עד תו {{count}}",
     note_limit_two: "עד {{count}} תווים",
     note_limit_other: "עד {{count}} תווים",
-    submitting: "שולח...",
-    submit: "שלח בקשה",
+    submitting: "שומר...",
+    submit: "המשך לתשלום",
     errors: {
       full_name_required: "שם מלא הוא חובה",
       email_required: "אימייל הוא חובה",
@@ -23002,6 +23085,11 @@ const heTranslation = {
       submit_failed: "השליחה נכשלה. נסה שוב."
     }
   },
+  applicationReceived: {
+    "title": "הבקשה התקבלה",
+    body: "הבקשה שלך נשמרה והצוות שלנו עודכן. התשלום המקוון עדיין לא פתוח, ולכן נשלח לך את השלבים הבאים בדוא\\\"ל.",
+    reference: "מספר בקשה"
+  },
   checkoutSuccess: {
     checkAgain: "בדוק את התשלום שוב",
     checkAgainNote: "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
@@ -23014,7 +23102,7 @@ const heTranslation = {
     activationNotice: "חשבונך יופעל תוך מספר דקות.",
     paymentId: "מזהה תשלום",
     applicationId: "מזהה בקשה",
-    securityNotice: "למען ביטחונך, חשבונות מופעלים ידנית על ידי מפעיל לאחר אימות התשלום. תקבל גישה ברגע שהבדיקה תסתיים.",
+    securityNotice: "הגישה מופעלת אוטומטית ברגע שספק התשלומים מאשר את התשלום. העברה בנקאית מאושרת ידנית על ידי הצוות שלנו.",
     goToDashboard: "מעבר ללוח הבקרה",
     contactSupport: "פנה לתמיכה",
     verifyingBadge: "מאמת",

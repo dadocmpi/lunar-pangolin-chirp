@@ -18,7 +18,7 @@
  *
  * Usage: node scripts/check-auth-contract.mjs
  */
-import { readFileSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -28,6 +28,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const read = (p) => readFileSync(resolve(root, p), 'utf8');
 const has = (p) => existsSync(resolve(root, p));
+/** The form saves, then continues to payment only when it is open. */
+const appReceivedFallback = (src) =>
+  src.includes('applicationReceivedPath(planKey)') &&
+  /navigate\(applicationReceivedPath\(planKey\)/.test(src);
 const stripComments = (s) => s.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
 
 let failures = 0;
@@ -266,29 +270,101 @@ check('runbook records the suspension gap', /Account suspension — not implemen
 const checkoutAccess = await bundle('src/lib/checkoutAccess.ts');
 
 const signedIn = checkoutAccess.resolveBuyDestination('professional', true);
-check('signed-in buy destination is the checkout',
-  signedIn.to === '/checkout?plan=professional' && signedIn.state.plan === 'professional',
+check('signed-in buy destination is the application form',
+  signedIn.to === '/apply?plan=professional' && signedIn.state.plan === 'professional',
   JSON.stringify(signedIn));
 
 const signedOut = checkoutAccess.resolveBuyDestination('professional', false);
 check('signed-out buy destination is sign-in',
   signedOut.to === '/login',
   JSON.stringify(signedOut));
-check('signed-out redirect returns to the same plan',
-  signedOut.state.from === '/checkout?plan=professional' && signedOut.state.plan === 'professional',
+check('signed-out redirect returns to the same plan form',
+  signedOut.state.from === '/apply?plan=professional' && signedOut.state.plan === 'professional',
   JSON.stringify(signedOut));
 check('return path survives a plan key with a dash',
   checkoutAccess.resolveBuyDestination('enterprise', false).state.from ===
-    checkoutAccess.checkoutPath('enterprise'));
+    checkoutAccess.applicationPath('enterprise'));
 
-const guardRedirect = checkoutAccess.signInRedirect('/checkout', '?plan=business');
-check('direct checkout hit redirects to sign-in with the plan',
+const guardRedirect = checkoutAccess.signInRedirect('/apply', '?plan=business');
+check('direct form hit redirects to sign-in with the plan',
   guardRedirect.to === '/login' &&
-    guardRedirect.state.from === '/checkout?plan=business' &&
+    guardRedirect.state.from === '/apply?plan=business' &&
     guardRedirect.state.plan === 'business',
   JSON.stringify(guardRedirect));
+check('direct checkout hit redirects to sign-in with the plan',
+  checkoutAccess.signInRedirect('/checkout', '?plan=business').state.from === '/checkout?plan=business');
 check('direct checkout hit without a plan still redirects',
   checkoutAccess.signInRedirect('/checkout', '').state.from === '/checkout');
+check('the confirmation screen carries the plan',
+  checkoutAccess.applicationReceivedPath('starter') === '/application-received?plan=starter' &&
+    checkoutAccess.applicationReceivedPath(null) === '/application-received');
+
+// The funnel is choose plan -> sign in / sign up -> form -> checkout.
+const apply = stripComments(read('src/pages/Apply.tsx'));
+const received = stripComments(read('src/pages/ApplicationReceived.tsx'));
+const registerPage = stripComments(read('src/pages/Register.tsx'));
+const legacyRoute = stripComments(read('src/pages/RegisterApplication.tsx'));
+
+check('the form saves through application-ensure', apply.includes('application-ensure'));
+check('the form sends the plan key, billing and both consents',
+  apply.includes('planKey,') && apply.includes('billing:') &&
+    apply.includes('termsAccepted: true') && apply.includes('privacyAccepted: true'));
+check('the form never posts a price, currency or customer id',
+  !/amount|currency|price|userId/i.test(
+    apply.slice(apply.indexOf('application-ensure'), apply.indexOf('application-ensure') + 1200),
+  ));
+check('the form goes straight to checkout when payments are open',
+  /paidPath[\s\S]{0,200}navigate\(checkoutPath\(planKey\)/.test(apply));
+check('the form falls back to the confirmation screen when checkout is closed',
+  appReceivedFallback(apply));
+check('a saved application skips the form', apply.includes('existingApplicationId'));
+check('the form prefills from the profile',
+  apply.includes('prefillCheckoutCustomer') && apply.includes('fetchProfile'));
+check('the form validates and stores the profile it collected',
+  apply.includes('validateCheckoutCustomer') && apply.includes('saveProfile'));
+check('the form needs a session token before it posts', apply.includes('getSessionBounded'));
+check('the confirmation screen never renders a payment form',
+  !/stripe-checkout|crypto-checkout|wise-checkout|PaymentMethodSelector/.test(received));
+check('the confirmation screen offers the payment step only when it is open',
+  received.includes('isPaymentsEnabled') && received.includes('isPaidAccessEnabled'));
+check('register keeps a plan return path for the form',
+  /apply\|checkout/.test(registerPage));
+check('the legacy route forwards to the form',
+  legacyRoute.includes('/apply?plan=') && !legacyRoute.includes('/checkout?plan='));
+const appRoutes = stripComments(read('src/App.tsx'));
+check('the form is wrapped in RequireSession',
+  /<RequireSession[\s\S]{0,80}<Apply/.test(appRoutes));
+check('the confirmation screen is a public, static page',
+  /<Route path="\/application-received"[\s\S]{0,120}<ApplicationReceived/.test(appRoutes));
+check('no application form component is left behind',
+  !has('src/components/ApplicationForm.tsx'));
+
+// Copy: paying confirms access, so the review promise is gone.
+const enCopy = read('src/i18n.ts');
+check('the sign-in step no longer promises a manual review of the purchase',
+  !/manually by an operator after payment verification/.test(enCopy));
+check('the form button moves on to payment',
+  /submit: "CONTINUE TO PAYMENT"/.test(enCopy));
+check('the form states that payment confirms access',
+  /paymentNotice: "Your details are saved when you continue/.test(enCopy));
+check('the confirmation screen has copy',
+  /applicationReceived: \{[\s\S]{0,200}"?title"?: "Application received"/.test(enCopy));
+check('bank transfer still says it is verified by the team',
+  /A bank transfer is confirmed manually by our team\./.test(enCopy));
+
+// Activation only ever follows a confirmed payment.
+const ACTIVATION_CALLERS = ['stripe-webhook', 'stripe-reconcile', 'operator-payments'];
+for (const fn of ACTIVATION_CALLERS) {
+  check(`${fn}: activates through the shared helper`,
+    /activatePlanFromVerifiedPayment\(/.test(stripComments(read(`supabase/functions/${fn}/index.ts`))));
+}
+for (const fn of ['application-ensure', 'stripe-checkout', 'wise-checkout', 'crypto-checkout', 'manual-payment-submit', 'payment-status']) {
+  const src = stripComments(read(`supabase/functions/${fn}/index.ts`));
+  // Reading the current plan is allowed; writing one is not.
+  check(`${fn}: never activates a plan`,
+    !/activatePlanFromVerifiedPayment/.test(src) &&
+    !/from\("(services|plan_activations)"\)[\s\S]{0,80}\.(insert|upsert|update|delete)\(/.test(src));
+}
 
 const pricing = stripComments(read('src/pages/Pricing.tsx'));
 check('pricing CTA reads the session before navigating',
