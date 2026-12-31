@@ -1,10 +1,10 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { CurrencyProvider } from "./hooks/useCurrency";
@@ -19,35 +19,68 @@ const queryClient = new QueryClient({
   },
 });
 
-// Lazy load page components with no suspense delay
-const Index = lazy(() => import("./pages/Index"));
-const Pricing = lazy(() => import("./pages/Pricing"));
-const EarlyAccess = lazy(() => import("./pages/EarlyAccess"));
-const Faq = lazy(() => import("./pages/Faq"));
-const TradovateIntegration = lazy(() => import("./pages/TradovateIntegration"));
-const ProviderDisclosure = lazy(() => import("./pages/ProviderDisclosure"));
-const ProviderCompatibility = lazy(() => import("./pages/ProviderCompatibility"));
-const ProviderOnboarding = lazy(() => import("./pages/ProviderOnboarding"));
-const HowItWorks = lazy(() => import("./pages/HowItWorks"));
-const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const CompleteProfile = lazy(() => import("./pages/CompleteProfile"));
-const RegisterApplication = lazy(() => import("./pages/RegisterApplication"));
-const AuthCallback = lazy(() => import("./pages/AuthCallback"));
-const ResetPassword = lazy(() => import("./pages/ResetPassword"));
-const Accounts = lazy(() => import("./pages/Accounts"));
-const OperatorActivations = lazy(() => import("./pages/OperatorActivations"));
-const OperatorPayments = lazy(() => import("./pages/OperatorPayments"));
-const OperatorArchive = lazy(() => import("./pages/OperatorArchive"));
-const Terms = lazy(() => import("./pages/Terms"));
-const Privacy = lazy(() => import("./pages/Privacy"));
-const Disclaimer = lazy(() => import("./pages/Disclaimer"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const Checkout = lazy(() => import("./pages/Checkout"));
-const CheckoutSuccess = lazy(() => import("./pages/CheckoutSuccess"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+// Every page is its own chunk. The loaders live in one map so the router can
+// warm them in the background: a cached chunk resolves synchronously, which is
+// what keeps a menu click from flashing the full-screen route fallback.
+const routeModules = {
+  index: () => import("./pages/Index"),
+  pricing: () => import("./pages/Pricing"),
+  earlyAccess: () => import("./pages/EarlyAccess"),
+  faq: () => import("./pages/Faq"),
+  tradovateIntegration: () => import("./pages/TradovateIntegration"),
+  providerDisclosure: () => import("./pages/ProviderDisclosure"),
+  providerCompatibility: () => import("./pages/ProviderCompatibility"),
+  providerOnboarding: () => import("./pages/ProviderOnboarding"),
+  howItWorks: () => import("./pages/HowItWorks"),
+  about: () => import("./pages/About"),
+  contact: () => import("./pages/Contact"),
+  login: () => import("./pages/Login"),
+  register: () => import("./pages/Register"),
+  completeProfile: () => import("./pages/CompleteProfile"),
+  registerApplication: () => import("./pages/RegisterApplication"),
+  authCallback: () => import("./pages/AuthCallback"),
+  resetPassword: () => import("./pages/ResetPassword"),
+  accounts: () => import("./pages/Accounts"),
+  operatorActivations: () => import("./pages/OperatorActivations"),
+  operatorPayments: () => import("./pages/OperatorPayments"),
+  operatorArchive: () => import("./pages/OperatorArchive"),
+  terms: () => import("./pages/Terms"),
+  privacy: () => import("./pages/Privacy"),
+  disclaimer: () => import("./pages/Disclaimer"),
+  dashboard: () => import("./pages/Dashboard"),
+  checkout: () => import("./pages/Checkout"),
+  checkoutSuccess: () => import("./pages/CheckoutSuccess"),
+  notFound: () => import("./pages/NotFound"),
+};
+
+const Index = lazy(routeModules.index);
+const Pricing = lazy(routeModules.pricing);
+const EarlyAccess = lazy(routeModules.earlyAccess);
+const Faq = lazy(routeModules.faq);
+const TradovateIntegration = lazy(routeModules.tradovateIntegration);
+const ProviderDisclosure = lazy(routeModules.providerDisclosure);
+const ProviderCompatibility = lazy(routeModules.providerCompatibility);
+const ProviderOnboarding = lazy(routeModules.providerOnboarding);
+const HowItWorks = lazy(routeModules.howItWorks);
+const About = lazy(routeModules.about);
+const Contact = lazy(routeModules.contact);
+const Login = lazy(routeModules.login);
+const Register = lazy(routeModules.register);
+const CompleteProfile = lazy(routeModules.completeProfile);
+const RegisterApplication = lazy(routeModules.registerApplication);
+const AuthCallback = lazy(routeModules.authCallback);
+const ResetPassword = lazy(routeModules.resetPassword);
+const Accounts = lazy(routeModules.accounts);
+const OperatorActivations = lazy(routeModules.operatorActivations);
+const OperatorPayments = lazy(routeModules.operatorPayments);
+const OperatorArchive = lazy(routeModules.operatorArchive);
+const Terms = lazy(routeModules.terms);
+const Privacy = lazy(routeModules.privacy);
+const Disclaimer = lazy(routeModules.disclaimer);
+const Dashboard = lazy(routeModules.dashboard);
+const Checkout = lazy(routeModules.checkout);
+const CheckoutSuccess = lazy(routeModules.checkoutSuccess);
+const NotFound = lazy(routeModules.notFound);
 
 // Instant page transition wrapper - no loading delay
 const PageTransition = ({ children, ownMain = false }: { children: React.ReactNode; ownMain?: boolean }) => {
@@ -88,6 +121,92 @@ const RouteView = ({ children, ownMain = false }: { children: React.ReactNode; o
   </ErrorBoundary>
 );
 
+// Warm every route chunk once the browser is idle. Navigation then finds the
+// module already in memory, so switching menu pages never shows the loader.
+const RoutePrefetcher = () => {
+  useEffect(() => {
+    const warm = () => {
+      Object.values(routeModules).forEach((load) => {
+        load().catch(() => { /* a failed prefetch must never break the app */ });
+      });
+    };
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cancel = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    const id = idle ? idle(warm, { timeout: 2000 }) : window.setTimeout(warm, 1200);
+    return () => {
+      if (idle && cancel) cancel(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
+  return null;
+};
+
+// Route swaps run inside a transition, so React keeps the page you are on
+// until the next page is ready instead of replacing it with the full-screen
+// loader. Combined with RoutePrefetcher, a menu click no longer flashes the
+// loading screen; the fallback now only appears on the very first render.
+const TransitionRoutes = () => {
+  const location = useLocation();
+  const [shown, setShown] = useState(location);
+  const [, startTransition] = useTransition();
+  const swapping = useRef(false);
+
+  useEffect(() => {
+    if (shown.pathname === location.pathname && shown.search === location.search && shown.hash === location.hash) return;
+    // A guard redirect re-runs its <Navigate> on every render, so a second
+    // location can arrive while the swap is still pending. Applying it
+    // synchronously unmounts the redirecting page instead of restarting the
+    // transition forever (React "maximum update depth exceeded").
+    if (swapping.current) {
+      setShown(location);
+      return;
+    }
+    swapping.current = true;
+    startTransition(() => setShown(location));
+  }, [location, shown]);
+
+  useEffect(() => {
+    swapping.current = false;
+  }, [shown]);
+
+  return (
+    <>
+      <ScrollToTop pathname={shown.pathname} hash={shown.hash} />
+      <Routes location={shown}>
+        <Route path="/" element={<RouteView><Index /></RouteView>} />
+        <Route path="/pricing" element={<RouteView><Pricing /></RouteView>} />
+        <Route path="/early-access" element={<RouteView><EarlyAccess /></RouteView>} />
+        <Route path="/faq" element={<RouteView><Faq /></RouteView>} />
+        <Route path="/tradovate" element={<RouteView><TradovateIntegration /></RouteView>} />
+        <Route path="/provider-disclosure" element={<RouteView><ProviderDisclosure /></RouteView>} />
+        <Route path="/providers" element={<RouteView><ProviderCompatibility /></RouteView>} />
+        <Route path="/onboarding" element={<RouteView><ProviderOnboarding /></RouteView>} />
+        <Route path="/how-it-works" element={<RouteView><HowItWorks /></RouteView>} />
+        <Route path="/about" element={<RouteView><About /></RouteView>} />
+        <Route path="/contact" element={<RouteView><Contact /></RouteView>} />
+        <Route path="/login" element={<RouteView><Login /></RouteView>} />
+        <Route path="/register" element={<RouteView><Register /></RouteView>} />
+        <Route path="/complete-profile" element={<RouteView><CompleteProfile /></RouteView>} />
+        <Route path="/register-application" element={<RouteView><RegisterApplication /></RouteView>} />
+        <Route path="/auth-callback" element={<RouteView><AuthCallback /></RouteView>} />
+        <Route path="/reset-password" element={<RouteView><ResetPassword /></RouteView>} />
+        <Route path="/accounts" element={<RouteView><Accounts /></RouteView>} />
+        <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
+        <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
+        <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
+        <Route path="/risk-disclosure" element={<RouteView><Disclaimer /></RouteView>} />
+        <Route path="/dashboard/*" element={<RouteView ownMain><Dashboard /></RouteView>} />
+        <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
+        <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
+        <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
+        <Route path="/checkout" element={<RouteView ownMain><Checkout /></RouteView>} />
+        <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
+        <Route path="*" element={<RouteView><NotFound /></RouteView>} />
+      </Routes>
+    </>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <CurrencyProvider>
@@ -95,38 +214,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<RouteView><Index /></RouteView>} />
-            <Route path="/pricing" element={<RouteView><Pricing /></RouteView>} />
-            <Route path="/early-access" element={<RouteView><EarlyAccess /></RouteView>} />
-            <Route path="/faq" element={<RouteView><Faq /></RouteView>} />
-            <Route path="/tradovate" element={<RouteView><TradovateIntegration /></RouteView>} />
-            <Route path="/provider-disclosure" element={<RouteView><ProviderDisclosure /></RouteView>} />
-            <Route path="/providers" element={<RouteView><ProviderCompatibility /></RouteView>} />
-            <Route path="/onboarding" element={<RouteView><ProviderOnboarding /></RouteView>} />
-            <Route path="/how-it-works" element={<RouteView><HowItWorks /></RouteView>} />
-            <Route path="/about" element={<RouteView><About /></RouteView>} />
-            <Route path="/contact" element={<RouteView><Contact /></RouteView>} />
-            <Route path="/login" element={<RouteView><Login /></RouteView>} />
-            <Route path="/register" element={<RouteView><Register /></RouteView>} />
-            <Route path="/complete-profile" element={<RouteView><CompleteProfile /></RouteView>} />
-            <Route path="/register-application" element={<RouteView><RegisterApplication /></RouteView>} />
-            <Route path="/auth-callback" element={<RouteView><AuthCallback /></RouteView>} />
-            <Route path="/reset-password" element={<RouteView><ResetPassword /></RouteView>} />
-            <Route path="/accounts" element={<RouteView><Accounts /></RouteView>} />
-            <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
-            <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
-            <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
-            <Route path="/risk-disclosure" element={<RouteView><Disclaimer /></RouteView>} />
-            <Route path="/dashboard/*" element={<RouteView ownMain><Dashboard /></RouteView>} />
-            <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
-            <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
-            <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
-            <Route path="/checkout" element={<RouteView ownMain><Checkout /></RouteView>} />
-            <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
-            <Route path="*" element={<RouteView><NotFound /></RouteView>} />
-          </Routes>
+          <RoutePrefetcher />
+          <TransitionRoutes />
         </BrowserRouter>
       </TooltipProvider>
     </CurrencyProvider>

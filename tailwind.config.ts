@@ -16,7 +16,7 @@ export default {
       center: true,
       padding: "1.25rem",
       screens: {
-        "2xl": "1560px",
+        "2xl": "1120px",
       },
     },
     extend: {

@@ -457,14 +457,30 @@ for (const key of ["earlyAccess", "faq", "tradovate", "providerDisclosure", "ris
 // ---------------------------------------------------------------------------
 section("[12] 11 locales carry the Phase 1 namespace");
 const i18n = read("src/i18n.ts");
+// Per-locale key lookup. The old assertion counted the English string, which
+// breaks as soon as a locale is actually translated.
+const LOCALES = ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar", "he"];
+const localeBody = (name) => {
+  const start = i18n.indexOf(`const ${name}Translation = {`);
+  if (start === -1) return "";
+  const next = LOCALES.map((n) => i18n.indexOf(`const ${n}Translation = {`, start + 1)).filter((i) => i > start).sort((a, b) => a - b)[0];
+  return i18n.slice(start, next ?? i18n.length);
+};
+const localeHasKey = (ns, key) =>
+  LOCALES.every((name) => {
+    const block = localeBody(name);
+    const m = block.match(new RegExp(`\\n  ${ns}: \\{([\\s\\S]*?)\\n  \\},`));
+    return !!m && new RegExp(`\\n    ${key}: "`).test(m[1]);
+  });
+
 for (const locale of ["en", "pt", "it", "es", "fr", "de", "ru", "zh", "ja", "ar", "he"]) {
   check(`${locale} has phase1 keys`, i18n.includes(`const ${locale}Translation`));
 }
 check("phase1.unavailable is localized", (i18n.match(/unavailable: "This feature is not currently available in Phase 1\."/g) ?? []).length >= 11);
 check("phase1.riskText is present in every locale", (i18n.match(/riskText:/g) ?? []).length >= 11);
 check("nav.earlyAccess exists", (i18n.match(/earlyAccess: "EARLY ACCESS"/g) ?? []).length >= 11);
-check("nav.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "PROVIDER DISCLOSURE"/g) ?? []).length >= 11);
-check("footer.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "Provider Disclosure"/g) ?? []).length >= 11);
+check("nav.providerDisclosure exists in every locale", localeHasKey("nav", "providerDisclosure"));
+check("footer.providerDisclosure exists in every locale", localeHasKey("footer", "providerDisclosure"));
 check("meta.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: \{/g) ?? []).length >= 11);
 check("phase1.providerTitle exists in every locale", (i18n.match(/providerTitle:/g) ?? []).length >= 11);
 check("phase1.tradingModeTitle exists in every locale", (i18n.match(/tradingModeTitle:/g) ?? []).length >= 11);

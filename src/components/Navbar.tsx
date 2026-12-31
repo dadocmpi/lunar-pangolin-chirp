@@ -104,7 +104,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 left-0 w-full h-20 bg-black/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+    <header className="sticky top-0 left-0 w-full h-20 md:h-16 bg-black/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
       <Link
         to="/" 
         onClick={handleLogoClick}
@@ -128,7 +128,7 @@ const Navbar = () => {
           <Link
             key={link.path}
             to={link.path}
-            className="t-label relative font-bold text-slate-400 tracking-[0.2em] uppercase font-tech group hover:text-white transition-colors"
+            className="t-label relative font-bold text-slate-400 tracking-[0.16em] uppercase font-tech group hover:text-white transition-colors"
           >
             {link.name}
             <span className="absolute bottom-[-6px] left-0 w-0 h-[1px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />
