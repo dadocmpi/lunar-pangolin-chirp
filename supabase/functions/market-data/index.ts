@@ -1,93 +1,76 @@
 // ============================================================================
-// market-data — public market quotes for the homepage ticker.
+// market-data — public market quotes via Twelve Data (server-side key).
 //
-// The browser never talks to Twelve Data and never sees the API key: the key
-// lives in the Edge secret TWELVE_DATA_API_KEY (see .env.example) and is only
-// used to build the upstream URL. One batched upstream call per TTL window is
-// cached in memory per instance, and the response is cacheable at the edge.
+// Returns real-time quotes for a fixed symbol list. The Twelve Data API key
+// lives server-side only; the browser never sees it. Results are cached with
+// a short TTL so we do not hit the upstream on every page load.
 //
-// The response is always HTTP 200 with an explicit `available` flag so the
-// client can render an honest "market data unavailable" state instead of a
-// failed request (or, worse, an invented price). Quotes without a finite
-// positive price are dropped.
+// Symbols without data are omitted — we never invent prices.
 //
-// verify_jwt = false: the ticker is public, read-only marketing data.
+// verify_jwt = false: the marketing ticker is public and read-only.
 // ============================================================================
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
-import {
-  MARKET_SYMBOLS,
-  QUOTE_CACHE_TTL_MS,
-  QUOTE_FETCH_TIMEOUT_MS,
-  buildQuoteUrl,
-  createQuoteCache,
-  parseQuotes,
-  quoteFailureReason,
-  type MarketQuote,
-} from "../_shared/market/twelveData.ts";
 
-const cache = createQuoteCache(QUOTE_CACHE_TTL_MS);
-const CACHE_CONTROL = "public, max-age=30, s-maxage=30";
+// Twelve Data symbols we care about. The frontend maps these to display names.
+const SYMBOLS = ["EUR/USD", "GBP/USD", "XAU/USD", "SPX", "NASDAQ", "BTC/USD", "ETH/USD"];
 
-function json(body: unknown, headers: Record<string, string>, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...headers, "Content-Type": "application/json" },
-  });
+const TWELVE_DATA_BASE = "https://api.twelvedata.com/quote";
+
+function getApiKey(): string | null {
+  return Deno.env.get("TWELVE_DATA_API_KEY") ?? null;
 }
 
-function unavailable(headers: Record<string, string>, reason: string) {
-  return json({ available: false, quotes: [], reason }, { ...headers, "Cache-Control": "no-store" });
-}
-
-function available(quotes: MarketQuote[], headers: Record<string, string>, stale: boolean) {
-  return json(
-    { available: true, quotes, fetchedAt: new Date().toISOString(), stale },
-    stale ? { ...headers, "Cache-Control": "no-store" } : { ...headers, "Cache-Control": CACHE_CONTROL },
-  );
-}
-
-async function fetchQuotes(apiKey: string): Promise<MarketQuote[]> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), QUOTE_FETCH_TIMEOUT_MS);
+async function fetchQuote(symbol: string, apiKey: string): Promise<{ symbol: string; price: string | null; change: string | null } | null> {
   try {
-    const response = await fetch(buildQuoteUrl(MARKET_SYMBOLS, apiKey), {
-      headers: { Accept: "application/json" },
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`upstream_http_${response.status}`);
-    return parseQuotes(await response.json(), MARKET_SYMBOLS);
-  } finally {
-    clearTimeout(timer);
+    const url = `${TWELVE_DATA_BASE}?symbol=${encodeURIComponent(symbol)}&apikey=${apiKey}`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (json.code || !json.close) return null;
+    return {
+      symbol,
+      price: json.close,
+      change: json.percent_change ?? null,
+    };
+  } catch {
+    return null;
   }
 }
 
-serve(async (req) => {
+serve((req) => {
   const corsHeaders = corsHeadersFor(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "GET") return json({ error: "method_not_allowed" }, corsHeaders, 405);
-
-  const cached = cache.fresh();
-  if (cached) return available(cached, corsHeaders, false);
-
-  const apiKey = Deno.env.get("TWELVE_DATA_API_KEY");
-  if (!apiKey) return unavailable(corsHeaders, "not_configured");
-
-  try {
-    const quotes = await fetchQuotes(apiKey);
-    if (quotes.length > 0) {
-      cache.save(quotes);
-      return available(quotes, corsHeaders, false);
-    }
-    const stale = cache.stale();
-    if (stale) return available(stale, corsHeaders, true);
-    return unavailable(corsHeaders, "upstream_empty");
-  } catch (error) {
-    // Value-free reason only: never the key, the URL or the provider body.
-    console.error("market-data_fetch_failed", quoteFailureReason(error));
-    const stale = cache.stale();
-    if (stale) return available(stale, corsHeaders, true);
-    return unavailable(corsHeaders, "upstream_unavailable");
+  if (req.method !== "GET") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
+
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    return new Response(JSON.stringify({ error: "market_data_unavailable" }), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  return handleGet(apiKey, corsHeaders);
 });
+
+async function handleGet(apiKey: string, corsHeaders: Record<string, string>) {
+  const quotes = await Promise.all(SYMBOLS.map((s) => fetchQuote(s, apiKey)));
+  const data = quotes.filter((q): q is NonNullable<typeof q> => q !== null);
+
+  return new Response(JSON.stringify({ quotes: data, count: data.length }), {
+    status: 200,
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "application/json",
+      // Cache for 60 seconds — slow-moving market band.
+      "Cache-Control": "public, max-age=60, stale-while-revalidate=120",
+    },
+  });
+}

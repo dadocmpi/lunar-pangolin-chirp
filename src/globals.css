@@ -129,17 +129,6 @@ body {
   animation: scroll-ticker 60s linear infinite;
 }
 
-/* The band is read-only: hovering pauses the marquee, nothing is clickable. */
-.ticker-shell:hover .ticker-scroll,
-.ticker-shell:focus-within .ticker-scroll {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-scroll { animation: none; }
-  .ticker-shell { overflow-x: auto; }
-}
-
 .page-enter {
   animation: pageEnter 0.3s ease-out;
 }
