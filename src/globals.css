@@ -242,10 +242,13 @@ h1, h2, h3, h4 {
 .landing-home p { font-size: var(--type-body); }
 .landing-home .landing-lead { font-size: var(--type-body); line-height: var(--lh-body); }
 
-.landing-home header nav a {
-  font-size: var(--type-label) !important;
+/* The site header is one component on every route. It carries `site-header`
+   so its own rules win over the landing-page wrapper (.landing-home), which is
+   only present on / and /pricing and used to restyle the nav and the CTA. */
+.site-header nav a {
+  font-size: var(--type-label);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
 }
 
 .landing-home .landing-plan-price,
@@ -264,8 +267,8 @@ h1, h2, h3, h4 {
    pushes the header past the viewport on mobile. */
 .landing-logo { height: 28px; width: auto; object-fit: contain; }
 .landing-home .landing-logo { height: 28px; width: auto; }
-.landing-home a.landing-button,
-.landing-home button.landing-button {
+.landing-home .landing-hero a.landing-button,
+.landing-home .landing-hero button.landing-button {
   min-height: var(--control-h);
   height: var(--control-h);
   font-size: var(--type-small) !important;
@@ -274,6 +277,18 @@ a.landing-button,
 button.landing-button {
   min-height: var(--control-h);
   height: var(--control-h);
+}
+/* Header controls keep their content height and the CTA keeps the body size:
+   the landing-page control-height rule above otherwise stretched the language
+   trigger and the menu button on / and /pricing only. The avatar is excluded so
+   it keeps its own 40px circle. */
+.site-header button:not(.landing-avatar) {
+  height: auto;
+  min-height: auto;
+}
+.site-header a.landing-button,
+.site-header button.landing-button {
+  font-size: var(--type-body);
 }
 .landing-home button { min-height: var(--control-h); height: var(--control-h); }
 /* The header avatar must stay a perfect circle: the control-height rule
