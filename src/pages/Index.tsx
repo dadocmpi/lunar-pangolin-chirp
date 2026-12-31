@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SupportChatbot from '@/components/SupportChatbot';
 import SupportChatbotBoundary from '@/components/SupportChatbotBoundary';
+import MarketTicker from '@/components/MarketTicker';
 import HomeHero from '@/components/HomeHero';
 import BrandStatusRow from '@/components/BrandStatusRow';
 import LandingStory from '@/components/LandingStory';
@@ -21,6 +22,7 @@ const Index = () => {
 
   return <div className="landing-home min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
     <Navbar />
+    <MarketTicker />
     <SupportChatbotBoundary><SupportChatbot /></SupportChatbotBoundary>
     <main>
       <HomeHero />

@@ -18,10 +18,6 @@ export const supportedLanguages = [
 
 // Base translations (English)
 const enTranslation = {
-  ticker: {
-    label: 'Market prices',
-    unavailable: 'Market data temporarily unavailable',
-  },
   providerOnboarding: {
     "navLabel": "Provider",
     "eyebrow": "PROVIDER ONBOARDING",
@@ -2172,10 +2168,6 @@ const enTranslation = {
 };
 
 const ptTranslation = {
-  ticker: {
-    label: 'Preços de mercado',
-    unavailable: 'Dados de mercado indisponíveis no momento',
-  },
   providerOnboarding: {
     "navLabel": "Provedor",
     "eyebrow": "INTEGRAÇÃO DE PROVEDOR",
@@ -4328,10 +4320,6 @@ const ptTranslation = {
 };
 
 const itTranslation = {
-  ticker: {
-    label: 'Prezzi di mercato',
-    unavailable: 'Dati di mercato temporaneamente non disponibili',
-  },
   providerOnboarding: {
     "navLabel": "Provider",
     "eyebrow": "ONBOARDING PROVIDER",
@@ -6484,10 +6472,6 @@ const itTranslation = {
 };
 
 const esTranslation = {
-  ticker: {
-    label: 'Precios de mercado',
-    unavailable: 'Datos de mercado no disponibles por el momento',
-  },
   providerOnboarding: {
     "navLabel": "Proveedor",
     "eyebrow": "ALTA DE PROVEEDOR",
@@ -8640,10 +8624,6 @@ const esTranslation = {
 };
 
 const frTranslation = {
-  ticker: {
-    label: 'Prix du marché',
-    unavailable: 'Données de marché temporairement indisponibles',
-  },
   providerOnboarding: {
     "navLabel": "Fournisseur",
     "eyebrow": "INTÉGRATION FOURNISSEUR",
@@ -10796,10 +10776,6 @@ const frTranslation = {
 };
 
 const deTranslation = {
-  ticker: {
-    label: 'Marktpreise',
-    unavailable: 'Marktdaten derzeit nicht verfügbar',
-  },
   providerOnboarding: {
     "navLabel": "Anbieter",
     "eyebrow": "ANBIETER-ONBOARDING",
@@ -12950,10 +12926,6 @@ const deTranslation = {
 };
 
 const ruTranslation = {
-  ticker: {
-    label: 'Рыночные цены',
-    unavailable: 'Рыночные данные временно недоступны',
-  },
   providerOnboarding: {
     "navLabel": "Провайдер",
     "eyebrow": "ПОДКЛЮЧЕНИЕ ПРОВАЙДЕРА",
@@ -15108,10 +15080,6 @@ const ruTranslation = {
 };
 
 const zhTranslation = {
-  ticker: {
-    label: '市场价格',
-    unavailable: '市场数据暂时不可用',
-  },
   providerOnboarding: {
     "navLabel": "提供商",
     "eyebrow": "提供商接入",
@@ -17260,10 +17228,6 @@ const zhTranslation = {
 };
 
 const jaTranslation = {
-  ticker: {
-    label: '市場価格',
-    unavailable: '市場データは一時的に利用できません',
-  },
   providerOnboarding: {
     "navLabel": "プロバイダー",
     "eyebrow": "プロバイダー連携",
@@ -19412,10 +19376,6 @@ const jaTranslation = {
 };
 
 const arTranslation = {
-  ticker: {
-    label: 'أسعار السوق',
-    unavailable: 'بيانات السوق غير متاحة مؤقتًا',
-  },
   providerOnboarding: {
     "navLabel": "المزود",
     "eyebrow": "تهيئة المزود",
@@ -21574,10 +21534,6 @@ const arTranslation = {
 };
 
 const heTranslation = {
-  ticker: {
-    label: 'מחירי שוק',
-    unavailable: 'נתוני השוק אינם זמינים כרגע',
-  },
   providerOnboarding: {
     "navLabel": "ספק",
     "eyebrow": "הקמת ספק",
