@@ -48,7 +48,7 @@ export default function ManualReviewAction({
     >
       <h4
         id={titleId}
-        className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E4C88B]"
+        className="t-label font-bold uppercase tracking-[0.2em] text-[#E4C88B]"
       >
         {t("checkoutPage.manualReviewAction.title")}
       </h4>
@@ -59,14 +59,14 @@ export default function ManualReviewAction({
         </CheckoutNotice>
       ) : (
         <>
-          <p className="text-[10px] leading-relaxed text-slate-400">
+          <p className="t-body leading-relaxed text-slate-400">
             {t("checkoutPage.manualReviewAction.notice")}
           </p>
 
           <div className="space-y-1">
             <label
               htmlFor={referenceId}
-              className="text-[9px] font-bold uppercase tracking-widest text-slate-500"
+              className="t-label font-bold uppercase tracking-widest text-slate-500"
             >
               {t("checkoutPage.manualReviewAction.referenceLabel")}
             </label>
@@ -78,14 +78,14 @@ export default function ManualReviewAction({
               maxLength={120}
               autoComplete="off"
               placeholder={t("checkoutPage.manualReviewAction.referencePlaceholder")}
-              className="h-11 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+              className="t-small h-11 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
           </div>
 
           <div className="space-y-1">
             <label
               htmlFor={noteId}
-              className="text-[9px] font-bold uppercase tracking-widest text-slate-500"
+              className="t-label font-bold uppercase tracking-widest text-slate-500"
             >
               {t("checkoutPage.manualReviewAction.noteLabel")}
             </label>
@@ -95,7 +95,7 @@ export default function ManualReviewAction({
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               maxLength={500}
-              className="w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 py-2 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+              className="t-small w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 py-2 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function ManualReviewAction({
             onClick={() => onSubmit(reference.trim(), note.trim())}
             disabled={busy || disabled}
             aria-busy={busy}
-            className="h-12 w-full rounded-none border border-[#C5A059]/60 bg-transparent text-[11px] font-black uppercase tracking-[0.2em] text-[#C5A059] hover:bg-[#C5A059]/10 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="t-label h-12 w-full rounded-none border border-[#C5A059]/60 bg-transparent font-black uppercase tracking-[0.2em] text-[#C5A059] hover:bg-[#C5A059]/10 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? (
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />

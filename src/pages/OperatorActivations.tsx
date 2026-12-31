@@ -164,10 +164,10 @@ const OperatorActivations = () => {
       <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t("operatorActivations.activationsTitle")}</h1>
-            <p className="mt-2 text-[10px] text-slate-400 uppercase tracking-widest">{t("operatorActivations.activationsSubtitle")}</p>
+            <h1 className="t-hero font-black uppercase tracking-tighter">{t("operatorActivations.activationsTitle")}</h1>
+            <p className="t-label mt-2 text-slate-400 uppercase tracking-widest">{t("operatorActivations.activationsSubtitle")}</p>
           </div>
-          <Button onClick={load} className="bg-white/10 hover:bg-white/20 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest">
+          <Button onClick={load} className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest">
             <RefreshCw size={14} className="me-2" /> {t("operatorActivations.refresh")}
           </Button>
         </div>
@@ -175,11 +175,11 @@ const OperatorActivations = () => {
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-8">
           <div className="space-y-1">
-            <label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterFirm")}</label>
+            <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterFirm")}</label>
             <select
               value={firmFilter}
               onChange={(e) => setFirmFilter(e.target.value)}
-              className="bg-white/5 border border-white/10 h-11 px-3 text-[11px] font-bold uppercase tracking-widest text-white outline-none"
+              className="t-label bg-white/5 border border-white/10 h-11 px-3 font-bold uppercase tracking-widest text-white outline-none"
             >
               <option value="all" className="bg-[#080B12]">{t("operatorActivations.allFirms")}</option>
               {/* Firm names come from the server config; a firm with no
@@ -192,11 +192,11 @@ const OperatorActivations = () => {
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterStatus")}</label>
+            <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterStatus")}</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white/5 border border-white/10 h-11 px-3 text-[11px] font-bold uppercase tracking-widest text-white outline-none"
+              className="t-label bg-white/5 border border-white/10 h-11 px-3 font-bold uppercase tracking-widest text-white outline-none"
             >
               <option value="open" className="bg-[#080B12]">{t("operatorActivations.statusOpen")}</option>
               <option value="all" className="bg-[#080B12]">{t("operatorActivations.allStatuses")}</option>
@@ -213,23 +213,23 @@ const OperatorActivations = () => {
           </div>
         ) : rows.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-white/10">
-            <p className="text-[11px] text-slate-500 font-bold uppercase tracking-widest">{t("operatorActivations.noActivations")}</p>
+            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t("operatorActivations.noActivations")}</p>
           </div>
         ) : (
           <div className="space-y-3">
             {rows.map((row) => (
               <div key={row.id} className="p-6 bg-[#080B12] border border-white/10 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest">{row.firm} · {row.plan_name}</p>
+                  <p className="t-label font-bold uppercase tracking-widest">{row.firm} · {row.plan_name}</p>
                   {row.braxel_plan_name && (
-                    <p className="text-[9px] text-[#D4AF37] mt-1 uppercase tracking-widest">{row.braxel_plan_name}</p>
+                    <p className="t-label text-[#D4AF37] mt-1 uppercase tracking-widest">{row.braxel_plan_name}</p>
                   )}
-                  <p className="text-[10px] text-slate-500 mt-1">{row.account_login} · {row.purchase_email}</p>
-                  <p className="text-[9px] text-slate-600 mt-1">{row.submitted_at ?? row.created_at}</p>
+                  <p className="t-body text-slate-500 mt-1">{row.account_login} · {row.purchase_email}</p>
+                  <p className="t-body text-slate-600 mt-1">{row.submitted_at ?? row.created_at}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={cn(
-                    "px-3 py-1 text-[9px] font-bold uppercase tracking-widest border",
+                    "t-label px-3 py-1 font-bold uppercase tracking-widest border",
                     row.status === "approved" ? "border-emerald-500/30 text-emerald-500"
                       : row.status === "rejected" ? "border-red-500/30 text-red-500"
                       : row.status === "info_requested" ? "border-orange-500/30 text-orange-400"
@@ -239,7 +239,7 @@ const OperatorActivations = () => {
                   )}>
                     {t(statusLabelKey(row.status))}
                   </span>
-                  <Button onClick={() => openDetail(row)} className="bg-white/10 hover:bg-white/20 text-white rounded-none h-10 px-4 text-[10px] font-black uppercase tracking-widest">
+                  <Button onClick={() => openDetail(row)} className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-10 px-4 font-black uppercase tracking-widest">
                     {t("operatorActivations.review")}
                   </Button>
                 </div>
@@ -254,7 +254,7 @@ const OperatorActivations = () => {
         <div className="fixed inset-0 z-[1200] bg-black/80 flex items-start justify-center overflow-y-auto p-4">
           <div className="w-full max-w-2xl bg-[#0B0E14] border border-white/10 mt-16">
             <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h2 className="text-[11px] font-bold uppercase tracking-widest">{t("operatorActivations.detailTitle")}</h2>
+              <h2 className="t-section font-bold uppercase tracking-widest">{t("operatorActivations.detailTitle")}</h2>
               <button onClick={() => setDetail(null)} aria-label={t("operatorActivations.close")}><X size={18} /></button>
             </div>
             <div className="p-6 space-y-4">
@@ -274,26 +274,26 @@ const OperatorActivations = () => {
 
               {/* Receipt */}
               <div className="space-y-2">
-                <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{t("activation.receiptLabel")}</p>
+                <p className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("activation.receiptLabel")}</p>
                 {detail.receiptUrl ? (
                   detail.receiptUrl.toLowerCase().includes(".pdf") ? (
-                    <a href={detail.receiptUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[11px] text-[#D4AF37] underline">
+                    <a href={detail.receiptUrl} target="_blank" rel="noopener noreferrer" className="t-small inline-flex items-center gap-2 text-[#D4AF37] underline">
                       <FileText size={14} /> {t("operatorActivations.openReceipt")}
                     </a>
                   ) : (
                     <img src={detail.receiptUrl} alt={t("operatorActivations.receiptAlt")} className="max-h-80 border border-white/10" />
                   )
                 ) : (
-                  <p className="text-[11px] text-slate-500">{t("operatorActivations.receiptUnavailable")}</p>
+                  <p className="t-body text-slate-500">{t("operatorActivations.receiptUnavailable")}</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{t("activation.operatorNote")}</label>
+                <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("activation.operatorNote")}</label>
                 <Textarea
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
-                  className="bg-white/5 border-white/10 rounded-none text-[13px] text-white"
+                  className="t-small bg-white/5 border-white/10 rounded-none text-white"
                   placeholder={t("operatorActivations.notePlaceholder")}
                 />
               </div>
@@ -303,7 +303,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "start_review")}
-                    className="bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-300 rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-300 rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("operatorActivations.startReview")}
                   </Button>
@@ -312,7 +312,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "approve")}
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-emerald-600 hover:bg-emerald-500 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("operatorActivations.approve")}
                   </Button>
@@ -321,7 +321,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "reinstate")}
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-emerald-600 hover:bg-emerald-500 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("onboarding.operator.reinstate")}
                   </Button>
@@ -330,7 +330,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "request_info")}
-                    className="bg-orange-600 hover:bg-orange-500 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-orange-600 hover:bg-orange-500 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("operatorActivations.requestInfo")}
                   </Button>
@@ -339,7 +339,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "suspend")}
-                    className="bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("onboarding.operator.suspend")}
                   </Button>
@@ -348,7 +348,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "disconnect")}
-                    className="bg-slate-600 hover:bg-slate-500 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-slate-600 hover:bg-slate-500 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("onboarding.operator.disconnect")}
                   </Button>
@@ -357,7 +357,7 @@ const OperatorActivations = () => {
                   <Button
                     disabled={busy === detail.row.id}
                     onClick={() => review(detail.row, "reject")}
-                    className="bg-red-600 hover:bg-red-500 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest"
+                    className="t-label bg-red-600 hover:bg-red-500 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest"
                   >
                     {t("operatorActivations.reject")}
                   </Button>
@@ -375,8 +375,8 @@ const OperatorActivations = () => {
 
 const Detail = ({ label, value }: { label: string; value: string }) => (
   <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{label}</span>
-    <span className="text-[11px] text-slate-200 text-end break-all">{value}</span>
+    <span className="t-label font-bold text-slate-500 uppercase tracking-widest">{label}</span>
+    <span className="t-small text-slate-200 text-end break-all">{value}</span>
   </div>
 );
 

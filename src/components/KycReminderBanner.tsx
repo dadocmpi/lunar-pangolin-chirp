@@ -70,14 +70,14 @@ const KycReminderBanner = ({ status, onOpen }: Props) => {
       >
         <AlertTriangle size={18} className={cn("shrink-0", text)} aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <p className={cn("text-[10px] font-bold uppercase tracking-widest", text)}>
+          <p className={cn("t-label font-bold uppercase tracking-widest", text)}>
             {status === "submitted"
               ? t('dashboard.kyc.underReview')
               : status === "rejected"
               ? t('dashboard.kyc.rejected')
               : t('dashboard.kyc.optionalTitle')}
           </p>
-          <p className="text-[10px] text-slate-400 mt-0.5">{t('dashboard.kycBannerHint')}</p>
+          <p className="t-body text-slate-400 mt-0.5">{t('dashboard.kycBannerHint')}</p>
         </div>
         <ArrowUpRight size={16} className="shrink-0 text-slate-500" aria-hidden="true" />
       </button>

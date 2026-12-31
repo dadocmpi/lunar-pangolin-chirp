@@ -218,7 +218,7 @@ const Register = () => {
           <div className="flex items-center gap-2">
             <span
               className={cn(
-                'w-7 h-7 flex items-center justify-center text-[11px] font-black border',
+                't-small w-7 h-7 flex items-center justify-center font-black border',
                 step >= n
                   ? 'bg-[#C5A059] border-[#C5A059] text-black'
                   : 'border-white/20 text-slate-500',
@@ -228,7 +228,7 @@ const Register = () => {
             </span>
             <span
               className={cn(
-                'text-[9px] font-bold uppercase tracking-widest',
+                't-label font-bold uppercase tracking-widest',
                 step >= n ? 'text-white' : 'text-slate-600',
               )}
             >
@@ -242,7 +242,7 @@ const Register = () => {
   );
 
   const inputClass =
-    'pl-12 bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]';
+    't-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]';
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#05070A]">
@@ -256,20 +256,20 @@ const Register = () => {
             className="h-12 w-auto object-contain"
           />
           <div className="flex flex-col leading-none">
-            <span className="text-xl font-black tracking-tighter text-white">
+            <span className="t-card font-black tracking-tighter text-white">
               BRAXEL
             </span>
-            <span className="text-[#C5A059] text-[8px] font-bold tracking-[0.2em]">MARKETS</span>
+            <span className="t-label text-[#C5A059] font-bold tracking-[0.2em]">MARKETS</span>
           </div>
         </Link>
 
         <div className="relative z-10">
-          <h2 className="text-5xl font-black text-white mb-8 leading-tight uppercase tracking-tighter">
+          <h2 className="t-section font-black text-white mb-8 leading-tight uppercase tracking-tighter">
             {t('auth.futureTitle')} <br /><span className="text-[#C5A059]">{t('auth.futureSubtitle')}</span>
           </h2>
           <ul className="space-y-6">
             {(t('auth.features', { returnObjects: true }) as string[]).map((item, i) => (
-              <li key={i} className="flex items-center gap-4 text-slate-400 text-sm font-bold uppercase tracking-widest">
+              <li key={i} className="t-body flex items-center gap-4 text-slate-400 font-bold uppercase tracking-widest">
                 <ShieldCheck className="text-[#C5A059]" size={20} />
                 <span>{item}</span>
               </li>
@@ -277,7 +277,7 @@ const Register = () => {
           </ul>
         </div>
 
-        <div className="relative z-10 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+        <div className="t-label relative z-10 text-slate-600 font-bold uppercase tracking-widest">
           © 2026 Braxel Markets. {t('auth.registerSideFooter')}
         </div>
       </div>
@@ -289,16 +289,16 @@ const Register = () => {
           {confirmationPending ? (
             <div className="space-y-6 text-center py-6">
               <Mail className="mx-auto text-[#C5A059]" size={44} />
-              <h1 className="text-3xl font-black text-white uppercase tracking-tighter">
+              <h1 className="t-hero font-black text-white uppercase tracking-tighter">
                 {t('auth.confirmEmailTitle')}
               </h1>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="t-body text-slate-400 leading-relaxed">
                 {t('auth.confirmEmailSent', { email })}
               </p>
               <Link
                 to="/login"
                 state={{ from, plan }}
-                className="inline-block w-full bg-[#C5A059] hover:bg-[#B08D48] text-white h-14 leading-[3.5rem] font-black text-[11px] uppercase tracking-[0.2em] transition-all"
+                className="t-label inline-block w-full bg-[#C5A059] hover:bg-[#B08D48] text-white h-14 leading-[3.5rem] font-black uppercase tracking-[0.2em] transition-all"
               >
                 {t('auth.loginLink')}
               </Link>
@@ -307,7 +307,7 @@ const Register = () => {
                 variant="outline"
                 disabled={resending}
                 onClick={handleResendConfirmation}
-                className="w-full rounded-none h-12 border-white/15 bg-transparent text-slate-300 hover:bg-white/5 hover:text-white font-bold text-[10px] uppercase tracking-[0.2em]"
+                className="t-label w-full rounded-none h-12 border-white/15 bg-transparent text-slate-300 hover:bg-white/5 hover:text-white font-bold uppercase tracking-[0.2em]"
               >
                 {resending ? <Loader2 className="animate-spin" size={16} /> : t('auth.resendConfirmation')}
               </Button>
@@ -315,11 +315,11 @@ const Register = () => {
           ) : (
           <>
           <div className="mb-10">
-            <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('auth.accessBadge')}</span>
-            <h1 className="text-3xl font-black text-white uppercase tracking-tighter">
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('auth.accessBadge')}</span>
+            <h1 className="t-hero font-black text-white uppercase tracking-tighter">
               {step === 1 ? t('auth.registerTitle') : t('signup.step2Title')}
             </h1>
-            <p className="text-slate-500 text-xs mt-2">
+            <p className="t-body text-slate-500 mt-2">
               {step === 1 ? t('auth.registerSubtitle') : t('signup.step2Subtitle')}
             </p>
           </div>
@@ -327,7 +327,7 @@ const Register = () => {
           {step === 1 ? (
             <form className="space-y-5" onSubmit={handleRegister}>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.fullName')}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.fullName')}</label>
                 <div className="relative">
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
                   <Input
@@ -341,7 +341,7 @@ const Register = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.email')}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.email')}</label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
                   <Input
@@ -356,7 +356,7 @@ const Register = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.password')}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.password')}</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
                   <Input
@@ -371,7 +371,7 @@ const Register = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('auth.confirmPassword')}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.confirmPassword')}</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
                   <Input
@@ -392,7 +392,7 @@ const Register = () => {
                   onCheckedChange={(v) => setAcceptedTerms(v === true)}
                   className="mt-1 border-white/20 data-[state=checked]:bg-[#C5A059] data-[state=checked]:border-[#C5A059]"
                 />
-                <label htmlFor="terms" className="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-relaxed">
+                <label htmlFor="terms" className="t-label text-slate-500 font-bold uppercase tracking-widest leading-relaxed">
                   {t('auth.termsAgreePrefix')}{' '}
                   <Link to="/terms" className="text-[#C5A059] hover:underline" target="_blank" rel="noopener noreferrer">{t('auth.termsLink')}</Link>
                   {' '}{t('auth.termsAgreeAnd')}{' '}
@@ -401,13 +401,13 @@ const Register = () => {
               </div>
 
               {stepOneError && (
-                <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest">{stepOneError}</p>
+                <p className="t-label text-red-400 font-bold uppercase tracking-widest">{stepOneError}</p>
               )}
 
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] transition-all border-none"
+                className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
               >
                 {loading ? <Loader2 className="animate-spin" /> : t('auth.btnCreate')}
               </Button>
@@ -424,12 +424,12 @@ const Register = () => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] transition-all border-none"
+                className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
               >
                 {loading ? <Loader2 className="animate-spin" /> : t('signup.finish')}
               </Button>
 
-              <p className="text-[9px] text-slate-600 text-center leading-relaxed">
+              <p className="t-body text-slate-600 text-center leading-relaxed">
                 {t('signup.requiredHint')}
               </p>
             </form>
@@ -438,7 +438,7 @@ const Register = () => {
           )}
 
           <div className="mt-8 text-center">
-            <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">
               {t('auth.hasAccount')} <Link to="/login" state={{ from, plan }} className="text-[#C5A059] hover:underline">{t('auth.loginLink')}</Link>
             </p>
           </div>

@@ -16,18 +16,18 @@ const SupportSection = ({ className }: Props) => {
   const cardClass =
     "group flex flex-col border border-white/[0.06] bg-[#0A0E15] p-5 transition-colors hover:border-[#C5A059]/35";
   const linkClass =
-    "mt-4 inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-[#C5A059] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]";
+    "t-label mt-4 inline-flex items-center gap-1.5 font-black uppercase tracking-widest text-[#C5A059] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]";
 
   return (
     <section className={cn("space-y-5", className)} aria-labelledby="support-title">
       <div>
-        <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+        <span className="t-label block font-black uppercase tracking-[0.4em] text-[#C5A059]">
           {t("accountsPage.support.eyebrow")}
         </span>
-        <h2 id="support-title" className="mt-2 text-xl font-black uppercase tracking-tight text-white">
+        <h2 id="support-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
           {t("accountsPage.support.title")}
         </h2>
-        <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
+        <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
           {t("accountsPage.support.subtitle")}
         </p>
       </div>
@@ -37,10 +37,10 @@ const SupportSection = ({ className }: Props) => {
           <span className="flex h-10 w-10 items-center justify-center border border-[#C5A059]/30 bg-[#C5A059]/10">
             <MessageCircle size={18} className="text-[#C5A059]" aria-hidden="true" />
           </span>
-          <h3 className="mt-3 text-[11px] font-black uppercase tracking-widest text-white">
+          <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.chatTitle")}
           </h3>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-500">
             {t("accountsPage.support.chatBody")}
           </p>
         </div>
@@ -49,10 +49,10 @@ const SupportSection = ({ className }: Props) => {
           <span className="flex h-10 w-10 items-center justify-center border border-[#C5A059]/30 bg-[#C5A059]/10">
             <Mail size={18} className="text-[#C5A059]" aria-hidden="true" />
           </span>
-          <h3 className="mt-3 text-[11px] font-black uppercase tracking-widest text-white">
+          <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.contactTitle")}
           </h3>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-500">
             {t("accountsPage.support.contactBody")}
           </p>
           <Link to="/contact" className={linkClass}>
@@ -65,10 +65,10 @@ const SupportSection = ({ className }: Props) => {
           <span className="flex h-10 w-10 items-center justify-center border border-[#C5A059]/30 bg-[#C5A059]/10">
             <BookOpen size={18} className="text-[#C5A059]" aria-hidden="true" />
           </span>
-          <h3 className="mt-3 text-[11px] font-black uppercase tracking-widest text-white">
+          <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.guideTitle")}
           </h3>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-500">
             {t("accountsPage.support.guideBody")}
           </p>
           <Link to="/how-it-works" className={linkClass}>
@@ -80,7 +80,7 @@ const SupportSection = ({ className }: Props) => {
 
       <div className="flex items-start gap-3 border border-dashed border-white/10 bg-[#0A0E15] p-4">
         <LifeBuoy size={16} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />
-        <p className="text-[10px] uppercase leading-relaxed tracking-widest text-slate-500">
+        <p className="t-label uppercase leading-relaxed tracking-widest text-slate-500">
           {t("accountsPage.support.note")}
         </p>
       </div>

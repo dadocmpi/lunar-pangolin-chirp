@@ -30,11 +30,11 @@ interface SectionHeaderProps {
 
 export const SectionHeader = ({ eyebrow, title, hint }: SectionHeaderProps) => (
   <div>
-    <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">
+    <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
       {eyebrow}
     </span>
-    <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{title}</h2>
-    {hint && <p className="text-slate-500 text-[12px] mt-2 max-w-2xl">{hint}</p>}
+    <h2 className="t-section font-black uppercase tracking-tighter">{title}</h2>
+    {hint && <p className="t-body text-slate-500 mt-2 max-w-2xl">{hint}</p>}
   </div>
 );
 
@@ -53,7 +53,7 @@ export const Panel = ({
   <section className={cn("bg-[#1A1A1A] border border-white/10", className)}>
     {title && (
       <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10">
-        <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">
           {title}
         </h3>
         {actions}
@@ -75,8 +75,8 @@ export const EmptyState = ({
 }) => (
   <div className="p-10 border border-dashed border-white/10 text-center">
     {icon && <div className="flex justify-center mb-4 text-slate-600">{icon}</div>}
-    <p className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">{title}</p>
-    {hint && <p className="text-slate-600 text-[10px] mt-2 max-w-md mx-auto">{hint}</p>}
+    <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{title}</p>
+    {hint && <p className="t-body text-slate-600 mt-2 max-w-md mx-auto">{hint}</p>}
   </div>
 );
 
@@ -91,11 +91,11 @@ export const ErrorState = ({
   onRetry: () => void;
 }) => (
   <div className="p-8 border border-red-500/20 bg-red-500/5 text-center" role="alert">
-    <p className="text-[11px] text-red-300 font-bold uppercase tracking-widest">{message}</p>
+    <p className="t-label text-red-300 font-bold uppercase tracking-widest">{message}</p>
     <button
       type="button"
       onClick={onRetry}
-      className="mt-4 px-5 h-10 bg-white/10 hover:bg-white/20 text-white text-[10px] font-black uppercase tracking-widest"
+      className="t-label mt-4 px-5 h-10 bg-white/10 hover:bg-white/20 text-white font-black uppercase tracking-widest"
     >
       {retryLabel}
     </button>
@@ -115,18 +115,18 @@ export const MetricCard = ({
   hint?: string;
 }) => (
   <div className="bg-[#1A1A1A] border border-white/10 p-5 md:p-6">
-    <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{label}</p>
+    <p className="t-label text-slate-500 font-bold uppercase tracking-widest mb-2">{label}</p>
     <p
       className={cn(
-        "text-lg md:text-2xl font-serif font-bold tabular-nums",
+        "t-card font-serif font-bold tabular-nums",
         tone === "positive" && "text-emerald-500",
         tone === "negative" && "text-red-400",
-        tone === "muted" && "text-slate-500 text-sm",
+        tone === "muted" && "t-body text-slate-500",
         tone === "neutral" && "text-white",
       )}
     >
       {value}
     </p>
-    {hint && <p className="text-[9px] text-slate-600 mt-1">{hint}</p>}
+    {hint && <p className="t-body text-slate-600 mt-1">{hint}</p>}
   </div>
 );

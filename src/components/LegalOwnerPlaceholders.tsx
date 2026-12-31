@@ -17,20 +17,21 @@ const LegalOwnerPlaceholders = () => (
   >
     <div className="flex items-start gap-3">
       <AlertTriangle className="mt-0.5 shrink-0 text-yellow-600" size={18} aria-hidden="true" />
-      <div>
-        <h2 id="owner-placeholders-title" className="text-[11px] font-bold uppercase tracking-[0.3em] text-yellow-500">
+      <div className="min-w-0">
+        <h2 id="owner-placeholders-title" className="t-section font-bold uppercase tracking-[0.15em] text-yellow-500 break-words">
           Owner confirmation required
         </h2>
-        <p className="mt-2 text-[12px] leading-relaxed text-slate-400">
+        <p className="t-body mt-2 leading-relaxed text-slate-400">
           The items below are not published as facts. They must be confirmed and
           supplied by the owner (and, where required, counsel) before launch.
         </p>
         <ul className="mt-4 space-y-2">
           {PHASE1.legal.ownerPlaceholders.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-400">
+            <li key={item} className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
               <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 bg-yellow-600" />
               <span>
-                <span className="font-bold text-yellow-600">[OWNER CONFIRMATION REQUIRED]</span> {item}
+                <span className="font-bold text-yellow-600">[OWNER CONFIRMATION REQUIRED]</span>{" "}
+                <span className="break-words">{item}</span>
               </span>
             </li>
           ))}

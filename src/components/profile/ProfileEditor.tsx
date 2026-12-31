@@ -102,20 +102,20 @@ export default function ProfileEditor() {
   return (
     <div className="max-w-3xl space-y-8">
       <div>
-        <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">
+        <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
           {t("profile.eyebrow")}
         </span>
-        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">
+        <h2 className="t-section font-black uppercase tracking-tighter">
           {t("profile.title")}
         </h2>
-        <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
+        <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
       </div>
 
       <div className="bg-[#1A1A1A] border border-white/10 p-6 flex items-center gap-3">
         <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{t("profile.emailLabel")}</p>
-          <p className="text-[12px] text-white truncate flex items-center gap-2">
+          <p className="t-label font-bold uppercase tracking-widest text-slate-400">{t("profile.emailLabel")}</p>
+          <p className="t-body text-white truncate flex items-center gap-2">
             <Mail size={12} className="text-slate-500" /> {email}
           </p>
         </div>
@@ -131,7 +131,7 @@ export default function ProfileEditor() {
         <Button
           type="submit"
           disabled={saving}
-          className="bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
+          className="t-label bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 font-black uppercase tracking-widest"
         >
           {saving ? <Loader2 size={16} className="me-2 animate-spin" /> : <Save size={16} className="me-2" />}
           {t("profile.save")}

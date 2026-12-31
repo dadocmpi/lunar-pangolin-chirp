@@ -52,8 +52,8 @@ export const PaymentsDisabledNotice = ({ planId = null, titleAs = 'h2', compact 
     return <section className="flex items-start gap-3 border border-white/10 bg-white/[0.02] px-4 py-3 text-slate-300">
       <ShieldAlert size={18} className="mt-0.5 shrink-0 text-yellow-400" aria-hidden="true" />
       <div className="space-y-1">
-        <Title className="text-[12px] font-bold uppercase tracking-widest text-white">{text.title}</Title>
-        <p className="text-[11px] leading-5">{text.detail}</p>
+        <Title className="t-small font-bold uppercase tracking-widest text-white">{text.title}</Title>
+        <p className="t-body leading-5">{text.detail}</p>
       </div>
     </section>;
   }
@@ -62,11 +62,11 @@ export const PaymentsDisabledNotice = ({ planId = null, titleAs = 'h2', compact 
     <div className="flex items-start gap-4">
       <ShieldAlert size={22} className="mt-0.5 shrink-0 text-yellow-400" aria-hidden="true" />
       <div className="space-y-3">
-        <Title className="font-serif text-[28px] font-bold text-white md:text-[36px]">{text.title}</Title>
-        <p className="text-[16px] leading-7">{text.detail}</p>
-        <p className="text-[14px] leading-6 text-slate-300">{text.next}</p>
+        <Title className="t-section font-serif font-bold text-white">{text.title}</Title>
+        <p className="t-body leading-7">{text.detail}</p>
+        <p className="t-body leading-6 text-slate-300">{text.next}</p>
         {plan && (
-          <p className="text-[14px] leading-6 text-slate-300">
+          <p className="t-body leading-6 text-slate-300">
             {text.plan}: <span className="font-bold text-white">{plan.name}</span>
             {' — '}
             <span className="font-bold text-white">{formatUsd(plan.monthlyUsd)}</span> {text.perMonth}
@@ -75,8 +75,8 @@ export const PaymentsDisabledNotice = ({ planId = null, titleAs = 'h2', compact 
       </div>
     </div>
     <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-4">
-      <Link to="/#plans" className="inline-flex min-h-11 items-center border border-white/30 px-5 text-[14px] font-semibold hover:border-[#D4AF37] hover:text-[#D4AF37]">{text.plans}</Link>
-      <Link to={requestHref} className="inline-flex min-h-11 items-center bg-[#C5A059] px-5 text-[14px] font-semibold text-[#05070A] hover:bg-[#D6B874]">
+      <Link to="/#plans" className="t-body inline-flex min-h-11 items-center border border-white/30 px-5 font-semibold hover:border-[#D4AF37] hover:text-[#D4AF37]">{text.plans}</Link>
+      <Link to={requestHref} className="t-body inline-flex min-h-11 items-center bg-[#C5A059] px-5 font-semibold text-[#05070A] hover:bg-[#D6B874]">
         {plan ? text.requestPlan : text.request}
       </Link>
     </div>

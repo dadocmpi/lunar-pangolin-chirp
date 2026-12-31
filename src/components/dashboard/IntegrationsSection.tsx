@@ -56,13 +56,13 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
     <section className={cn("space-y-5", className)} aria-labelledby="integrations-title">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+          <span className="t-label block font-black uppercase tracking-[0.4em] text-[#C5A059]">
             {t("accountsPage.integrations.eyebrow")}
           </span>
-          <h2 id="integrations-title" className="mt-2 text-xl font-black uppercase tracking-tight text-white">
+          <h2 id="integrations-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
             {t("accountsPage.integrations.title")}
           </h2>
-          <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-slate-500">
+          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
             {t("accountsPage.integrations.subtitle")}
           </p>
         </div>
@@ -71,7 +71,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           variant="outline"
           onClick={tradovate.refresh}
           disabled={tradovate.loading}
-          className="h-10 rounded-none border-white/15 bg-transparent px-4 text-[9px] font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
+          className="t-label h-10 rounded-none border-white/15 bg-transparent px-4 font-black uppercase tracking-widest text-slate-200 hover:bg-white/5 hover:text-white"
         >
           {tradovate.loading
             ? <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -92,13 +92,13 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           : <ShieldOff size={16} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />}
         <div>
-          <p className="text-[9px] font-black uppercase tracking-widest">
+          <p className="t-label font-black uppercase tracking-widest">
             {t("onboarding.executionTitle")}:{" "}
             {executionEnabled
               ? t("paymentCard.statuses.active")
               : t("onboarding.executionDisabled")}
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+          <p className="t-body mt-1 leading-relaxed text-slate-400">
             {t("onboarding.executionBody")}
           </p>
         </div>
@@ -108,10 +108,10 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
         <div className="flex items-start gap-3 border border-amber-500/25 bg-amber-500/[0.06] p-4 text-amber-300">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
-            <p className="text-[9px] font-black uppercase tracking-widest">
+            <p className="t-label font-black uppercase tracking-widest">
               {t("accountsPage.integrations.disabled")}
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+            <p className="t-body mt-1 leading-relaxed text-slate-400">
               {t("accountsPage.states.integrationUnavailableBody")}
             </p>
           </div>
@@ -122,10 +122,10 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
         <div className="flex items-start gap-3 border border-amber-500/25 bg-amber-500/[0.06] p-4 text-amber-300">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
-            <p className="text-[9px] font-black uppercase tracking-widest">
+            <p className="t-label font-black uppercase tracking-widest">
               {t("accountsPage.states.integrationUnavailableTitle")}
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+            <p className="t-body mt-1 leading-relaxed text-slate-400">
               {t("accountsPage.states.integrationUnavailableBody")}
             </p>
           </div>
@@ -140,10 +140,10 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                 <Plug size={17} className="text-[#C5A059]" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-[12px] font-black uppercase tracking-widest text-white">
+                <h3 className="t-card font-black uppercase tracking-widest text-white">
                   {t("accountsPage.integrations.tradovate")}
                 </h3>
-                <p className="mt-0.5 text-[9px] uppercase tracking-widest text-slate-500">
+                <p className="t-label mt-0.5 uppercase tracking-widest text-slate-500">
                   {t("accountsPage.integrations.status")}:{" "}
                   {t(integrationStatusLabelKey(
                     resolveIntegrationStatus({
@@ -167,7 +167,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
               type="button"
               onClick={() => setConnectOpen(true)}
               disabled={tradovate.loading}
-              className="h-10 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+              className="t-label h-10 rounded-none bg-[#C5A059] px-4 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
             >
               <Plug size={14} aria-hidden="true" />
               {tradovate.connected
@@ -177,7 +177,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           </div>
 
           <div className="border-b border-white/[0.06] bg-yellow-950/10 px-5 py-3">
-            <p className="text-[10px] leading-relaxed text-slate-400">
+            <p className="t-body leading-relaxed text-slate-400">
               {t("phase1.tradovateNotice")} {t("phase1.tradovateLiveDisabled")}.
             </p>
           </div>
@@ -185,14 +185,14 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           {tradovate.loading && tradovate.integrations.length === 0 ? (
             <div className="flex items-center gap-2 p-6 text-slate-400">
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-              <span className="text-[10px] uppercase tracking-widest">
+              <span className="t-label uppercase tracking-widest">
                 {t("accountsPage.integrations.loading")}
               </span>
             </div>
           ) : tradovate.integrations.length === 0 ? (
             <div className="p-6 text-center">
               <Unplug className="mx-auto text-slate-700" size={30} aria-hidden="true" />
-              <p className="mt-3 text-[11px] uppercase tracking-widest text-slate-500">
+              <p className="t-label mt-3 uppercase tracking-widest text-slate-500">
                 {t("accountsPage.integrations.notConnected")}
               </p>
             </div>
@@ -211,10 +211,10 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                     className="flex flex-col gap-3 border-b border-white/[0.04] p-5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[12px] font-black uppercase tracking-tight text-white">
+                      <p className="t-small truncate font-black uppercase tracking-tight text-white">
                         {integration.label ?? integration.accountSpec ?? String(integration.accountId)}
                       </p>
-                      <p className="mt-1 text-[9px] uppercase tracking-widest text-slate-500">
+                      <p className="t-label mt-1 uppercase tracking-widest text-slate-500">
                         {t("accountsPage.integrations.environment")}: {integration.environment}
                       </p>
                     </div>
@@ -228,7 +228,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
             </ul>
           )}
 
-          <p className="border-t border-white/[0.06] p-5 text-[9px] uppercase leading-relaxed tracking-widest text-slate-500">
+          <p className="t-label border-t border-white/[0.06] p-5 uppercase leading-relaxed tracking-widest text-slate-500">
             {t("accountsPage.integrations.readOnlyNote")}
           </p>
         </div>

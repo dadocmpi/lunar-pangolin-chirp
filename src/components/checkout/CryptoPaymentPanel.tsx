@@ -61,7 +61,7 @@ export default function CryptoPaymentPanel({
     <div className="space-y-4 border border-white/10 bg-white/[0.02] p-5">
       <div className="flex items-center gap-3">
         <Bitcoin size={18} className="text-[#C5A059]" aria-hidden="true" />
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+        <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">
           {t("checkout.crypto")}
         </h3>
       </div>
@@ -74,7 +74,7 @@ export default function CryptoPaymentPanel({
       </CheckoutNotice>
 
       {configLoading && networks.length === 0 && (
-        <p className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-slate-400">
+        <p className="t-label flex items-center gap-2 uppercase tracking-widest text-slate-400">
           <Loader2 size={14} className="animate-spin" aria-hidden="true" />
           {t("checkout.loading")}
         </p>
@@ -85,7 +85,7 @@ export default function CryptoPaymentPanel({
           <p>{t("checkoutPage.manualReviewAction.noDestination")}</p>
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
-            className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+            className="t-label mt-2 inline-block font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
             {t("checkoutPage.contactSupport")}
           </a>
@@ -94,7 +94,7 @@ export default function CryptoPaymentPanel({
               type="button"
               variant="outline"
               onClick={onRetry}
-              className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+              className="t-label mt-3 h-10 rounded-none border-[#C5A059]/60 font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
             >
               <RotateCw size={14} aria-hidden="true" />
               {t("checkoutPage.retry")}
@@ -107,7 +107,7 @@ export default function CryptoPaymentPanel({
         <div className="space-y-2">
           <label
             htmlFor="checkout-crypto-network"
-            className="text-[10px] font-bold uppercase tracking-widest text-slate-400"
+            className="t-label font-bold uppercase tracking-widest text-slate-400"
           >
             {t("checkoutPage.crypto.assetLabel")}
           </label>
@@ -116,7 +116,7 @@ export default function CryptoPaymentPanel({
             value={selectedNetwork ?? ""}
             onChange={(e) => onSelectNetwork(e.target.value)}
             disabled={Boolean(payment)}
-            className="h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 text-[13px] font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60 disabled:opacity-60"
+            className="t-small h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60 disabled:opacity-60"
           >
             {networks.map((n) => (
               <option key={n.id} value={n.id}>
@@ -126,7 +126,7 @@ export default function CryptoPaymentPanel({
             ))}
           </select>
           {selected?.label && (
-            <p className="text-[9px] uppercase tracking-widest text-slate-500">
+            <p className="t-label uppercase tracking-widest text-slate-500">
               {selected.label}
             </p>
           )}
@@ -139,7 +139,7 @@ export default function CryptoPaymentPanel({
           onClick={onCreate}
           disabled={busy || disabled || !selectedNetwork}
           aria-busy={busy}
-          className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
+          className="t-label h-12 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
           {t("checkoutPage.crypto.createInstruction")}
@@ -147,7 +147,7 @@ export default function CryptoPaymentPanel({
       )}
 
       {configUnavailable && networks.length > 0 && (
-        <p className="text-[9px] uppercase tracking-widest text-slate-500">
+        <p className="t-label uppercase tracking-widest text-slate-500">
           {t("checkoutPage.configUnavailable")}
         </p>
       )}
@@ -158,17 +158,17 @@ export default function CryptoPaymentPanel({
 
           {response?.deposit_address && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.crypto.destinationLabel")}
               </p>
-              <p className="break-all font-mono text-[11px] text-slate-200">
+              <p className="t-body break-all font-mono text-slate-200">
                 {response.deposit_address}
               </p>
               <CopyButton value={response.deposit_address} labelKey="checkoutPage.copy" />
             </div>
           )}
 
-          <dl className="grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-2">
+          <dl className="t-small grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.crypto.networkLabel")}
@@ -203,19 +203,19 @@ export default function CryptoPaymentPanel({
 
           {destination?.memo && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.crypto.memoLabel")}
               </p>
-              <p className="break-all font-mono text-[11px] text-slate-200">{destination.memo}</p>
+              <p className="t-body break-all font-mono text-slate-200">{destination.memo}</p>
               <CopyButton value={destination.memo} labelKey="checkoutPage.copy" />
             </div>
           )}
 
           <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-            <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
               {t("checkoutPage.crypto.verificationLabel")}
             </p>
-            <p className="text-[11px] leading-relaxed text-slate-200">
+            <p className="t-body leading-relaxed text-slate-200">
               {destination?.verification_instructions ?? t("checkoutPage.crypto.verificationDefault")}
             </p>
           </div>

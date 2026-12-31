@@ -116,10 +116,10 @@ const Navbar = () => {
           className="landing-logo"
         />
         <div className="flex flex-col leading-none">
-          <span className="text-[18px] md:text-[20px] font-black text-white tracking-tighter font-sans">
+          <span className="t-card font-black text-white tracking-tighter font-sans">
             BRAXEL
           </span>
-          <span className="text-[#D4AF37] text-[8px] md:text-[9px] font-bold tracking-[0.3em]">MARKETS</span>
+          <span className="t-label text-[#D4AF37] font-bold tracking-[0.3em]">MARKETS</span>
         </div>
       </Link>
 
@@ -128,7 +128,7 @@ const Navbar = () => {
           <Link
             key={link.path}
             to={link.path}
-            className="relative text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase font-tech group hover:text-white transition-colors"
+            className="t-label relative font-bold text-slate-400 tracking-[0.2em] uppercase font-tech group hover:text-white transition-colors"
           >
             {link.name}
             <span className="absolute bottom-[-6px] left-0 w-0 h-[1px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />
@@ -138,7 +138,7 @@ const Navbar = () => {
 
       <div className="hidden lg:flex items-center gap-3 xl:gap-6">
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 text-[10px] font-bold text-slate-300 tracking-[0.15em] uppercase font-tech hover:text-[#D4AF37] transition-colors outline-none group">
+          <DropdownMenuTrigger className="t-label flex items-center gap-2 font-bold text-slate-300 tracking-[0.15em] uppercase font-tech hover:text-[#D4AF37] transition-colors outline-none group">
             <Globe size={12} className="group-hover:rotate-12 transition-transform" />
             {i18n.language.toUpperCase()}
             <ChevronDown size={10} className="opacity-50" />
@@ -155,7 +155,7 @@ const Navbar = () => {
                     key={lang.code}
                     onClick={() => changeLanguage(lang.code)} 
                     className={cn(
-                      "hover:bg-[#D4AF37] hover:text-black cursor-pointer text-[9px] font-bold tracking-widest p-3 rounded-none transition-colors",
+                      "t-label hover:bg-[#D4AF37] hover:text-black cursor-pointer font-bold tracking-widest p-3 rounded-none transition-colors",
                       i18n.language === lang.code && "bg-white/5 text-[#D4AF37]"
                     )}
                   >
@@ -178,12 +178,12 @@ const Navbar = () => {
               className="bg-[#080B12] border-white/10 text-white rounded-none min-w-[200px] z-[1100]"
             >
               <div className="px-4 py-3 border-b border-white/10">
-                <p className="text-[9px] font-bold text-slate-500 tracking-widest uppercase mb-1">{t('nav.sessionActive')}</p>
-                <p className="text-[11px] text-slate-300 truncate">{userEmail}</p>
+                <p className="t-label font-bold text-slate-500 tracking-widest uppercase mb-1">{t('nav.sessionActive')}</p>
+                <p className="t-body text-slate-300 truncate">{userEmail}</p>
               </div>
               <DropdownMenuItem 
                 onClick={() => navigate('/dashboard')}
-                className="hover:bg-[#D4AF37] hover:text-black cursor-pointer text-[11px] font-bold tracking-wide p-4 rounded-none transition-colors focus:bg-[#D4AF37] focus:text-black"
+                className="t-label hover:bg-[#D4AF37] hover:text-black cursor-pointer font-bold tracking-wide p-4 rounded-none transition-colors focus:bg-[#D4AF37] focus:text-black"
               >
                 <LayoutDashboard size={14} className="mr-3" />
                 {t('nav.accessDashboard')}
@@ -191,7 +191,7 @@ const Navbar = () => {
               <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem 
                 onClick={handleLogout}
-                className="hover:bg-red-600 hover:text-white cursor-pointer text-[11px] font-bold tracking-wide p-4 rounded-none transition-colors text-red-400 focus:bg-red-600 focus:text-white"
+                className="t-label hover:bg-red-600 hover:text-white cursor-pointer font-bold tracking-wide p-4 rounded-none transition-colors text-red-400 focus:bg-red-600 focus:text-white"
               >
                 <LogOut size={14} className="mr-3" />
                 {t('nav.logout')}
@@ -202,7 +202,7 @@ const Navbar = () => {
           <>
             <Link 
               to="/login" 
-              className="text-[10px] font-bold text-white tracking-[0.2em] uppercase font-tech hover:text-[#D4AF37] transition-colors duration-300"
+              className="t-label font-bold text-white tracking-[0.2em] uppercase font-tech hover:text-[#D4AF37] transition-colors duration-300"
             >
               {t('nav.login')}
             </Link>
@@ -222,7 +222,7 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className="text-[14px] font-medium text-white tracking-[0.04em] uppercase font-tech"
+              className="t-body font-medium text-white tracking-[0.04em] uppercase font-tech"
               onClick={() => setIsOpen(false)}
             >
               {link.name}
@@ -231,14 +231,14 @@ const Navbar = () => {
           <div className="h-px bg-white/5 w-full" />
           
           <div className="space-y-4">
-            <p className="text-[9px] font-bold text-slate-500 tracking-widest uppercase">{t('nav.selectLanguage')}</p>
+            <p className="t-label font-bold text-slate-500 tracking-widest uppercase">{t('nav.selectLanguage')}</p>
             <div className="grid grid-cols-2 gap-4">
               {supportedLanguages.map((lang) => (
                 <button 
                   key={lang.code}
                   onClick={() => changeLanguage(lang.code)} 
                   className={cn(
-                    "text-[10px] font-bold tracking-widest text-left py-2", 
+                    "t-label font-bold tracking-widest text-left py-2", 
                     i18n.language === lang.code ? "text-[#D4AF37]" : "text-slate-400"
                   )}
                 >
@@ -253,20 +253,20 @@ const Navbar = () => {
               <>
                 <button 
                   onClick={() => { navigate('/dashboard'); setIsOpen(false); }}
-                  className="block w-full text-left text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech"
+                  className="t-label block w-full text-left font-bold text-white tracking-[0.3em] uppercase font-tech"
                 >
                   {t('nav.accessDashboard')}
                 </button>
                 <button 
                   onClick={() => { handleLogout(); setIsOpen(false); }}
-                  className="block w-full text-left text-[11px] font-bold text-red-400 tracking-[0.3em] uppercase font-tech"
+                  className="t-label block w-full text-left font-bold text-red-400 tracking-[0.3em] uppercase font-tech"
                 >
                   {t('nav.logout')}
                 </button>
               </>
             ) : (
               <>
-                <Link to="/login" onClick={() => setIsOpen(false)} className="block text-[11px] font-bold text-white tracking-[0.3em] uppercase font-tech">
+                <Link to="/login" onClick={() => setIsOpen(false)} className="t-label block font-bold text-white tracking-[0.3em] uppercase font-tech">
                   {t('nav.login')}
                 </Link>
               </>

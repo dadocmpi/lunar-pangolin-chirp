@@ -35,7 +35,7 @@ export default function CopyButton({
       variant="outline"
       onClick={copy}
       className={
-        "h-9 gap-2 rounded-none border-white/15 bg-transparent px-3 text-[10px] font-bold uppercase tracking-widest text-slate-300 hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] " +
+        "t-label h-9 gap-2 rounded-none border-white/15 bg-transparent px-3 font-bold uppercase tracking-widest text-slate-300 hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A]" +
         (className ?? "")
       }
       aria-live="polite"

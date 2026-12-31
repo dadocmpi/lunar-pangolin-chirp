@@ -306,8 +306,8 @@ const ActivateAccountView = () => {
     return (
       <div className="p-10 border border-dashed border-white/10 bg-[#1A1A1A] text-center space-y-4">
         <AlertTriangle size={28} className="mx-auto text-yellow-500" />
-        <p className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">{t("onboarding.errors.loadFailed")}</p>
-        <Button onClick={load} className="bg-white/10 hover:bg-white/20 text-white rounded-none h-11 px-5 text-[10px] font-black uppercase tracking-widest">
+        <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t("onboarding.errors.loadFailed")}</p>
+        <Button onClick={load} className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest">
           {t("operatorActivations.refresh")}
         </Button>
       </div>
@@ -318,17 +318,17 @@ const ActivateAccountView = () => {
     <div className={cn("p-6 border", toneClass[statusTone(latest.status)])}>
       <div className="flex items-center gap-3 mb-2">
         <StatusIcon status={latest.status} />
-        <p className="text-[11px] font-bold uppercase tracking-widest">{t(statusLabelKey(latest.status))}</p>
+        <p className="t-label font-bold uppercase tracking-widest">{t(statusLabelKey(latest.status))}</p>
       </div>
-      <p className="text-[11px] text-slate-400">
+      <p className="t-body text-slate-400">
         {firmName(latest.firm)} · {latest.plan_name} · {latest.account_login}
       </p>
       {latest.braxel_plan_name && (
-        <p className="text-[10px] text-slate-500 mt-1">{t("onboarding.planLabel")}: {latest.braxel_plan_name}</p>
+        <p className="t-body text-slate-500 mt-1">{t("onboarding.planLabel")}: {latest.braxel_plan_name}</p>
       )}
       {(latest.operator_note || latest.suspended_reason || latest.disconnected_reason) && (
-        <p className="text-[11px] text-slate-300 mt-3 p-3 bg-black/30 border border-white/10">
-          <span className="font-bold uppercase tracking-widest text-[9px] block mb-1">{t("activation.operatorNote")}</span>
+        <p className="t-body text-slate-300 mt-3 p-3 bg-black/30 border border-white/10">
+          <span className="t-label font-bold uppercase tracking-widest block mb-1">{t("activation.operatorNote")}</span>
           {latest.operator_note ?? latest.suspended_reason ?? latest.disconnected_reason}
         </p>
       )}
@@ -338,17 +338,17 @@ const ActivateAccountView = () => {
   return (
     <div className="space-y-8">
       <div>
-        <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t("onboarding.eyebrow")}</span>
-        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t("onboarding.title")}</h2>
-        <p className="text-slate-500 text-[12px] mt-2 max-w-2xl leading-relaxed">{t("onboarding.intro")}</p>
+        <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">{t("onboarding.eyebrow")}</span>
+        <h2 className="t-section font-black uppercase tracking-tighter">{t("onboarding.title")}</h2>
+        <p className="t-body text-slate-500 mt-2 max-w-2xl leading-relaxed">{t("onboarding.intro")}</p>
       </div>
 
       {/* Disclosures — always visible in the onboarding flow. */}
       <div className="p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/5">
-        <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#D4AF37] mb-4">{t("onboarding.disclosuresTitle")}</h3>
+        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-[#D4AF37] mb-4">{t("onboarding.disclosuresTitle")}</h3>
         <ul className="space-y-2">
           {DISCLOSURE_KEYS.map((key) => (
-            <li key={key} className="flex items-start gap-2 text-[11px] text-slate-300 leading-relaxed">
+            <li key={key} className="t-body flex items-start gap-2 text-slate-300 leading-relaxed">
               <span className="text-[#D4AF37] mt-0.5" aria-hidden="true">·</span>
               <span>{t(key)}</span>
             </li>
@@ -359,27 +359,27 @@ const ActivateAccountView = () => {
       {/* Package + payment status, both server-derived. */}
       <div className="p-6 bg-[#1A1A1A] border border-white/10 space-y-4">
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.packageTitle")}</h3>
-          <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">{t("onboarding.packageBody")}</p>
+          <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.packageTitle")}</h3>
+          <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("onboarding.packageBody")}</p>
         </div>
         {entitlement?.planName && (
-          <p className="text-[13px] font-bold text-[#D4AF37]">{entitlement.planName}</p>
+          <p className="t-body font-bold text-[#D4AF37]">{entitlement.planName}</p>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t("onboarding.paymentTitle")}</span>
+          <span className="t-label font-bold uppercase tracking-widest text-slate-500">{t("onboarding.paymentTitle")}</span>
           <span className={cn(
-            "px-3 py-1 text-[9px] font-bold uppercase tracking-widest border",
+            "t-label px-3 py-1 font-bold uppercase tracking-widest border",
             entitled ? "border-emerald-500/30 text-emerald-500" : "border-yellow-500/30 text-yellow-500",
           )}>
             {t(paymentReasonLabelKey(entitlement?.reason))}
           </span>
         </div>
         {entitlement?.paymentId && (
-          <p className="text-[9px] text-slate-600 break-all">{t("onboarding.paymentIdLabel")}: {entitlement.paymentId}</p>
+          <p className="t-body text-slate-600 break-all">{t("onboarding.paymentIdLabel")}: {entitlement.paymentId}</p>
         )}
         {!entitled && (
           <Link to="/pricing">
-            <Button className="bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 text-[10px] font-black uppercase tracking-widest">
+            <Button className="t-label bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 font-black uppercase tracking-widest">
               {t("onboarding.choosePlan")}
             </Button>
           </Link>
@@ -388,9 +388,9 @@ const ActivateAccountView = () => {
 
       {/* Execution capability is never offered in this phase. */}
       <div className="p-6 bg-white/[0.02] border border-white/10">
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.executionTitle")}</h3>
-        <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">{t("onboarding.executionBody")}</p>
-        <span className="inline-block mt-3 px-3 py-1 text-[9px] font-bold uppercase tracking-widest border border-slate-500/30 text-slate-400">
+        <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.executionTitle")}</h3>
+        <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("onboarding.executionBody")}</p>
+        <span className="t-label inline-block mt-3 px-3 py-1 font-bold uppercase tracking-widest border border-slate-500/30 text-slate-400">
           {t("onboarding.executionDisabled")}
         </span>
       </div>
@@ -409,71 +409,71 @@ const ActivateAccountView = () => {
 
           {step === "disabled" && (
             <div className="p-8 border border-slate-500/30 bg-slate-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-300 mb-2">{t("onboarding.title")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("activation.errors.disabled")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-slate-300 mb-2">{t("onboarding.title")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("activation.errors.disabled")}</p>
             </div>
           )}
 
           {step === "suspended" && (
             <div className="p-6 border border-orange-500/30 bg-orange-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-orange-300 mb-2">{t("onboarding.suspendedTitle")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("onboarding.suspendedBody")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-orange-300 mb-2">{t("onboarding.suspendedTitle")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("onboarding.suspendedBody")}</p>
             </div>
           )}
 
           {step === "rejected" && (
             <div className="p-6 border border-red-500/30 bg-red-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-red-300 mb-2">{t("onboarding.rejectedTitle")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("onboarding.rejectedBody")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-red-300 mb-2">{t("onboarding.rejectedTitle")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("onboarding.rejectedBody")}</p>
             </div>
           )}
 
           {isDisconnected(latest?.status) && (
             <div className="p-6 border border-slate-500/30 bg-slate-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-300 mb-2">{t("onboarding.disconnectedTitle")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("onboarding.disconnectedBody")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-slate-300 mb-2">{t("onboarding.disconnectedTitle")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("onboarding.disconnectedBody")}</p>
             </div>
           )}
 
           {step === "awaiting_review" && (
             <div className="p-10 border border-dashed border-white/10 bg-[#1A1A1A] text-center">
               <FileText size={32} className="mx-auto text-slate-700 mb-4" />
-              <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t("activation.pendingHint")}</p>
+              <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t("activation.pendingHint")}</p>
             </div>
           )}
 
           {step === "payment_required" && (
             <div className="p-8 border border-yellow-500/30 bg-yellow-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-yellow-300 mb-2">{t("onboarding.paymentRequiredTitle")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("onboarding.paymentRequiredBody")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-yellow-300 mb-2">{t("onboarding.paymentRequiredTitle")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("onboarding.paymentRequiredBody")}</p>
             </div>
           )}
 
           {step === "info_needed" && (
             <div className="p-6 border border-orange-500/30 bg-orange-500/[0.06]">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-orange-300 mb-2">{t("onboarding.status.info_requested")}</h3>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{t("onboarding.infoNeededBody")}</p>
+              <h3 className="t-card font-bold uppercase tracking-widest text-orange-300 mb-2">{t("onboarding.status.info_requested")}</h3>
+              <p className="t-body text-slate-400 leading-relaxed">{t("onboarding.infoNeededBody")}</p>
             </div>
           )}
 
           {(step === "form" || step === "info_needed") && (
             <form onSubmit={submit} className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
               <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.linkTitle")}</h3>
-                <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">{t("onboarding.linkBody")}</p>
+                <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.linkTitle")}</h3>
+                <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("onboarding.linkBody")}</p>
               </div>
 
               <div className="p-5 border border-[#D4AF37]/30 bg-[#D4AF37]/5 flex items-start gap-3">
                 <AlertTriangle className="text-[#D4AF37] shrink-0 mt-0.5" size={18} aria-hidden="true" />
-                <p className="text-[11px] text-slate-300 leading-relaxed">{t("activation.noPasswordNotice")}</p>
+                <p className="t-body text-slate-300 leading-relaxed">{t("activation.noPasswordNotice")}</p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.firmLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.firmLabel")}</label>
                 <select
                   value={firmId}
                   onChange={(e) => setFirmId(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 h-14 px-4 text-[12px] font-bold uppercase tracking-widest text-white outline-none appearance-none"
+                  className="t-small w-full bg-white/5 border border-white/10 h-14 px-4 font-bold uppercase tracking-widest text-white outline-none appearance-none"
                 >
                   {config.firms.map((f) => (
                     <option key={f.id} value={f.id} className="bg-[#1A1A1A]">{f.name}</option>
@@ -482,42 +482,42 @@ const ActivateAccountView = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.planNameLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.planNameLabel")}</label>
                 <Input
                   value={planName}
                   onChange={(e) => setPlanName(e.target.value)}
                   placeholder={t("activation.planNamePlaceholder")}
-                  className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                  className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.accountLoginLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.accountLoginLabel")}</label>
                 <Input
                   value={accountLogin}
                   onChange={(e) => setAccountLogin(e.target.value)}
                   placeholder={t("activation.accountLoginPlaceholder")}
-                  className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                  className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                 />
-                <p className="text-[9px] text-slate-500">{t("activation.accountLoginHint")}</p>
+                <p className="t-body text-slate-500">{t("activation.accountLoginHint")}</p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.purchaseEmailLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.purchaseEmailLabel")}</label>
                 <Input
                   type="email"
                   value={purchaseEmail}
                   onChange={(e) => setPurchaseEmail(e.target.value)}
                   placeholder={t("activation.purchaseEmailPlaceholder")}
-                  className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                  className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.receiptLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.receiptLabel")}</label>
                 <label className="flex items-center gap-3 h-14 px-4 bg-white/5 border border-white/10 cursor-pointer hover:border-[#D4AF37]/40 transition-colors">
                   <Upload size={16} className="text-[#D4AF37]" />
-                  <span className="text-[11px] text-slate-300 truncate">
+                  <span className="t-small text-slate-300 truncate">
                     {receipt ? receipt.name : t("activation.receiptPlaceholder")}
                   </span>
                   <input
@@ -527,16 +527,16 @@ const ActivateAccountView = () => {
                     className="hidden"
                   />
                 </label>
-                <p className="text-[9px] text-slate-500">{t("activation.receiptHint")}</p>
+                <p className="t-body text-slate-500">{t("activation.receiptHint")}</p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t("activation.noteLabel")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.noteLabel")}</label>
                 <Textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={t("activation.notePlaceholder")}
-                  className="bg-white/5 border-white/10 rounded-none min-h-[100px] text-[13px] text-white"
+                  className="t-small bg-white/5 border-white/10 rounded-none min-h-[100px] text-white"
                 />
               </div>
 
@@ -553,7 +553,7 @@ const ActivateAccountView = () => {
                       onCheckedChange={(v) => item.set(v === true)}
                       className="mt-0.5 border-white/30 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:text-black"
                     />
-                    <span className="text-[11px] text-slate-300 leading-relaxed">{item.label}</span>
+                    <span className="t-small text-slate-300 leading-relaxed">{item.label}</span>
                   </label>
                 ))}
               </div>
@@ -561,13 +561,13 @@ const ActivateAccountView = () => {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
+                className="t-label w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black uppercase tracking-[0.2em]"
               >
                 {submitting ? <Loader2 size={16} className="me-2 animate-spin" /> : <Send size={16} className="me-2" />}
                 {t("activation.submit")}
               </Button>
 
-              <p className="text-[10px] text-slate-500 leading-relaxed border-t border-white/5 pt-4">
+              <p className="t-body text-slate-500 leading-relaxed border-t border-white/5 pt-4">
                 {t("activation.riskDraft")}
               </p>
             </form>
@@ -577,18 +577,18 @@ const ActivateAccountView = () => {
 
       {history.length > 1 && (
         <div className="space-y-3">
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">{t("onboarding.historyTitle")}</h3>
+          <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-500">{t("onboarding.historyTitle")}</h3>
           <div className="space-y-2">
             {history.map((row) => (
               <div key={row.id} className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5">
                 <div className="flex items-center gap-3">
                   <StatusIcon status={row.status} />
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest">{firmName(row.firm)} · {row.plan_name}</p>
-                    <p className="text-[9px] text-slate-500">{row.submitted_at ?? row.created_at}</p>
+                    <p className="t-label font-bold uppercase tracking-widest">{firmName(row.firm)} · {row.plan_name}</p>
+                    <p className="t-body text-slate-500">{row.submitted_at ?? row.created_at}</p>
                   </div>
                 </div>
-                <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
+                <span className="t-label font-bold uppercase tracking-widest text-slate-400">
                   {t(statusLabelKey(row.status))}
                 </span>
               </div>

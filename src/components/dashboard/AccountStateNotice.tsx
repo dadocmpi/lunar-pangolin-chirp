@@ -130,10 +130,10 @@ const AccountStateNotice = ({ account, className }: Props) => {
         <ToneIcon tone={notice.tone} />
       </span>
       <div className="min-w-0">
-        <p className="text-[9px] font-black uppercase tracking-widest">
+        <p className="t-label font-black uppercase tracking-widest">
           {t(notice.title)}
         </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+        <p className="t-body mt-1 leading-relaxed text-slate-400">
           {t(notice.body)}
         </p>
       </div>

@@ -54,11 +54,11 @@ export default function BankTransferPanel({
     if (!value) return null;
     return (
       <div className="flex flex-col gap-1 border-b border-white/5 py-2 last:border-0">
-        <dt className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+        <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
           {t(labelKey)}
         </dt>
         <dd className="flex flex-wrap items-center justify-between gap-2">
-          <span className="break-all font-mono text-[11px] text-slate-200">{value}</span>
+          <span className="t-small break-all font-mono text-slate-200">{value}</span>
           {copyable ? <CopyButton value={value} /> : null}
         </dd>
       </div>
@@ -69,18 +69,18 @@ export default function BankTransferPanel({
     <div className="space-y-4 border border-white/10 bg-white/[0.02] p-5">
       <div className="flex items-center gap-3">
         <Landmark size={18} className="text-[#C5A059]" aria-hidden="true" />
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+        <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">
           {t("checkout.wiseTransfer")}
         </h3>
       </div>
 
-      <p className="flex items-start gap-2 text-[10px] leading-relaxed text-slate-400">
+      <p className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
         <Clock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-500" />
         {t("checkoutPage.bank.settlementNote")}
       </p>
 
       {configLoading && (
-        <p className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-slate-400">
+        <p className="t-label flex items-center gap-2 uppercase tracking-widest text-slate-400">
           <Loader2 size={14} className="animate-spin" aria-hidden="true" />
           {t("checkout.loading")}
         </p>
@@ -91,7 +91,7 @@ export default function BankTransferPanel({
           <p>{t("checkoutPage.bank.destinationMissing")}</p>
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
-            className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+            className="t-label mt-2 inline-block font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
             {t("checkoutPage.contactSupport")}
           </a>
@@ -100,7 +100,7 @@ export default function BankTransferPanel({
               type="button"
               variant="outline"
               onClick={onRetry}
-              className="mt-3 h-10 rounded-none border-[#C5A059]/60 text-[10px] font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
+              className="t-label mt-3 h-10 rounded-none border-[#C5A059]/60 font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059]/10"
             >
               <RotateCw size={14} aria-hidden="true" />
               {t("checkoutPage.retry")}
@@ -115,7 +115,7 @@ export default function BankTransferPanel({
           onClick={onCreate}
           disabled={busy}
           aria-busy={busy}
-          className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
+          className="t-label h-12 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
           {t("checkoutPage.bank.createInstruction")}
@@ -123,7 +123,7 @@ export default function BankTransferPanel({
       )}
 
       {configUnavailable && !payment && (
-        <p className="text-[9px] uppercase tracking-widest text-slate-500">
+        <p className="t-label uppercase tracking-widest text-slate-500">
           {t("checkoutPage.configUnavailable")}
         </p>
       )}
@@ -134,14 +134,14 @@ export default function BankTransferPanel({
 
           {wise?.payment_link && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.bank.paymentLinkLabel")}
               </p>
               <a
                 href={wise.payment_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 break-all font-mono text-[11px] text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                className="t-small inline-flex items-center gap-2 break-all font-mono text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
               >
                 {wise.payment_link}
                 <ExternalLink size={12} aria-hidden="true" />
@@ -151,10 +151,10 @@ export default function BankTransferPanel({
 
           {wise?.recipient_name && (
             <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.bank.recipientLabel")}
               </p>
-              <p className="text-[11px] text-slate-200">{wise.recipient_name}</p>
+              <p className="t-body text-slate-200">{wise.recipient_name}</p>
             </div>
           )}
 
@@ -171,25 +171,25 @@ export default function BankTransferPanel({
 
           {wise?.reference_instructions && (
             <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.bank.referenceInstructionsLabel")}
               </p>
-              <p className="text-[11px] leading-relaxed text-slate-200">
+              <p className="t-body leading-relaxed text-slate-200">
                 {wise.reference_instructions}
               </p>
             </div>
           )}
 
           <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-            <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
               {t("checkoutPage.bank.verificationLabel")}
             </p>
-            <p className="text-[11px] leading-relaxed text-slate-200">
+            <p className="t-body leading-relaxed text-slate-200">
               {wise?.verification_instructions ?? t("checkoutPage.bank.verificationDefault")}
             </p>
           </div>
 
-          <dl className="grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-2">
+          <dl className="t-small grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="border border-white/10 p-3">
               <dt className="font-bold uppercase tracking-widest text-slate-500">
                 {t("checkoutPage.bank.amountToSendLabel")}
@@ -216,14 +216,14 @@ export default function BankTransferPanel({
               <p>{t("checkoutPage.bank.destinationMissing")}</p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="mt-2 inline-block text-[10px] font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                className="t-label mt-2 inline-block font-bold uppercase tracking-widest text-[#C5A059] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
               >
                 {t("checkoutPage.contactSupport")}
               </a>
             </CheckoutNotice>
           )}
 
-          <p className="text-[9px] uppercase tracking-widest text-slate-600">
+          <p className="t-label uppercase tracking-widest text-slate-600">
             {t("checkoutPage.bank.notPaidNotice")}
           </p>
 

@@ -148,15 +148,15 @@ const PerformancePanel = ({
             ))}
           </div>
         </div>
-        <div className="flex items-center gap-4 mt-4 text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+        <div className="t-label flex items-center gap-4 mt-4 text-slate-500 font-bold uppercase tracking-widest">
           <span className="flex items-center gap-1">
-            <span className="w-3 h-3 bg-emerald-500/70" /> {t("terminal.calendarProfit")}
+            <span className="w-3.5 h-3.5 bg-emerald-500/70" /> {t("terminal.calendarProfit")}
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-3 h-3 bg-red-500/70" /> {t("terminal.calendarLoss")}
+            <span className="w-3.5 h-3.5 bg-red-500/70" /> {t("terminal.calendarLoss")}
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-3 h-3 bg-white/[0.02] border border-white/10" /> {t("terminal.calendarNone")}
+            <span className="w-3.5 h-3.5 bg-white/[0.02] border border-white/10" /> {t("terminal.calendarNone")}
           </span>
         </div>
       </Panel>

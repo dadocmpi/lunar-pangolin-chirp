@@ -170,7 +170,7 @@ const CheckoutSuccess = () => {
       <div className="min-h-screen bg-[#05070A] text-white">
         <Navbar />
         <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
-          <h1 className="mb-8 text-3xl font-black uppercase tracking-tight md:text-4xl">
+          <h1 className="t-hero mb-8 font-black uppercase tracking-tight">
             {t("checkoutPage.title")}
           </h1>
           <PaymentsDisabledNotice />
@@ -184,7 +184,7 @@ const CheckoutSuccess = () => {
     return (
       <div className="min-h-screen bg-[#05070A] flex flex-col items-center justify-center gap-6 text-white">
         <Loader2 className="animate-spin text-[#C5A059]" size={48} />
-        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">
+        <p className="t-label font-bold uppercase tracking-[0.3em] text-[#C5A059]">
           {t("checkoutSuccess.verifying")}
         </p>
       </div>
@@ -198,18 +198,18 @@ const CheckoutSuccess = () => {
         <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
           <Link
             to="/pricing"
-            className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-[#C5A059] mb-12 transition-colors"
+            className="t-label inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 hover:text-[#C5A059] mb-12 transition-colors"
           >
             <ArrowLeft size={14} /> {t("checkoutSuccess.backToPricing")}
           </Link>
           <div className="bg-[#080B12] border border-white/10 p-8 max-w-2xl">
             <div className="flex items-center gap-3 mb-4 text-yellow-300">
               <ShieldAlert size={20} />
-              <h1 className="text-lg font-bold uppercase tracking-widest">
+              <h1 className="t-hero font-bold uppercase tracking-widest">
               {t("checkoutSuccess.couldNotVerify")}
             </h1>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="t-body text-slate-400 leading-relaxed">
               {lookupError ?? t("checkoutSuccess.couldNotVerifyDesc")}
             </p>
           </div>
@@ -237,24 +237,24 @@ const CheckoutSuccess = () => {
                 <CheckCircle2 size={32} className="text-emerald-400" />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-emerald-400 block">
+                <span className="t-label font-bold uppercase tracking-[0.4em] text-emerald-400 block">
                 {t("checkoutSuccess.verifiedBadge")}
               </span>
-              <h1 className="text-3xl font-black uppercase tracking-tighter">
+              <h1 className="t-hero font-black uppercase tracking-tighter">
                 {t("checkoutSuccess.paymentCompleted")}
               </h1>
               </div>
             </div>
 
-            <p className="text-[12px] text-slate-300 leading-relaxed">
+            <p className="t-body text-slate-300 leading-relaxed">
             {t("checkoutSuccess.activationNotice")}
           </p>
 
             <div className="p-4 bg-[#D4AF37]/5 border border-[#D4AF37]/30">
-              <p className="text-[11px] text-slate-300 leading-relaxed">{t("onboarding.afterCheckout")}</p>
+              <p className="t-body text-slate-300 leading-relaxed">{t("onboarding.afterCheckout")}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[10px] font-bold uppercase tracking-widest">
+            <div className="t-label grid grid-cols-1 md:grid-cols-2 gap-4 font-bold uppercase tracking-widest">
               <div className="p-4 bg-white/[0.02] border border-white/10">
                 <p className="text-slate-500">{t("checkoutSuccess.paymentId")}</p>
                 <p className="text-slate-200 break-all mt-1">{pendingPaymentId}</p>
@@ -269,16 +269,16 @@ const CheckoutSuccess = () => {
 
             <div className="p-4 bg-white/[0.02] border border-dashed border-white/10 flex items-start gap-3">
               <ShieldCheck size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-              <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
               {t("checkoutSuccess.securityNotice")}
             </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild className="bg-[#C5A059] hover:bg-[#C5A059]/80 text-white rounded-none h-12 px-6 text-[11px] font-black uppercase tracking-[0.2em]">
+              <Button asChild className="t-label bg-[#C5A059] hover:bg-[#C5A059]/80 text-white rounded-none h-12 px-6 font-black uppercase tracking-[0.2em]">
                 <Link to="/dashboard">{t("checkoutSuccess.goToDashboard")}</Link>
               </Button>
-              <Button asChild variant="outline" className="rounded-none h-12 px-6 text-[11px] font-black uppercase tracking-[0.2em] border-white/10 text-white hover:bg-white/5">
+              <Button asChild variant="outline" className="t-label rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] border-white/10 text-white hover:bg-white/5">
                 <Link to="/contact">{t("checkoutSuccess.contactSupport")}</Link>
               </Button>
             </div>
@@ -298,21 +298,21 @@ const CheckoutSuccess = () => {
           <div className="flex items-center gap-4">
             <Loader2 className="animate-spin text-[#C5A059]" size={32} />
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#C5A059] block">
+              <span className="t-label font-bold uppercase tracking-[0.4em] text-[#C5A059] block">
               {t("checkoutSuccess.verifyingBadge")}
             </span>
-            <h1 className="text-3xl font-black uppercase tracking-tighter">
+            <h1 className="t-hero font-black uppercase tracking-tighter">
               {t("checkoutSuccess.paymentReceived")}
             </h1>
             </div>
           </div>
 
-          <p className="text-[12px] text-slate-300 leading-relaxed">
+          <p className="t-body text-slate-300 leading-relaxed">
             {t("checkoutSuccess.beingVerified")}
           </p>
 
           {serverStatus?.status && (
-            <div className="p-4 bg-white/[0.02] border border-white/10 text-[10px] font-bold uppercase tracking-widest">
+            <div className="t-label p-4 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest">
               <p className="text-slate-500">{t("checkoutSuccess.currentStatus")}</p>
               <p className="text-slate-200 mt-1">{String(serverStatus.status)}</p>
             </div>
@@ -324,19 +324,19 @@ const CheckoutSuccess = () => {
               onClick={reconcileNow}
               disabled={reconciling}
               aria-busy={reconciling}
-              className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-6"
+              className="t-label h-12 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-6"
             >
               {reconciling && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
               {t("checkoutSuccess.checkAgain")}
             </Button>
-            <p className="text-[9px] uppercase tracking-widest text-slate-600 leading-relaxed">
+            <p className="t-label uppercase tracking-widest text-slate-600 leading-relaxed">
               {t("checkoutSuccess.checkAgainNote")}
             </p>
           </div>
 
           <div className="p-4 bg-white/[0.02] border border-dashed border-white/10 flex items-start gap-3">
             <ShieldCheck size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-            <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
               {t("checkoutSuccess.urlSecurityNotice")}
             </p>
           </div>

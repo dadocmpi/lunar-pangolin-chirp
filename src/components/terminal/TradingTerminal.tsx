@@ -79,21 +79,21 @@ const TradingTerminal = () => {
           />
           {terminal.connected && (
             <>
-              <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <span className="t-label font-bold uppercase tracking-widest text-slate-500">
                 {t("terminal.lastSynced")}: {formatRelative(terminal.lastSyncedAt, locale)}
                 {terminal.cached && ` · ${t("terminal.cached")}`}
               </span>
               <Button
                 onClick={onRefresh}
                 disabled={refreshing}
-                className="bg-white/10 hover:bg-white/20 text-white rounded-none h-10 text-[10px] font-black uppercase tracking-widest disabled:opacity-40"
+                className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-10 font-black uppercase tracking-widest disabled:opacity-40"
               >
                 <RefreshCw size={14} className={cn("me-2", refreshing && "animate-spin")} />
                 {t("tradovate.refresh")}
               </Button>
               <Button
                 onClick={() => setPanelOpen(true)}
-                className="bg-white/10 hover:bg-white/20 text-white rounded-none h-10 text-[10px] font-black uppercase tracking-widest"
+                className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-10 font-black uppercase tracking-widest"
               >
                 <Settings2 size={14} className="me-2" />
                 {t("tradovate.manageConnection")}
@@ -108,18 +108,18 @@ const TradingTerminal = () => {
           <div className="w-16 h-16 mx-auto bg-[#D4AF37]/10 flex items-center justify-center mb-6">
             <Plug size={28} className="text-[#D4AF37]" aria-hidden="true" />
           </div>
-          <h3 className="text-lg font-black uppercase tracking-tight">{t("tradovate.emptyTitle")}</h3>
-          <p className="text-[12px] text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
+          <h3 className="t-card font-black uppercase tracking-tight">{t("tradovate.emptyTitle")}</h3>
+          <p className="t-body text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
             {t("tradovate.emptyBody")}
           </p>
           <Button
             onClick={() => setPanelOpen(true)}
-            className="mt-8 bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 px-8 font-black text-[11px] uppercase tracking-[0.2em]"
+            className="t-label mt-8 bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]"
           >
             <Plug size={16} className="me-2" />
             {t("tradovate.connectCta")}
           </Button>
-          <p className="text-[10px] text-slate-600 mt-5">{t("tradovate.emptyHint")}</p>
+          <p className="t-body text-slate-600 mt-5">{t("tradovate.emptyHint")}</p>
         </div>
       )}
 
@@ -151,10 +151,10 @@ const TradingTerminal = () => {
           {terminal.trades.length === 0 && !terminal.loading && (
             <div className="p-12 bg-[#1A1A1A] border border-white/10 text-center">
               <Activity size={32} className="mx-auto text-slate-600 mb-4" aria-hidden="true" />
-              <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest">
+              <p className="t-small text-slate-400 font-bold uppercase tracking-widest">
                 {t("tradovate.noFills")}
               </p>
-              <p className="text-[10px] text-slate-600 mt-2">{t("tradovate.noFillsHint")}</p>
+              <p className="t-body text-slate-600 mt-2">{t("tradovate.noFillsHint")}</p>
             </div>
           )}
 

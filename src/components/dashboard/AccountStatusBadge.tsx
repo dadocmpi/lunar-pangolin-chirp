@@ -30,7 +30,7 @@ interface Props {
 const AccountStatusBadge = ({ label, tone = "neutral", className, icon }: Props) => (
   <span
     className={cn(
-      "inline-flex items-center gap-1.5 border px-2 py-1 text-[9px] font-black uppercase tracking-widest",
+      "t-label inline-flex items-center gap-1.5 border px-2 py-1 font-black uppercase tracking-widest",
       TONE_CLASSES[tone],
       className,
     )}

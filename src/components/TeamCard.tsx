@@ -27,13 +27,13 @@ const TeamCard = ({ name, role, bio, photo }: TeamCardProps) => {
             }}
           />
         ) : null}
-        <div className="avatar-fallback hidden w-full h-full flex items-center justify-center text-[#D4AF37] text-4xl font-serif font-bold">
+        <div className="t-hero avatar-fallback hidden w-full h-full flex items-center justify-center text-[#D4AF37] font-serif font-bold">
           {name.split(' ').map(n => n[0]).join('')}
         </div>
       </div>
-      <h3 className="text-[14px] font-bold uppercase tracking-[0.15em] mb-2 text-white">{name}</h3>
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-6">{role}</p>
-      <p className="text-slate-500 text-[12px] leading-relaxed max-w-xs">{bio}</p>
+      <h3 className="t-card font-bold uppercase tracking-[0.15em] mb-2 text-white">{name}</h3>
+      <p className="t-label font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-6">{role}</p>
+      <p className="t-body text-slate-500 leading-relaxed max-w-xs">{bio}</p>
     </div>
   );
 };

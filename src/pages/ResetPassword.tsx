@@ -188,7 +188,7 @@ const ResetPassword = () => {
   };
 
   const inputClass =
-    'pl-12 bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]';
+    't-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]';
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#05070A] p-8">
@@ -197,10 +197,10 @@ const ResetPassword = () => {
           <Link to="/" className="inline-flex items-center gap-3.5 mb-8">
             <img src="/logo-white.svg" alt="Braxel Markets" className="h-10 w-auto object-contain" />
           </Link>
-          <h1 className="text-3xl font-black text-white uppercase tracking-tighter">
+          <h1 className="t-hero font-black text-white uppercase tracking-tighter">
             {t('auth.resetTitle')}
           </h1>
-          <p className="text-slate-500 text-xs mt-2">{t('auth.resetSubtitle')}</p>
+          <p className="t-body text-slate-500 mt-2">{t('auth.resetSubtitle')}</p>
         </div>
 
         {phase === 'loading' && (
@@ -212,12 +212,12 @@ const ResetPassword = () => {
         {phase === 'invalid' && (
           <div className="space-y-6 text-center">
             <AlertCircle className="mx-auto text-red-400" size={40} />
-            <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
+            <p className="t-label text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
               {t(invalidKey)}
             </p>
             <Button
               onClick={() => navigate('/login', { replace: true })}
-              className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em]"
             >
               {t('authCallback.goToLogin')}
             </Button>
@@ -227,7 +227,7 @@ const ResetPassword = () => {
         {phase === 'ready' && (
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <label className="t-label font-bold text-slate-400 uppercase tracking-widest">
                 {t('auth.newPassword')}
               </label>
               <div className="relative">
@@ -245,7 +245,7 @@ const ResetPassword = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <label className="t-label font-bold text-slate-400 uppercase tracking-widest">
                 {t('auth.confirmNewPassword')}
               </label>
               <div className="relative">
@@ -265,7 +265,7 @@ const ResetPassword = () => {
             <Button
               type="submit"
               disabled={saving}
-              className="w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {saving ? <Loader2 className="animate-spin" /> : (
                 <span className="inline-flex items-center gap-2">

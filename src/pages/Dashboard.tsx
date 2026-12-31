@@ -549,8 +549,8 @@ const DashboardInner = () => {
             >
               <LogoBraxel size="md" className="opacity-95 transition-opacity group-hover:opacity-100" />
               <span className="flex flex-col leading-none">
-                <span className="text-[13px] font-black tracking-[0.34em] text-white">BRAXEL</span>
-                <span className="mt-1 text-[8px] font-semibold tracking-[0.52em] text-[#C5A059]">MARKETS</span>
+                <span className="t-small font-black tracking-[0.34em] text-white">BRAXEL</span>
+                <span className="t-label mt-1 font-semibold tracking-[0.52em] text-[#C5A059]">MARKETS</span>
               </span>
             </Link>
 
@@ -588,7 +588,7 @@ const DashboardInner = () => {
                   to={item.path}
                   aria-current={activeView === item.id ? 'page' : undefined}
                   className={cn(
-                    "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                    "t-label relative flex h-12 shrink-0 items-center gap-2 px-4 font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                     activeView === item.id
                       ? "text-white"
                       : "text-slate-500 hover:text-slate-200",
@@ -607,7 +607,7 @@ const DashboardInner = () => {
                   <button
                     type="button"
                     className={cn(
-                      "relative flex h-12 shrink-0 items-center gap-2 px-4 text-[10px] font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                      "t-label relative flex h-12 shrink-0 items-center gap-2 px-4 font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                       ['performance', 'tradovate', 'activate'].includes(activeView)
                         ? "text-white"
                         : "text-slate-500 hover:text-slate-200",
@@ -638,7 +638,7 @@ const DashboardInner = () => {
                     <DropdownMenuItem
                       key={item.id}
                       onClick={() => setActiveView(item.id)}
-                      className="cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black"
+                      className="t-label cursor-pointer rounded-none p-3 font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black"
                     >
                       <span className="me-3" aria-hidden="true">{item.icon}</span>
                       {item.label}
@@ -698,13 +698,13 @@ const DashboardInner = () => {
             {activeView === 'payments' && (
               <div className="space-y-8">
                 <div>
-                  <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+                  <span className="t-label block font-black uppercase tracking-[0.4em] text-[#C5A059]">
                     {t('accountsPage.activity.eyebrow')}
                   </span>
-                  <h1 className="mt-2 text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
+                  <h1 className="t-hero mt-2 font-black uppercase tracking-tight text-white">
                     {t('accountsPage.activity.title')}
                   </h1>
-                  <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-400">
+                  <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
                     {t('accountsPage.activity.subtitle')}
                   </p>
                 </div>
@@ -767,9 +767,9 @@ const DashboardInner = () => {
             {activeView === 'activate' && !activationAvailable && (
               <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
-                <h2 className="mt-4 text-2xl font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
-                <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-slate-400">{t('phase1.depositsUnavailable')}</p>
-                <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+                <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.depositsUnavailable')}</p>
+                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
               </div>
             )}
 
@@ -780,25 +780,25 @@ const DashboardInner = () => {
             {activeView === 'performance' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.analytics')}</span>
-                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.performanceTitle')}</h2>
+                  <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.analytics')}</span>
+                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.performanceTitle')}</h2>
                 </div>
 
                 <PerformancePanel stats={tradeStats} locale={locale} />
 
                 <div className="bg-[#0A0E15] border border-white/10 p-8">
-                  <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500 mb-6">{t('dashboard.monthlyReturns')}</h3>
+                  <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-500 mb-6">{t('dashboard.monthlyReturns')}</h3>
                   {performance.monthlyReturns.length === 0 ? (
                     <div className="p-10 border border-dashed border-white/10 text-center">
-                      <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t('dashboard.noPerformanceData')}</p>
-                      <p className="text-slate-600 text-[10px] mt-2">{t('dashboard.noPerformanceDataHint')}</p>
+                      <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noPerformanceData')}</p>
+                      <p className="t-body text-slate-600 mt-2">{t('dashboard.noPerformanceDataHint')}</p>
                     </div>
                   ) : (
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
                       {performance.monthlyReturns.map((r) => (
                         <div key={r.month} className="text-center p-4 bg-white/[0.02] border border-white/5">
-                          <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mb-2">{formatMonthLabel(r.month)}</p>
-                          <p className={cn("text-sm font-bold", r.value >= 0 ? "text-emerald-500" : "text-red-500")}>
+                          <p className="t-label text-slate-500 font-bold uppercase tracking-widest mb-2">{formatMonthLabel(r.month)}</p>
+                          <p className={cn("t-body font-bold", r.value >= 0 ? "text-emerald-500" : "text-red-500")}>
                             {r.value >= 0 ? '+' : ''}{convertPrice(r.value)}
                           </p>
                         </div>
@@ -813,9 +813,9 @@ const DashboardInner = () => {
             {activeView === 'withdraw' && (
               <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
-                <h2 className="mt-4 text-2xl font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
-                <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-slate-400">{t('phase1.withdrawalsUnavailable')}</p>
-                <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+                <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.withdrawalsUnavailable')}</p>
+                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
               </div>
             )}
 
@@ -823,47 +823,47 @@ const DashboardInner = () => {
             {activeView === 'auditlog' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
-                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h2>
-                  <p className="text-slate-500 text-[12px] mt-2">{t('dashboard.auditLogDesc')}</p>
+                  <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
+                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h2>
+                  <p className="t-body text-slate-500 mt-2">{t('dashboard.auditLogDesc')}</p>
                 </div>
 
                 {auditLog.length === 0 ? (
                   <div className="p-12 border border-dashed border-white/10 bg-[#0A0E15] text-center">
                     <Activity size={32} className="mx-auto text-slate-700 mb-4" />
-                    <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">{t('dashboard.noAuditLog')}</p>
+                    <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noAuditLog')}</p>
                   </div>
                 ) : (
                 <div className="bg-[#0A0E15] border border-white/10 overflow-x-auto">
                   <table className="w-full min-w-[600px]">
                     <thead>
                       <tr className="border-b border-white/5">
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.asset')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.type')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.entry')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.exit')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.profit')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.time')}</th>
-                        <th className="text-start p-4 text-[9px] font-bold uppercase tracking-widest text-slate-500">{t('dashboard.status')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.asset')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.type')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.entry')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.exit')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.profit')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.time')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.status')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {auditLog.map((op) => (
                         <tr key={op.id} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
-                          <td className="p-4 text-[11px] font-bold text-white">{op.asset}</td>
+                          <td className="t-small p-4 font-bold text-white">{op.asset}</td>
                           <td className="p-4">
-                            <span className={cn("text-[10px] font-bold uppercase tracking-widest px-2 py-1", op.side === 'long' ? 'text-emerald-500 bg-emerald-500/10' : 'text-red-400 bg-red-500/10')}>
+                            <span className={cn("t-label font-bold uppercase tracking-widest px-2 py-1", op.side === 'long' ? 'text-emerald-500 bg-emerald-500/10' : 'text-red-400 bg-red-500/10')}>
                               {t(`tradovate.side.${op.side}`)}
                             </span>
                           </td>
-                          <td className="p-4 text-[11px] text-slate-300 font-mono">${op.entry}</td>
-                          <td className="p-4 text-[11px] text-slate-300 font-mono">{op.exit === null ? '—' : `$${op.exit}`}</td>
-                          <td className={cn("p-4 text-[11px] font-bold", op.netPnl >= 0 ? "text-emerald-500" : "text-red-400")}>
+                          <td className="t-small p-4 text-slate-300 font-mono">${op.entry}</td>
+                          <td className="t-small p-4 text-slate-300 font-mono">{op.exit === null ? '—' : `$${op.exit}`}</td>
+                          <td className={cn("t-small p-4 font-bold", op.netPnl >= 0 ? "text-emerald-500" : "text-red-400")}>
                             {op.netPnl >= 0 ? '+' : ''}{convertPrice(op.netPnl)}
                           </td>
-                          <td className="p-4 text-[10px] text-slate-500">{formatDateTime(op.time)}</td>
+                          <td className="t-small p-4 text-slate-500">{formatDateTime(op.time)}</td>
                           <td className="p-4">
-                            <span className={cn("text-[9px] font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#C5A059]' : 'text-slate-500')}>
+                            <span className={cn("t-label font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#C5A059]' : 'text-slate-500')}>
                               {t(`dashboard.${op.status}`)}
                             </span>
                           </td>
@@ -880,8 +880,8 @@ const DashboardInner = () => {
             {activeView === 'settings' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.settings')}</span>
-                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t('dashboard.accountSettingsTitle')}</h2>
+                  <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.settings')}</span>
+                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.accountSettingsTitle')}</h2>
                 </div>
 
                 {/* Settings Tabs */}
@@ -895,7 +895,7 @@ const DashboardInner = () => {
                       key={tab.id}
                       onClick={() => setSettingsTab(tab.id)}
                       className={cn(
-                        "flex items-center gap-2 px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all border-b-2 -mb-px",
+                        "t-label flex items-center gap-2 px-6 py-4 font-bold uppercase tracking-widest transition-all border-b-2 -mb-px",
                         settingsTab === tab.id ? "border-[#C5A059] text-white" : "border-transparent text-slate-500 hover:text-white"
                       )}
                     >
@@ -909,31 +909,31 @@ const DashboardInner = () => {
                   <div className="max-w-3xl space-y-8">
                     {/* Name Fields */}
                     <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
+                      <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
                         <User size={16} className="text-[#C5A059]" /> {t('dashboard.personalInformation')}
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.firstName')}</label>
+                          <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.firstName')}</label>
                           <Input
                             value={editFirstName}
                             onChange={(e) => setEditFirstName(e.target.value)}
-                            className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                            className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                           />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.lastName')}</label>
+                          <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.lastName')}</label>
                           <Input
                             value={editLastName}
                             onChange={(e) => setEditLastName(e.target.value)}
-                            className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                            className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                           />
                         </div>
                       </div>
                       <Button
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
+                        className="t-label bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black uppercase tracking-widest"
                       >
                         {savingProfile ? <Loader2 size={16} className="me-2 animate-spin" /> : <Save size={16} className="me-2" />}
                         {t('dashboard.saveChanges')}
@@ -942,36 +942,36 @@ const DashboardInner = () => {
 
                     {/* Email Change */}
                     <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
+                      <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white flex items-center gap-3">
                         <Mail size={16} className="text-[#C5A059]" /> {t('dashboard.emailAddress')}
                       </h3>
-                      <p className="text-[10px] text-slate-400 leading-relaxed">
+                      <p className="t-body text-slate-400 leading-relaxed">
                         {t('dashboard.emailChangeNotice')}
                       </p>
 
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.currentEmail')}</label>
+                        <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.currentEmail')}</label>
                         <div className="flex items-center gap-2 p-4 bg-white/[0.02] border border-white/5">
                           <CheckCircle2 size={14} className="text-emerald-500" />
-                          <span className="text-[12px] text-white">{user?.email}</span>
+                          <span className="t-small text-white">{user?.email}</span>
                         </div>
                       </div>
 
                       {!emailChangeRequested ? (
                         <>
                           <div className="space-y-2">
-                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.newEmailLabel')}</label>
+                            <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.newEmailLabel')}</label>
                             <Input
                               type="email"
                               value={editEmail}
                               onChange={(e) => setEditEmail(e.target.value)}
                               placeholder={t('dashboard.newEmailPlaceholder')}
-                              className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                              className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                             />
                           </div>
                           <Button
                             onClick={handleEmailChange}
-                            className="bg-white/10 hover:bg-white/20 text-white rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
+                            className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-12 font-black uppercase tracking-widest"
                           >
                             <Mail size={16} className="me-2" /> {t('dashboard.sendConfirmationLink')}
                           </Button>
@@ -980,14 +980,14 @@ const DashboardInner = () => {
                         <div className="bg-emerald-500/10 border border-emerald-500/20 p-6">
                           <div className="flex items-center gap-3 mb-2">
                             <CheckCircle2 size={16} className="text-emerald-500" />
-                            <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-500">{t('dashboard.confirmationSent')}</p>
+                            <p className="t-label font-bold uppercase tracking-widest text-emerald-500">{t('dashboard.confirmationSent')}</p>
                           </div>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="t-body text-slate-400">
                             {t('dashboard.emailChangeSentTo', { email: editEmail })}
                           </p>
                           <button
                             onClick={() => setEmailChangeRequested(false)}
-                            className="text-[10px] text-[#C5A059] font-bold uppercase tracking-widest mt-4 hover:underline"
+                            className="t-label text-[#C5A059] font-bold uppercase tracking-widest mt-4 hover:underline"
                           >
                             {t('dashboard.tryDifferentEmail')}
                           </button>
@@ -1014,7 +1014,7 @@ const DashboardInner = () => {
                       {kycStatus === 'rejected' && <XCircle size={24} className="text-red-500 shrink-0" />}
                       {kycStatus === 'pending' && <AlertTriangle size={24} className="text-[#C5A059] shrink-0" />}
                       <div>
-                        <p className={cn("text-[11px] font-bold uppercase tracking-widest",
+                        <p className={cn("t-label font-bold uppercase tracking-widest",
                           kycStatus === 'approved' ? 'text-emerald-500' :
                           kycStatus === 'submitted' ? 'text-yellow-500' :
                           kycStatus === 'rejected' ? 'text-red-500' : 'text-[#C5A059]'
@@ -1024,7 +1024,7 @@ const DashboardInner = () => {
                            kycStatus === 'rejected' ? t('dashboard.kyc.rejected') :
                            t('dashboard.kyc.optionalTitle')}
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">
+                        <p className="t-body text-slate-400 mt-1">
                           {kycStatus === 'approved' ? t('dashboard.kyc.descApproved') :
                            kycStatus === 'submitted' ? t('dashboard.kyc.descSubmitted') :
                            kycStatus === 'rejected' ? t('dashboard.kyc.descRejected') :
@@ -1036,15 +1036,15 @@ const DashboardInner = () => {
                     {/* One verification flow: the withdrawal gate. This tab
                         explains it and links there instead of duplicating it. */}
                     <div className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                      <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">
                         {t('dashboard.kyc.tabInfoTitle')}
                       </h3>
-                      <p className="text-[12px] text-slate-400 leading-relaxed">
+                      <p className="t-body text-slate-400 leading-relaxed">
                         {t('dashboard.kyc.tabInfoBody')}
                       </p>
 
                       <div className="bg-white/[0.02] border border-white/5 p-6">
-                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-white mb-4">
+                        <h4 className="t-card font-bold uppercase tracking-widest text-white mb-4">
                           {t('dashboard.kyc.progressTitle')}
                         </h4>
                         <div className="space-y-4">
@@ -1058,8 +1058,8 @@ const DashboardInner = () => {
                               {item.status === 'approved' && <CheckCircle2 size={16} className="text-emerald-500" />}
                               {item.status === 'submitted' && <Clock size={16} className="text-yellow-500" />}
                               {item.status === 'pending' && <Clock size={16} className="text-slate-500" />}
-                              <span className="text-[11px] font-bold uppercase tracking-widest">{item.step}</span>
-                              <span className={cn("ms-auto text-[9px] font-bold uppercase tracking-widest",
+                              <span className="t-label font-bold uppercase tracking-widest">{item.step}</span>
+                              <span className={cn("t-label ms-auto font-bold uppercase tracking-widest",
                                 item.status === 'approved' ? 'text-emerald-500' :
                                 item.status === 'submitted' ? 'text-yellow-500' :
                                 'text-slate-500'
@@ -1074,7 +1074,7 @@ const DashboardInner = () => {
                       {kycStatus !== 'approved' && (
                         <Button
                           onClick={() => setActiveView('withdraw')}
-                          className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black text-[11px] uppercase tracking-[0.2em]"
+                          className="t-label w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-14 font-black uppercase tracking-[0.2em]"
                         >
                           <FileText size={16} className="me-2" />
                           {t('dashboard.kyc.goToWithdrawal')}
@@ -1096,25 +1096,25 @@ const DashboardInner = () => {
                             <Smartphone size={24} className="text-[#C5A059]" />
                           </div>
                           <div>
-                            <h4 className="text-[11px] font-bold uppercase tracking-widest">{t('dashboard.twoFactor')}</h4>
-                            <p className="text-[9px] text-yellow-500 uppercase tracking-widest">{t('dashboard.notEnabled')}</p>
+                            <h4 className="t-card font-bold uppercase tracking-widest">{t('dashboard.twoFactor')}</h4>
+                            <p className="t-label text-yellow-500 uppercase tracking-widest">{t('dashboard.notEnabled')}</p>
                           </div>
                         </div>
 
-                        <p className="text-slate-500 text-[12px] leading-relaxed">
+                        <p className="t-body text-slate-500 leading-relaxed">
                           {t('dashboard.twoFactorDesc')}
                         </p>
 
                         <div className="bg-white/[0.02] border border-white/5 p-6 text-center">
                           <div className="w-32 h-32 mx-auto bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-                            <p className="text-[9px] text-slate-500 uppercase">{t('dashboard.qrCode')}</p>
+                            <p className="t-label text-slate-500 uppercase">{t('dashboard.qrCode')}</p>
                           </div>
-                          <p className="text-[9px] text-slate-500">{t('dashboard.kyc.scanAuthenticator')}</p>
+                          <p className="t-body text-slate-500">{t('dashboard.kyc.scanAuthenticator')}</p>
                         </div>
 
-                        <Input placeholder={t('dashboard.verificationCodePlaceholder')} className="bg-white/5 border-white/10 rounded-none h-14 text-center text-[18px] font-mono tracking-[0.5em] text-white" />
+                        <Input placeholder={t('dashboard.verificationCodePlaceholder')} className="t-card bg-white/5 border-white/10 rounded-none h-14 text-center font-mono tracking-[0.5em] text-white" />
 
-                        <Button className="w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black text-[10px] uppercase tracking-widest">
+                        <Button className="t-label w-full bg-[#C5A059] hover:bg-[#C5A059]/85 text-black rounded-none h-12 font-black uppercase tracking-widest">
                           {t('dashboard.enable2FA')}
                         </Button>
                       </div>
@@ -1126,20 +1126,20 @@ const DashboardInner = () => {
                             <KeyRound size={24} className="text-slate-400" />
                           </div>
                           <div>
-                            <h4 className="text-[11px] font-bold uppercase tracking-widest">{t('dashboard.kyc.changePassword')}</h4>
-                            <p className="text-[9px] text-slate-500 uppercase tracking-widest">{t('dashboard.kyc.updateCredentials')}</p>
+                            <h4 className="t-card font-bold uppercase tracking-widest">{t('dashboard.kyc.changePassword')}</h4>
+                            <p className="t-label text-slate-500 uppercase tracking-widest">{t('dashboard.kyc.updateCredentials')}</p>
                           </div>
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.kyc.newPassword')}</label>
+                          <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.kyc.newPassword')}</label>
                           <div className="relative">
                             <Input
                               type={showNewPassword ? 'text' : 'password'}
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
                               placeholder={t('dashboard.minPasswordPlaceholder')}
-                              className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white pe-12"
+                              className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white pe-12"
                             />
                             <button
                               type="button"
@@ -1152,20 +1152,20 @@ const DashboardInner = () => {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.kyc.confirmNewPassword')}</label>
+                          <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('dashboard.kyc.confirmNewPassword')}</label>
                           <Input
                             type="password"
                             value={confirmNewPassword}
                             onChange={(e) => setConfirmNewPassword(e.target.value)}
                             placeholder={t('dashboard.confirmPasswordPlaceholder')}
-                            className="bg-white/5 border-white/10 rounded-none h-14 text-[14px] font-medium text-white"
+                            className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                           />
                         </div>
 
                         <Button
                           onClick={handleChangePassword}
                           disabled={changingPassword || !newPassword || !confirmNewPassword}
-                          className="w-full bg-white/10 hover:bg-white/20 text-white rounded-none h-12 font-black text-[10px] uppercase tracking-widest"
+                          className="t-label w-full bg-white/10 hover:bg-white/20 text-white rounded-none h-12 font-black uppercase tracking-widest"
                         >
                           {changingPassword ? <Loader2 size={16} className="me-2 animate-spin" /> : <Lock size={16} className="me-2" />}
                           {t('dashboard.updatePassword')}
@@ -1180,24 +1180,24 @@ const DashboardInner = () => {
                           <CheckCircle2 size={24} className="text-emerald-500" />
                         </div>
                         <div>
-                          <h4 className="text-[11px] font-bold uppercase tracking-widest">{t('dashboard.kyc.emailVerification')}</h4>
-                          <p className="text-[9px] text-emerald-500 uppercase tracking-widest">{t('dashboard.kyc.verified')}</p>
+                          <h4 className="t-card font-bold uppercase tracking-widest">{t('dashboard.kyc.emailVerification')}</h4>
+                          <p className="t-label text-emerald-500 uppercase tracking-widest">{t('dashboard.kyc.verified')}</p>
                         </div>
                       </div>
 
                       <div className="p-4 bg-white/[0.02] border border-white/5">
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">{t('dashboard.kyc.verifiedEmail')}</p>
-                        <p className="text-[12px] text-white">{user?.email}</p>
+                        <p className="t-label text-slate-400 font-bold uppercase tracking-widest mb-1">{t('dashboard.kyc.verifiedEmail')}</p>
+                        <p className="t-body text-white">{user?.email}</p>
                       </div>
                     </div>
 
                     {/* Security Log */}
                     <div className="bg-[#0A0E15] border border-white/10 p-8">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white mb-6">{t('dashboard.kyc.securityActivityLog')}</h3>
+                      <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white mb-6">{t('dashboard.kyc.securityActivityLog')}</h3>
                       {/* No security-event feed exists yet. Rather than invent
                           "login from new device" rows, show an honest empty state. */}
                       <div className="p-8 border border-dashed border-white/10 text-center">
-                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">{t('dashboard.noSecurityEvents')}</p>
+                        <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noSecurityEvents')}</p>
                       </div>
                     </div>
                   </div>
@@ -1207,16 +1207,16 @@ const DashboardInner = () => {
 
             {/* Phase 1 risk disclosure, visible on every dashboard view. */}
             <section className="mt-12 border-t border-white/[0.06] pt-6" aria-label={t('phase1.riskTitle')}>
-              <p className="text-[10px] font-black uppercase tracking-widest text-yellow-600">{t('phase1.riskTitle')}</p>
-              <p className="mt-2 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.riskText')}</p>
-              <p className="mt-1 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
-              <p className="mt-1 max-w-4xl text-[11px] leading-relaxed text-slate-500">{t('phase1.responsibility')}</p>
+              <p className="t-label font-black uppercase tracking-widest text-yellow-600">{t('phase1.riskTitle')}</p>
+              <p className="t-body mt-2 max-w-4xl leading-relaxed text-slate-500">{t('phase1.riskText')}</p>
+              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-500">{t('phase1.responsibility')}</p>
             </section>
         </main>
       </div>
 
       <footer className="relative z-10 border-t border-white/[0.06] bg-[#05070A]">
-        <div className="mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 px-4 py-6 text-[9px] uppercase tracking-[0.22em] text-slate-600 sm:flex-row md:px-8">
+        <div className="t-label mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 px-4 py-6 uppercase tracking-[0.22em] text-slate-600 sm:flex-row md:px-8">
           <span className="font-black tracking-[0.34em] text-slate-500">{t('chatbot.brandName')}</span>
           <span>{new Date().getFullYear()} · {t('footer.rights')}</span>
         </div>
@@ -1237,15 +1237,15 @@ const DashboardUnavailable = () => {
       className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#05070A] px-6 text-center"
     >
       <ShieldAlert className="text-[#C5A059]" size={40} aria-hidden="true" />
-      <h1 className="text-2xl font-black uppercase tracking-tight text-white">
+      <h1 className="t-hero font-black uppercase tracking-tight text-white">
         {t('dashboard.authUnavailableTitle')}
       </h1>
-      <p className="max-w-md text-[12px] leading-relaxed text-slate-400">
+      <p className="t-body max-w-md leading-relaxed text-slate-400">
         {t('dashboard.authUnavailableBody')}
       </p>
       <Link
         to="/contact?topic=access"
-        className="bg-[#C5A059] px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#05070A]"
+        className="t-label bg-[#C5A059] px-6 py-3 font-black uppercase tracking-[0.2em] text-[#05070A]"
       >
         {t('nav.contact')}
       </Link>

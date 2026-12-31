@@ -52,16 +52,16 @@ export default function CheckoutBillingForm({
   return (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h4 className="text-[10px] font-bold uppercase tracking-widest text-white border-l-2 border-[#C5A059] pl-3">
+        <h4 className="t-card font-bold uppercase tracking-widest text-white border-l-2 border-[#C5A059] pl-3">
           {t("checkoutBilling.title")}
         </h4>
-        <p className="text-[9px] text-slate-500 uppercase tracking-widest leading-relaxed">
+        <p className="t-label text-slate-500 uppercase tracking-widest leading-relaxed">
           {t("checkoutBilling.description")}
         </p>
       </div>
 
       <div className="space-y-2">
-        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+        <label className="t-label font-bold text-slate-400 uppercase tracking-widest">
           {t("checkoutBilling.email")}
         </label>
         <div className="relative">
@@ -70,7 +70,7 @@ export default function CheckoutBillingForm({
             type="email"
             value={billing.email}
             onChange={(e) => onChange("email", e.target.value)}
-            className="pl-12 bg-white/5 border-white/10 rounded-none h-12 text-[13px] font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+            className="t-small pl-12 bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
           />
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function CheckoutBillingForm({
           onCheckedChange={(v) => onUpdateProfileChange(v === true)}
           className="mt-0.5 border-white/20 data-[state=checked]:bg-[#C5A059] data-[state=checked]:border-[#C5A059]"
         />
-        <span className="text-[9px] text-slate-400 leading-relaxed uppercase tracking-widest">
+        <span className="t-label text-slate-400 leading-relaxed uppercase tracking-widest">
           {t("checkoutBilling.updateProfile")}
         </span>
       </label>

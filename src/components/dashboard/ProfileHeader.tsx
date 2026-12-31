@@ -62,7 +62,7 @@ const ProfileHeader = ({
   const displayName = name.trim() || t("accountsPage.profile.fallbackName");
   const badge = initials(displayName, email);
   const itemClass =
-    "cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black";
+    "t-label cursor-pointer rounded-none p-3 font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black";
 
   return (
     <div data-profile-header className="relative">
@@ -73,7 +73,7 @@ const ProfileHeader = ({
             aria-label={t("accountsPage.nav.profile")}
             className="group flex h-10 items-center gap-2 rounded-full border border-white/10 bg-[#0A0E15] pe-2.5 ps-1 outline-none transition-colors hover:border-[#C5A059]/40 focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] text-[10px] font-black text-[#E4C980]">
+            <span className="t-small relative flex h-8 w-8 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] font-black text-[#E4C980]">
               {badge || <UserRound size={14} aria-hidden="true" />}
               <span
                 aria-hidden="true"
@@ -94,17 +94,17 @@ const ProfileHeader = ({
         >
           <div className="border-b border-white/10 px-4 py-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] text-[11px] font-black text-[#E4C980]">
+              <span className="t-small flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] font-black text-[#E4C980]">
                 {badge || <UserRound size={15} aria-hidden="true" />}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[12px] font-bold text-white">{displayName}</p>
-                <p className="mt-0.5 truncate text-[10px] text-slate-500">{email}</p>
+                <p className="t-body truncate font-bold text-white">{displayName}</p>
+                <p className="t-body mt-0.5 truncate text-slate-500">{email}</p>
               </div>
             </div>
             <p
               className={cn(
-                "mt-3 inline-flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest",
+                "t-label mt-3 inline-flex items-center gap-1.5 font-black uppercase tracking-widest",
                 profileComplete ? "text-emerald-300" : "text-amber-300",
               )}
             >
@@ -128,7 +128,7 @@ const ProfileHeader = ({
           </DropdownMenuItem>
 
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="rounded-none p-3 text-[10px] font-bold uppercase tracking-widest focus:bg-white/5">
+            <DropdownMenuSubTrigger className="t-label rounded-none p-3 font-bold uppercase tracking-widest focus:bg-white/5">
               <Globe size={14} className="me-3" aria-hidden="true" />
               {t("accountsPage.profile.language")} ({language.toUpperCase()})
             </DropdownMenuSubTrigger>
@@ -138,7 +138,7 @@ const ProfileHeader = ({
                   key={lang.code}
                   onClick={() => i18n.changeLanguage(lang.code)}
                   className={cn(
-                    "cursor-pointer rounded-none p-2.5 text-[10px] font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black",
+                    "t-label cursor-pointer rounded-none p-2.5 font-bold uppercase tracking-widest hover:bg-[#C5A059] hover:text-black focus:bg-[#C5A059] focus:text-black",
                     i18n.language === lang.code && "text-[#E4C980]",
                   )}
                 >
@@ -156,7 +156,7 @@ const ProfileHeader = ({
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem
             onClick={onLogout}
-            className="cursor-pointer rounded-none p-3 text-[10px] font-bold uppercase tracking-widest text-red-400 hover:bg-red-600 hover:text-white focus:bg-red-600 focus:text-white"
+            className="t-label cursor-pointer rounded-none p-3 font-bold uppercase tracking-widest text-red-400 hover:bg-red-600 hover:text-white focus:bg-red-600 focus:text-white"
           >
             <LogOut size={14} className="me-3" aria-hidden="true" />
             {t("nav.logout")}

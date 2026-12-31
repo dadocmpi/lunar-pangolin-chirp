@@ -28,7 +28,7 @@ interface Props {
 function StatusRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 sm:justify-start">
-      <span className="min-w-[7.5rem] text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">
+      <span className="t-label min-w-[7.5rem] font-bold uppercase tracking-[0.18em] text-slate-500">
         {label}
       </span>
       {children}
@@ -54,19 +54,19 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
       aria-labelledby={`account-${account.key}-title`}
     >
       <div className={cn("min-w-0", featured && "lg:w-[34%]")}>
-        <p className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.22em] text-[#C5A059]">
+        <p className="t-label flex items-center gap-1.5 font-black uppercase tracking-[0.22em] text-[#C5A059]">
           <Fingerprint size={12} aria-hidden="true" />
           <span className="break-all">{account.accountId ?? t("accountsPage.section.noAccountId")}</span>
         </p>
         <h3
           id={`account-${account.key}-title`}
-          className="mt-2 truncate text-lg font-black uppercase tracking-tight text-white"
+          className="t-card mt-2 truncate font-black uppercase tracking-tight text-white"
         >
           {planName}
         </h3>
-        <p className="mt-1 text-[11px] font-bold tabular-nums text-slate-300">
+        <p className="t-body mt-1 font-bold tabular-nums text-slate-300">
           {amount}
-          <span className="ms-1 text-[9px] font-bold uppercase tracking-widest text-slate-500">
+          <span className="t-label ms-1 font-bold uppercase tracking-widest text-slate-500">
             {t("accountsPage.card.perMonth")}
           </span>
         </p>
@@ -94,7 +94,7 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
       </div>
 
       <div className={cn("mt-4 flex items-center gap-2 border-t border-white/[0.06] pt-4", featured && "lg:mt-0 lg:w-[22%] lg:flex-col lg:items-stretch lg:border-t-0 lg:border-s lg:border-white/[0.06] lg:ps-6 lg:pt-0")}>
-        <p className="mb-0 flex-1 text-[9px] uppercase tracking-widest text-slate-500 lg:mb-3">
+        <p className="t-label mb-0 flex-1 uppercase tracking-widest text-slate-500 lg:mb-3">
           <span className="block">{t("paymentCard.nextAction")}</span>
           <span className="mt-1 block font-bold text-slate-200">
             {t(nextActionLabelKey(account.nextAction))}
@@ -104,7 +104,7 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
           <Button
             type="button"
             onClick={() => onDetails(account)}
-            className="h-10 rounded-none bg-[#C5A059] px-4 text-[9px] font-black uppercase tracking-[0.18em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0E15]"
+            className="t-label h-10 rounded-none bg-[#C5A059] px-4 font-black uppercase tracking-[0.18em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0E15]"
           >
             {t("accountsPage.section.viewAccount")}
             <ArrowRight size={14} aria-hidden="true" />

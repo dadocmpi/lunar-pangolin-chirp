@@ -41,7 +41,7 @@ const OpenOrders = ({
         <div className="overflow-x-auto -mx-6 px-6">
           <table className="w-full min-w-[720px]">
             <thead>
-              <tr className="border-b border-white/10 text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-500">
                 <th scope="col" className="text-start py-3">{t("terminal.colInstrument")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colSide")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colType")}</th>
@@ -54,32 +54,32 @@ const OpenOrders = ({
             <tbody>
               {working.map((o) => (
                 <tr key={o.orderId} className="border-b border-white/5">
-                  <td className="py-3 text-[11px] font-bold uppercase tracking-widest text-white">
+                  <td className="t-label py-3 font-bold uppercase tracking-widest text-white">
                     {o.symbol || o.root || (o.contractId ?? "—")}
                   </td>
                   <td className="py-3">
                     <span
                       className={cn(
-                        "text-[9px] font-bold uppercase tracking-widest",
+                        "t-label font-bold uppercase tracking-widest",
                         o.action === "Buy" ? "text-emerald-400" : "text-red-400",
                       )}
                     >
                       {o.action ? t(`terminal.action.${o.action}`) : "—"}
                     </span>
                   </td>
-                  <td className="py-3 text-[10px] text-slate-400">
+                  <td className="t-small py-3 text-slate-400">
                     {o.orderType ? t(`terminal.orderType.${o.orderType}`, { defaultValue: o.orderType }) : "—"}
                   </td>
-                  <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                  <td className="t-small py-3 text-end tabular-nums text-slate-300">
                     {o.quantity === null ? "—" : formatNumber(o.quantity, locale)}
                   </td>
-                  <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                  <td className="t-small py-3 text-end tabular-nums text-slate-300">
                     {formatPrice(o.price ?? o.stopPrice, locale)}
                   </td>
-                  <td className="py-3 text-[9px] font-bold uppercase tracking-widest text-[#D4AF37]">
+                  <td className="t-label py-3 font-bold uppercase tracking-widest text-[#D4AF37]">
                     {t(`terminal.orderStatus.${o.ordStatus}`, { defaultValue: o.ordStatus })}
                   </td>
-                  <td className="py-3 text-[10px] text-slate-500">
+                  <td className="t-small py-3 text-slate-500">
                     {formatDateTime(o.timestamp, locale)}
                   </td>
                 </tr>

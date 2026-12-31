@@ -32,7 +32,7 @@ const EXPERIENCE_OPTIONS = [
 ];
 
 const fieldClass =
-  'bg-white/[0.03] border-white/10 rounded-none h-14 text-[12px] font-medium placeholder:text-slate-600 focus:border-[#C5A059] transition-colors';
+  't-small bg-white/[0.03] border-white/10 rounded-none h-14 font-medium placeholder:text-slate-600 focus:border-[#C5A059] transition-colors';
 
 const Contact = () => {
   useDocumentMeta('contact');
@@ -224,13 +224,13 @@ const Contact = () => {
       <section className="relative pt-[130px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="max-w-3xl">
-            <span className="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">
               {isAccess ? 'EARLY ACCESS' : 'SUPPORT'}
             </span>
-            <h1 className="font-serif text-[28px] md:text-[46px] font-bold leading-[1.1] mb-4 tracking-[-0.03em] uppercase">
+            <h1 className="t-hero font-serif font-bold leading-[1.1] mb-4 tracking-[-0.03em] uppercase">
               {isAccess ? 'REQUEST EARLY ACCESS' : 'CONTACT'}
             </h1>
-            <p className="max-w-xl text-[14px] leading-relaxed text-slate-400">
+            <p className="t-body max-w-xl leading-relaxed text-slate-400">
               {isAccess
                 ? 'Tell us who you are, which plan you are considering and where you trade. We review requests and reply by email during business hours. Response times vary.'
                 : 'Send us a message about access, plans or support. We reply by email during business hours. Response times vary.'}
@@ -242,13 +242,13 @@ const Contact = () => {
       <div className="container mx-auto px-6 py-16 md:px-8 md:py-20">
         <section className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
           <div className="flex flex-col justify-center bg-[#080B12] p-8 md:p-12">
-            <h2 className="text-[18px] md:text-[24px] font-serif font-bold uppercase tracking-tight">CONTACT INFO</h2>
+            <h2 className="t-section font-serif font-bold uppercase tracking-tight">CONTACT INFO</h2>
             <div className="mt-8 space-y-8">
               <div className="flex items-start gap-5">
                 <Mail className="mt-1 shrink-0 text-[#C5A059]" size={24} aria-hidden="true" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-white">Email</p>
-                  <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-1 block text-[13px] text-slate-400 hover:text-[#C5A059]">
+                  <p className="t-label font-bold uppercase tracking-[0.25em] text-white">Email</p>
+                  <a href={`mailto:${SUPPORT_EMAIL}`} className="t-small mt-1 block text-slate-400 hover:text-[#C5A059]">
                     {SUPPORT_EMAIL}
                   </a>
                 </div>
@@ -256,8 +256,8 @@ const Contact = () => {
               <div className="flex items-start gap-5">
                 <Clock className="mt-1 shrink-0 text-[#C5A059]" size={24} aria-hidden="true" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-white">Support hours</p>
-                  <p className="mt-1 text-[13px] text-slate-400">Email support during business hours. Response times vary. We do not claim 24/7 coverage.</p>
+                  <p className="t-label font-bold uppercase tracking-[0.25em] text-white">Support hours</p>
+                  <p className="t-body mt-1 text-slate-400">Email support during business hours. Response times vary. We do not claim 24/7 coverage.</p>
                 </div>
               </div>
             </div>
@@ -265,10 +265,10 @@ const Contact = () => {
             <div className="mt-10 border border-yellow-900/30 bg-yellow-950/10 p-4">
               <div className="flex items-start gap-3">
                 <ShieldAlert className="mt-0.5 shrink-0 text-yellow-600" size={16} aria-hidden="true" />
-                <p className="text-[11px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
+                <p className="t-body leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
               </div>
             </div>
-            <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
+            <p className="t-body mt-4 leading-relaxed text-slate-500">
               {PHASE1.phase1Statement} {PHASE1.responsibility}
             </p>
           </div>
@@ -276,9 +276,9 @@ const Contact = () => {
           <div className="bg-[#080B12] p-8 md:p-12">
             {isAccess && status !== 'success' && status !== 'duplicate' && (
               <>
-                <h2 className="text-[18px] font-serif font-bold uppercase tracking-tight mb-2">EARLY ACCESS REQUEST</h2>
+                <h2 className="t-section font-serif font-bold uppercase tracking-tight mb-2">EARLY ACCESS REQUEST</h2>
                 {hasPlan && (
-                  <p className="mb-6 border border-[#C5A059]/30 bg-[#C5A059]/5 p-3 text-[11px] uppercase tracking-[0.18em] text-[#C5A059]">
+                  <p className="t-label mb-6 border border-[#C5A059]/30 bg-[#C5A059]/5 p-3 uppercase tracking-[0.18em] text-[#C5A059]">
                     Selected plan: <span className="text-white">{PLAN_PRICING[planId].name}</span>
                     {' — '}
                     <span className="text-white">{formatUsd(PLAN_PRICING[planId].monthlyUsd)}</span> / month
@@ -286,7 +286,7 @@ const Contact = () => {
                 )}
 
                 {status === 'error' && (
-                  <div role="alert" className="mb-6 border border-red-900/40 bg-red-950/20 p-4 text-[12px] leading-relaxed text-red-300">
+                  <div role="alert" className="t-small mb-6 border border-red-900/40 bg-red-950/20 p-4 leading-relaxed text-red-300">
                     The request was not submitted. You can retry below or email {SUPPORT_EMAIL}. Nothing was charged and no account was created.
                   </div>
                 )}
@@ -305,25 +305,25 @@ const Contact = () => {
 
                   <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     <div>
-                      <label htmlFor="ea-name" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Full name</label>
+                      <label htmlFor="ea-name" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Full name</label>
                       <Input id="ea-name" value={form.fullName} onChange={(e) => update('fullName', e.target.value)} className={fieldClass} aria-invalid={hasError('fullName')} autoComplete="name" />
-                      {hasError('fullName') && <p className="mt-1 text-[10px] text-red-400">Enter your full name (2–120 characters).</p>}
+                      {hasError('fullName') && <p className="t-body mt-1 text-red-400">Enter your full name (2–120 characters).</p>}
                     </div>
                     <div>
-                      <label htmlFor="ea-email" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Email</label>
+                      <label htmlFor="ea-email" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Email</label>
                       <Input id="ea-email" type="email" value={form.email} onChange={(e) => update('email', e.target.value)} className={fieldClass} aria-invalid={hasError('email')} autoComplete="email" />
-                      {hasError('email') && <p className="mt-1 text-[10px] text-red-400">Enter a valid email address.</p>}
+                      {hasError('email') && <p className="t-body mt-1 text-red-400">Enter a valid email address.</p>}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     <div>
-                      <label htmlFor="ea-plan" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Selected plan</label>
+                      <label htmlFor="ea-plan" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Selected plan</label>
                       <select
                         id="ea-plan"
                         value={form.planId}
                         onChange={(e) => update('planId', e.target.value)}
-                        className="h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-[12px] text-white focus:border-[#C5A059] focus:outline-none"
+                        className="t-small h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-white focus:border-[#C5A059] focus:outline-none"
                         aria-invalid={hasError('planId')}
                       >
                         <option value="">Choose a plan</option>
@@ -332,15 +332,15 @@ const Contact = () => {
                         ))}
                         <option value="unsure">Not sure yet</option>
                       </select>
-                      {hasError('planId') && <p className="mt-1 text-[10px] text-red-400">Choose a plan or “Not sure yet”.</p>}
+                      {hasError('planId') && <p className="t-body mt-1 text-red-400">Choose a plan or “Not sure yet”.</p>}
                     </div>
                     <div>
-                      <label htmlFor="ea-country" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Country / jurisdiction</label>
+                      <label htmlFor="ea-country" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Country / jurisdiction</label>
                       <select
                         id="ea-country"
                         value={form.country}
                         onChange={(e) => update('country', e.target.value)}
-                        className="h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-[12px] text-white focus:border-[#C5A059] focus:outline-none"
+                        className="t-small h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-white focus:border-[#C5A059] focus:outline-none"
                         aria-invalid={hasError('country')}
                       >
                         <option value="">Choose a country</option>
@@ -348,17 +348,17 @@ const Contact = () => {
                           <option key={country.code} value={country.code}>{country.name}</option>
                         ))}
                       </select>
-                      {hasError('country') && <p className="mt-1 text-[10px] text-red-400">Choose your country.</p>}
+                      {hasError('country') && <p className="t-body mt-1 text-red-400">Choose your country.</p>}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="ea-experience" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Experience level</label>
+                    <label htmlFor="ea-experience" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Experience level</label>
                     <select
                       id="ea-experience"
                       value={form.experienceLevel}
                       onChange={(e) => update('experienceLevel', e.target.value)}
-                      className="h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-[12px] text-white focus:border-[#C5A059] focus:outline-none"
+                      className="t-small h-14 w-full border border-white/10 bg-white/[0.03] px-3 text-white focus:border-[#C5A059] focus:outline-none"
                       aria-invalid={hasError('experienceLevel')}
                     >
                       <option value="">Choose your experience level</option>
@@ -366,37 +366,37 @@ const Contact = () => {
                         <option key={option.value} value={option.value}>{option.label}</option>
                       ))}
                     </select>
-                    {hasError('experienceLevel') && <p className="mt-1 text-[10px] text-red-400">Choose your experience level.</p>}
+                    {hasError('experienceLevel') && <p className="t-body mt-1 text-red-400">Choose your experience level.</p>}
                   </div>
 
                   <div>
-                    <label htmlFor="ea-message" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Message</label>
+                    <label htmlFor="ea-message" className="t-label mb-1 block font-bold uppercase tracking-[0.2em] text-slate-400">Message</label>
                     <Textarea
                       id="ea-message"
                       value={form.message}
                       onChange={(e) => update('message', e.target.value)}
                       placeholder="What do you want to use Braxel for? Which tools or markets interest you?"
-                      className="min-h-[130px] rounded-none border-white/10 bg-white/[0.03] text-[12px] placeholder:text-slate-600 focus:border-[#C5A059]"
+                      className="t-small min-h-[130px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-600 focus:border-[#C5A059]"
                       aria-invalid={hasError('message')}
                     />
-                    <p className="mt-1 text-[10px] text-slate-600">Do not include passwords, card numbers, bank details or broker credentials.</p>
+                    <p className="t-body mt-1 text-slate-600">Do not include passwords, card numbers, bank details or broker credentials.</p>
                   </div>
 
                   <div className="flex items-center gap-4 border border-white/10 bg-white/[0.02] p-4">
                     <ShieldCheck className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
                     <div className="flex-1">
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
+                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
                       <Input
                         type="number"
                         value={answer}
                         onChange={(e) => setAnswer(e.target.value)}
-                        className="h-10 rounded-none border-white/10 bg-black text-[12px] focus:border-[#C5A059]"
+                        className="t-small h-10 rounded-none border-white/10 bg-black focus:border-[#C5A059]"
                         aria-label="Security answer"
                       />
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-3 text-[11px] leading-relaxed text-slate-500">
+                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-500">
                     <Checkbox
                       checked={privacyAccepted}
                       onCheckedChange={(checked) => setPrivacyAccepted(checked === true)}
@@ -409,17 +409,17 @@ const Contact = () => {
                       {' '}and consent to being contacted about early access.
                     </span>
                   </label>
-                  {hasError('privacyAccepted') && <p className="text-[10px] text-red-400">Privacy consent is required.</p>}
+                  {hasError('privacyAccepted') && <p className="t-body text-red-400">Privacy consent is required.</p>}
 
                   <Button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="h-14 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-black hover:bg-[#D6B874]"
+                    className="t-label h-14 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-black hover:bg-[#D6B874]"
                   >
                     {status === 'loading' ? <Loader2 className="animate-spin" aria-hidden="true" /> : 'Submit early-access request'}
                   </Button>
                 </form>
-                <p className="mt-5 text-[11px] leading-relaxed text-slate-500">
+                <p className="t-body mt-5 leading-relaxed text-slate-500">
                   Prefer an account first?{' '}
                   <Link to="/register" className="text-[#C5A059] hover:text-white">Create an account</Link>
                   {' '}or{' '}
@@ -431,27 +431,27 @@ const Contact = () => {
             {isAccess && (status === 'success' || status === 'duplicate') && (
               <div role="status" className="border border-emerald-700/30 bg-emerald-950/15 p-6 md:p-8">
                 <CheckCircle2 className="text-emerald-400" size={30} aria-hidden="true" />
-                <h2 className="mt-4 text-[20px] font-serif font-bold uppercase tracking-tight">
+                <h2 className="t-section mt-4 font-serif font-bold uppercase tracking-tight">
                   {status === 'duplicate' ? 'Request already received' : 'Request received'}
                 </h2>
-                <p className="mt-3 text-[13px] leading-relaxed text-slate-300">
+                <p className="t-body mt-3 leading-relaxed text-slate-300">
                   {status === 'duplicate'
                     ? 'We already have a recent request for this email and plan. There is no need to submit it again.'
                     : 'Your early-access request was stored and sent to our team. We will review it and reply by email during business hours.'}
                 </p>
                 {requestId && (
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                  <p className="t-label mt-4 uppercase tracking-[0.18em] text-slate-500">
                     Reference: <span className="text-slate-300">{requestId}</span>
                   </p>
                 )}
-                <p className="mt-4 text-[12px] leading-relaxed text-slate-400">
+                <p className="t-body mt-4 leading-relaxed text-slate-400">
                   No payment was taken. No account was created. No capital was received. Access is confirmed only after a human review.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
-                  <Link to="/register" className="text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Create an account</Link>
-                  <Link to="/login" className="text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Sign in</Link>
-                  <Link to="/faq" className="text-[10px] font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Read the FAQ</Link>
-                  <button type="button" onClick={resetAccess} className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400 hover:text-white">
+                  <Link to="/register" className="t-label font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Create an account</Link>
+                  <Link to="/login" className="t-label font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Sign in</Link>
+                  <Link to="/faq" className="t-label font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">Read the FAQ</Link>
+                  <button type="button" onClick={resetAccess} className="t-label font-black uppercase tracking-[0.18em] text-slate-400 hover:text-white">
                     Submit another request
                   </button>
                 </div>
@@ -460,14 +460,14 @@ const Contact = () => {
 
             {!isAccess && (
               <>
-                <h2 className="text-[18px] font-serif font-bold uppercase tracking-tight mb-6">SUPPORT MESSAGE</h2>
+                <h2 className="t-section font-serif font-bold uppercase tracking-tight mb-6">SUPPORT MESSAGE</h2>
                 {supportStatus === 'success' && (
-                  <div role="status" className="mb-6 border border-emerald-700/30 bg-emerald-950/15 p-4 text-[12px] text-emerald-300">
+                  <div role="status" className="t-small mb-6 border border-emerald-700/30 bg-emerald-950/15 p-4 text-emerald-300">
                     Message sent. Our team will reply by email during business hours.
                   </div>
                 )}
                 {supportStatus === 'error' && (
-                  <div role="alert" className="mb-6 border border-red-900/40 bg-red-950/20 p-4 text-[12px] text-red-300">
+                  <div role="alert" className="t-small mb-6 border border-red-900/40 bg-red-950/20 p-4 text-red-300">
                     The message was not sent. Please retry or email {SUPPORT_EMAIL}.
                   </div>
                 )}
@@ -480,22 +480,22 @@ const Contact = () => {
                     <Input type="email" value={support.email} onChange={(e) => setSupport({ ...support, email: e.target.value })} placeholder="EMAIL ADDRESS" className={fieldClass} aria-label="Email" />
                   </div>
                   <Input value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} placeholder="SUBJECT" className={fieldClass} aria-label="Subject" />
-                  <Textarea value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="MESSAGE" className="min-h-[150px] rounded-none border-white/10 bg-white/[0.03] text-[12px] placeholder:text-slate-600 focus:border-[#C5A059]" aria-label="Message" />
+                  <Textarea value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="MESSAGE" className="t-small min-h-[150px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-600 focus:border-[#C5A059]" aria-label="Message" />
                   <div className="flex items-center gap-4 border border-white/10 bg-white/[0.02] p-4">
                     <ShieldCheck className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
                     <div className="flex-1">
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
-                      <Input type="number" value={answer} onChange={(e) => setAnswer(e.target.value)} className="h-10 rounded-none border-white/10 bg-black text-[12px] focus:border-[#C5A059]" aria-label="Security answer" />
+                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
+                      <Input type="number" value={answer} onChange={(e) => setAnswer(e.target.value)} className="t-small h-10 rounded-none border-white/10 bg-black focus:border-[#C5A059]" aria-label="Security answer" />
                     </div>
                   </div>
-                  <label className="flex items-start gap-3 text-[11px] leading-relaxed text-slate-500">
+                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-500">
                     <Checkbox checked={privacyAccepted} onCheckedChange={(checked) => setPrivacyAccepted(checked === true)} className="mt-0.5 border-white/20 data-[state=checked]:bg-[#C5A059] data-[state=checked]:text-black" aria-label="Privacy consent" />
                     <span>
                       I agree to the{' '}
                       <Link to="/privacy" className="underline hover:text-[#C5A059]">Privacy Policy</Link>.
                     </span>
                   </label>
-                  <Button type="submit" disabled={supportStatus === 'loading'} className="h-14 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-black hover:bg-[#D6B874]">
+                  <Button type="submit" disabled={supportStatus === 'loading'} className="t-label h-14 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-black hover:bg-[#D6B874]">
                     {supportStatus === 'loading' ? <Loader2 className="animate-spin" aria-hidden="true" /> : 'Send message'}
                   </Button>
                 </form>

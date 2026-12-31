@@ -79,15 +79,15 @@ const ApplicationCard = ({ application, onActivate, onReject }: ApplicationCardP
     <div className="bg-[#080B12] border border-white/10 rounded-lg p-6">
       <div className="flex justify-between items-start mb-4">
         <div>
-          <h2 className="font-bold text-xl uppercase tracking-tight">
+          <h2 className="t-section font-bold uppercase tracking-tight">
             {application.full_name}
           </h2>
-          <p className="text-[10px] text-slate-400 mt-1">
+          <p className="t-body text-slate-400 mt-1">
             {application.email}
           </p>
         </div>
         <div className="text-right">
-          <span className={`${statusColor} font-bold text-[10px] uppercase tracking-wider`}>
+          <span className={`t-label ${statusColor} font-bold uppercase tracking-wider`}>
             {statusText}
           </span>
         </div>
@@ -95,38 +95,38 @@ const ApplicationCard = ({ application, onActivate, onReject }: ApplicationCardP
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <p className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t('operator.plan')}
           </p>
-          <p className="text-[10px] text-slate-400">
+          <p className="t-body text-slate-400">
             {application.plan_key.charAt(0).toUpperCase() + application.plan_key.slice(1)}
           </p>
         </div>
 
         <div className="space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <p className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t('operator.amount')}
           </p>
-          <p className="text-[10px] font-bold text-[#C5A059]">
+          <p className="t-body font-bold text-[#C5A059]">
             {formatUsd(getPlanPricing(application.plan_key).monthlyUsd)}
           </p>
         </div>
 
         <div className="space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <p className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t('operator.country')}
           </p>
-          <p className="text-[10px] text-slate-400">
+          <p className="t-body text-slate-400">
             {application.country}
           </p>
         </div>
 
         {application.customer_note && (
           <div className="space-y-2">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t('operator.customer_note')}
             </p>
-            <p className="text-[10px] text-slate-400 italic max-w-[300px]">
+            <p className="t-body text-slate-400 italic max-w-[300px]">
               {application.customer_note}
             </p>
           </div>
@@ -156,10 +156,10 @@ const ApplicationCard = ({ application, onActivate, onReject }: ApplicationCardP
       {showRejectModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-[#080B12] border border-white/10 rounded-lg p-6 w-full max-w-md">
-            <h2 className="text-2xl font-bold uppercase tracking-tight mb-4">
+            <h2 className="t-section font-bold uppercase tracking-tight mb-4">
               {t('operator.reject_application')}
             </h2>
-            <p className="text-[10px] text-slate-400 mb-4">
+            <p className="t-body text-slate-400 mb-4">
               {t('operator.reject_reason_prompt')}
             </p>
             <textarea

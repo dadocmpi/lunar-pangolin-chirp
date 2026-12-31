@@ -26,8 +26,8 @@ function Tile({ label, value, icon, tone }: { label: string; value: number; icon
   return (
     <div className="flex items-center justify-between gap-3 bg-[#0A0E15] px-5 py-4">
       <div>
-        <span className="block text-[9px] font-black uppercase tracking-[0.22em] text-slate-500">{label}</span>
-        <span className="mt-1 block text-2xl font-black leading-none tabular-nums tracking-tight text-white">{value}</span>
+        <span className="t-label block font-black uppercase tracking-[0.22em] text-slate-500">{label}</span>
+        <span className="t-card mt-1 block font-black leading-none tabular-nums tracking-tight text-white">{value}</span>
       </div>
       <span className={cn("shrink-0", tone)} aria-hidden="true">{icon}</span>
     </div>
@@ -46,7 +46,7 @@ function DomainLink({
   return (
     <Link
       to={to}
-      className="group flex items-center justify-between gap-3 border border-white/[0.06] bg-[#0A0E15] px-5 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-slate-300 transition-colors hover:border-[#C5A059]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+      className="t-label group flex items-center justify-between gap-3 border border-white/[0.06] bg-[#0A0E15] px-5 py-4 font-black uppercase tracking-[0.18em] text-slate-300 transition-colors hover:border-[#C5A059]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
     >
       <span className="flex items-center gap-3">
         <span className="text-[#C5A059]" aria-hidden="true">{icon}</span>
@@ -68,21 +68,21 @@ const OverviewSection = ({ accounts, loading, onAccounts }: Props) => {
     <section className="space-y-8" aria-labelledby="overview-title">
       <div className="flex flex-col gap-5 border-b border-white/[0.06] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-[#C5A059]">
+          <span className="t-label flex items-center gap-2 font-black uppercase tracking-[0.4em] text-[#C5A059]">
             <span aria-hidden="true" className="h-px w-6 bg-[#C5A059]/60" />
             {t("accountsPage.overview.eyebrow")}
           </span>
-          <h1 id="overview-title" className="mt-3 text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
+          <h1 id="overview-title" className="t-hero mt-3 font-black uppercase tracking-tight text-white">
             {t("accountsPage.overview.heading")}
           </h1>
-          <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-slate-400">
+          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("accountsPage.overview.subtitle")}
           </p>
         </div>
         <Button
           type="button"
           onClick={onAccounts}
-          className="h-10 rounded-none bg-[#C5A059] px-5 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
+          className="t-label h-10 rounded-none bg-[#C5A059] px-5 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85"
         >
           {t("accountsPage.nav.accounts")}
           <ArrowUpRight size={14} aria-hidden="true" />
@@ -103,9 +103,9 @@ const OverviewSection = ({ accounts, loading, onAccounts }: Props) => {
         </div>
       ) : (
         <div className="border border-dashed border-white/10 bg-[#0A0E15] px-6 py-10 text-center">
-          <h2 className="text-lg font-black uppercase tracking-tight text-white">{t("accountsPage.section.emptyTitle")}</h2>
-          <p className="mx-auto mt-2 max-w-md text-[12px] leading-relaxed text-slate-500">{t("accountsPage.section.emptyBody")}</p>
-          <Button asChild className="mt-5 h-10 rounded-none bg-[#C5A059] px-6 text-[9px] font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
+          <h2 className="t-section font-black uppercase tracking-tight text-white">{t("accountsPage.section.emptyTitle")}</h2>
+          <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">{t("accountsPage.section.emptyBody")}</p>
+          <Button asChild className="t-label mt-5 h-10 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
             <Link to="/pricing">
               {t("accountsPage.section.browsePlans")}
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -115,7 +115,7 @@ const OverviewSection = ({ accounts, loading, onAccounts }: Props) => {
       )}
 
       <div>
-        <p className="mb-3 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600">
+        <p className="t-label mb-3 font-black uppercase tracking-[0.3em] text-slate-600">
           {t("accountsPage.overview.domains")}
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

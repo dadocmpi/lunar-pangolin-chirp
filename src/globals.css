@@ -28,25 +28,74 @@
   --primary: 45 65% 52%;
   --primary-foreground: 0 0% 0%;
 
-  --landing-h1: 40px;
-  --landing-h2: 26px;
-  --landing-h3: 18px;
-  --landing-lead: 17px;
-  --landing-body: 16px;
-  --landing-small: 14px;
-  --landing-plan-price: 28px;
-  --landing-section-space: 48px;
-  --landing-content-width: 1100px;
+  /* ------------------------------------------------------------------
+     Type scale — the single source of truth for text sizes.
+     Roles: hero (page/h1) · section (h2) · card (h3/h4, lead) ·
+     body · small · label (uppercase eyebrows, meta, table headers).
+     Floors: body >= 14px, small >= 12px. Mobile body/inputs = 16px so
+     iOS never zooms on focus.
+     ------------------------------------------------------------------ */
+  --type-hero: 34px;
+  --type-section: 26px;
+  --type-card: 18px;
+  --type-body: 16px;
+  --type-small: 13px;
+  --type-label: 12px;
+  --type-price: 26px;
+
+  --lh-hero: 1.08;
+  --lh-section: 1.2;
+  --lh-card: 1.3;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+
+  /* Layout scale: container width and vertical rhythm. */
+  --content-width: 100%;
+  --section-space: 56px;
+  --gap-lg: 24px;
+  --gap-md: 16px;
+
+  /* Component scale: controls, cards, icons. */
+  --control-h: 48px;
+  --control-pad-x: 20px;
+  --card-pad: 20px;
+  --icon-sm: 14px;
+  --icon-md: 18px;
+  --icon-lg: 24px;
+
+  /* Legacy aliases used by the landing rules below. */
+  --landing-h1: var(--type-hero);
+  --landing-h2: var(--type-section);
+  --landing-h3: var(--type-card);
+  --landing-lead: var(--type-body);
+  --landing-body: var(--type-body);
+  --landing-small: var(--type-small);
+  --landing-plan-price: var(--type-price);
+  --landing-section-space: var(--section-space);
+  --landing-content-width: var(--content-width);
 }
 
+/* Wider, airier layout on desktop (the "80% zoom" composition) without
+   touching zoom/transform: bigger container, more section spacing, controls
+   a touch shorter so the page reads lighter. */
 @media (min-width: 768px) {
   :root {
-    --landing-h1: 64px;
-    --landing-h2: 32px;
-    --landing-h3: 20px;
-    --landing-lead: 18px;
-    --landing-plan-price: 32px;
-    --landing-section-space: 80px;
+    --type-hero: 52px;
+    --type-section: 34px;
+    --type-card: 20px;
+    --type-price: 30px;
+    --content-width: 1360px;
+    --section-space: 96px;
+    --control-h: 44px;
+    --card-pad: 24px;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --content-width: 1560px;
+    --type-hero: 56px;
+    --section-space: 112px;
   }
 }
 
@@ -133,6 +182,42 @@ body {
   animation: pageEnter 0.3s ease-out;
 }
 
+/* ------------------------------------------------------------------
+   Type-scale utilities. Every text size in the app maps to one of these
+   roles, so the same kind of element is the same size on every page.
+   ------------------------------------------------------------------ */
+@layer utilities {
+  .t-hero { font-size: var(--type-hero); line-height: var(--lh-hero); }
+  .t-section { font-size: var(--type-section); line-height: var(--lh-section); }
+  .t-card { font-size: var(--type-card); line-height: var(--lh-card); }
+  .t-price { font-size: var(--type-price); line-height: 1.15; }
+  .t-body { font-size: var(--type-body); line-height: var(--lh-body); }
+  .t-small { font-size: var(--type-small); line-height: var(--lh-small); }
+  .t-label { font-size: var(--type-label); line-height: 1.25; }
+}
+
+/* Element defaults so nothing can fall below the readability floors. */
+body { font-size: var(--type-body); line-height: var(--lh-body); }
+p, li, dd, dt, blockquote, td, th { font-size: var(--type-body); }
+h1 { font-size: var(--type-hero); line-height: var(--lh-hero); }
+h2 { font-size: var(--type-section); line-height: var(--lh-section); }
+h3, h4, h5, h6 { font-size: var(--type-card); line-height: var(--lh-card); }
+small, figcaption { font-size: var(--type-small); }
+label { font-size: var(--type-small); }
+
+/* One control height and one font size for buttons and fields. Fields keep
+   16px on touch so mobile browsers never zoom on focus. */
+button { font-size: var(--type-small); }
+input, textarea, select { font-size: 16px; min-height: var(--control-h); }
+/* Mobile browsers zoom the page when a field is focused below 16px, so this
+   floor wins over any component class. */
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 16px !important; }
+}
+@media (min-width: 768px) {
+  input, textarea, select { font-size: var(--type-body); }
+}
+
 /* Landing page sizing tokens and shared component rules. */
 h1, h2, h3, h4 {
   letter-spacing: -0.02em;
@@ -151,39 +236,27 @@ h1, h2, h3, h4 {
   line-height: 1.15;
 }
 
-.landing-home h1 { font-size: var(--landing-h1); }
-.landing-home h2 { font-size: var(--landing-h2); }
-.landing-home h3 { font-size: var(--landing-h3); }
-.landing-home p { font-size: var(--landing-body); }
-.landing-home .landing-lead { font-size: var(--landing-lead); line-height: 1.55; }
-.landing-home small,
-.landing-home .landing-small,
-.landing-home button,
-.landing-home :not(p):not(h1):not(h2):not(h3)[class*="text-["],
-.landing-home :not(p):not(h1):not(h2):not(h3).text-base,
-.landing-home :not(p):not(h1):not(h2):not(h3).text-lg,
-.landing-home :not(p):not(h1):not(h2):not(h3).text-xl,
-.landing-home :not(p):not(h1):not(h2):not(h3).text-2xl,
-.landing-home .text-xs,
-.landing-home .text-sm {
-  font-size: var(--landing-small) !important;
-}
+.landing-home h1 { font-size: var(--type-hero); }
+.landing-home h2 { font-size: var(--type-section); }
+.landing-home h3 { font-size: var(--type-card); }
+.landing-home p { font-size: var(--type-body); }
+.landing-home .landing-lead { font-size: var(--type-body); line-height: var(--lh-body); }
 
 .landing-home header nav a {
-  font-size: 10px !important;
+  font-size: var(--type-label) !important;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
 
 .landing-home .landing-plan-price,
-.landing-home #plans p.mt-5 { font-size: var(--landing-plan-price) !important; }
-.landing-home .landing-center-section { text-align: center; padding-block: var(--landing-section-space); }
-.landing-home main section:not(.landing-hero) { padding-block: var(--landing-section-space); }
+.landing-home #plans p.mt-5 { font-size: var(--type-price) !important; }
+.landing-home .landing-center-section { text-align: center; padding-block: var(--section-space); }
+.landing-home main section:not(.landing-hero) { padding-block: var(--section-space); }
 .landing-home .landing-center-section > div,
-.landing-home .landing-content { max-width: var(--landing-content-width); margin-inline: auto; }
-.landing-home #plans > div { max-width: var(--landing-content-width) !important; }
-.landing-home #plans a { min-height: 48px; height: 48px; }
-.landing-home .landing-brand-row { max-width: var(--landing-content-width); margin-inline: auto; }
+.landing-home .landing-content { max-width: var(--content-width); margin-inline: auto; }
+.landing-home #plans > div { max-width: var(--content-width) !important; }
+.landing-home #plans a { min-height: var(--control-h); height: var(--control-h); }
+.landing-home .landing-brand-row { max-width: var(--content-width); margin-inline: auto; }
 .landing-home .landing-brand-logo { height: 28px; width: auto; object-fit: contain; }
 /* The Navbar and Footer render on pages that are not wrapped in .landing-home
    (contact, FAQ, providers, checkout, accounts…). These two rules must apply
@@ -193,17 +266,17 @@ h1, h2, h3, h4 {
 .landing-home .landing-logo { height: 28px; width: auto; }
 .landing-home a.landing-button,
 .landing-home button.landing-button {
-  min-height: 48px;
-  height: 48px;
-  font-size: var(--landing-small) !important;
+  min-height: var(--control-h);
+  height: var(--control-h);
+  font-size: var(--type-small) !important;
 }
 a.landing-button,
 button.landing-button {
-  min-height: 48px;
-  height: 48px;
+  min-height: var(--control-h);
+  height: var(--control-h);
 }
-.landing-home button { min-height: 48px; height: 48px; }
-/* The header avatar must stay a perfect circle: the 48px landing button rule
+.landing-home button { min-height: var(--control-h); height: var(--control-h); }
+/* The header avatar must stay a perfect circle: the control-height rule
    above would otherwise stretch a 40px-wide circle into an ellipse. */
 .landing-avatar {
   width: 40px;
@@ -218,7 +291,7 @@ button.landing-button {
   min-height: 40px;
 }
 .landing-home footer {
-  font-size: var(--landing-small);
-  padding-block-start: var(--landing-section-space);
+  font-size: var(--type-small);
+  padding-block-start: var(--section-space);
 }
-.landing-home footer > .container { max-width: var(--landing-content-width); }
+.landing-home footer > .container { max-width: var(--content-width); }

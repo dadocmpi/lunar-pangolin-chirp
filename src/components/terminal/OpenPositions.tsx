@@ -40,7 +40,7 @@ const OpenPositions = ({
         <div className="overflow-x-auto -mx-6 px-6">
           <table className="w-full min-w-[560px]">
             <thead>
-              <tr className="border-b border-white/10 text-[9px] font-bold uppercase tracking-widest text-slate-500">
+              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-500">
                 <th scope="col" className="text-start py-3">{t("terminal.colInstrument")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colSide")}</th>
                 <th scope="col" className="text-end py-3">{t("terminal.colQty")}</th>
@@ -50,13 +50,13 @@ const OpenPositions = ({
             <tbody>
               {positions.map((p, i) => (
                 <tr key={`${p.contractId}-${i}`} className="border-b border-white/5">
-                  <td className="py-3 text-[11px] font-bold uppercase tracking-widest text-white">
+                  <td className="t-label py-3 font-bold uppercase tracking-widest text-white">
                     {p.symbol || p.root || (p.contractId ?? "—")}
                   </td>
                   <td className="py-3">
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest",
+                        "t-label inline-flex items-center gap-1 font-bold uppercase tracking-widest",
                         p.side === "long" ? "text-emerald-400" : "text-red-400",
                       )}
                     >
@@ -68,10 +68,10 @@ const OpenPositions = ({
                       {t(`tradovate.side.${p.side}`)}
                     </span>
                   </td>
-                  <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                  <td className="t-small py-3 text-end tabular-nums text-slate-300">
                     {formatNumber(p.quantity, locale)}
                   </td>
-                  <td className="py-3 text-end text-[11px] tabular-nums text-slate-300">
+                  <td className="t-small py-3 text-end tabular-nums text-slate-300">
                     {formatPrice(p.avgPrice, locale)}
                   </td>
                 </tr>

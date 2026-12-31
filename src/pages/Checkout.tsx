@@ -581,11 +581,11 @@ const Checkout = () => {
         <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <Link
             to="/pricing"
-            className="mb-12 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+            className="t-label mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
             <ArrowLeft size={14} aria-hidden="true" /> {t("nav.pricing")}
           </Link>
-          <h1 className="mb-8 text-3xl font-black uppercase tracking-tight md:text-4xl">
+          <h1 className="t-hero mb-8 font-black uppercase tracking-tight">
             {t("checkoutPage.title")}
           </h1>
           <div className={disabledPlan ? "grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12" : ""}>
@@ -616,13 +616,13 @@ const Checkout = () => {
         <Navbar />
         <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <div className="max-w-xl border border-white/10 bg-[#080B12] p-8">
-            <h1 className="mb-4 text-lg font-bold uppercase tracking-widest text-[#E4C88B]">
+            <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C88B]">
               {t("checkout.invalidPlanTitle")}
             </h1>
-            <p className="mb-8 text-[11px] leading-relaxed text-slate-400">
+            <p className="t-body mb-8 leading-relaxed text-slate-400">
               {t("checkout.invalidPlanDesc")}
             </p>
-            <Button asChild className="h-12 rounded-none bg-[#C5A059] px-6 text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85">
+            <Button asChild className="t-label h-12 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85">
               <Link to="/pricing">{t("nav.pricing")}</Link>
             </Button>
           </div>
@@ -641,25 +641,25 @@ const Checkout = () => {
       <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <Link
           to="/pricing"
-          className="mb-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+          className="t-label mb-8 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
         >
           <ArrowLeft size={14} aria-hidden="true" /> {t("checkoutSuccess.backToPricing")}
         </Link>
 
         <header className="mb-10 max-w-2xl">
-          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.4em] text-[#C5A059]">
+          <span className="t-label mb-2 block font-bold uppercase tracking-[0.4em] text-[#C5A059]">
             {t("checkoutPage.eyebrow")}
           </span>
-          <h1 className="text-3xl font-black uppercase tracking-tight md:text-4xl">
+          <h1 className="t-hero font-black uppercase tracking-tight">
             {t("checkoutPage.title")}
           </h1>
-          <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+          <p className="t-body mt-3 leading-relaxed text-slate-400">
             {t("checkoutPage.subtitle")}
           </p>
         </header>
 
         {testMode && (
-          <div className="mb-8 flex items-center gap-3 border-2 border-yellow-500/60 bg-yellow-500/10 p-4 text-[10px] font-bold uppercase tracking-widest text-yellow-300">
+          <div className="t-label mb-8 flex items-center gap-3 border-2 border-yellow-500/60 bg-yellow-500/10 p-4 font-bold uppercase tracking-widest text-yellow-300">
             <ShieldAlert size={18} aria-hidden="true" />
             {t("checkout.testModeBanner")}
           </div>
@@ -689,7 +689,7 @@ const Checkout = () => {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2
                     id="checkout-status-title"
-                    className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
+                    className="t-label font-bold uppercase tracking-[0.3em] text-slate-400"
                   >
                     {t("checkoutSuccess.currentStatus")}
                   </h2>
@@ -702,13 +702,13 @@ const Checkout = () => {
                     {t(statusNotice.key)}
                   </CheckoutNotice>
                 )}
-                <p className="break-all text-[9px] uppercase tracking-widest text-slate-600">
+                <p className="t-label break-all uppercase tracking-widest text-slate-600">
                   {t("checkoutSuccess.paymentId")}: {paymentId}
                 </p>
                 {confirmed && (
                   <Button
                     asChild
-                    className="h-12 w-full rounded-none bg-[#C5A059] text-[11px] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 sm:w-auto"
+                    className="t-label h-12 w-full rounded-none bg-[#C5A059] font-black uppercase tracking-[0.2em] text-[#05070A] hover:bg-[#C5A059]/85 sm:w-auto"
                   >
                     <Link to="/dashboard">{t("checkoutPage.confirmedCta")}</Link>
                   </Button>
@@ -744,7 +744,7 @@ const Checkout = () => {
                 >
                   <h2
                     id="checkout-consent-title"
-                    className="text-[11px] font-bold uppercase tracking-[0.3em] text-white"
+                    className="t-label font-bold uppercase tracking-[0.3em] text-white"
                   >
                     {t("checkoutPage.consentTitle")}
                   </h2>
@@ -760,7 +760,7 @@ const Checkout = () => {
                       aria-describedby={consentError ? "checkout-consent-error" : undefined}
                       className="mt-0.5 border-white/20 data-[state=checked]:border-[#C5A059] data-[state=checked]:bg-[#C5A059]"
                     />
-                    <span className="text-[10px] leading-relaxed text-slate-400">
+                    <span className="t-small leading-relaxed text-slate-400">
                       {t("application.terms_accepted")}{" "}
                       <Link to="/terms" className="text-[#C5A059] underline">
                         {t("application.viewTerms")}
@@ -779,7 +779,7 @@ const Checkout = () => {
                       aria-describedby={consentError ? "checkout-consent-error" : undefined}
                       className="mt-0.5 border-white/20 data-[state=checked]:border-[#C5A059] data-[state=checked]:bg-[#C5A059]"
                     />
-                    <span className="text-[10px] leading-relaxed text-slate-400">
+                    <span className="t-small leading-relaxed text-slate-400">
                       {t("application.privacy_accepted")}{" "}
                       <Link to="/privacy" className="text-[#C5A059] underline">
                         {t("application.viewPrivacy")}
@@ -790,7 +790,7 @@ const Checkout = () => {
                     <p
                       id="checkout-consent-error"
                       role="alert"
-                      className="text-[10px] font-bold uppercase tracking-widest text-red-400"
+                      className="t-label font-bold uppercase tracking-widest text-red-400"
                     >
                       {consentError}
                     </p>
@@ -851,7 +851,7 @@ const Checkout = () => {
 
                   {activeError && <CheckoutNotice tone="error">{activeError}</CheckoutNotice>}
 
-                  <p className="flex items-start gap-2 border border-dashed border-white/10 p-3 text-[9px] uppercase leading-relaxed tracking-widest text-slate-600">
+                  <p className="t-label flex items-start gap-2 border border-dashed border-white/10 p-3 uppercase leading-relaxed tracking-widest text-slate-600">
                     <ShieldCheck size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
                     {t("checkoutPage.serverTruthNote")}
                   </p>

@@ -16,12 +16,12 @@ const About = () => {
       <section className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
-            <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
-            <h1 className="font-serif text-[28px] md:text-[48px] font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">
+            <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
+            <h1 className="t-hero font-serif font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">
               {t('about.title')} <br />
               <span className="text-white">{t('about.subtitle')}</span>
             </h1>
-            <p className="font-sans text-[14px] md:text-[17px] text-slate-400 max-w-xl leading-relaxed">
+            <p className="t-body font-sans text-slate-400 max-w-xl leading-relaxed">
               {t('about.desc')}
             </p>
           </div>
@@ -31,18 +31,18 @@ const About = () => {
       <div className="container mx-auto px-8 py-24 space-y-24">
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/5 border border-white/5 overflow-hidden">
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
-            <h2 className="text-[20px] md:text-[28px] font-serif font-bold tracking-tighter mb-8 uppercase">{t('about.historyTitle')}</h2>
-            <p className="text-slate-400 text-[14px] leading-relaxed mb-8">
+            <h2 className="t-section font-serif font-bold tracking-tighter mb-8 uppercase">{t('about.historyTitle')}</h2>
+            <p className="t-body text-slate-400 leading-relaxed mb-8">
               {t('about.historyDesc1')}
             </p>
-            <p className="text-slate-400 text-[14px] leading-relaxed">
+            <p className="t-body text-slate-400 leading-relaxed">
               {t('about.historyDesc2')}
             </p>
           </div>
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
             <div className="flex items-start gap-4">
               <Info className="text-[#D4AF37] shrink-0 mt-1" size={22} aria-hidden="true" />
-              <p className="text-slate-300 text-[13px] leading-relaxed">{t('truth.body')}</p>
+              <p className="t-body text-slate-300 leading-relaxed">{t('truth.body')}</p>
             </div>
           </div>
         </section>
@@ -55,19 +55,19 @@ const About = () => {
           ].map((item, i) => (
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-center text-center hover:bg-white/[0.02] transition-all group">
               <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">{item.icon}</div>
-              <h3 className="text-[11px] font-bold uppercase tracking-[3px] mb-4 text-white">{item.title}</h3>
-              <p className="text-slate-500 text-[12px] leading-relaxed">{item.desc}</p>
+              <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{item.title}</h3>
+              <p className="t-body text-slate-500 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </section>
         <section className="border border-[#C5A059]/25 bg-[#C5A059]/5 p-8 md:p-10">
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#C5A059]">Phase 1</h2>
-          <p className="mt-4 text-[13px] leading-relaxed text-slate-300">{PHASE1.phase1Statement}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.providerMessage}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
+          <h2 className="t-section font-bold uppercase tracking-[0.3em] text-[#C5A059]">Phase 1</h2>
+          <p className="t-body mt-4 leading-relaxed text-slate-300">{PHASE1.phase1Statement}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.providerMessage}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
         </section>
       </div>
 

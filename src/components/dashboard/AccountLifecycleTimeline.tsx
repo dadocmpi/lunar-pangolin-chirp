@@ -41,7 +41,7 @@ const AccountLifecycleTimeline = ({ steps, className }: Props) => {
 
   return (
     <div className={cn("space-y-3", className)}>
-      <h4 className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-500">
+      <h4 className="t-card font-black uppercase tracking-[0.25em] text-slate-500">
         {t("accountsPage.timeline.title")}
       </h4>
       <ol
@@ -61,13 +61,13 @@ const AccountLifecycleTimeline = ({ steps, className }: Props) => {
               <span className={cn("shrink-0", STATE_CLASSES[step.state])}>
                 <StepIcon state={step.state} />
               </span>
-              <span className="text-[8px] font-black uppercase tracking-widest text-slate-600">
+              <span className="t-label font-black uppercase tracking-widest text-slate-600">
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
             <span
               className={cn(
-                "block text-[10px] font-bold uppercase leading-tight tracking-wide",
+                "t-label block font-bold uppercase leading-tight tracking-wide",
                 step.state === "upcoming" ? "text-slate-500" : "text-slate-200",
               )}
             >
