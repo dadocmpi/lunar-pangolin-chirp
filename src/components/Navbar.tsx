@@ -104,7 +104,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 left-0 w-full h-20 bg-black/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+    <header className="site-header sticky top-0 left-0 w-full h-20 bg-black/95 backdrop-blur-md border-b border-white/10 z-[1000] px-4 sm:px-6 lg:px-10 flex items-center justify-between">
       <Link
         to="/" 
         onClick={handleLogoClick}
