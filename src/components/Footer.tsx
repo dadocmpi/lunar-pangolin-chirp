@@ -2,113 +2,92 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+const SUPPORT_EMAIL = 'marketsbraxel@ouvidor.net';
+
 const Footer = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
-  const languageCode = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
-  const platformsLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
+
+  const columns = [
+    {
+      title: t('footer.platform'),
+      links: [
+        { to: '/pricing', label: t('footer.accessPlans') },
+        { to: '/how-it-works', label: t('footer.howItWorks') },
+        { to: '/tradovate', label: t('footer.tradovate') },
+        { to: '/providers', label: t('footer.platforms') },
+      ],
+    },
+    {
+      title: t('footer.company'),
+      links: [
+        { to: '/about', label: t('footer.aboutUs') },
+        { to: '/contact', label: t('footer.contact') },
+        { to: '/faq', label: t('footer.faq') },
+      ],
+    },
+    {
+      title: t('footer.legal'),
+      links: [
+        { to: '/terms', label: t('footer.terms') },
+        { to: '/provider-disclosure', label: t('footer.providerDisclosure') },
+        { to: '/privacy', label: t('footer.privacy') },
+        { to: '/risk-disclosure', label: t('footer.riskDisclosure') },
+      ],
+    },
+  ];
 
   return (
-    <footer className="bg-[#0A0A0A] text-slate-400 pt-20 pb-10 border-t border-white/5">
+    <footer className="border-t border-white/10 bg-[#05070A] pb-24 pt-14 text-slate-400 md:pb-10">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 mb-16">
-          <div className="space-y-6">
-            <Link to="/" className="flex items-center gap-3.5 group">
-              <img 
-                src="/logo-white.svg" 
-                alt="Braxel Markets" 
-                className="landing-logo"
-              />
-              <div className="flex flex-col leading-none">
-                <span className="t-card font-black text-white tracking-tighter font-sans">
-                  BRAXEL
-                </span>
-                <span className="t-label text-[#D4AF37] font-bold tracking-[0.3em]">MARKETS</span>
-              </div>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
+          <div className="md:col-span-3 lg:col-span-1">
+            <Link to="/" className="inline-flex items-center gap-3" aria-label="Braxel Markets">
+              <img src="/logo-white.svg" alt="" className="landing-logo" />
+              <span className="t-card font-semibold text-white">
+                Braxel <span className="text-[#C5A059]">Markets</span>
+              </span>
             </Link>
-            <p className="t-label text-slate-500 leading-relaxed uppercase tracking-wider font-bold">
+            <p className="t-small mt-5 max-w-sm leading-relaxed text-slate-400">
               {t('footer.desc')}
             </p>
-            <div className="flex items-center gap-4">
-              <a 
-                href="mailto:marketsbraxel@ouvidor.net" 
-                aria-label={t("footer.emailAria")}
-                className="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all"
-              >
-                <Mail size={16} />
-              </a>
-              
-            </div>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="t-small mt-4 inline-block text-slate-300 underline-offset-4 transition-colors hover:text-[#C5A059] hover:underline"
+            >
+              {SUPPORT_EMAIL}
+            </a>
           </div>
 
-          <div>
-            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.platform')}</h4>
-            <ul className="t-label space-y-4 font-bold uppercase tracking-widest">
-              <li><Link to="/pricing" className="hover:text-[#D4AF37] transition-colors">{t('nav.pricing')}</Link></li>
-              <li><Link to="/how-it-works" className="hover:text-[#D4AF37] transition-colors">{t('nav.howItWorks')}</Link></li>
-              <li><Link to="/tradovate" className="hover:text-[#D4AF37] transition-colors">{t('nav.tradovateInfo')}</Link></li>
-              <li><Link to="/provider-disclosure" className="hover:text-[#D4AF37] transition-colors">{t('footer.providerDisclosure')}</Link></li>
-              <li><Link to="/providers" className="hover:text-[#D4AF37] transition-colors">{platformsLabel[languageCode] || platformsLabel.en}</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.company')}</h4>
-            <ul className="t-label space-y-4 font-bold uppercase tracking-widest">
-              <li><Link to="/about" className="hover:text-[#D4AF37] transition-colors">{t('nav.about')}</Link></li>
-              <li><Link to="/contact" className="hover:text-[#D4AF37] transition-colors">{t('nav.contact')}</Link></li>
-              <li><Link to="/faq" className="hover:text-[#D4AF37] transition-colors">{t('nav.faq')}</Link></li>
-              <li><Link to="/terms" className="hover:text-[#D4AF37] transition-colors">{t('footer.terms')}</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-8">{t('footer.support')}</h4>
-            <ul className="space-y-6">
-              <li className="flex items-start gap-3">
-                <Mail className="text-[#D4AF37] shrink-0" size={16} />
-                <a href="mailto:marketsbraxel@ouvidor.net" className="t-label font-bold uppercase tracking-widest hover:text-[#D4AF37] transition-colors break-all">marketsbraxel@ouvidor.net</a>
-              </li>
-            </ul>
-          </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="t-small font-medium text-slate-500">{column.title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="t-small text-slate-400 underline-offset-4 transition-colors hover:text-[#C5A059] hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Company Address */}
-        <div className="mb-12 py-8 border-t border-white/5">
-          <div className="flex items-start gap-4">
-            <MapPin className="text-[#D4AF37] shrink-0 mt-1" size={16} />
-            <div>
-              <h5 className="t-label text-white font-bold uppercase tracking-[0.2em] mb-2">{t('footer.address')}</h5>
-              <p className="t-body text-slate-500 leading-relaxed">{t('footer.addressValue')}</p>
-            </div>
-          </div>
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <p className="t-small max-w-3xl leading-relaxed text-slate-400">
+            {t('footer.riskNotice')}
+          </p>
+          <p className="t-small mt-4 text-slate-500">
+            <bdi>© {currentYear} Braxel Markets · {t('footer.addressValue')}</bdi>
+          </p>
         </div>
-
-        {/* Risk Disclaimer */}
-        <div className="mb-10 p-6 border border-yellow-900/30 bg-yellow-950/10 rounded-sm">
-          <div className="flex items-start gap-4">
-            <AlertTriangle className="text-yellow-600 shrink-0 mt-0.5" size={16} />
-            <div>
-              <h5 className="t-body text-yellow-500 font-semibold uppercase tracking-[0.08em] mb-3">{t('footer.riskTitle')}</h5>
-              <p className="t-body text-slate-300 leading-relaxed">{t('footer.riskText')}</p>
-            </div>
-          </div>
-        </div>
-
-        <hr className="border-white/5 mb-10" />
-
-        <div className="t-label flex flex-col md:flex-row justify-between items-center gap-6 font-bold uppercase tracking-[0.2em] text-slate-600">
-          <p>© {currentYear} Braxel Markets. {t('footer.rights')}</p>
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
-            <Link to="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">{t('footer.terms')}</Link>
-            <Link to="/risk-disclosure" className="hover:text-white transition-colors">{t('footer.riskDisclosure')}</Link>
-          </div>
-        </div>
-        <p className="t-body mt-5 text-center text-slate-500">Trademarks belong to their owners and do not imply partnership.</p>
       </div>
     </footer>
   );
