@@ -150,7 +150,7 @@ check("compatibility page shows the notice", /externalProviderNotice/.test(compa
 check("content does not claim every broker", /does not claim support for every broker/.test(read("src/content/phase1.ts")));
 check("compatibility page links to onboarding", /\/onboarding\?provider=/.test(compat));
 const onboarding = read("src/pages/ProviderOnboarding.tsx");
-check("onboarding requires a session", /supabase\.auth\.getSession\(\)/.test(onboarding) && /\/login\?from=/.test(onboarding));
+check("onboarding requires a session", /getSessionBounded\(|supabase\.auth\.getSession\(\)/.test(onboarding) && /\/login\?from=/.test(onboarding));
 check("onboarding selects a provider", /selectProvider\(/.test(onboarding));
 check("onboarding connects through the server", /await connect\(\)/.test(onboarding));
 check("onboarding accepts six consents", /CONSENT_KEYS\.map/.test(onboarding) && /acceptConsents\(consents\)/.test(onboarding));
