@@ -30,6 +30,7 @@ import {
   type ProviderCompatibilityState,
   type ProviderId,
 } from "@/lib/providers";
+import { getSessionBounded } from "@/lib/authSession";
 
 const STEPS = ["provider", "connection", "consents", "subscription", "summary"] as const;
 type Step = (typeof STEPS)[number];
@@ -92,7 +93,7 @@ const ProviderOnboarding = () => {
       return;
     }
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
+    getSessionBounded().then(({ data }) => {
       if (!active) return;
       if (!data.session) {
         navigate(`/login?from=${encodeURIComponent(`/onboarding${window.location.search}`)}`, { replace: true });
