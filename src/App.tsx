@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import RequireSession from "./components/RequireSession";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { CurrencyProvider } from "./hooks/useCurrency";
 import { useTranslation } from "react-i18next";
@@ -123,7 +124,7 @@ const App = () => (
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
             <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
-            <Route path="/checkout" element={<RouteView ownMain><Checkout /></RouteView>} />
+            <Route path="/checkout" element={<RouteView ownMain><RequireSession><Checkout /></RequireSession></RouteView>} />
             <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
             <Route path="*" element={<RouteView><NotFound /></RouteView>} />
           </Routes>

@@ -18,7 +18,7 @@
  *
  * Usage: node scripts/check-auth-contract.mjs
  */
-import { readFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -259,6 +259,115 @@ check('runbook documents the production reset URL',
 check('runbook preserves the auth-callback URL',
   runbook.includes('https://braxelmarkets.vercel.app/auth-callback'));
 check('runbook records the suspension gap', /Account suspension — not implemented/.test(runbook));
+
+// ---------------------------------------------------------------------------
+// 9. Buying a plan requires a session
+// ---------------------------------------------------------------------------
+const checkoutAccess = await bundle('src/lib/checkoutAccess.ts');
+
+const signedIn = checkoutAccess.resolveBuyDestination('professional', true);
+check('signed-in buy destination is the checkout',
+  signedIn.to === '/checkout?plan=professional' && signedIn.state.plan === 'professional',
+  JSON.stringify(signedIn));
+
+const signedOut = checkoutAccess.resolveBuyDestination('professional', false);
+check('signed-out buy destination is sign-in',
+  signedOut.to === '/login',
+  JSON.stringify(signedOut));
+check('signed-out redirect returns to the same plan',
+  signedOut.state.from === '/checkout?plan=professional' && signedOut.state.plan === 'professional',
+  JSON.stringify(signedOut));
+check('return path survives a plan key with a dash',
+  checkoutAccess.resolveBuyDestination('enterprise', false).state.from ===
+    checkoutAccess.checkoutPath('enterprise'));
+
+const guardRedirect = checkoutAccess.signInRedirect('/checkout', '?plan=business');
+check('direct checkout hit redirects to sign-in with the plan',
+  guardRedirect.to === '/login' &&
+    guardRedirect.state.from === '/checkout?plan=business' &&
+    guardRedirect.state.plan === 'business',
+  JSON.stringify(guardRedirect));
+check('direct checkout hit without a plan still redirects',
+  checkoutAccess.signInRedirect('/checkout', '').state.from === '/checkout');
+
+const pricing = stripComments(read('src/pages/Pricing.tsx'));
+check('pricing CTA reads the session before navigating',
+  pricing.includes('getSessionBounded') && pricing.includes('resolveBuyDestination'));
+check('pricing CTA never navigates to checkout unconditionally',
+  !/navigate\(`\/checkout\?plan=\$\{planId\}`/.test(pricing));
+
+const app = stripComments(read('src/App.tsx'));
+check('/checkout is wrapped in RequireSession',
+  /<RequireSession[\s\S]{0,80}<Checkout/.test(app));
+check('the guard checks a bounded session',
+  stripComments(read('src/components/RequireSession.tsx')).includes('getSessionBounded'));
+check('checkout re-checks the session in the page',
+  /!authUser[\s\S]{0,400}navigate\(["']\/login["']/.test(stripComments(read('src/pages/Checkout.tsx'))));
+
+// ---------------------------------------------------------------------------
+// 10. The server never trusts a client-supplied customer id
+// ---------------------------------------------------------------------------
+const config = read('supabase/config.toml');
+const ORDER_FUNCTIONS = [
+  'stripe-checkout',
+  'wise-checkout',
+  'crypto-checkout',
+  'application-ensure',
+  'manual-payment-submit',
+  'payment-status',
+];
+for (const fn of ORDER_FUNCTIONS) {
+  const src = stripComments(read(`supabase/functions/${fn}/index.ts`));
+  const header = new RegExp(`\\[functions\\.${fn}\\]\\s*\\nverify_jwt = true`);
+  check(`${fn}: JWT verification pinned on`, header.test(config));
+  check(`${fn}: reads the Authorization header`, src.includes('Authorization'));
+  check(`${fn}: verifies the token`, /\.auth\.getUser\(/.test(src));
+  check(`${fn}: answers 401 without a session`, /401/.test(src));
+  check(`${fn}: takes the owner id from the token`, /\buser\.id\b/.test(src));
+  check(`${fn}: never takes the owner id from the body`,
+    !/user_?[iI]d\s*[:=]\s*(b|body|payload|parsedBody|data)\./.test(src));
+}
+
+// Prebuilt checkout helpers set the owner explicitly after the token check.
+for (const fn of ['wise-checkout', 'crypto-checkout']) {
+  const src = stripComments(read(`supabase/functions/${fn}/index.ts`));
+  check(`${fn}: stamps the token user onto the payment`,
+    /validated\.userId\s*=\s*user\.id/.test(src));
+}
+const stripe = stripComments(read('supabase/functions/stripe-checkout/index.ts'));
+check('stripe-checkout: stamps user_id from the token', /user_id:\s*user\.id/.test(stripe));
+check('stripe-checkout: the application must belong to the caller',
+  /\.eq\("user_id", user\.id\)/.test(stripe));
+
+// Functions that create orders without a user JWT must be operator-guarded.
+const webhook = stripComments(read('supabase/functions/stripe-webhook/index.ts'));
+check('stripe-webhook verifies the Stripe signature, not a body user',
+  /constructEvent|STRIPE_WEBHOOK_SECRET/.test(webhook));
+
+// ---------------------------------------------------------------------------
+// 11. Order tables are owner-read-only in the database
+// ---------------------------------------------------------------------------
+const orderTables = ['pending_payments', 'payments', 'applications', 'services'];
+const integrityMigration = read('supabase/migrations/20261231000000_order_owner_integrity.sql');
+const allMigrations = readdirSync(resolve(root, 'supabase/migrations'))
+  .map((f) => read(`supabase/migrations/${f}`))
+  .join('\n');
+
+for (const table of orderTables) {
+  check(`${table}: owner-only SELECT policy declared`,
+    new RegExp(`CREATE POLICY ${table}_owner_select ON public\\.${table}[\\s\\S]{0,120}auth\\.uid\\(\\)`)
+      .test(integrityMigration));
+  check(`${table}: RLS enabled`, integrityMigration.includes(`ALTER TABLE public.${table} ENABLE ROW LEVEL SECURITY`));
+  check(`${table}: no permissive read policy anywhere`,
+    !new RegExp(`CREATE POLICY[^;]*ON (public\\.)?${table}[\\s\\S]{0,200}?USING \\((true|TRUE)\\)`).test(allMigrations));
+}
+check('services: new rows must carry an owner',
+  /services_user_id_required CHECK \(user_id IS NOT NULL\) NOT VALID/.test(integrityMigration));
+
+const runbookPaid = read('docs/checkout-payment-runbook.md');
+for (const fn of ORDER_FUNCTIONS) {
+  check(`payment runbook lists ${fn} as JWT-required`, runbookPaid.includes(fn));
+}
 
 if (failures > 0) {
   console.error(`\naccount lifecycle contract check FAILED (${failures} violation(s))`);
