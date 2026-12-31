@@ -16,6 +16,7 @@ const Footer = () => {
       links: [
         { to: '/pricing', label: t('footer.accessPlans') },
         { to: '/how-it-works', label: t('footer.howItWorks') },
+        { to: '/early-access', label: t('footer.earlyAccess') },
         { to: '/tradovate', label: t('footer.tradovate') },
         { to: '/providers', label: t('footer.platforms') },
       ],
@@ -63,7 +64,7 @@ const Footer = () => {
 
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="t-small font-medium text-slate-500">{column.title}</h2>
+              <p className="t-small font-medium text-slate-400">{column.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.to}>
@@ -84,7 +85,7 @@ const Footer = () => {
           <p className="t-small max-w-3xl leading-relaxed text-slate-400">
             {t('footer.riskNotice')}
           </p>
-          <p className="t-small mt-4 text-slate-500">
+          <p className="t-small mt-4 text-slate-400">
             <bdi>© {currentYear} Braxel Markets · {t('footer.addressValue')}</bdi>
           </p>
         </div>

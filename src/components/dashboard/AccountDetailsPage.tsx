@@ -53,7 +53,7 @@ function formatDateTime(iso: string | null, locale: string): string {
 function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="bg-[#080B12] px-4 py-3">
-      <dt className="t-label font-black uppercase tracking-[0.25em] text-slate-600">{label}</dt>
+      <dt className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{label}</dt>
       <dd className={`t-small mt-1 break-all font-bold tabular-nums ${accent ? "text-[#E4C980]" : "text-slate-200"}`}>
         {value}
       </dd>
@@ -90,12 +90,12 @@ const AccountDetailsPage = ({
         <h1 className="t-hero font-black uppercase tracking-tight text-white">
           {t("accountsPage.details.notFoundTitle")}
         </h1>
-        <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">
+        <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-400">
           {t("accountsPage.details.notFoundBody")}
         </p>
         <Button asChild className="t-label mt-6 h-10 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
           <Link to="/dashboard/accounts">
-            <ArrowLeft size={14} aria-hidden="true" />
+            <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" />
             {t("accountsPage.details.back")}
           </Link>
         </Button>
@@ -110,7 +110,7 @@ const AccountDetailsPage = ({
           to="/dashboard/accounts"
           className="t-label inline-flex items-center gap-1.5 font-black uppercase tracking-widest text-[#C5A059] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
         >
-          <ArrowLeft size={13} aria-hidden="true" />
+          <ArrowLeft className="rtl:-scale-x-100" size={13} aria-hidden="true" />
           {t("accountsPage.details.back")}
         </Link>
       </div>
@@ -169,13 +169,13 @@ const AccountDetailsPage = ({
 
           <AccountLifecycleTimeline steps={account.lifecycle} />
 
-          <div className="t-label flex items-start gap-2 border border-dashed border-white/10 bg-[#0A0E15] p-3 uppercase leading-relaxed tracking-widest text-slate-500">
+          <div className="t-label flex items-start gap-2 border border-dashed border-white/10 bg-[#0A0E15] p-3 uppercase leading-relaxed tracking-widest text-slate-400">
             <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
             {t("accountsPage.details.serverTruthNote")}
           </div>
 
           <div className="space-y-3 border-t border-white/10 pt-5">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">
               {t("accountsPage.details.links")}
             </p>
             <div className="flex flex-wrap gap-2">

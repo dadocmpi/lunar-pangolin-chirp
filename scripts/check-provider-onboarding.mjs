@@ -212,11 +212,14 @@ for (const phrase of [
 // ---------------------------------------------------------------------------
 section("[9] Homepage, navigation and metadata expose the flow");
 const index = read("src/pages/Index.tsx");
-check("homepage links the compatibility screen", /to="\/providers"/.test(index));
+check(
+  "the header links the compatibility screen",
+  read("src/components/Navbar.tsx").includes("path: '/providers'") && /<Navbar\s*\/>/.test(index),
+);
 const navbar = read("src/components/Navbar.tsx");
 check("navbar links /providers", navbar.includes("path: '/providers'"));
 const footer = read("src/components/Footer.tsx");
-check("footer links /providers", footer.includes('to="/providers"'));
+check("footer links /providers", /to:\s*['"]\/providers['"]/.test(footer));
 const meta = read("src/hooks/useDocumentMeta.ts");
 check("meta key providers exists", meta.includes("'providers'"));
 check("meta key onboarding exists", meta.includes("'onboarding'"));
@@ -226,8 +229,8 @@ section("[10] 11 locales carry the providerOnboarding namespace");
 const i18n = read("src/i18n.ts");
 const namespaceCount = (i18n.match(/providerOnboarding: \{/g) ?? []).length;
 check("providerOnboarding exists in all 11 locales", namespaceCount === 11, `found ${namespaceCount}`);
-check("nav.providers exists in every locale", (i18n.match(/providers: "PROVIDERS",/g) ?? []).length >= 11);
-check("footer.providers exists in every locale", (i18n.match(/providers: "Providers",/g) ?? []).length >= 11);
+check("nav.providers exists in every locale", (i18n.match(/^\s{4}providers: "/gm) ?? []).length >= 11);
+check("footer.providers exists in every locale", (i18n.match(/^\s{4}providers: "/gm) ?? []).length >= 22);
 for (const key of ["navLabel", "title", "permissions", "lastSync", "disconnect", "liveDisabled"]) {
   check(`providerOnboarding.${key} is localized`, (i18n.match(new RegExp(`"?${key}"?:`, "g")) ?? []).length >= 11);
 }

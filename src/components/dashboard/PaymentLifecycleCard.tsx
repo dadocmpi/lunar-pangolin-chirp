@@ -75,11 +75,11 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
   if (!payment || !state) {
     return (
       <div className="border border-dashed border-white/10 bg-[#0A0E15] p-8 text-center">
-        <CreditCard className="mx-auto mb-4 text-slate-600" size={28} aria-hidden="true" />
+        <CreditCard className="mx-auto mb-4 text-slate-400" size={28} aria-hidden="true" />
         <p className="t-label font-bold uppercase tracking-widest text-slate-400">
           {error ? t("paymentCard.unavailable") : t("paymentCard.noPayments")}
         </p>
-        <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">
+        <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-400">
           {t("paymentCard.noPaymentsHint")}
         </p>
         <Button asChild className="t-label mt-6 h-11 rounded-none bg-[#C5A059] px-6 font-black uppercase tracking-widest text-[#05070A] hover:bg-[#C5A059]/85">
@@ -110,7 +110,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
           <h2 id="payment-card-title" className="t-section mt-2 font-black uppercase tracking-tighter">
             {payment.plan_name ?? t("paymentCard.planFallback")}
           </h2>
-          <p className="t-label mt-1 uppercase tracking-widest text-slate-500">
+          <p className="t-label mt-1 uppercase tracking-widest text-slate-400">
             {t("paymentCard.reference")}: <span className="text-slate-300 break-all">{payment.reference ?? payment.id}</span>
           </p>
         </div>
@@ -133,7 +133,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
       <div className="space-y-4 border-t border-white/10 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t("paymentCard.nextAction")}
             </p>
             <p className="t-body mt-1 text-slate-200">
@@ -174,7 +174,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
               <Row label={t("paymentCard.accountId")} value={response.activation.account_id} />
               <Row label={t("paymentCard.activationDate")} value={formatDateTime(response.activation.activated_at)} />
             </dl>
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t("paymentCard.nextStepsTitle")}
             </p>
             <ul className="space-y-2 ps-4">
@@ -188,7 +188,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
           </div>
         )}
 
-        <p className="t-label flex items-start gap-2 border border-dashed border-white/10 p-3 uppercase leading-relaxed tracking-widest text-slate-600">
+        <p className="t-label flex items-start gap-2 border border-dashed border-white/10 p-3 uppercase leading-relaxed tracking-widest text-slate-400">
           <ShieldCheck size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
           {t("paymentCard.serverTruthNote")}
         </p>
@@ -199,7 +199,7 @@ const PaymentLifecycleCard = ({ response, loading, error }: Props) => {
 
 const Row = ({ label, value }: { label: string; value: string }) => (
   <div className="border-b border-white/5 pb-2">
-    <dt className="t-label font-bold uppercase tracking-widest text-slate-500">{label}</dt>
+    <dt className="t-label font-bold uppercase tracking-widest text-slate-400">{label}</dt>
     <dd className="t-small mt-1 text-slate-200 break-all">{value}</dd>
   </div>
 );

@@ -13,7 +13,7 @@ import {
 const STATE_CLASSES: Record<LifecycleStepState, string> = {
   complete: "text-emerald-400",
   current: "text-[#E4C980]",
-  upcoming: "text-slate-600",
+  upcoming: "text-slate-400",
   blocked: "text-red-400",
 };
 
@@ -41,7 +41,7 @@ const AccountLifecycleTimeline = ({ steps, className }: Props) => {
 
   return (
     <div className={cn("space-y-3", className)}>
-      <h4 className="t-card font-black uppercase tracking-[0.25em] text-slate-500">
+      <h4 className="t-card font-black uppercase tracking-[0.25em] text-slate-400">
         {t("accountsPage.timeline.title")}
       </h4>
       <ol
@@ -61,14 +61,14 @@ const AccountLifecycleTimeline = ({ steps, className }: Props) => {
               <span className={cn("shrink-0", STATE_CLASSES[step.state])}>
                 <StepIcon state={step.state} />
               </span>
-              <span className="t-label font-black uppercase tracking-widest text-slate-600">
+              <span className="t-label font-black uppercase tracking-widest text-slate-400">
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
             <span
               className={cn(
                 "t-label block font-bold uppercase leading-tight tracking-wide",
-                step.state === "upcoming" ? "text-slate-500" : "text-slate-200",
+                step.state === "upcoming" ? "text-slate-400" : "text-slate-200",
               )}
             >
               {t(lifecycleStepLabelKey(step.id))}

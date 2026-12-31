@@ -211,7 +211,7 @@ const ProviderOnboarding = () => {
     <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
-      <section className="border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] pb-12 pt-[140px]">
+      <section dir="auto" className="border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] pb-12 pt-[140px]">
         <div className="container mx-auto px-6 md:px-8">
           <span className="t-label mb-4 block font-bold uppercase tracking-[0.5em] text-[#C5A059]">PROVIDER ONBOARDING</span>
           <h1 className="t-hero font-serif font-bold uppercase leading-[1.1] tracking-[-0.03em]">
@@ -224,7 +224,7 @@ const ProviderOnboarding = () => {
               <li
                 key={item}
                 aria-current={step === item ? "step" : undefined}
-                className={index <= stepIndex ? "border border-[#C5A059]/40 bg-[#C5A059]/10 px-3 py-2 text-[#C5A059]" : "border border-white/10 px-3 py-2 text-slate-500"}
+                className={index <= stepIndex ? "border border-[#C5A059]/40 bg-[#C5A059]/10 px-3 py-2 text-[#C5A059]" : "border border-white/10 px-3 py-2 text-slate-400"}
               >
                 {index + 1}. {item}
               </li>
@@ -233,7 +233,7 @@ const ProviderOnboarding = () => {
         </div>
       </section>
 
-      <section className="py-12 py-[var(--section-space)]">
+      <section dir="auto" className="py-12 py-[var(--section-space)]">
         <div className="container mx-auto max-w-4xl px-6 md:px-8">
           <div className="flex items-start gap-4 border border-[#C5A059]/25 bg-[#C5A059]/5 p-5">
             <AlertTriangle className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
@@ -295,14 +295,14 @@ const ProviderOnboarding = () => {
                             <span className="t-label font-bold uppercase tracking-widest text-[#C5A059]">{STATE_LABEL[record.state]}</span>
                           </div>
                           <p className="t-body mt-2 leading-relaxed text-slate-400">{record.explanation}</p>
-                          <p className="t-label mt-3 uppercase tracking-widest text-slate-500">
+                          <p className="t-label mt-3 uppercase tracking-widest text-slate-400">
                             Modes: {record.availableModes.join(", ").replace(/_/g, "-")}
                           </p>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="t-body text-slate-500">
+                  <p className="t-body text-slate-400">
                     Don&apos;t see your provider? <Link to="/contact?topic=early-access" className="text-[#C5A059] hover:text-white">Request access</Link> — Braxel does not claim support for every broker.
                   </p>
                 </div>
@@ -318,11 +318,11 @@ const ProviderOnboarding = () => {
                       <div className="border border-white/10 bg-[#080B12] p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="t-label uppercase tracking-[0.25em] text-slate-500">Selected provider</p>
+                            <p className="t-label uppercase tracking-[0.25em] text-slate-400">Selected provider</p>
                             <p className="t-body mt-1 font-bold text-white">{provider?.name ?? onboarding.providerName}</p>
                           </div>
                           <div className="text-end">
-                            <p className="t-label uppercase tracking-[0.25em] text-slate-500">Status</p>
+                            <p className="t-label uppercase tracking-[0.25em] text-slate-400">Status</p>
                             <p className="t-body mt-1 font-bold text-white">{STATE_LABEL[providerState]}</p>
                           </div>
                         </div>
@@ -350,7 +350,7 @@ const ProviderOnboarding = () => {
                               className="t-label inline-flex h-11 items-center gap-2 border border-[#C5A059]/50 px-5 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:bg-[#C5A059]/10"
                             >
                               Open Integrations
-                              <ArrowRight size={14} aria-hidden="true" />
+                              <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                             </Link>
                             <button
                               type="button"
@@ -362,7 +362,7 @@ const ProviderOnboarding = () => {
                               I have connected — verify
                             </button>
                           </div>
-                          <p className="t-body mt-3 leading-relaxed text-slate-500">
+                          <p className="t-body mt-3 leading-relaxed text-slate-400">
                             Verification reads the server-side integration only. It never invents a connection, balance or trade.
                           </p>
                         </div>
@@ -402,14 +402,14 @@ const ProviderOnboarding = () => {
                           className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                         >
                           Continue with {onboarding.mode === "disabled" ? "signals-only" : onboarding.mode.replace("_", "-")} access
-                          <ArrowRight size={14} aria-hidden="true" />
+                          <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                         </button>
                         <button
                           type="button"
                           onClick={() => go("provider")}
                           className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                         >
-                          <ArrowLeft size={14} aria-hidden="true" />
+                          <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                           Change provider
                         </button>
                       </div>
@@ -422,7 +422,7 @@ const ProviderOnboarding = () => {
                 <div data-step="consents" className="space-y-5">
                   <h2 className="t-section font-bold uppercase tracking-tight">3. Review permissions and accept</h2>
                   <div className="border border-white/10 bg-[#080B12] p-5">
-                    <p className="t-label uppercase tracking-[0.25em] text-slate-500">Permissions requested</p>
+                    <p className="t-label uppercase tracking-[0.25em] text-slate-400">Permissions requested</p>
                     {availableFeatures.length === 0 ? (
                       <p className="t-body mt-2 text-slate-300">No account permissions are requested. Signals-only access needs no account access.</p>
                     ) : (
@@ -435,7 +435,7 @@ const ProviderOnboarding = () => {
                         ))}
                       </ul>
                     )}
-                    <p className="t-body mt-3 leading-relaxed text-slate-500">
+                    <p className="t-body mt-3 leading-relaxed text-slate-400">
                       No order placement, no modification or cancellation, no withdrawals and no live execution is requested or granted.
                     </p>
                   </div>
@@ -475,11 +475,11 @@ const ProviderOnboarding = () => {
                       onClick={() => go("connection")}
                       className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
-                      <ArrowLeft size={14} aria-hidden="true" />
+                      <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                       Back
                     </button>
                   </div>
-                  {!allConsents && <p className="t-body text-slate-500">All six confirmations are required.</p>}
+                  {!allConsents && <p className="t-body text-slate-400">All six confirmations are required.</p>}
                 </div>
               )}
 
@@ -534,7 +534,7 @@ const ProviderOnboarding = () => {
                       className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                     >
                       {paymentsEnabled ? "Continue to payment" : "Request access"}
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                     </Link>
                     <button
                       type="button"
@@ -548,12 +548,12 @@ const ProviderOnboarding = () => {
                       onClick={() => go("consents")}
                       className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
-                      <ArrowLeft size={14} aria-hidden="true" />
+                      <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                       Back
                     </button>
                   </div>
                   {!paymentsEnabled && (
-                    <p className="t-body leading-relaxed text-slate-500">
+                    <p className="t-body leading-relaxed text-slate-400">
                       Paid checkout is disabled. Your request keeps the selected plan and opens an access request; no payment is taken.
                     </p>
                   )}
@@ -565,33 +565,33 @@ const ProviderOnboarding = () => {
                   <h2 className="t-section font-bold uppercase tracking-tight">5. Review and enter the dashboard</h2>
                   <div className="grid grid-cols-1 gap-px border border-white/10 bg-white/10 md:grid-cols-2">
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Provider</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Provider</p>
                       <p className="t-body mt-1 font-bold text-white">{provider?.name ?? "Not selected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Connection status</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Connection status</p>
                       <p className="t-body mt-1 font-bold text-white">{onboarding ? onboarding.status.replace(/_/g, " ") : "not connected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Current mode</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Current mode</p>
                       <p className="t-body mt-1 font-bold text-white">{onboarding ? onboarding.mode.replace(/_/g, "-") : "signals-only"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Subscription</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Subscription</p>
                       <p className="t-body mt-1 font-bold text-white">{selectedPlan ? PLAN_PRICING[selectedPlan].name : "Not selected"}</p>
-                      <p className="t-body mt-1 text-slate-500">{paymentsEnabled ? "Payment status is shown in Activity." : "No payment taken — access request only."}</p>
+                      <p className="t-body mt-1 text-slate-400">{paymentsEnabled ? "Payment status is shown in Activity." : "No payment taken — access request only."}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Available features</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Available features</p>
                       <p className="t-body mt-1 text-slate-300">{availableFeatures.length ? availableFeatures.map((f) => f.replace(/_/g, " ")).join(", ") : "None until a provider is connected"}</p>
                     </div>
                     <div className="bg-[#080B12] p-5">
-                      <p className="t-label uppercase tracking-[0.25em] text-slate-500">Disabled features</p>
+                      <p className="t-label uppercase tracking-[0.25em] text-slate-400">Disabled features</p>
                       <p className="t-body mt-1 text-slate-400">Live execution, order placement, authorized automation, withdrawals</p>
                     </div>
                   </div>
 
-                  <p className="t-body leading-relaxed text-slate-500">
+                  <p className="t-body leading-relaxed text-slate-400">
                     No balance, return, profit, P&amp;L, trade or withdrawal is shown because Braxel does not custody funds and no provider connection is live. The dashboard shows only real, server-confirmed state.
                   </p>
 
@@ -601,14 +601,14 @@ const ProviderOnboarding = () => {
                       className="t-label inline-flex h-11 items-center gap-2 bg-[#C5A059] px-6 font-black uppercase tracking-[0.18em] text-black hover:bg-[#D6B874]"
                     >
                       Go to dashboard
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                     </Link>
                     <button
                       type="button"
                       onClick={() => go("subscription")}
                       className="t-label inline-flex h-11 items-center gap-2 border border-white/15 px-5 font-black uppercase tracking-[0.18em] text-slate-300 hover:bg-white/5"
                     >
-                      <ArrowLeft size={14} aria-hidden="true" />
+                      <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" />
                       Back to plans
                     </button>
                   </div>

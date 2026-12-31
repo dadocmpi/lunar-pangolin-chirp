@@ -30,7 +30,7 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
 
-      <section className="relative pt-[160px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section dir="auto" className="relative pt-[160px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
             <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('howItWorks.badge')}</span>
@@ -45,14 +45,14 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
         </div>
       </section>
 
-      <div className="container mx-auto px-8 py-24">
+      <div className="container mx-auto px-8 py-24" dir="auto">
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
           {steps.map((step, i) => (
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-start hover:bg-white/[0.02] transition-all relative group">
               <span className="t-hero absolute top-8 right-8 font-serif font-black text-white/[0.03] group-hover:text-[#D4AF37]/10 transition-colors">0{i+1}</span>
               <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">{step.icon}</div>
               <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{step.title}</h3>
-              <p className="t-body text-slate-500 leading-relaxed">{step.desc}</p>
+              <p className="t-body text-slate-400 leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </section>
@@ -71,8 +71,8 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
             {PHASE1.riskDisclosures.map((line) => (
               <p key={line} className="t-body mt-3 leading-relaxed text-slate-400">{line}</p>
             ))}
-            <p className="t-body mt-3 leading-relaxed text-slate-500">{PHASE1.phase1Statement}</p>
-            <p className="t-body mt-3 leading-relaxed text-slate-500">{PHASE1.responsibility}</p>
+            <p className="t-body mt-3 leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
+            <p className="t-body mt-3 leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
           </div>
         </section>
 

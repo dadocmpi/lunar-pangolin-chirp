@@ -32,7 +32,7 @@ const EXPERIENCE_OPTIONS = [
 ];
 
 const fieldClass =
-  't-small bg-white/[0.03] border-white/10 rounded-none h-14 font-medium placeholder:text-slate-600 focus:border-[#C5A059] transition-colors';
+  't-small bg-white/[0.03] border-white/10 rounded-none h-14 font-medium placeholder:text-slate-400 focus:border-[#C5A059] transition-colors';
 
 const Contact = () => {
   useDocumentMeta('contact');
@@ -221,7 +221,7 @@ const Contact = () => {
     <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
-      <section className="relative pt-[130px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section dir="auto" className="relative pt-[130px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="max-w-3xl">
             <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">
@@ -239,7 +239,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 py-16 md:px-8 md:py-20">
+      <div className="container mx-auto px-6 py-16 md:px-8 md:py-20" dir="auto">
         <section className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
           <div className="flex flex-col justify-center bg-[#080B12] p-8 md:p-12">
             <h2 className="t-section font-serif font-bold uppercase tracking-tight">CONTACT INFO</h2>
@@ -268,7 +268,7 @@ const Contact = () => {
                 <p className="t-body leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
               </div>
             </div>
-            <p className="t-body mt-4 leading-relaxed text-slate-500">
+            <p className="t-body mt-4 leading-relaxed text-slate-400">
               {PHASE1.phase1Statement} {PHASE1.responsibility}
             </p>
           </div>
@@ -376,16 +376,16 @@ const Contact = () => {
                       value={form.message}
                       onChange={(e) => update('message', e.target.value)}
                       placeholder="What do you want to use Braxel for? Which tools or markets interest you?"
-                      className="t-small min-h-[130px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-600 focus:border-[#C5A059]"
+                      className="t-small min-h-[130px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-400 focus:border-[#C5A059]"
                       aria-invalid={hasError('message')}
                     />
-                    <p className="t-body mt-1 text-slate-600">Do not include passwords, card numbers, bank details or broker credentials.</p>
+                    <p className="t-body mt-1 text-slate-400">Do not include passwords, card numbers, bank details or broker credentials.</p>
                   </div>
 
                   <div className="flex items-center gap-4 border border-white/10 bg-white/[0.02] p-4">
                     <ShieldCheck className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
                     <div className="flex-1">
-                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
+                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-400">Security check: {captcha.q} = ?</p>
                       <Input
                         type="number"
                         value={answer}
@@ -396,7 +396,7 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-500">
+                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-400">
                     <Checkbox
                       checked={privacyAccepted}
                       onCheckedChange={(checked) => setPrivacyAccepted(checked === true)}
@@ -419,7 +419,7 @@ const Contact = () => {
                     {status === 'loading' ? <Loader2 className="animate-spin" aria-hidden="true" /> : 'Submit early-access request'}
                   </Button>
                 </form>
-                <p className="t-body mt-5 leading-relaxed text-slate-500">
+                <p className="t-body mt-5 leading-relaxed text-slate-400">
                   Prefer an account first?{' '}
                   <Link to="/register" className="text-[#C5A059] hover:text-white">Create an account</Link>
                   {' '}or{' '}
@@ -440,7 +440,7 @@ const Contact = () => {
                     : 'Your early-access request was stored and sent to our team. We will review it and reply by email during business hours.'}
                 </p>
                 {requestId && (
-                  <p className="t-label mt-4 uppercase tracking-[0.18em] text-slate-500">
+                  <p className="t-label mt-4 uppercase tracking-[0.18em] text-slate-400">
                     Reference: <span className="text-slate-300">{requestId}</span>
                   </p>
                 )}
@@ -480,15 +480,15 @@ const Contact = () => {
                     <Input type="email" value={support.email} onChange={(e) => setSupport({ ...support, email: e.target.value })} placeholder="EMAIL ADDRESS" className={fieldClass} aria-label="Email" />
                   </div>
                   <Input value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} placeholder="SUBJECT" className={fieldClass} aria-label="Subject" />
-                  <Textarea value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="MESSAGE" className="t-small min-h-[150px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-600 focus:border-[#C5A059]" aria-label="Message" />
+                  <Textarea value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="MESSAGE" className="t-small min-h-[150px] rounded-none border-white/10 bg-white/[0.03] placeholder:text-slate-400 focus:border-[#C5A059]" aria-label="Message" />
                   <div className="flex items-center gap-4 border border-white/10 bg-white/[0.02] p-4">
                     <ShieldCheck className="shrink-0 text-[#C5A059]" size={18} aria-hidden="true" />
                     <div className="flex-1">
-                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-500">Security check: {captcha.q} = ?</p>
+                      <p className="t-label mb-2 font-bold uppercase tracking-widest text-slate-400">Security check: {captcha.q} = ?</p>
                       <Input type="number" value={answer} onChange={(e) => setAnswer(e.target.value)} className="t-small h-10 rounded-none border-white/10 bg-black focus:border-[#C5A059]" aria-label="Security answer" />
                     </div>
                   </div>
-                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-500">
+                  <label className="t-small flex items-start gap-3 leading-relaxed text-slate-400">
                     <Checkbox checked={privacyAccepted} onCheckedChange={(checked) => setPrivacyAccepted(checked === true)} className="mt-0.5 border-white/20 data-[state=checked]:bg-[#C5A059] data-[state=checked]:text-black" aria-label="Privacy consent" />
                     <span>
                       I agree to the{' '}

@@ -175,7 +175,7 @@ const OperatorActivations = () => {
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-8">
           <div className="space-y-1">
-            <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterFirm")}</label>
+            <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("operatorActivations.filterFirm")}</label>
             <select
               value={firmFilter}
               onChange={(e) => setFirmFilter(e.target.value)}
@@ -192,7 +192,7 @@ const OperatorActivations = () => {
             </select>
           </div>
           <div className="space-y-1">
-            <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("operatorActivations.filterStatus")}</label>
+            <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("operatorActivations.filterStatus")}</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -213,7 +213,7 @@ const OperatorActivations = () => {
           </div>
         ) : rows.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-white/10">
-            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t("operatorActivations.noActivations")}</p>
+            <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t("operatorActivations.noActivations")}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -224,8 +224,8 @@ const OperatorActivations = () => {
                   {row.braxel_plan_name && (
                     <p className="t-label text-[#D4AF37] mt-1 uppercase tracking-widest">{row.braxel_plan_name}</p>
                   )}
-                  <p className="t-body text-slate-500 mt-1">{row.account_login} · {row.purchase_email}</p>
-                  <p className="t-body text-slate-600 mt-1">{row.submitted_at ?? row.created_at}</p>
+                  <p className="t-body text-slate-400 mt-1">{row.account_login} · {row.purchase_email}</p>
+                  <p className="t-body text-slate-400 mt-1">{row.submitted_at ?? row.created_at}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={cn(
@@ -274,7 +274,7 @@ const OperatorActivations = () => {
 
               {/* Receipt */}
               <div className="space-y-2">
-                <p className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("activation.receiptLabel")}</p>
+                <p className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.receiptLabel")}</p>
                 {detail.receiptUrl ? (
                   detail.receiptUrl.toLowerCase().includes(".pdf") ? (
                     <a href={detail.receiptUrl} target="_blank" rel="noopener noreferrer" className="t-small inline-flex items-center gap-2 text-[#D4AF37] underline">
@@ -284,12 +284,12 @@ const OperatorActivations = () => {
                     <img src={detail.receiptUrl} alt={t("operatorActivations.receiptAlt")} className="max-h-80 border border-white/10" />
                   )
                 ) : (
-                  <p className="t-body text-slate-500">{t("operatorActivations.receiptUnavailable")}</p>
+                  <p className="t-body text-slate-400">{t("operatorActivations.receiptUnavailable")}</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="t-label font-bold text-slate-500 uppercase tracking-widest">{t("activation.operatorNote")}</label>
+                <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.operatorNote")}</label>
                 <Textarea
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
@@ -375,7 +375,7 @@ const OperatorActivations = () => {
 
 const Detail = ({ label, value }: { label: string; value: string }) => (
   <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-    <span className="t-label font-bold text-slate-500 uppercase tracking-widest">{label}</span>
+    <span className="t-label font-bold text-slate-400 uppercase tracking-widest">{label}</span>
     <span className="t-small text-slate-200 text-end break-all">{value}</span>
   </div>
 );

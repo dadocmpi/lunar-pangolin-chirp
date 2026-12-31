@@ -54,7 +54,7 @@ function KpiTile({ label, value, icon, tone }: KpiTileProps) {
   return (
     <div className="flex items-center justify-between gap-3 bg-[#0A0E15] px-5 py-4">
       <div>
-        <span className="t-label block font-black uppercase tracking-[0.22em] text-slate-500">
+        <span className="t-label block font-black uppercase tracking-[0.22em] text-slate-400">
           {label}
         </span>
         <span className="t-card mt-1 block font-black leading-none tabular-nums tracking-tight text-white">
@@ -202,7 +202,7 @@ const MyAccountsSection = ({
           <h3 className="t-card mt-5 font-black uppercase tracking-tight text-white">
             {t("accountsPage.section.emptyTitle")}
           </h3>
-          <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-500">
+          <p className="t-body mx-auto mt-2 max-w-md leading-relaxed text-slate-400">
             {t("accountsPage.section.emptyBody")}
           </p>
           <Button

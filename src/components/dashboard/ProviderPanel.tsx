@@ -99,7 +99,7 @@ const ProviderPanel = ({
           <h2 id="provider-panel-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
             {t("providerOnboarding.title")}
           </h2>
-          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
+          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("providerOnboarding.subtitle")}
           </p>
         </div>
@@ -148,22 +148,22 @@ const ProviderPanel = ({
       {!loading && !unavailable && onboarding && (
         <div className="grid grid-cols-1 gap-px border border-white/[0.06] bg-white/[0.06] lg:grid-cols-3">
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.provider")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.provider")}</p>
             <p className="t-body mt-2 font-bold text-white">{provider?.name ?? onboarding.providerName}</p>
-            <p className="t-body mt-1 leading-relaxed text-slate-500">{t("providerOnboarding.braxelNotProvider")}</p>
+            <p className="t-body mt-1 leading-relaxed text-slate-400">{t("providerOnboarding.braxelNotProvider")}</p>
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.status")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.status")}</p>
             <p className="t-body mt-2 font-bold text-white">{t(connectionStatusKey(onboarding.status))}</p>
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.modeLabel")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.modeLabel")}</p>
             <p className="t-body mt-2 font-bold text-white">{t(modeKey(onboarding.mode))}</p>
             <p className="t-body mt-1 text-red-400">{t("providerOnboarding.liveDisabled")}</p>
           </div>
 
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.permissions")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.permissions")}</p>
             {permissions.length === 0 ? (
               <p className="t-body mt-2 text-slate-400">{t("providerOnboarding.noneGranted")}</p>
             ) : (
@@ -178,13 +178,13 @@ const ProviderPanel = ({
             )}
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.lastSync")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.lastSync")}</p>
             <p className="t-body mt-2 font-bold text-white">
               {lastSync ?? t("providerOnboarding.neverSynced")}
             </p>
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.subscription")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.subscription")}</p>
             <p className="t-body mt-2 font-bold text-white">
               {planName ?? t("providerOnboarding.noSubscription")}
             </p>
@@ -192,7 +192,7 @@ const ProviderPanel = ({
           </div>
 
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.availableFeatures")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.availableFeatures")}</p>
             {available.length === 0 ? (
               <p className="t-body mt-2 text-slate-400">{t("providerOnboarding.noAvailableFeatures")}</p>
             ) : (
@@ -207,7 +207,7 @@ const ProviderPanel = ({
             )}
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.disabledFeaturesTitle")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.disabledFeaturesTitle")}</p>
             <ul className="mt-2 space-y-1">
               {DISABLED_FEATURES.map((key) => (
                 <li key={key} className="t-body flex items-center gap-2 text-slate-400">
@@ -218,8 +218,8 @@ const ProviderPanel = ({
             </ul>
           </div>
           <div className="bg-[#0A0E15] p-6">
-            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-500">{t("providerOnboarding.revokeTitle")}</p>
-            <p className="t-body mt-2 leading-relaxed text-slate-500">{t("providerOnboarding.revokeHint")}</p>
+            <p className="t-label font-black uppercase tracking-[0.25em] text-slate-400">{t("providerOnboarding.revokeTitle")}</p>
+            <p className="t-body mt-2 leading-relaxed text-slate-400">{t("providerOnboarding.revokeHint")}</p>
             <Button
               type="button"
               onClick={handleDisconnect}
@@ -236,7 +236,7 @@ const ProviderPanel = ({
         </div>
       )}
 
-      <p className="t-body leading-relaxed text-slate-500">{t("providerOnboarding.noFakeData")}</p>
+      <p className="t-body leading-relaxed text-slate-400">{t("providerOnboarding.noFakeData")}</p>
     </section>
   );
 };

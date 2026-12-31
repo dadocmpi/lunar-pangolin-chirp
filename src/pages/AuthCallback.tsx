@@ -159,7 +159,7 @@ const AuthCallback = () => {
             <p className="text-slate-400 mb-4">{errorMessage}</p>
             <button
               onClick={() => navigate('/login', { replace: true })}
-              className="t-body px-6 py-3 bg-[#C5A059] text-white font-bold uppercase tracking-wider rounded-none hover:bg-[#B08D48] transition-colors"
+              className="t-body px-6 py-3 bg-[#C5A059] text-[#05070A] font-bold uppercase tracking-wider rounded-none hover:bg-[#B08D48] transition-colors"
             >
               {t('authCallback.goToLogin')}
             </button>

@@ -27,7 +27,7 @@ const SupportSection = ({ className }: Props) => {
         <h2 id="support-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
           {t("accountsPage.support.title")}
         </h2>
-        <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
+        <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
           {t("accountsPage.support.subtitle")}
         </p>
       </div>
@@ -40,7 +40,7 @@ const SupportSection = ({ className }: Props) => {
           <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.chatTitle")}
           </h3>
-          <p className="t-body mt-2 leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-400">
             {t("accountsPage.support.chatBody")}
           </p>
         </div>
@@ -52,7 +52,7 @@ const SupportSection = ({ className }: Props) => {
           <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.contactTitle")}
           </h3>
-          <p className="t-body mt-2 leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-400">
             {t("accountsPage.support.contactBody")}
           </p>
           <Link to="/contact" className={linkClass}>
@@ -68,7 +68,7 @@ const SupportSection = ({ className }: Props) => {
           <h3 className="t-card mt-3 font-black uppercase tracking-widest text-white">
             {t("accountsPage.support.guideTitle")}
           </h3>
-          <p className="t-body mt-2 leading-relaxed text-slate-500">
+          <p className="t-body mt-2 leading-relaxed text-slate-400">
             {t("accountsPage.support.guideBody")}
           </p>
           <Link to="/how-it-works" className={linkClass}>
@@ -79,8 +79,8 @@ const SupportSection = ({ className }: Props) => {
       </div>
 
       <div className="flex items-start gap-3 border border-dashed border-white/10 bg-[#0A0E15] p-4">
-        <LifeBuoy size={16} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />
-        <p className="t-label uppercase leading-relaxed tracking-widest text-slate-500">
+        <LifeBuoy size={16} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+        <p className="t-label uppercase leading-relaxed tracking-widest text-slate-400">
           {t("accountsPage.support.note")}
         </p>
       </div>

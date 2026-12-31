@@ -273,7 +273,7 @@ const OperatorArchive = () => {
 
         <div className="mb-6 grid gap-4 border border-white/10 bg-[#0C0F16] p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end">
           <label className="space-y-1">
-            <span className="t-label block font-black uppercase tracking-widest text-slate-500">
+            <span className="t-label block font-black uppercase tracking-widest text-slate-400">
               {t("operatorArchive.userIdLabel")}
             </span>
             <Input
@@ -341,7 +341,7 @@ const OperatorArchive = () => {
             </Button>
           </div>
         ) : rows.length === 0 ? (
-          <div className="border border-dashed border-white/10 p-10 text-center text-slate-500">
+          <div className="border border-dashed border-white/10 p-10 text-center text-slate-400">
             <Archive className="mx-auto" size={36} aria-hidden="true" />
             <p className="t-label mt-4 uppercase tracking-widest">
               {t("operatorArchive.empty")}
@@ -376,16 +376,16 @@ const OperatorArchive = () => {
                             <p className="t-body truncate font-bold text-white">
                               {row.label ?? t("operatorArchive.unknownLabel")}
                             </p>
-                            <p className="t-body mt-1 break-all font-mono text-slate-500">
+                            <p className="t-body mt-1 break-all font-mono text-slate-400">
                               {row.id}
                             </p>
-                            <p className="t-body mt-1 break-all font-mono text-slate-600">
+                            <p className="t-body mt-1 break-all font-mono text-slate-400">
                               {t("operatorArchive.user")}: {row.userId ?? "—"}
                             </p>
                           </div>
                           <div className="t-label uppercase tracking-widest text-slate-400">
                             <p>{row.status ?? "—"}</p>
-                            <p className="mt-1 text-slate-600">{formatDateTime(row.createdAt)}</p>
+                            <p className="mt-1 text-slate-400">{formatDateTime(row.createdAt)}</p>
                             {row.amountCents !== null && (
                               <p className="mt-1 text-[#E4C980]">{formatAmount(row.amountCents, row.currency)}</p>
                             )}
@@ -427,7 +427,7 @@ const OperatorArchive = () => {
           </p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <label className="space-y-1">
-              <span className="t-label block font-black uppercase tracking-widest text-slate-500">
+              <span className="t-label block font-black uppercase tracking-widest text-slate-400">
                 {t("operatorArchive.reasonLabel")}
               </span>
               <Input
@@ -439,7 +439,7 @@ const OperatorArchive = () => {
               />
             </label>
             <label className="space-y-1">
-              <span className="t-label block font-black uppercase tracking-widest text-slate-500">
+              <span className="t-label block font-black uppercase tracking-widest text-slate-400">
                 {t("operatorArchive.confirmationLabel", { value: ARCHIVE_CONFIRMATION })}
               </span>
               <Input

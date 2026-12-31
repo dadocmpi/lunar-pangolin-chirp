@@ -66,7 +66,7 @@ export default function ManualReviewAction({
           <div className="space-y-1">
             <label
               htmlFor={referenceId}
-              className="t-label font-bold uppercase tracking-widest text-slate-500"
+              className="t-label font-bold uppercase tracking-widest text-slate-400"
             >
               {t("checkoutPage.manualReviewAction.referenceLabel")}
             </label>
@@ -85,7 +85,7 @@ export default function ManualReviewAction({
           <div className="space-y-1">
             <label
               htmlFor={noteId}
-              className="t-label font-bold uppercase tracking-widest text-slate-500"
+              className="t-label font-bold uppercase tracking-widest text-slate-400"
             >
               {t("checkoutPage.manualReviewAction.noteLabel")}
             </label>

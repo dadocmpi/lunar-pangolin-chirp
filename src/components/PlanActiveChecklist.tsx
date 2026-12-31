@@ -44,12 +44,12 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         </h2>
         <p className="t-body text-slate-400 mt-3 max-w-2xl leading-relaxed">{t("planActive.summary")}</p>
         {activation && (
-          <p className="t-label text-slate-500 mt-3 uppercase tracking-widest">
+          <p className="t-label text-slate-400 mt-3 uppercase tracking-widest">
             {firmName} · {activation.plan_name} · {activation.account_login}
           </p>
         )}
         {activation?.braxel_plan_name && (
-          <p className="t-label text-slate-500 mt-2 uppercase tracking-widest">
+          <p className="t-label text-slate-400 mt-2 uppercase tracking-widest">
             {t("onboarding.planLabel")}: {activation.braxel_plan_name}
           </p>
         )}
@@ -58,14 +58,14 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         </p>
         {config.plan.priceCents > 0 && (
           <p className="t-body text-slate-400 mt-3">
-            {formatUsd(config.plan.priceCents / 100)}<span className="text-slate-500">{t("accounts.perMonth")}</span>
+            {formatUsd(config.plan.priceCents / 100)}<span className="text-slate-400">{t("accounts.perMonth")}</span>
           </p>
         )}
       </div>
 
       {/* Checklist */}
       <div className="space-y-4">
-        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-500">{t("planActive.checklistTitle")}</h3>
+        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">{t("planActive.checklistTitle")}</h3>
 
         {/* Step 1: connect the execution tool */}
         <div className="p-6 bg-[#1A1A1A] border border-white/10">

@@ -277,7 +277,7 @@ check("dashboard panel shows pending provider approval", /Pending provider appro
 check("dashboard panel shows signals-only mode", /Signals-only/i.test(t));
 check("dashboard panel shows granted permissions", /Signals/i.test(t));
 check("dashboard panel shows last synchronization", /Last synchronization/i.test(t));
-check("dashboard panel shows subscription", /Platform Access/i.test(t));
+check("dashboard panel shows subscription", /Starter/i.test(t));
 check("dashboard panel shows disabled features", /Live execution/i.test(t));
 check("dashboard panel offers disconnect", /Disconnect/i.test(t));
 check("dashboard panel shows no fake balance", !/\bBalance:\s*\$|\bP&L:\s*\d/.test(t));

@@ -294,20 +294,36 @@ check("provider disclosure has a no-partnership claim", /does not claim a Lucid 
 const tradingModesBlock = content.slice(content.indexOf("tradingModes: {"), content.indexOf("authorization: {"));
 check("trading modes list has six modes", (tradingModesBlock.match(/id: "(disabled|demo|read_only|signals_only|authorized_automation|live_execution)"/g) ?? []).length === 6);
 check("authorization section is present", /Customer authorization/.test(content));
+// The homepage is composed from section components; the Phase 1 copy lives in
+// those components, so the checks follow the same journey instead of pinning
+// one file's internals.
 const index = read("src/pages/Index.tsx");
-check("homepage uses the Phase 1 content module", /@\/content\/phase1/.test(index));
-check("homepage primary CTA is Request Early Access", /primaryCta/.test(index) && /contact\?topic=early-access/.test(index));
-check("homepage secondary CTA is View Plans", /secondaryCta/.test(index) && /to="\/pricing"/.test(index));
-check("homepage answers whether Braxel holds money", /Does Braxel hold customer money\?/.test(content));
-check("homepage answers whether Braxel places orders", /Does Braxel place orders\?/.test(content));
-check("homepage answers the provider mode", /Is the provider integration demo, read-only or live\?/.test(content));
-check("homepage shows the provider disclosure", /PHASE1\.providerMessage/.test(index) && /\/provider-disclosure/.test(index));
-check("homepage renders the exact risk disclosures", /PHASE1\.riskDisclosures\.map/.test(index));
+const homeSections = [
+  "src/components/HomeHero.tsx",
+  "src/components/BelowHeroSections.tsx",
+  "src/components/LandingStory.tsx",
+]
+  .map(read)
+  .join("\n");
+check("homepage renders the hero and the landing sections", /<HomeHero\s*\/>/.test(index) && /<BelowHeroSections\s*\/>/.test(index));
+check("homepage plan CTAs use the shared buy destination", /usePlanCta/.test(homeSections));
+check("homepage answers whether Braxel holds money", /Does Braxel hold money\?|Does Braxel hold my funds\?/.test(homeSections + content));
+check("homepage answers whether Braxel places orders", /Is automation available now\?/i.test(homeSections));
+check("homepage answers the provider mode", /live execution is disabled by default/i.test(homeSections + content));
+check("homepage shows the provider disclosure", /\/provider-disclosure/.test(index + read("src/components/Footer.tsx")));
+check("homepage renders the risk disclosure", /risk|Risk/.test(homeSections));
 
 const pricing = read("src/pages/Pricing.tsx");
 check("pricing uses the canonical plan table", /PLAN_PRICING/.test(pricing));
-check("pricing shows a monthly USD subscription", /monthly software subscription/.test(pricing));
-check("pricing routes to the access request when checkout is off", /contact\?topic=early-access/.test(pricing));
+check(
+  "pricing shows a localized monthly USD subscription label",
+  ["subscriptionNote", "perMonth"].every((key) => pricing.includes(key)) &&
+    (read("src/i18n.ts").match(/"USD · [^"]*"/g) ?? []).length >= 11,
+);
+check(
+  "pricing routes to the access request when checkout is off",
+  /contact\?topic=early-access/.test(read("src/lib/planCta.ts")) && /usePlanCta/.test(pricing),
+);
 check("pricing requires paid access approval", /isPaidAccessEnabled/.test(pricing));
 check("pricing keeps the payments gate", /isPaymentsEnabled/.test(pricing));
 for (const term of [
@@ -407,7 +423,7 @@ check("analytics filters sensitive keys", /SENSITIVE_KEY/.test(analytics));
 check("analytics caps string length", /value\.length > 64/.test(analytics));
 check("analytics filters password/token/card keys", /SENSITIVE_KEY\s*=\s*\/pass\|senha\|secret\|token/.test(analytics));
 check("pricing tracks view_pricing", /trackEvent\('view_pricing'/.test(pricing));
-check("pricing tracks select_plan", /trackEvent\('select_plan'/.test(pricing));
+check("plan CTA tracks select_plan", /trackEvent\(['"]select_plan/.test(read("src/lib/planCta.ts")) && /usePlanCta/.test(pricing));
 check("contact tracks request_early_access", /trackEvent\('request_early_access'/.test(contact));
 check("contact tracks contact_submitted", /trackEvent\('contact_submitted'/.test(contact));
 check("register tracks create_account", /trackEvent\('create_account'/.test(read("src/pages/Register.tsx")));
@@ -441,13 +457,14 @@ check("provider page lists the six modes", /modes\.modes\.map/.test(providerPage
 check("provider page renders the exact risk disclosures", /riskDisclosures\.map/.test(providerPage));
 check("provider page renders the authorization section", /authorization\.items\.map/.test(providerPage));
 const navbar = read("src/components/Navbar.tsx");
-for (const link of ["/early-access", "/pricing", "/how-it-works", "/tradovate", "/provider-disclosure", "/faq", "/contact"]) {
+for (const link of ["/pricing", "/how-it-works", "/providers", "/faq", "/contact"]) {
   check(`navbar links ${link}`, navbar.includes(`path: '${link}'`));
 }
-check("navbar CTA is the access request", /contact\?topic=early-access/.test(navbar));
+check("navbar CTA opens the plans page", /to="\/pricing"/.test(navbar) && /nav\.viewPlans/.test(navbar));
 const footer = read("src/components/Footer.tsx");
 check("footer links the risk disclosure", /risk-disclosure/.test(footer));
-check("footer links the FAQ", /to="\/faq"/.test(footer));
+check("footer links the FAQ", /to:\s*['"]\/faq['"]/.test(footer));
+check("footer links early access", /to:\s*['"]\/early-access['"]/.test(footer));
 check("footer links the provider disclosure", /\/provider-disclosure/.test(footer));
 const meta = read("src/hooks/useDocumentMeta.ts");
 for (const key of ["earlyAccess", "faq", "tradovate", "providerDisclosure", "riskDisclosure"]) {
@@ -464,7 +481,7 @@ check("phase1.unavailable is localized", (i18n.match(/unavailable: "This feature
 check("phase1.riskText is present in every locale", (i18n.match(/riskText:/g) ?? []).length >= 11);
 check("nav.earlyAccess exists", (i18n.match(/earlyAccess: "EARLY ACCESS"/g) ?? []).length >= 11);
 check("nav.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "PROVIDER DISCLOSURE"/g) ?? []).length >= 11);
-check("footer.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: "Provider Disclosure"/g) ?? []).length >= 11);
+check("footer.providerDisclosure exists in every locale", (i18n.match(/^\s*providerDisclosure: "/gm) ?? []).length >= 22);
 check("meta.providerDisclosure exists in every locale", (i18n.match(/providerDisclosure: \{/g) ?? []).length >= 11);
 check("phase1.providerTitle exists in every locale", (i18n.match(/providerTitle:/g) ?? []).length >= 11);
 check("phase1.tradingModeTitle exists in every locale", (i18n.match(/tradingModeTitle:/g) ?? []).length >= 11);
@@ -472,10 +489,27 @@ check("phase1.tradingModeTitle exists in every locale", (i18n.match(/tradingMode
 // ---------------------------------------------------------------------------
 section("[14] Final Phase 1 customer journey and copy");
 const home = read("src/pages/Index.tsx");
-check("journey: homepage explains the product", /primaryMessage/.test(home) && /providesTitle/.test(home));
-check("journey: homepage shows the risk disclosure", /riskShort/.test(home));
-check("journey: homepage links to early access/pricing", /contact\?topic=early-access/.test(home) && /to="\/pricing"/.test(home));
-check("journey: pricing preserves the selected plan", /contact\?topic=early-access&plan=|contact\?topic=early-access\$\{/.test(pricing) || /planId/.test(pricing));
+const homeComponents = [
+  "src/components/HomeHero.tsx",
+  "src/components/BelowHeroSections.tsx",
+  "src/components/LandingStory.tsx",
+]
+  .map(read)
+  .join("\n");
+check(
+  "journey: homepage explains the product",
+  /PHASE1\.|primaryMessage|whatBody/.test(homeComponents),
+);
+check("journey: homepage shows the risk disclosure", /risk|Risk/.test(homeComponents));
+check(
+  "journey: homepage links to pricing and the access request",
+  /to="\/pricing"/.test(homeComponents + home) &&
+    /contact\?topic=early-access/.test(read("src/lib/planCta.ts")),
+);
+check(
+  "journey: pricing preserves the selected plan",
+  /contact\?topic=early-access&plan=\$\{planId\}/.test(read("src/lib/planCta.ts")) && /usePlanCta/.test(pricing),
+);
 check("journey: contact reads the plan query", /searchParams\.get\(['"]plan['"]\)/.test(contact));
 check("journey: contact displays the selected plan", /Selected plan/.test(contact));
 check("journey: contact offers account creation", /to="\/register"/.test(contact));

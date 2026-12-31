@@ -28,7 +28,7 @@ interface Props {
 function StatusRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 sm:justify-start">
-      <span className="t-label min-w-[7.5rem] font-bold uppercase tracking-[0.18em] text-slate-500">
+      <span className="t-label min-w-[7.5rem] font-bold uppercase tracking-[0.18em] text-slate-400">
         {label}
       </span>
       {children}
@@ -66,7 +66,7 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
         </h3>
         <p className="t-body mt-1 font-bold tabular-nums text-slate-300">
           {amount}
-          <span className="t-label ms-1 font-bold uppercase tracking-widest text-slate-500">
+          <span className="t-label ms-1 font-bold uppercase tracking-widest text-slate-400">
             {t("accountsPage.card.perMonth")}
           </span>
         </p>
@@ -94,7 +94,7 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
       </div>
 
       <div className={cn("mt-4 flex items-center gap-2 border-t border-white/[0.06] pt-4", featured && "lg:mt-0 lg:w-[22%] lg:flex-col lg:items-stretch lg:border-t-0 lg:border-s lg:border-white/[0.06] lg:ps-6 lg:pt-0")}>
-        <p className="t-label mb-0 flex-1 uppercase tracking-widest text-slate-500 lg:mb-3">
+        <p className="t-label mb-0 flex-1 uppercase tracking-widest text-slate-400 lg:mb-3">
           <span className="block">{t("paymentCard.nextAction")}</span>
           <span className="mt-1 block font-bold text-slate-200">
             {t(nextActionLabelKey(account.nextAction))}
@@ -107,7 +107,7 @@ const AccountCard = ({ account, onDetails, onSupport, featured = false }: Props)
             className="t-label h-10 rounded-none bg-[#C5A059] px-4 font-black uppercase tracking-[0.18em] text-[#05070A] hover:bg-[#C5A059]/85 focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0E15]"
           >
             {t("accountsPage.section.viewAccount")}
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
           </Button>
           <Button
             type="button"

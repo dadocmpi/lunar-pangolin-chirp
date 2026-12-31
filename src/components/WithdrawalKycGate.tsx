@@ -159,17 +159,17 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
             <p className="t-label font-bold text-emerald-500 uppercase tracking-widest break-all">
               {file.name}
             </p>
-            <p className="t-body text-slate-500">
+            <p className="t-body text-slate-400">
               {(file.size / 1024 / 1024).toFixed(2)} MB
             </p>
           </div>
         ) : (
           <div className="space-y-1">
-            <Upload size={24} className="mx-auto text-slate-600" />
-            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">
+            <Upload size={24} className="mx-auto text-slate-400" />
+            <p className="t-label text-slate-400 font-bold uppercase tracking-widest">
               {t('withdrawal.chooseFile')}
             </p>
-            <p className="t-body text-slate-600">{hint}</p>
+            <p className="t-body text-slate-400">{hint}</p>
           </div>
         )}
       </label>
@@ -249,9 +249,9 @@ const WithdrawalKycGate: React.FC<WithdrawalKycGateProps> = ({
               onChange={(e) => setFullName(e.target.value)}
               placeholder={t('withdrawal.fullNamePlaceholder')}
               autoComplete="name"
-              className="t-small w-full bg-black/40 border border-white/10 px-4 py-3 text-white placeholder:text-slate-600 focus:border-[#C5A059]/50 focus:outline-none"
+              className="t-small w-full bg-black/40 border border-white/10 px-4 py-3 text-white placeholder:text-slate-400 focus:border-[#C5A059]/50 focus:outline-none"
             />
-            <p className="t-body text-slate-500">{t('withdrawal.fullNameHint')}</p>
+            <p className="t-body text-slate-400">{t('withdrawal.fullNameHint')}</p>
           </div>
 
           {fileBox(

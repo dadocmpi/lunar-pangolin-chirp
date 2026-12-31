@@ -33,7 +33,7 @@ const TeamCard = ({ name, role, bio, photo }: TeamCardProps) => {
       </div>
       <h3 className="t-card font-bold uppercase tracking-[0.15em] mb-2 text-white">{name}</h3>
       <p className="t-label font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-6">{role}</p>
-      <p className="t-body text-slate-500 leading-relaxed max-w-xs">{bio}</p>
+      <p className="t-body text-slate-400 leading-relaxed max-w-xs">{bio}</p>
     </div>
   );
 };

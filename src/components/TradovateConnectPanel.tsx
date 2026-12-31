@@ -263,7 +263,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
           <button
             onClick={onClose}
             aria-label={t("connectTradovate.close")}
-            className="text-slate-500 hover:text-white transition-colors p-1"
+            className="text-slate-400 hover:text-white transition-colors p-1"
           >
             <X size={22} />
           </button>
@@ -313,7 +313,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                  className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                   aria-label={t("connectTradovate.togglePassword")}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -327,7 +327,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced((v) => !v)}
-                  className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 hover:text-slate-300"
+                  className="t-label flex items-center gap-2 font-bold uppercase tracking-widest text-slate-400 hover:text-slate-300"
                   aria-expanded={showAdvanced}
                 >
                   <ChevronDown
@@ -357,7 +357,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                         className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
                       />
                     </Field>
-                    <p className="t-body md:col-span-2 text-slate-500 leading-relaxed">
+                    <p className="t-body md:col-span-2 text-slate-400 leading-relaxed">
                       {t("connectTradovate.advancedHint")}
                     </p>
                   </div>
@@ -392,7 +392,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                   </p>
                   <p className="t-body text-slate-400 mt-1">{errorText}</p>
                   {(errorCode === "invalid_credentials" || errorCode === "api_disabled") && (
-                    <p className="t-body text-slate-500 mt-2">
+                    <p className="t-body text-slate-400 mt-2">
                       {t("connectTradovate.errors.retryHint")}
                     </p>
                   )}
@@ -428,7 +428,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                         : <span className="inline-block w-[14px]" />}
                       <span className="t-small font-bold uppercase tracking-widest">{a.name}</span>
                     </span>
-                    <span className="t-small text-slate-500">
+                    <span className="t-small text-slate-400">
                       {a.active === false
                         ? t("connectTradovate.accountInactive")
                         : t("connectTradovate.accountActive")}
@@ -474,7 +474,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
               {t("connectTradovate.connectionsTitle")}
             </h3>
             {integrations.length === 0 ? (
-              <p className="t-body text-slate-500">{t("connectTradovate.noConnections")}</p>
+              <p className="t-body text-slate-400">{t("connectTradovate.noConnections")}</p>
             ) : (
               <div className="space-y-3">
                 {integrations.map((i) => (
@@ -485,7 +485,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                       </span>
                       <StatusPill status={i.status} />
                     </div>
-                    <p className="t-label text-slate-500 mt-2 uppercase tracking-widest">
+                    <p className="t-label text-slate-400 mt-2 uppercase tracking-widest">
                       {t(`connectTradovate.environment.${i.environment}`)} · {i.accountSpec}
                     </p>
                     <button
@@ -521,7 +521,7 @@ function Field({
         {label}
       </label>
       <div className="relative">
-        <span className="absolute start-4 top-1/2 -translate-y-1/2 text-slate-600">{icon}</span>
+        <span className="absolute start-4 top-1/2 -translate-y-1/2 text-slate-400">{icon}</span>
         {children}
       </div>
     </div>

@@ -747,11 +747,13 @@ const enTranslation = {
     calendarNone: "No trades"
   },
   nav: {
+    plans: "Plans",
+    viewPlans: "View plans",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Providers",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "REQUEST ACCESS",
@@ -772,6 +774,7 @@ const enTranslation = {
     closeMenu: "Close menu"
   },
   footer: {
+    earlyAccess: "Early access",
     riskDisclosure: "Risk disclosure",
     providerDisclosure: "Provider disclosure",
     providers: "Providers",
@@ -945,6 +948,10 @@ const enTranslation = {
     viewStrategies: "HOW IT WORKS"
   },
   pricing: {
+    perMonth: "/ month",
+    getStarted: "Get started",
+    subscriptionNote: "USD · monthly software subscription",
+    providerNote: "Features depend on your provider and its approved mode. If a feature is unavailable for your provider it is disabled and shown honestly, and you can cancel or request a refund through support.",
     badge: "ACCESS PLANS",
     "title": "MONTHLY",
     "subtitle": "ACCESS PLANS",
@@ -2969,11 +2976,13 @@ const ptTranslation = {
     calendarNone: "Sem negociações"
   },
   nav: {
+    plans: "Planos",
+    viewPlans: "Ver planos",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Prestadores",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "PEDIR ACESSO",
@@ -2994,6 +3003,7 @@ const ptTranslation = {
     closeMenu: "Fechar menu"
   },
   footer: {
+    earlyAccess: "Acesso antecipado",
     riskDisclosure: "Divulgação de riscos",
     providerDisclosure: "Divulgação de prestadores",
     providers: "Prestadores",
@@ -3167,6 +3177,10 @@ const ptTranslation = {
     viewStrategies: "COMO FUNCIONA"
   },
   pricing: {
+    perMonth: "/ mês",
+    getStarted: "Começar",
+    subscriptionNote: "USD · subscrição mensal de software",
+    providerNote: "Os recursos dependem do seu prestador e do modo aprovado. Se um recurso não estiver disponível para o seu prestador, fica desativado e é mostrado com honestidade; pode cancelar ou pedir reembolso através do suporte.",
     badge: "PLANOS DE ACESSO",
     "title": "PLANOS",
     "subtitle": "MENSAIS",
@@ -5138,11 +5152,13 @@ const itTranslation = {
     calendarNone: "Nessuna operazione"
   },
   nav: {
+    plans: "Piani",
+    viewPlans: "Vedi i piani",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Fornitori",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "RICHIEDI ACCESSO",
@@ -5163,6 +5179,7 @@ const itTranslation = {
     closeMenu: "Chiudi menu"
   },
   footer: {
+    earlyAccess: "Accesso anticipato",
     riskDisclosure: "Informativa sui rischi",
     providerDisclosure: "Informativa sui fornitori",
     providers: "Fornitori",
@@ -5336,6 +5353,10 @@ const itTranslation = {
     viewStrategies: "COME FUNZIONA"
   },
   pricing: {
+    perMonth: "/ mese",
+    getStarted: "Inizia",
+    subscriptionNote: "USD · abbonamento software mensile",
+    providerNote: "Le funzionalità dipendono dal provider e dalla modalità approvata. Se una funzionalità non è disponibile per il tuo provider, viene disattivata e mostrata con trasparenza; puoi annullare o richiedere un rimborso tramite l’assistenza.",
     badge: "PIANI DI ACCESSO",
     "title": "PIANI",
     "subtitle": "MENSILI",
@@ -7307,11 +7328,13 @@ const esTranslation = {
     calendarNone: "Sin operaciones"
   },
   nav: {
+    plans: "Planes",
+    viewPlans: "Ver planes",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Proveedores",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "SOLICITAR ACCESO",
@@ -7332,6 +7355,7 @@ const esTranslation = {
     closeMenu: "Cerrar menú"
   },
   footer: {
+    earlyAccess: "Acceso anticipado",
     riskDisclosure: "Divulgación de riesgos",
     providerDisclosure: "Divulgación de proveedores",
     providers: "Proveedores",
@@ -7505,6 +7529,10 @@ const esTranslation = {
     viewStrategies: "CÓMO FUNCIONA"
   },
   pricing: {
+    perMonth: "/ mes",
+    getStarted: "Empezar",
+    subscriptionNote: "USD · suscripción mensual de software",
+    providerNote: "Las funciones dependen de tu proveedor y de su modo aprobado. Si una función no está disponible para tu proveedor, se desactiva y se muestra con honestidad; puedes cancelar o solicitar un reembolso a través de soporte.",
     badge: "PLANES DE ACCESO",
     "title": "PLANES",
     "subtitle": "MENSUALES",
@@ -9476,11 +9504,13 @@ const frTranslation = {
     calendarNone: "Aucune transaction"
   },
   nav: {
+    plans: "Offres",
+    viewPlans: "Voir les offres",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Prestataires",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "DEMANDER L’ACCÈS",
@@ -9501,6 +9531,7 @@ const frTranslation = {
     closeMenu: "Fermer le menu"
   },
   footer: {
+    earlyAccess: "Accès anticipé",
     riskDisclosure: "Informations sur les risques",
     providerDisclosure: "Informations sur les prestataires",
     providers: "Prestataires",
@@ -9674,6 +9705,10 @@ const frTranslation = {
     viewStrategies: "COMMENT ÇA MARCHE"
   },
   pricing: {
+    perMonth: "/ mois",
+    getStarted: "Commencer",
+    subscriptionNote: "USD · abonnement logiciel mensuel",
+    providerNote: "Les fonctionnalités dépendent de votre fournisseur et du mode approuvé. Si une fonctionnalité n’est pas disponible pour votre fournisseur, elle est désactivée et affichée honnêtement ; vous pouvez annuler ou demander un remboursement auprès de l’assistance.",
     badge: "PLANS D’ACCÈS",
     "title": "PLANS",
     "subtitle": "MENSUELS",
@@ -11644,11 +11679,13 @@ const deTranslation = {
     calendarNone: "Keine Trades"
   },
   nav: {
+    plans: "Pläne",
+    viewPlans: "Pläne ansehen",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Anbieter",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ZUGANG ANFRAGEN",
@@ -11669,6 +11706,7 @@ const deTranslation = {
     closeMenu: "Menü schließen"
   },
   footer: {
+    earlyAccess: "Frühzugang",
     riskDisclosure: "Risikohinweise",
     providerDisclosure: "Anbieterhinweise",
     providers: "Anbieter",
@@ -11842,6 +11880,10 @@ const deTranslation = {
     viewStrategies: "SO FUNKTIONIERT ES"
   },
   pricing: {
+    perMonth: "/ Monat",
+    getStarted: "Loslegen",
+    subscriptionNote: "USD · monatliches Software-Abonnement",
+    providerNote: "Die Funktionen hängen von Ihrem Anbieter und dem freigegebenen Modus ab. Ist eine Funktion für Ihren Anbieter nicht verfügbar, wird sie deaktiviert und ehrlich angezeigt; Sie können kündigen oder über den Support eine Rückerstattung anfordern.",
     badge: "ZUGANGSPLÄNE",
     "title": "MONATLICHE",
     "subtitle": "ZUGANGSPLÄNE",
@@ -13813,11 +13855,13 @@ const ruTranslation = {
     calendarNone: "Нет сделок"
   },
   nav: {
+    plans: "Тарифы",
+    viewPlans: "Тарифы",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "Провайдеры",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "ЗАПРОСИТЬ ДОСТУП",
@@ -13838,6 +13882,7 @@ const ruTranslation = {
     closeMenu: "Закрыть меню"
   },
   footer: {
+    earlyAccess: "Ранний доступ",
     riskDisclosure: "Раскрытие информации о рисках",
     providerDisclosure: "Информация о провайдерах",
     providers: "Провайдеры",
@@ -14011,6 +14056,10 @@ const ruTranslation = {
     viewStrategies: "КАК ЭТО РАБОТАЕТ"
   },
   pricing: {
+    perMonth: "/ мес.",
+    getStarted: "Начать",
+    subscriptionNote: "USD · ежемесячная подписка на ПО",
+    providerNote: "Функции зависят от вашего провайдера и одобренного режима. Если функция недоступна для вашего провайдера, она отключается и показывается честно; вы можете отменить подписку или запросить возврат через поддержку.",
     badge: "ПЛАНЫ ДОСТУПА",
     "title": "ЕЖЕМЕСЯЧНЫЕ",
     "subtitle": "ПЛАНЫ ДОСТУПА",
@@ -15981,11 +16030,13 @@ const zhTranslation = {
     calendarNone: "无交易"
   },
   nav: {
+    plans: "方案",
+    viewPlans: "查看方案",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "服务商",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "申请访问",
@@ -16006,6 +16057,7 @@ const zhTranslation = {
     closeMenu: "关闭菜单"
   },
   footer: {
+    earlyAccess: "提前访问",
     riskDisclosure: "风险披露",
     providerDisclosure: "服务商披露",
     providers: "服务商",
@@ -16112,6 +16164,10 @@ const zhTranslation = {
     viewStrategies: "如何运作"
   },
   pricing: {
+    perMonth: "/ 月",
+    getStarted: "开始",
+    subscriptionNote: "USD · 按月软件订阅",
+    providerNote: "功能取决于您的提供商及其经批准的模式。如果某项功能对您的提供商不可用，该功能将被停用并如实说明；您可以通过支持团队取消订阅或申请退款。",
     badge: "访问计划",
     "title": "月度",
     "subtitle": "访问计划",
@@ -18146,11 +18202,13 @@ const jaTranslation = {
     calendarNone: "取引なし"
   },
   nav: {
+    plans: "プラン",
+    viewPlans: "プランを見る",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "プロバイダー",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "アクセスを申請",
@@ -18171,6 +18229,7 @@ const jaTranslation = {
     closeMenu: "メニューを閉じる"
   },
   footer: {
+    earlyAccess: "先行アクセス",
     riskDisclosure: "リスク開示",
     providerDisclosure: "プロバイダー開示",
     providers: "プロバイダー",
@@ -18277,6 +18336,10 @@ const jaTranslation = {
     viewStrategies: "仕組み"
   },
   pricing: {
+    perMonth: "/ 月",
+    getStarted: "始める",
+    subscriptionNote: "USD · 月額ソフトウェア購読",
+    providerNote: "機能はプロバイダーと承認されたモードによって異なります。ご利用のプロバイダーで該当機能が使えない場合は無効化し、そのまま表示します。サポートから解約や返金のご依頼が可能です。",
     badge: "アクセスプラン",
     "title": "月額",
     "subtitle": "アクセスプラン",
@@ -20316,11 +20379,13 @@ const arTranslation = {
     calendarNone: "لا تداولات"
   },
   nav: {
+    plans: "الخطط",
+    viewPlans: "عرض الخطط",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "المزودون",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "اطلب الوصول",
@@ -20341,6 +20406,7 @@ const arTranslation = {
     closeMenu: "إغلاق القائمة"
   },
   footer: {
+    earlyAccess: "الوصول المبكر",
     riskDisclosure: "إفصاح المخاطر",
     providerDisclosure: "إفصاح المزودين",
     providers: "المزودون",
@@ -20514,6 +20580,10 @@ const arTranslation = {
     viewStrategies: "كيف يعمل"
   },
   pricing: {
+    perMonth: "/ شهر",
+    getStarted: "ابدأ",
+    subscriptionNote: "USD · اشتراك برمجي شهري",
+    providerNote: "تعتمد الميزات على مزودك وعلى الوضع المعتمد. وإذا لم تكن الميزة متاحة لمزودك فسيتم تعطيلها وعرضها بصدق، ويمكنك الإلغاء أو طلب استرداد عبر الدعم.",
     badge: "خطط الوصول",
     "title": "شهرية",
     "subtitle": "خطط الوصول",
@@ -22488,11 +22558,13 @@ const heTranslation = {
     calendarNone: "אין עסקאות"
   },
   nav: {
+    plans: "תוכניות",
+    viewPlans: "צפייה בתוכניות",
     earlyAccess: "EARLY ACCESS",
     faq: "FAQ",
     tradovateInfo: "TRADOVATE",
     providerDisclosure: "PROVIDER DISCLOSURE",
-    providers: "PROVIDERS",
+    providers: "ספקים",
     requestEarlyAccess: "REQUEST EARLY ACCESS",
 
     buyAccount: "בקש גישה",
@@ -22513,6 +22585,7 @@ const heTranslation = {
     closeMenu: "סגור תפריט"
   },
   footer: {
+    earlyAccess: "גישה מוקדמת",
     riskDisclosure: "גילוי סיכונים",
     providerDisclosure: "גילוי ספקים",
     providers: "ספקים",
@@ -22686,6 +22759,10 @@ const heTranslation = {
     viewStrategies: "איך זה עובד"
   },
   pricing: {
+    perMonth: "/ חודש",
+    getStarted: "מתחילים",
+    subscriptionNote: "USD · מנוי תוכנה חודשי",
+    providerNote: "התכונות תלויות בספק שלך ובמצב המאושר. אם תכונה אינה זמינה אצל הספק שלך, היא מושבתת ומוצגת בשקיפות; אפשר לבטל או לבקש החזר דרך התמיכה.",
     badge: "תוכניות גישה",
     "title": "חודשיות",
     "subtitle": "תוכניות גישה",

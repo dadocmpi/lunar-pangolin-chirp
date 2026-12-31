@@ -81,13 +81,13 @@ const ApplicationReceived = () => {
                   {t("applicationReceived.body")}
                 </p>
                 {planName && (
-                  <p className="t-label uppercase tracking-widest text-slate-500">
+                  <p className="t-label uppercase tracking-widest text-slate-400">
                     {t("checkoutPage.planLabel")}:{" "}
                     <span className="text-slate-300">{planName}</span>
                   </p>
                 )}
                 {applicationId && (
-                  <p className="t-label uppercase tracking-widest text-slate-500">
+                  <p className="t-label uppercase tracking-widest text-slate-400">
                     {t("applicationReceived.reference")}:{" "}
                     <span className="text-slate-300">{applicationId}</span>
                   </p>

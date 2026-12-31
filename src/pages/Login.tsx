@@ -216,23 +216,27 @@ const Login = () => {
           </p>
         </div>
 
-        <div className="t-label relative z-10 text-slate-600 font-bold uppercase tracking-widest">
+        <div className="t-label relative z-10 text-slate-400 font-bold uppercase tracking-widest">
           © 2026 Braxel Markets. {t('auth.loginSideFooter')}
         </div>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
+          <Link to="/" className="mb-10 flex items-center gap-3 md:hidden" aria-label="Braxel Markets">
+            <img src="/logo-white.svg" alt="" className="h-8 w-auto object-contain" />
+            <span className="t-label font-bold uppercase tracking-[0.2em] text-[#C5A059]">Braxel Markets</span>
+          </Link>
           <div className="mb-10">
             <h1 className="t-hero font-black text-white uppercase tracking-tighter">{t('auth.loginTitle')}</h1>
-            <p className="t-body text-slate-500 mt-2">{t('auth.loginSubtitle')}</p>
+            <p className="t-body text-slate-400 mt-2">{t('auth.loginSubtitle')}</p>
           </div>
 
           <form className="space-y-6" onSubmit={handleLogin}>
             <div className="space-y-2">
               <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t('auth.email')}</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <Input
                   required
                   type="email"
@@ -250,7 +254,7 @@ const Login = () => {
                 <button type="button" onClick={handleForgotPassword} className="t-label text-[#C5A059] hover:underline font-bold uppercase tracking-widest">{t('auth.forgotPassword')}</button>
               </div>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <Input
                   required
                   type="password"
@@ -284,7 +288,7 @@ const Login = () => {
 
             <Button
               disabled={loading}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {loading ? <Loader2 className="animate-spin" /> : t('auth.btnAccess')}
             </Button>
@@ -308,7 +312,7 @@ const Login = () => {
           )}
 
           <div className="mt-8 text-center">
-            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">
+            <p className="t-label text-slate-400 font-bold uppercase tracking-widest">
               {t('auth.noAccount')} <Link to="/register" state={{ from, plan }} className="text-[#C5A059] hover:underline">{t('auth.registerLink')}</Link>
             </p>
           </div>

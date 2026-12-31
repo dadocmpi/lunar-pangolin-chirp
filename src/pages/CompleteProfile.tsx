@@ -132,13 +132,17 @@ const CompleteProfile = () => {
             {t('signup.step2SideDescription')}
           </p>
         </div>
-        <div className="t-label relative z-10 text-slate-600 font-bold uppercase tracking-widest">
+        <div className="t-label relative z-10 text-slate-400 font-bold uppercase tracking-widest">
           © 2026 Braxel Markets. {t('auth.registerSideFooter')}
         </div>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
+          <Link to="/" className="mb-10 flex items-center gap-3 md:hidden" aria-label="Braxel Markets">
+            <img src="/logo-white.svg" alt="" className="h-8 w-auto object-contain" />
+            <span className="t-label font-bold uppercase tracking-[0.2em] text-[#C5A059]">Braxel Markets</span>
+          </Link>
           <div className="flex items-center gap-3 mb-8">
             <span className="t-small w-7 h-7 flex items-center justify-center font-black border bg-[#C5A059] border-[#C5A059] text-black">2</span>
             <span className="t-label font-bold uppercase tracking-widest text-white">
@@ -149,7 +153,7 @@ const CompleteProfile = () => {
           <div className="mb-10">
             <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('auth.accessBadge')}</span>
             <h1 className="t-hero font-black text-white uppercase tracking-tighter">{t('signup.step2Title')}</h1>
-            <p className="t-body text-slate-500 mt-2">{t('signup.step2Subtitle')}</p>
+            <p className="t-body text-slate-400 mt-2">{t('signup.step2Subtitle')}</p>
           </div>
 
           <form className="space-y-5" onSubmit={handleSubmit}>
@@ -161,11 +165,11 @@ const CompleteProfile = () => {
             <Button
               type="submit"
               disabled={saving}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {saving ? <Loader2 className="animate-spin" /> : t('signup.finish')}
             </Button>
-            <p className="t-body text-slate-600 text-center leading-relaxed">{t('signup.requiredHint')}</p>
+            <p className="t-body text-slate-400 text-center leading-relaxed">{t('signup.requiredHint')}</p>
           </form>
         </div>
       </div>

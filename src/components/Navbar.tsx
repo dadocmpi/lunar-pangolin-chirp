@@ -69,18 +69,16 @@ const Navbar = () => {
     navigate('/');
   };
 
-  const languageCode = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
-  const providerLabel: Record<string, string> = { en: 'Platforms', pt: 'Plataformas', it: 'Piattaforme', es: 'Plataformas', fr: 'Plateformes', de: 'Plattformen', ru: 'Платформы', zh: '平台', ja: 'プラットフォーム', ar: 'المنصات', he: 'פלטפורמות' };
-  const plansMenuLabel: Record<string, string> = { en: 'Plans', pt: 'Planos', it: 'Piani', es: 'Planes', fr: 'Offres', de: 'Pläne', ru: 'Тарифы', zh: '方案', ja: 'プラン', ar: 'الخطط', he: 'תוכניות' };
+  // The header links to the canonical page for each topic so it always agrees
+  // with the footer, and so a shared link opens the full page.
   const navLinks = [
-    { name: plansMenuLabel[languageCode] || plansMenuLabel.en, path: '/#plans' },
-    { name: t('nav.howItWorks'), path: '/#how-it-works' },
-    { name: providerLabel[languageCode] || providerLabel.en, path: '/providers' },
-    { name: t('nav.faq'), path: '/#faq' },
+    { name: t('nav.plans'), path: '/pricing' },
+    { name: t('nav.howItWorks'), path: '/how-it-works' },
+    { name: t('nav.providers'), path: '/providers' },
+    { name: t('nav.faq'), path: '/faq' },
     { name: t('nav.contact'), path: '/contact' },
   ];
-  const plansLabel: Record<string, string> = { en: 'View plans', pt: 'Ver planos', it: 'Vedi i piani', es: 'Ver planes', fr: 'Voir les offres', de: 'Pläne ansehen', ru: 'Тарифы', zh: '查看方案', ja: 'プランを見る', ar: 'عرض الخطط', he: 'צפייה בתוכניות' };
-  const plansText = plansLabel[languageCode] || plansLabel.en;
+  const plansText = t('nav.viewPlans');
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng).then(() => {
@@ -178,7 +176,7 @@ const Navbar = () => {
               className="bg-[#080B12] border-white/10 text-white rounded-none min-w-[200px] z-[1100]"
             >
               <div className="px-4 py-3 border-b border-white/10">
-                <p className="t-label font-bold text-slate-500 tracking-widest uppercase mb-1">{t('nav.sessionActive')}</p>
+                <p className="t-label font-bold text-slate-400 tracking-widest uppercase mb-1">{t('nav.sessionActive')}</p>
                 <p className="t-body text-slate-300 truncate">{userEmail}</p>
               </div>
               <DropdownMenuItem 
@@ -209,7 +207,7 @@ const Navbar = () => {
             
           </>
         )}
-        <Link to="/#plans" className="landing-button inline-flex items-center bg-[#C5A059] px-5 font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
+        <Link to="/pricing" className="landing-button inline-flex items-center bg-[#C5A059] px-5 font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
       </div>
 
       <button className="lg:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={isOpen} aria-controls="mobile-nav">
@@ -231,7 +229,7 @@ const Navbar = () => {
           <div className="h-px bg-white/5 w-full" />
           
           <div className="space-y-4">
-            <p className="t-label font-bold text-slate-500 tracking-widest uppercase">{t('nav.selectLanguage')}</p>
+            <p className="t-label font-bold text-slate-400 tracking-widest uppercase">{t('nav.selectLanguage')}</p>
             <div className="grid grid-cols-2 gap-4">
               {supportedLanguages.map((lang) => (
                 <button 
@@ -271,7 +269,7 @@ const Navbar = () => {
                 </Link>
               </>
             )}
-            <Link to="/#plans" onClick={() => setIsOpen(false)} className="landing-button block bg-[#C5A059] px-6 text-center font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
+            <Link to="/pricing" onClick={() => setIsOpen(false)} className="landing-button block bg-[#C5A059] px-6 text-center font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{plansText}</Link>
           </div>
         </div>
       )}

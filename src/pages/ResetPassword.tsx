@@ -200,7 +200,7 @@ const ResetPassword = () => {
           <h1 className="t-hero font-black text-white uppercase tracking-tighter">
             {t('auth.resetTitle')}
           </h1>
-          <p className="t-body text-slate-500 mt-2">{t('auth.resetSubtitle')}</p>
+          <p className="t-body text-slate-400 mt-2">{t('auth.resetSubtitle')}</p>
         </div>
 
         {phase === 'loading' && (
@@ -217,7 +217,7 @@ const ResetPassword = () => {
             </p>
             <Button
               onClick={() => navigate('/login', { replace: true })}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em]"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em]"
             >
               {t('authCallback.goToLogin')}
             </Button>
@@ -231,7 +231,7 @@ const ResetPassword = () => {
                 {t('auth.newPassword')}
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <Input
                   required
                   type="password"
@@ -249,7 +249,7 @@ const ResetPassword = () => {
                 {t('auth.confirmNewPassword')}
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <Input
                   required
                   type="password"
@@ -265,7 +265,7 @@ const ResetPassword = () => {
             <Button
               type="submit"
               disabled={saving}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-white rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {saving ? <Loader2 className="animate-spin" /> : (
                 <span className="inline-flex items-center gap-2">

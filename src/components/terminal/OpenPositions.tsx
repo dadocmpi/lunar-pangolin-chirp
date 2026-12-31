@@ -40,7 +40,7 @@ const OpenPositions = ({
         <div className="overflow-x-auto -mx-6 px-6">
           <table className="w-full min-w-[560px]">
             <thead>
-              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-500">
+              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-400">
                 <th scope="col" className="text-start py-3">{t("terminal.colInstrument")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colSide")}</th>
                 <th scope="col" className="text-end py-3">{t("terminal.colQty")}</th>

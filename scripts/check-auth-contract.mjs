@@ -366,11 +366,16 @@ for (const fn of ['application-ensure', 'stripe-checkout', 'wise-checkout', 'cry
     !/from\("(services|plan_activations)"\)[\s\S]{0,80}\.(insert|upsert|update|delete)\(/.test(src));
 }
 
+// Both plan surfaces share one CTA hook: it reads the session before it
+// navigates, so no page can send a signed-out visitor straight to checkout.
+const planCta = stripComments(read('src/lib/planCta.ts'));
 const pricing = stripComments(read('src/pages/Pricing.tsx'));
-check('pricing CTA reads the session before navigating',
-  pricing.includes('getSessionBounded') && pricing.includes('resolveBuyDestination'));
-check('pricing CTA never navigates to checkout unconditionally',
-  !/navigate\(`\/checkout\?plan=\$\{planId\}`/.test(pricing));
+check('the plan CTA reads the session before navigating',
+  planCta.includes('getSessionBounded') && planCta.includes('resolveBuyDestination'));
+check('pricing and the homepage use the shared plan CTA',
+  pricing.includes('usePlanCta') && read('src/components/BelowHeroSections.tsx').includes('usePlanCta'));
+check('the plan CTA never navigates to checkout unconditionally',
+  !/navigate\(`\/checkout\?plan=\$\{planId\}`/.test(planCta + pricing));
 
 const app = stripComments(read('src/App.tsx'));
 check('/checkout is wrapped in RequireSession',

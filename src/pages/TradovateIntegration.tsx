@@ -45,7 +45,7 @@ const TradovateIntegration = () => {
               <ul className="mt-4 space-y-3">
                 {copy.states.map((state) => (
                   <li key={state} className="t-body flex items-start gap-2 text-slate-300">
-                    <Unplug size={14} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />
+                    <Unplug size={14} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
                     {state}
                   </li>
                 ))}
@@ -84,7 +84,7 @@ const TradovateIntegration = () => {
             </ul>
             <Link to="/provider-disclosure" className="t-label mt-4 inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
               Provider disclosure
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
             </Link>
           </div>
 
@@ -103,7 +103,7 @@ const TradovateIntegration = () => {
               className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
             >
               {copy.cta}
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
             </Link>
             <Link to="/faq" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
               <CheckCircle2 size={14} aria-hidden="true" />
