@@ -18,6 +18,7 @@ import CardPaymentPanel from "@/components/checkout/CardPaymentPanel";
 import CryptoPaymentPanel from "@/components/checkout/CryptoPaymentPanel";
 import BankTransferPanel from "@/components/checkout/BankTransferPanel";
 import { functionsUrl, isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import { getSessionBounded } from "@/lib/authSession";
 import { notifyOwner } from "@/lib/notifyOwner";
 import { PLAN_PRICING } from "@/lib/plans";
 import { isPaymentsEnabled, isTestPaymentMode } from "@/lib/paymentsFlag";
@@ -167,7 +168,10 @@ const Checkout = () => {
 
     let cancelled = false;
     const load = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      // Bounded read: an unreachable auth endpoint must not leave a paying
+      // customer on the loader. `/checkout` is already gated by RequireSession,
+      // so this is the in-page second line of defence.
+      const { data: { session } } = await getSessionBounded();
       const authUser = session?.user ?? null;
       if (cancelled) return;
       if (!authUser) {

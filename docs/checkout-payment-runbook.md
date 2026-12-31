@@ -271,6 +271,43 @@ UI: `/operator/payments`.
   client user id or browser redirect parameters.
 - No secret, card number or provider response body is logged or returned.
 
+### 10.1 Every order-creating function requires a session
+
+A plan can only be bought by a signed-in customer. The client sends the plan CTA
+to `/login` with `/checkout?plan=<key>` as the return path, `/checkout` itself is
+wrapped in `RequireSession`, and the server repeats the check: each function
+below returns `401` without a valid JWT and reads the owner from
+`supabase.auth.getUser(token)` — never from the request body.
+
+| Function | What it creates / reads | Credential |
+| --- | --- | --- |
+| `stripe-checkout` | `pending_payments` row + Stripe Checkout session (the `applicationId` must belong to the caller) | user JWT |
+| `wise-checkout` | `pending_payments` row for a bank transfer | user JWT |
+| `crypto-checkout` | `pending_payments` row for an on-chain transfer | user JWT |
+| `application-ensure` | `applications` row for the selected plan | user JWT |
+| `manual-payment-submit` | moves the caller's own payment to `pending_manual` | user JWT |
+| `payment-status` | reads the caller's own payment | user JWT |
+| `checkout-config` | which methods are serviceable | user JWT |
+| `stripe-portal` | the caller's own Stripe billing portal | user JWT |
+| `stripe-reconcile` | confirms the caller's own Stripe session | user JWT |
+| `stripe-webhook` | confirms payments | Stripe signature (`verify_jwt = false` by design) |
+| `crypto-auto-confirm` | on-chain confirmation | service-role key compared in-function |
+| `crypto-confirmation` | on-chain confirmation | `ADMIN_SECRET` |
+| `test-confirm-payment` | test-mode confirmation | `TEST_CONFIRM_SECRET` + `TEST_PAYMENT_MODE=true` |
+| `card-checkout`, `paypal-checkout` | nothing — hard-disabled, `410` | none (no payment is processed) |
+
+`npm run check:auth` fails if a function loses its token check, if `verify_jwt`
+is turned off for one of them, or if an owner policy on `pending_payments`,
+`payments`, `applications` or `services` stops being `user_id = auth.uid()`.
+
+Deploy after a change (Edge Functions do not deploy from `git push`):
+
+```bash
+supabase functions deploy stripe-checkout wise-checkout crypto-checkout \
+  application-ensure manual-payment-submit payment-status checkout-config \
+  stripe-portal stripe-reconcile --project-ref "$SUPABASE_PROJECT_ID"
+```
+
 ---
 
 ## 11. Secrets / environment

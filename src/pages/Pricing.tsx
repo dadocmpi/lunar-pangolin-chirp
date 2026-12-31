@@ -14,6 +14,9 @@ import { PLAN_PRICING, PLAN_IDS, formatUsd, type PlanId } from '@/lib/plans';
 import { isPaymentsEnabled } from '@/lib/paymentsFlag';
 import { isPaidAccessEnabled, usePhase1Config } from '@/lib/phase1';
 import { trackEvent } from '@/lib/analytics';
+import { getSessionBounded } from '@/lib/authSession';
+import { isSupabaseConfigured } from '@/integrations/supabase/client';
+import { resolveBuyDestination } from '@/lib/checkoutAccess';
 import { PHASE1 } from '@/content/phase1';
 
 const ICONS: Record<PlanId, React.ReactNode> = {
@@ -37,7 +40,7 @@ const Pricing = () => {
     trackEvent('view_pricing', { route: '/pricing' });
   }, []);
 
-  const handleSelectPlan = (planId: PlanId) => {
+  const handleSelectPlan = async (planId: PlanId) => {
     trackEvent('select_plan', { plan: planId, source: 'pricing' });
     if (!paidCheckoutEnabled) {
       // Paid checkout is off: send the request form so the plan (and its price)
@@ -45,7 +48,14 @@ const Pricing = () => {
       navigate(`/contact?topic=early-access&plan=${planId}`);
       return;
     }
-    navigate(`/checkout?plan=${planId}`, { state: { plan: planId } });
+    // Buying requires a session: the checkout (and every payment function)
+    // reads the order owner from the JWT. A failed or stalled session read is
+    // treated as signed out — /login sends a signed-in visitor straight back.
+    const signedIn = isSupabaseConfigured()
+      ? !!(await getSessionBounded()).data.session
+      : false;
+    const destination = resolveBuyDestination(planId, signedIn);
+    navigate(destination.to, { state: destination.state });
   };
 
   return (

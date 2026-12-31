@@ -115,3 +115,32 @@ verify_jwt = false
 # qualification data (never a password, card, bank, wallet or credential).
 [functions.early-access-request]
 verify_jwt = false
+
+# ---------------------------------------------------------------------------
+# Paid-plan purchase: every function that creates or reads an order requires a
+# verified session, and the customer id always comes from that token — never
+# from the request body. The platform default is `verify_jwt = true`; these
+# blocks are explicit so a later edit cannot make a payment endpoint public
+# without failing review.
+# ---------------------------------------------------------------------------
+
+# stripe-checkout creates the pending_payments row and the Stripe session.
+[functions.stripe-checkout]
+verify_jwt = true
+
+# wise-checkout creates the pending_payments row for a bank transfer.
+[functions.wise-checkout]
+verify_jwt = true
+
+# crypto-checkout creates the pending_payments row for an on-chain transfer.
+[functions.crypto-checkout]
+verify_jwt = true
+
+# payment-status reports the caller's own payment; the query is scoped to the
+# JWT user and a foreign id is not found.
+[functions.payment-status]
+verify_jwt = true
+
+# stripe-portal opens the Stripe billing portal for the caller's own customer.
+[functions.stripe-portal]
+verify_jwt = true
