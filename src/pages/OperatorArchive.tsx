@@ -58,7 +58,15 @@ function formatDateTime(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
+  // Explicit 4-digit year: "short" can render a 2-digit year, which is
+  // ambiguous for an international audience.
+  return d.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 function formatAmount(cents: number | null, currency: string | null): string {

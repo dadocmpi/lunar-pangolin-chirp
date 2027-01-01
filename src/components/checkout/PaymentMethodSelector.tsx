@@ -52,6 +52,9 @@ export default function PaymentMethodSelector({ config, value, onChange }: Props
           const availability = resolveMethodAvailability(config, id);
           const selected = value === id;
           const reasonKey = methodReasonKey(availability.reason);
+          // The per-method sentence is optional: a key that does not exist yet
+          // must never be printed as its own name.
+          const desc = t(descKey, { defaultValue: "" });
           return (
             <button
               key={id}
@@ -84,7 +87,7 @@ export default function PaymentMethodSelector({ config, value, onChange }: Props
               <span className="t-label font-bold uppercase tracking-[0.2em] text-white">
                 {t(labelKey)}
               </span>
-              <span className="t-small leading-relaxed text-slate-400">{t(descKey)}</span>
+              {desc && <span className="t-small leading-relaxed text-slate-400">{desc}</span>}
               {!availability.available && reasonKey && (
                 <span className="t-label font-bold uppercase tracking-widest text-[#E4C88B]">
                   {t(reasonKey)}

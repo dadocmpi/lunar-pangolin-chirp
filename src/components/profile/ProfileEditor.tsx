@@ -105,9 +105,9 @@ export default function ProfileEditor() {
         <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
           {t("profile.eyebrow")}
         </span>
-        <h2 className="t-section font-black uppercase tracking-tighter">
+        <h1 className="t-hero font-black uppercase tracking-tighter">
           {t("profile.title")}
-        </h2>
+        </h1>
         <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
       </div>
 

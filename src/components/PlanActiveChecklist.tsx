@@ -39,9 +39,9 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
           <CheckCircle2 size={20} className="text-emerald-500" />
           <span className="t-label text-emerald-500 font-black uppercase tracking-[0.3em]">{t("planActive.badge")}</span>
         </div>
-        <h2 className="t-section font-black uppercase tracking-tighter text-white">
+        <h1 className="t-hero font-black uppercase tracking-tighter text-white">
           {config.plan.name || t("planActive.planFallback")}
-        </h2>
+        </h1>
         <p className="t-body text-slate-400 mt-3 max-w-2xl leading-relaxed">{t("planActive.summary")}</p>
         {activation && (
           <p className="t-label text-slate-400 mt-3 uppercase tracking-widest">

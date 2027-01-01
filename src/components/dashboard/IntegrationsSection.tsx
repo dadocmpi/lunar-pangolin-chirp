@@ -59,9 +59,9 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           <span className="t-label block font-black uppercase tracking-[0.4em] text-[#C5A059]">
             {t("accountsPage.integrations.eyebrow")}
           </span>
-          <h2 id="integrations-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
+          <h1 id="integrations-title" className="t-hero mt-2 font-black uppercase tracking-tight text-white">
             {t("accountsPage.integrations.title")}
-          </h2>
+          </h1>
           <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("accountsPage.integrations.subtitle")}
           </p>

@@ -134,7 +134,15 @@ function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
+  // Explicit 4-digit year: "short" can render a 2-digit year, which is
+  // ambiguous for an international audience.
+  return d.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 const OperatorPayments = () => {
@@ -320,13 +328,13 @@ const OperatorPayments = () => {
               <thead className="t-label bg-white/5 uppercase tracking-widest text-slate-400">
                 <tr>
                   <Th>{t("operatorPayments.customer")}</Th>
-                  <Th>{t("operatorPayments.plan")}</Th>
-                  <Th>{t("operatorPayments.method")}</Th>
-                  <Th>{t("operatorPayments.amount")}</Th>
-                  <Th>{t("operatorPayments.paymentStatus")}</Th>
-                  <Th>{t("operatorPayments.activationStatus")}</Th>
-                  <Th>{t("operatorPayments.accountId")}</Th>
-                  <Th>{t("operatorPayments.updated")}</Th>
+                  <Th>{t("paymentCard.plan")}</Th>
+                  <Th>{t("paymentCard.method")}</Th>
+                  <Th>{t("paymentCard.amount")}</Th>
+                  <Th>{t("paymentCard.currentStatus")}</Th>
+                  <Th>{t("paymentCard.activationStatus")}</Th>
+                  <Th>{t("paymentCard.accountId")}</Th>
+                  <Th>{t("paymentCard.updated")}</Th>
                   <Th>{t("operatorPayments.open")}</Th>
                 </tr>
               </thead>
@@ -378,10 +386,10 @@ const OperatorPayments = () => {
             <div className="space-y-4 p-6">
               <Detail label={t("operatorPayments.customer")} value={detail.payment.customer_name ?? detail.payment.user_id} />
               <Detail label={t("operatorPayments.customerEmail")} value={detail.payment.customer_email ?? "—"} />
-              <Detail label={t("operatorPayments.plan")} value={detail.payment.plan_name ?? detail.payment.plan_id ?? "—"} />
-              <Detail label={t("operatorPayments.method")} value={t(methodLabelKey(detail.payment.method))} />
-              <Detail label={t("operatorPayments.amount")} value={formatPaymentAmount(detail.payment.amount_cents, detail.payment.currency)} />
-              <Detail label={t("operatorPayments.reference")} value={detail.payment.id} />
+              <Detail label={t("paymentCard.plan")} value={detail.payment.plan_name ?? detail.payment.plan_id ?? "—"} />
+              <Detail label={t("paymentCard.method")} value={t(methodLabelKey(detail.payment.method))} />
+              <Detail label={t("paymentCard.amount")} value={formatPaymentAmount(detail.payment.amount_cents, detail.payment.currency)} />
+              <Detail label={t("paymentCard.reference")} value={detail.payment.id} />
               {(() => {
                 const mr = manualReviewInfo(detail.payment.metadata);
                 if (!mr) return null;
@@ -391,7 +399,7 @@ const OperatorPayments = () => {
                       {t("operatorPayments.manualReviewSubmission")}
                     </p>
                     <p className="t-body text-slate-300">
-                      {t("operatorPayments.reference")}: {mr.reference ?? "—"}
+                      {t("paymentCard.reference")}: {mr.reference ?? "—"}
                     </p>
                     <p className="t-body text-slate-300">
                       {t("operatorPayments.note")}: {mr.note ?? "—"}
@@ -404,12 +412,12 @@ const OperatorPayments = () => {
                   </div>
                 );
               })()}
-              <Detail label={t("operatorPayments.paymentStatus")} value={t(lifecycleLabelKey(detail.payment.lifecycle))} />
-              <Detail label={t("operatorPayments.nextAction")} value={t(nextActionLabelKey(detail.payment.next_action))} />
-              <Detail label={t("operatorPayments.activationStatus")} value={detail.payment.activation?.status ?? "—"} />
-              <Detail label={t("operatorPayments.accountId")} value={detail.payment.activation?.account_id ?? "—"} />
-              <Detail label={t("operatorPayments.created")} value={formatDateTime(detail.payment.created_at)} />
-              <Detail label={t("operatorPayments.updated")} value={formatDateTime(detail.payment.updated_at)} />
+              <Detail label={t("paymentCard.currentStatus")} value={t(lifecycleLabelKey(detail.payment.lifecycle))} />
+              <Detail label={t("paymentCard.nextAction")} value={t(nextActionLabelKey(detail.payment.next_action))} />
+              <Detail label={t("paymentCard.activationStatus")} value={detail.payment.activation?.status ?? "—"} />
+              <Detail label={t("paymentCard.accountId")} value={detail.payment.activation?.account_id ?? "—"} />
+              <Detail label={t("paymentCard.created")} value={formatDateTime(detail.payment.created_at)} />
+              <Detail label={t("paymentCard.updated")} value={formatDateTime(detail.payment.updated_at)} />
 
               <div className="space-y-2">
                 <label className="t-label font-bold uppercase tracking-widest text-slate-400">

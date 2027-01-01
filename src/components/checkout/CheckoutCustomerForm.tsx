@@ -20,7 +20,7 @@ interface Props {
 }
 
 const inputClass =
-  "t-small bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-700 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
+  "t-small bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-500 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
 const selectClass =
   "t-small h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60";
 const labelClass = "t-label font-bold uppercase tracking-widest text-slate-400";
