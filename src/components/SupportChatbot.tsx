@@ -312,7 +312,7 @@ const SupportChatbot = () => {
                 <Headset size={17} />
               </span>
               <div className="min-w-0">
-                <p className="t-label truncate font-bold uppercase tracking-[0.3em] text-slate-500">
+                <p className="t-label truncate font-bold uppercase tracking-[0.3em] text-slate-400">
                   {t("chatbot.brandName")}
                 </p>
                 <h2
@@ -335,7 +335,7 @@ const SupportChatbot = () => {
                 type="button"
                 onClick={handleClear}
                 aria-label={t("chatbot.clear")}
-                className="p-2 text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                className="p-2 text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
               >
                 <Trash2 size={15} aria-hidden="true" />
               </button>
@@ -344,7 +344,7 @@ const SupportChatbot = () => {
                 onClick={() => setIsMinimized((v) => !v)}
                 aria-label={isMinimized ? t("chatbot.maximize") : t("chatbot.minimize")}
                 aria-expanded={!isMinimized}
-                className="p-2 text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                className="p-2 text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
               >
                 {isMinimized ? <Plus size={15} aria-hidden="true" /> : <Minus size={15} aria-hidden="true" />}
               </button>
@@ -352,7 +352,7 @@ const SupportChatbot = () => {
                 type="button"
                 onClick={close}
                 aria-label={t("chatbot.close")}
-                className="p-2 text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
+                className="p-2 text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] motion-reduce:transition-none"
               >
                 <X size={15} aria-hidden="true" />
               </button>
@@ -378,7 +378,7 @@ const SupportChatbot = () => {
                   )}
                   <p
                     className={cn(
-                      "t-small flex items-start gap-1.5 leading-relaxed text-slate-500",
+                      "t-small flex items-start gap-1.5 leading-relaxed text-slate-400",
                       greetingVisible && !hasConversation && "mt-2",
                     )}
                   >
@@ -389,7 +389,7 @@ const SupportChatbot = () => {
 
                 {!hasConversation && (
                   <div>
-                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
+                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-400">
                       {t("chatbot.suggestionsTitle")}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -466,7 +466,7 @@ const SupportChatbot = () => {
                             {t("chatbot.handoffTitle")}
                           </p>
                           {message.escalation.category && (
-                            <p className="t-label mt-1 uppercase tracking-[0.18em] text-slate-500">
+                            <p className="t-label mt-1 uppercase tracking-[0.18em] text-slate-400">
                               {t(CATEGORY_KEY[message.escalation.category] ?? "chatbot.category.human_request")}
                             </p>
                           )}
@@ -477,7 +477,7 @@ const SupportChatbot = () => {
                             <Mail size={12} aria-hidden="true" />
                             {t("chatbot.handoffCta")}
                           </a>
-                          <p className="t-body mt-2 break-all text-slate-500">
+                          <p className="t-body mt-2 break-all text-slate-400">
                             {t("chatbot.handoffEmailLabel")} {message.escalation.email}
                           </p>
                         </div>
@@ -485,7 +485,7 @@ const SupportChatbot = () => {
 
                       {message.role === "assistant" && message.sources && message.sources.length > 0 && (
                         <div className="text-start">
-                          <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
+                          <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-400">
                             {t("chatbot.sourcesTitle")}
                           </p>
                           <ul className="mt-1 space-y-1">
@@ -511,7 +511,7 @@ const SupportChatbot = () => {
 
                 {followUpKeys.length > 0 && (
                   <div data-chatbot-followups="visible">
-                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-600">
+                    <p className="t-label font-bold uppercase tracking-[0.2em] text-slate-400">
                       {t("chatbot.suggestionsTitle")}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -563,7 +563,7 @@ const SupportChatbot = () => {
                       <Mail size={12} aria-hidden="true" />
                       {t("chatbot.handoffCta")}
                     </a>
-                    <p className="t-body mt-2 break-all text-slate-500">
+                    <p className="t-body mt-2 break-all text-slate-400">
                       {t("chatbot.handoffEmailLabel")} {SUPPORT_EMAIL}
                     </p>
                   </div>
@@ -612,7 +612,7 @@ const SupportChatbot = () => {
                     maxLength={MAX_INPUT}
                     placeholder={t("chatbot.placeholder")}
                     aria-label={t("chatbot.inputLabel")}
-                    className="t-small max-h-24 min-h-[40px] flex-1 resize-none border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none placeholder:text-slate-600 focus:border-[#D4AF37] focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+                    className="t-small max-h-24 min-h-[40px] flex-1 resize-none border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none placeholder:text-slate-400 focus:border-[#D4AF37] focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
                   />
                   <button
                     type="button"
@@ -641,10 +641,10 @@ const SupportChatbot = () => {
                   </button>
                 </div>
 
-                <p className="t-body mt-2 text-center leading-relaxed text-slate-600">
+                <p className="t-body mt-2 text-center leading-relaxed text-slate-400">
                   {t("chatbot.disclaimer")}
                 </p>
-                <p className="t-body mt-1 text-center leading-relaxed text-slate-600">
+                <p className="t-body mt-1 text-center leading-relaxed text-slate-400">
                   {t("chatbot.privacyNote")}
                 </p>
               </div>

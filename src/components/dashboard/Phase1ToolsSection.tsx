@@ -61,7 +61,7 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
         <h2 id="phase1-tools-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
           {t("phase1.toolsTitle")}
         </h2>
-        <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
+        <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
           {t("phase1.toolsSubtitle")}
         </p>
       </div>
@@ -70,7 +70,7 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
         {AVAILABLE.map(([toolKey, availabilityKey]) => (
           <div key={toolKey} className="bg-[#0A0E15] p-5">
             <p className="t-label font-black uppercase tracking-widest text-white">{t(`phase1.${toolKey}`)}</p>
-            <p className="t-label mt-2 flex items-center gap-2 uppercase tracking-widest text-slate-500">
+            <p className="t-label mt-2 flex items-center gap-2 uppercase tracking-widest text-slate-400">
               <CheckCircle2 size={12} className="text-emerald-400" aria-hidden="true" />
               {t(`phase1.${availabilityKey}`)}
             </p>
@@ -90,7 +90,7 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
             {t("phase1.providerTitle")}
           </h3>
           <p className="t-body mt-2 leading-relaxed text-slate-300">{t("phase1.providerValue")}</p>
-          <p className="t-label mt-1 uppercase tracking-widest text-slate-500">{t("phase1.tradovateLiveDisabled")}</p>
+          <p className="t-label mt-1 uppercase tracking-widest text-slate-400">{t("phase1.tradovateLiveDisabled")}</p>
         </div>
         <div className="border border-white/[0.06] bg-[#0A0E15] p-5">
           <h3 className="t-card flex items-center gap-2 font-black uppercase tracking-widest text-[#C5A059]">
@@ -98,8 +98,8 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
             {t("phase1.tradovateModeTitle")}
           </h3>
           <p className="t-body mt-2 leading-relaxed text-slate-300">{modeLabel}</p>
-          <p className="t-label mt-1 uppercase tracking-widest text-slate-500">{t("phase1.tradovateLiveDisabled")}</p>
-          <p className="t-body mt-3 leading-relaxed text-slate-500">{t("phase1.tradovateNotice")}</p>
+          <p className="t-label mt-1 uppercase tracking-widest text-slate-400">{t("phase1.tradovateLiveDisabled")}</p>
+          <p className="t-body mt-3 leading-relaxed text-slate-400">{t("phase1.tradovateNotice")}</p>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
           {t("phase1.tradingModeTitle")}
         </h3>
         <p className="t-body mt-2 leading-relaxed text-slate-300">{t("phase1.tradingModeSignalsOnly")}</p>
-        <p className="t-body mt-1 leading-relaxed text-slate-500">{t("phase1.liveTradingUnavailable")}</p>
+        <p className="t-body mt-1 leading-relaxed text-slate-400">{t("phase1.liveTradingUnavailable")}</p>
         <Link to="/provider-disclosure" className="t-label mt-3 inline-flex font-black uppercase tracking-widest text-[#C5A059] hover:text-white">
           {t("nav.providerDisclosure")}
         </Link>
@@ -120,7 +120,7 @@ const Phase1ToolsSection = ({ className }: { className?: string }) => {
         </h3>
         <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {UNAVAILABLE.map((key) => (
-            <li key={key} className="t-body flex items-start gap-2 leading-relaxed text-slate-500">
+            <li key={key} className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
               <XCircle size={13} className="mt-0.5 shrink-0 text-red-400/70" aria-hidden="true" />
               {t(`phase1.${key}`)}
             </li>

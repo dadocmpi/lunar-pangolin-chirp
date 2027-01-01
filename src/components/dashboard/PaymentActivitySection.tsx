@@ -66,7 +66,7 @@ const PaymentActivitySection = ({
             <h2 id="payment-activity-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
               {t("accountsPage.payments.title")}
             </h2>
-            <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
+            <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
               {t("accountsPage.payments.subtitle")}
             </p>
           </div>
@@ -129,7 +129,7 @@ const PaymentActivitySection = ({
           <h3 className="t-card mt-4 font-black uppercase tracking-tight text-white">
             {t("accountsPage.payments.emptyTitle")}
           </h3>
-          <p className="t-body mx-auto mt-2 max-w-lg leading-relaxed text-slate-500">
+          <p className="t-body mx-auto mt-2 max-w-lg leading-relaxed text-slate-400">
             {t("accountsPage.payments.emptyBody")}
           </p>
           <Button
@@ -146,7 +146,7 @@ const PaymentActivitySection = ({
 
       {rows.length > 0 && (
         <div className="overflow-x-auto border border-white/[0.06] bg-[#0A0E15]">
-          <div className="t-label hidden grid-cols-12 gap-3 border-b border-white/[0.06] px-5 py-3 font-black uppercase tracking-[0.2em] text-slate-500 lg:grid">
+          <div className="t-label hidden grid-cols-12 gap-3 border-b border-white/[0.06] px-5 py-3 font-black uppercase tracking-[0.2em] text-slate-400 lg:grid">
             <span className="col-span-4">{t("paymentCard.plan")}</span>
             <span className="col-span-2">{t("paymentCard.method")}</span>
             <span className="col-span-2">{t("paymentCard.amount")}</span>
@@ -163,21 +163,21 @@ const PaymentActivitySection = ({
                   <p className="t-small truncate font-black uppercase tracking-tight text-white">
                     {payment.planName ?? t("paymentCard.planFallback")}
                   </p>
-                  <p className="t-label mt-1 break-all uppercase tracking-widest text-slate-600">
+                  <p className="t-label mt-1 break-all uppercase tracking-widest text-slate-400">
                     {t("paymentCard.reference")}: {payment.reference}
                   </p>
-                  <p className="t-label mt-0.5 break-all uppercase tracking-widest text-slate-600">
+                  <p className="t-label mt-0.5 break-all uppercase tracking-widest text-slate-400">
                     {t("paymentCard.accountId")}: {payment.accountId ?? t("accountsPage.payments.noAccount")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 lg:col-span-2">
-                  <CreditCard size={13} className="text-slate-500" aria-hidden="true" />
+                  <CreditCard size={13} className="text-slate-400" aria-hidden="true" />
                   <span className="t-label font-bold uppercase tracking-widest text-slate-300">
                     {t(paymentMethodLabelKey(payment.method))}
                   </span>
                 </div>
                 <div className="lg:col-span-2">
-                  <p className="t-label font-black uppercase tracking-widest text-slate-600 lg:hidden">
+                  <p className="t-label font-black uppercase tracking-widest text-slate-400 lg:hidden">
                     {t("paymentCard.amount")}
                   </p>
                   <p className="t-body font-black tabular-nums text-[#E4C980]">
@@ -191,7 +191,7 @@ const PaymentActivitySection = ({
                   />
                 </div>
                 <div className="lg:col-span-2 lg:text-end">
-                  <p className="t-label font-black uppercase tracking-widest text-slate-600">
+                  <p className="t-label font-black uppercase tracking-widest text-slate-400">
                     {t("paymentCard.created")}
                   </p>
                   <p className="t-body mt-1 text-slate-400">

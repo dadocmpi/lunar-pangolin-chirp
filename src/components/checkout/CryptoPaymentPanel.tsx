@@ -126,7 +126,7 @@ export default function CryptoPaymentPanel({
             ))}
           </select>
           {selected?.label && (
-            <p className="t-label uppercase tracking-widest text-slate-500">
+            <p className="t-label uppercase tracking-widest text-slate-400">
               {selected.label}
             </p>
           )}
@@ -147,7 +147,7 @@ export default function CryptoPaymentPanel({
       )}
 
       {configUnavailable && networks.length > 0 && (
-        <p className="t-label uppercase tracking-widest text-slate-500">
+        <p className="t-label uppercase tracking-widest text-slate-400">
           {t("checkoutPage.configUnavailable")}
         </p>
       )}
@@ -158,7 +158,7 @@ export default function CryptoPaymentPanel({
 
           {response?.deposit_address && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.crypto.destinationLabel")}
               </p>
               <p className="t-body break-all font-mono text-slate-200">
@@ -170,7 +170,7 @@ export default function CryptoPaymentPanel({
 
           <dl className="t-small grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="border border-white/10 p-3">
-              <dt className="font-bold uppercase tracking-widest text-slate-500">
+              <dt className="font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.crypto.networkLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">
@@ -180,20 +180,20 @@ export default function CryptoPaymentPanel({
               </dd>
             </div>
             <div className="border border-white/10 p-3">
-              <dt className="font-bold uppercase tracking-widest text-slate-500">
+              <dt className="font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.crypto.amountToSendLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{formatUsd(payment.amount_cents / 100)}</dd>
             </div>
             <div className="border border-white/10 p-3">
-              <dt className="font-bold uppercase tracking-widest text-slate-500">
+              <dt className="font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.currencyLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{destination?.currency ?? payment.currency ?? "USD"}</dd>
             </div>
             {destination && typeof destination.min_confirmations === "number" && destination.min_confirmations > 0 && (
               <div className="border border-white/10 p-3">
-                <dt className="font-bold uppercase tracking-widest text-slate-500">
+                <dt className="font-bold uppercase tracking-widest text-slate-400">
                   {t("checkoutPage.crypto.requiredConfirmationsLabel")}
                 </dt>
                 <dd className="mt-1 text-slate-200">{destination.min_confirmations}</dd>
@@ -203,7 +203,7 @@ export default function CryptoPaymentPanel({
 
           {destination?.memo && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.crypto.memoLabel")}
               </p>
               <p className="t-body break-all font-mono text-slate-200">{destination.memo}</p>
@@ -212,7 +212,7 @@ export default function CryptoPaymentPanel({
           )}
 
           <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t("checkoutPage.crypto.verificationLabel")}
             </p>
             <p className="t-body leading-relaxed text-slate-200">

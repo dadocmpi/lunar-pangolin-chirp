@@ -95,7 +95,7 @@ export default function CheckoutCustomerForm({
     <label htmlFor={`checkout-${key}`} className={labelClass}>
       {t(labelKeyFor(key))}{" "}
       {opts.optional ? (
-        <span className="normal-case tracking-normal text-slate-600">
+        <span className="normal-case tracking-normal text-slate-400">
           ({t("profileFields.optional")})
         </span>
       ) : (
@@ -115,10 +115,10 @@ export default function CheckoutCustomerForm({
         >
           {t("checkoutPage.customerTitle")}
         </h2>
-        <p className="t-body leading-relaxed text-slate-500">
+        <p className="t-body leading-relaxed text-slate-400">
           {t("checkoutBilling.description")}
         </p>
-        <p className="t-label uppercase tracking-widest text-slate-600">
+        <p className="t-label uppercase tracking-widest text-slate-400">
           {t("checkoutPage.requiredNote")}
         </p>
       </div>
@@ -209,13 +209,13 @@ export default function CheckoutCustomerForm({
         </legend>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_9rem]">
           <div className="space-y-2">
-            <label htmlFor="checkout-street" className="t-small text-slate-500">
+            <label htmlFor="checkout-street" className="t-small text-slate-400">
               {t("profileFields.street")}
             </label>
             {field("street", { autoComplete: "address-line1", required: true })}
           </div>
           <div className="space-y-2">
-            <label htmlFor="checkout-number" className="t-small text-slate-500">
+            <label htmlFor="checkout-number" className="t-small text-slate-400">
               {t("profileFields.number")}
             </label>
             {field("number", { required: true })}
@@ -225,7 +225,7 @@ export default function CheckoutCustomerForm({
 
       <div className="space-y-2">
         <label htmlFor="checkout-complement" className={labelClass}>
-          {t("application.address_line2")}{" "}<span className="normal-case tracking-normal text-slate-600">({t("profileFields.optional")})</span>
+          {t("application.address_line2")}{" "}<span className="normal-case tracking-normal text-slate-400">({t("profileFields.optional")})</span>
         </label>
         {field("complement", { autoComplete: "address-line2" })}
       </div>

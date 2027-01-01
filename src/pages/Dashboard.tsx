@@ -592,7 +592,7 @@ const DashboardInner = () => {
                     "t-label relative flex h-12 shrink-0 items-center gap-2 px-4 font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                     activeView === item.id
                       ? "text-white"
-                      : "text-slate-500 hover:text-slate-200",
+                      : "text-slate-400 hover:text-slate-200",
                   )}
                 >
                   {item.icon}
@@ -611,7 +611,7 @@ const DashboardInner = () => {
                       "t-label relative flex h-12 shrink-0 items-center gap-2 px-4 font-black uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                       ['performance', 'tradovate', 'activate'].includes(activeView)
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-200",
+                        : "text-slate-400 hover:text-slate-200",
                     )}
                   >
                     <Settings size={15} />
@@ -770,7 +770,7 @@ const DashboardInner = () => {
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
                 <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
                 <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.depositsUnavailable')}</p>
-                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">{t('phase1.phase1Statement')}</p>
               </div>
             )}
 
@@ -788,17 +788,17 @@ const DashboardInner = () => {
                 <PerformancePanel stats={tradeStats} locale={locale} />
 
                 <div className="bg-[#0A0E15] border border-white/10 p-8">
-                  <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-500 mb-6">{t('dashboard.monthlyReturns')}</h3>
+                  <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400 mb-6">{t('dashboard.monthlyReturns')}</h3>
                   {performance.monthlyReturns.length === 0 ? (
                     <div className="p-10 border border-dashed border-white/10 text-center">
-                      <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noPerformanceData')}</p>
-                      <p className="t-body text-slate-600 mt-2">{t('dashboard.noPerformanceDataHint')}</p>
+                      <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('dashboard.noPerformanceData')}</p>
+                      <p className="t-body text-slate-400 mt-2">{t('dashboard.noPerformanceDataHint')}</p>
                     </div>
                   ) : (
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
                       {performance.monthlyReturns.map((r) => (
                         <div key={r.month} className="text-center p-4 bg-white/[0.02] border border-white/5">
-                          <p className="t-label text-slate-500 font-bold uppercase tracking-widest mb-2">{formatMonthLabel(r.month)}</p>
+                          <p className="t-label text-slate-400 font-bold uppercase tracking-widest mb-2">{formatMonthLabel(r.month)}</p>
                           <p className={cn("t-body font-bold", r.value >= 0 ? "text-emerald-500" : "text-red-500")}>
                             {r.value >= 0 ? '+' : ''}{convertPrice(r.value)}
                           </p>
@@ -816,7 +816,7 @@ const DashboardInner = () => {
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
                 <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
                 <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.withdrawalsUnavailable')}</p>
-                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
+                <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">{t('phase1.phase1Statement')}</p>
               </div>
             )}
 
@@ -826,26 +826,26 @@ const DashboardInner = () => {
                 <div>
                   <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
                   <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h2>
-                  <p className="t-body text-slate-500 mt-2">{t('dashboard.auditLogDesc')}</p>
+                  <p className="t-body text-slate-400 mt-2">{t('dashboard.auditLogDesc')}</p>
                 </div>
 
                 {auditLog.length === 0 ? (
                   <div className="p-12 border border-dashed border-white/10 bg-[#0A0E15] text-center">
                     <Activity size={32} className="mx-auto text-slate-700 mb-4" />
-                    <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noAuditLog')}</p>
+                    <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('dashboard.noAuditLog')}</p>
                   </div>
                 ) : (
                 <div className="bg-[#0A0E15] border border-white/10 overflow-x-auto">
                   <table className="w-full min-w-[600px]">
                     <thead>
                       <tr className="border-b border-white/5">
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.asset')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.type')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.entry')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.exit')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.profit')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.time')}</th>
-                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-500">{t('dashboard.status')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.asset')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.type')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.entry')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.exit')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.profit')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.time')}</th>
+                        <th className="t-label text-start p-4 font-bold uppercase tracking-widest text-slate-400">{t('dashboard.status')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -862,9 +862,9 @@ const DashboardInner = () => {
                           <td className={cn("t-small p-4 font-bold", op.netPnl >= 0 ? "text-emerald-500" : "text-red-400")}>
                             {op.netPnl >= 0 ? '+' : ''}{convertPrice(op.netPnl)}
                           </td>
-                          <td className="t-small p-4 text-slate-500">{formatDateTime(op.time)}</td>
+                          <td className="t-small p-4 text-slate-400">{formatDateTime(op.time)}</td>
                           <td className="p-4">
-                            <span className={cn("t-label font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#C5A059]' : 'text-slate-500')}>
+                            <span className={cn("t-label font-bold uppercase tracking-widest", op.status === 'open' ? 'text-[#C5A059]' : 'text-slate-400')}>
                               {t(`dashboard.${op.status}`)}
                             </span>
                           </td>
@@ -897,7 +897,7 @@ const DashboardInner = () => {
                       onClick={() => setSettingsTab(tab.id)}
                       className={cn(
                         "t-label flex items-center gap-2 px-6 py-4 font-bold uppercase tracking-widest transition-all border-b-2 -mb-px",
-                        settingsTab === tab.id ? "border-[#C5A059] text-white" : "border-transparent text-slate-500 hover:text-white"
+                        settingsTab === tab.id ? "border-[#C5A059] text-white" : "border-transparent text-slate-400 hover:text-white"
                       )}
                     >
                       {tab.icon} {tab.label}
@@ -1058,12 +1058,12 @@ const DashboardInner = () => {
                             <div key={i} className="flex items-center gap-4 p-4 bg-white/[0.02] border border-white/5">
                               {item.status === 'approved' && <CheckCircle2 size={16} className="text-emerald-500" />}
                               {item.status === 'submitted' && <Clock size={16} className="text-yellow-500" />}
-                              {item.status === 'pending' && <Clock size={16} className="text-slate-500" />}
+                              {item.status === 'pending' && <Clock size={16} className="text-slate-400" />}
                               <span className="t-label font-bold uppercase tracking-widest">{item.step}</span>
                               <span className={cn("t-label ms-auto font-bold uppercase tracking-widest",
                                 item.status === 'approved' ? 'text-emerald-500' :
                                 item.status === 'submitted' ? 'text-yellow-500' :
-                                'text-slate-500'
+                                'text-slate-400'
                               )}>
                                 {item.status === 'submitted' ? t('dashboard.kyc.statusInProgress') : item.status === 'approved' ? t('dashboard.kyc.statusComplete') : t('dashboard.kyc.statusPending')}
                               </span>
@@ -1102,15 +1102,15 @@ const DashboardInner = () => {
                           </div>
                         </div>
 
-                        <p className="t-body text-slate-500 leading-relaxed">
+                        <p className="t-body text-slate-400 leading-relaxed">
                           {t('dashboard.twoFactorDesc')}
                         </p>
 
                         <div className="bg-white/[0.02] border border-white/5 p-6 text-center">
                           <div className="w-32 h-32 mx-auto bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-                            <p className="t-label text-slate-500 uppercase">{t('dashboard.qrCode')}</p>
+                            <p className="t-label text-slate-400 uppercase">{t('dashboard.qrCode')}</p>
                           </div>
-                          <p className="t-body text-slate-500">{t('dashboard.kyc.scanAuthenticator')}</p>
+                          <p className="t-body text-slate-400">{t('dashboard.kyc.scanAuthenticator')}</p>
                         </div>
 
                         <Input placeholder={t('dashboard.verificationCodePlaceholder')} className="t-card bg-white/5 border-white/10 rounded-none h-14 text-center font-mono tracking-[0.5em] text-white" />
@@ -1128,7 +1128,7 @@ const DashboardInner = () => {
                           </div>
                           <div>
                             <h4 className="t-card font-bold uppercase tracking-widest">{t('dashboard.kyc.changePassword')}</h4>
-                            <p className="t-label text-slate-500 uppercase tracking-widest">{t('dashboard.kyc.updateCredentials')}</p>
+                            <p className="t-label text-slate-400 uppercase tracking-widest">{t('dashboard.kyc.updateCredentials')}</p>
                           </div>
                         </div>
 
@@ -1145,7 +1145,7 @@ const DashboardInner = () => {
                             <button
                               type="button"
                               onClick={() => setShowNewPassword(!showNewPassword)}
-                              className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                              className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                             >
                               {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                             </button>
@@ -1198,7 +1198,7 @@ const DashboardInner = () => {
                       {/* No security-event feed exists yet. Rather than invent
                           "login from new device" rows, show an honest empty state. */}
                       <div className="p-8 border border-dashed border-white/10 text-center">
-                        <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.noSecurityEvents')}</p>
+                        <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('dashboard.noSecurityEvents')}</p>
                       </div>
                     </div>
                   </div>
@@ -1209,16 +1209,16 @@ const DashboardInner = () => {
             {/* Phase 1 risk disclosure, visible on every dashboard view. */}
             <section className="mt-12 border-t border-white/[0.06] pt-6" aria-label={t('phase1.riskTitle')}>
               <p className="t-label font-black uppercase tracking-widest text-yellow-600">{t('phase1.riskTitle')}</p>
-              <p className="t-body mt-2 max-w-4xl leading-relaxed text-slate-500">{t('phase1.riskText')}</p>
-              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-500">{t('phase1.phase1Statement')}</p>
-              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-500">{t('phase1.responsibility')}</p>
+              <p className="t-body mt-2 max-w-4xl leading-relaxed text-slate-400">{t('phase1.riskText')}</p>
+              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-400">{t('phase1.phase1Statement')}</p>
+              <p className="t-body mt-1 max-w-4xl leading-relaxed text-slate-400">{t('phase1.responsibility')}</p>
             </section>
         </main>
       </div>
 
       <footer className="relative z-10 border-t border-white/[0.06] bg-[#05070A]">
-        <div className="t-label mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 px-4 py-6 uppercase tracking-[0.22em] text-slate-600 sm:flex-row md:px-8">
-          <span className="font-black tracking-[0.34em] text-slate-500">{t('chatbot.brandName')}</span>
+        <div className="t-label mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 px-4 py-6 uppercase tracking-[0.22em] text-slate-400 sm:flex-row md:px-8">
+          <span className="font-black tracking-[0.34em] text-slate-400">{t('chatbot.brandName')}</span>
           <span>{new Date().getFullYear()} · {t('footer.rights')}</span>
         </div>
       </footer>

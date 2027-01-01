@@ -163,7 +163,7 @@ for (const [label, width, height] of [
   let clicked = false;
   for (const button of buttons) {
     const label = await page.evaluate((el) => el.textContent?.trim(), button);
-    if (label === 'Request Early Access') {
+    if (/^(request early access|request access|get started)$/i.test(label || '')) {
       await button.click();
       clicked = true;
       break;
@@ -177,7 +177,7 @@ for (const [label, width, height] of [
   const selected = await page.$eval('#ea-plan', (el) => el.value).catch(() => null);
   check('contact preserves the selected plan', selected === 'professional', String(selected));
   const contactBody = await text(page);
-  check('contact shows the selected plan banner', /Selected plan:.*Signal Access/i.test(contactBody));
+  check('contact shows the selected plan banner', /Selected plan:\s*Professional/i.test(contactBody));
   check('contact offers account creation', /Create an account/i.test(contactBody));
   check('contact offers sign-in', /sign in/i.test(contactBody));
   await page.close();

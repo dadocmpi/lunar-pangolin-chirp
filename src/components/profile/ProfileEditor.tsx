@@ -108,7 +108,7 @@ export default function ProfileEditor() {
         <h2 className="t-section font-black uppercase tracking-tighter">
           {t("profile.title")}
         </h2>
-        <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
+        <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
       </div>
 
       <div className="bg-[#1A1A1A] border border-white/10 p-6 flex items-center gap-3">
@@ -116,7 +116,7 @@ export default function ProfileEditor() {
         <div className="min-w-0">
           <p className="t-label font-bold uppercase tracking-widest text-slate-400">{t("profile.emailLabel")}</p>
           <p className="t-body text-white truncate flex items-center gap-2">
-            <Mail size={12} className="text-slate-500" /> {email}
+            <Mail size={12} className="text-slate-400" /> {email}
           </p>
         </div>
       </div>

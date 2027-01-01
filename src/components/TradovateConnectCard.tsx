@@ -56,10 +56,10 @@ const TradovateConnectCard = ({ defaultOpen = false }: { defaultOpen?: boolean }
               <p className="t-body text-slate-400 mt-2 leading-relaxed max-w-lg">
                 {connected ? t('tradovate.cardConnectedBody') : t('tradovate.emptyBody')}
               </p>
-              <p className="t-body mt-2 leading-relaxed text-slate-500 max-w-lg">
+              <p className="t-body mt-2 leading-relaxed text-slate-400 max-w-lg">
                 {t('phase1.tradovateNotice')} {t('phase1.tradovateLiveDisabled')}.
               </p>
-              <p className="t-body mt-1 leading-relaxed text-slate-500 max-w-lg">
+              <p className="t-body mt-1 leading-relaxed text-slate-400 max-w-lg">
                 {t('phase1.brokerNotice')}
               </p>
               {connected && active.length > 0 && (

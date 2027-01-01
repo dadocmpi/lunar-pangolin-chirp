@@ -26,11 +26,11 @@ export default function CardPaymentPanel({ busy, disabled, onContinue }: Props) 
       </div>
 
       <p className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
-        <Lock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-500" />
+        <Lock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-400" />
         {t("checkoutPage.card.secureNote")}
       </p>
 
-      <p className="t-label font-bold uppercase tracking-widest text-slate-600">
+      <p className="t-label font-bold uppercase tracking-widest text-slate-400">
         {t("checkout.securePayment")}
       </p>
 

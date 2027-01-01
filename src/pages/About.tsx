@@ -13,7 +13,7 @@ const About = () => {
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
-      <section className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section dir="auto" className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
             <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
@@ -28,7 +28,7 @@ const About = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-8 py-24 space-y-24">
+      <div className="container mx-auto px-8 py-24 space-y-24" dir="auto">
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/5 border border-white/5 overflow-hidden">
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
             <h2 className="t-section font-serif font-bold tracking-tighter mb-8 uppercase">{t('about.historyTitle')}</h2>
@@ -56,7 +56,7 @@ const About = () => {
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-center text-center hover:bg-white/[0.02] transition-all group">
               <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">{item.icon}</div>
               <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{item.title}</h3>
-              <p className="t-body text-slate-500 leading-relaxed">{item.desc}</p>
+              <p className="t-body text-slate-400 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </section>
@@ -67,7 +67,7 @@ const About = () => {
           <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.custodyStatement}</p>
           <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
           <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
-          <p className="t-body mt-2 leading-relaxed text-slate-500">{PHASE1.availabilityNotice}</p>
+          <p className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.availabilityNotice}</p>
         </section>
       </div>
 

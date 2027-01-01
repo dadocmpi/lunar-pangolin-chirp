@@ -62,7 +62,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           <h2 id="integrations-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
             {t("accountsPage.integrations.title")}
           </h2>
-          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-500">
+          <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("accountsPage.integrations.subtitle")}
           </p>
         </div>
@@ -90,7 +90,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
       >
         {executionEnabled
           ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-          : <ShieldOff size={16} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />}
+          : <ShieldOff size={16} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />}
         <div>
           <p className="t-label font-black uppercase tracking-widest">
             {t("onboarding.executionTitle")}:{" "}
@@ -143,7 +143,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                 <h3 className="t-card font-black uppercase tracking-widest text-white">
                   {t("accountsPage.integrations.tradovate")}
                 </h3>
-                <p className="t-label mt-0.5 uppercase tracking-widest text-slate-500">
+                <p className="t-label mt-0.5 uppercase tracking-widest text-slate-400">
                   {t("accountsPage.integrations.status")}:{" "}
                   {t(integrationStatusLabelKey(
                     resolveIntegrationStatus({
@@ -192,7 +192,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
           ) : tradovate.integrations.length === 0 ? (
             <div className="p-6 text-center">
               <Unplug className="mx-auto text-slate-700" size={30} aria-hidden="true" />
-              <p className="t-label mt-3 uppercase tracking-widest text-slate-500">
+              <p className="t-label mt-3 uppercase tracking-widest text-slate-400">
                 {t("accountsPage.integrations.notConnected")}
               </p>
             </div>
@@ -214,7 +214,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
                       <p className="t-small truncate font-black uppercase tracking-tight text-white">
                         {integration.label ?? integration.accountSpec ?? String(integration.accountId)}
                       </p>
-                      <p className="t-label mt-1 uppercase tracking-widest text-slate-500">
+                      <p className="t-label mt-1 uppercase tracking-widest text-slate-400">
                         {t("accountsPage.integrations.environment")}: {integration.environment}
                       </p>
                     </div>
@@ -228,7 +228,7 @@ const IntegrationsSection = ({ tradovate, execution, className }: Props) => {
             </ul>
           )}
 
-          <p className="t-label border-t border-white/[0.06] p-5 uppercase leading-relaxed tracking-widest text-slate-500">
+          <p className="t-label border-t border-white/[0.06] p-5 uppercase leading-relaxed tracking-widest text-slate-400">
             {t("accountsPage.integrations.readOnlyNote")}
           </p>
         </div>

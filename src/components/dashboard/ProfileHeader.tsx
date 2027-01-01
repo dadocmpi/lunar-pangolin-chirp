@@ -83,7 +83,7 @@ const ProfileHeader = ({
                 )}
               />
             </span>
-            <ChevronDown size={13} aria-hidden="true" className="text-slate-500 transition-colors group-hover:text-slate-300" />
+            <ChevronDown size={13} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-slate-300" />
           </button>
         </DropdownMenuTrigger>
 
@@ -99,7 +99,7 @@ const ProfileHeader = ({
               </span>
               <div className="min-w-0">
                 <p className="t-body truncate font-bold text-white">{displayName}</p>
-                <p className="t-body mt-0.5 truncate text-slate-500">{email}</p>
+                <p className="t-body mt-0.5 truncate text-slate-400">{email}</p>
               </div>
             </div>
             <p

@@ -324,7 +324,7 @@ const ActivateAccountView = () => {
         {firmName(latest.firm)} · {latest.plan_name} · {latest.account_login}
       </p>
       {latest.braxel_plan_name && (
-        <p className="t-body text-slate-500 mt-1">{t("onboarding.planLabel")}: {latest.braxel_plan_name}</p>
+        <p className="t-body text-slate-400 mt-1">{t("onboarding.planLabel")}: {latest.braxel_plan_name}</p>
       )}
       {(latest.operator_note || latest.suspended_reason || latest.disconnected_reason) && (
         <p className="t-body text-slate-300 mt-3 p-3 bg-black/30 border border-white/10">
@@ -340,7 +340,7 @@ const ActivateAccountView = () => {
       <div>
         <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">{t("onboarding.eyebrow")}</span>
         <h2 className="t-section font-black uppercase tracking-tighter">{t("onboarding.title")}</h2>
-        <p className="t-body text-slate-500 mt-2 max-w-2xl leading-relaxed">{t("onboarding.intro")}</p>
+        <p className="t-body text-slate-400 mt-2 max-w-2xl leading-relaxed">{t("onboarding.intro")}</p>
       </div>
 
       {/* Disclosures — always visible in the onboarding flow. */}
@@ -360,13 +360,13 @@ const ActivateAccountView = () => {
       <div className="p-6 bg-[#1A1A1A] border border-white/10 space-y-4">
         <div>
           <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.packageTitle")}</h3>
-          <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("onboarding.packageBody")}</p>
+          <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("onboarding.packageBody")}</p>
         </div>
         {entitlement?.planName && (
           <p className="t-body font-bold text-[#D4AF37]">{entitlement.planName}</p>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="t-label font-bold uppercase tracking-widest text-slate-500">{t("onboarding.paymentTitle")}</span>
+          <span className="t-label font-bold uppercase tracking-widest text-slate-400">{t("onboarding.paymentTitle")}</span>
           <span className={cn(
             "t-label px-3 py-1 font-bold uppercase tracking-widest border",
             entitled ? "border-emerald-500/30 text-emerald-500" : "border-yellow-500/30 text-yellow-500",
@@ -375,7 +375,7 @@ const ActivateAccountView = () => {
           </span>
         </div>
         {entitlement?.paymentId && (
-          <p className="t-body text-slate-600 break-all">{t("onboarding.paymentIdLabel")}: {entitlement.paymentId}</p>
+          <p className="t-body text-slate-400 break-all">{t("onboarding.paymentIdLabel")}: {entitlement.paymentId}</p>
         )}
         {!entitled && (
           <Link to="/pricing">
@@ -438,7 +438,7 @@ const ActivateAccountView = () => {
           {step === "awaiting_review" && (
             <div className="p-10 border border-dashed border-white/10 bg-[#1A1A1A] text-center">
               <FileText size={32} className="mx-auto text-slate-700 mb-4" />
-              <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t("activation.pendingHint")}</p>
+              <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t("activation.pendingHint")}</p>
             </div>
           )}
 
@@ -460,7 +460,7 @@ const ActivateAccountView = () => {
             <form onSubmit={submit} className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
               <div>
                 <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.linkTitle")}</h3>
-                <p className="t-body text-slate-500 mt-2 leading-relaxed">{t("onboarding.linkBody")}</p>
+                <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("onboarding.linkBody")}</p>
               </div>
 
               <div className="p-5 border border-[#D4AF37]/30 bg-[#D4AF37]/5 flex items-start gap-3">
@@ -499,7 +499,7 @@ const ActivateAccountView = () => {
                   placeholder={t("activation.accountLoginPlaceholder")}
                   className="t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white"
                 />
-                <p className="t-body text-slate-500">{t("activation.accountLoginHint")}</p>
+                <p className="t-body text-slate-400">{t("activation.accountLoginHint")}</p>
               </div>
 
               <div className="space-y-2">
@@ -527,7 +527,7 @@ const ActivateAccountView = () => {
                     className="hidden"
                   />
                 </label>
-                <p className="t-body text-slate-500">{t("activation.receiptHint")}</p>
+                <p className="t-body text-slate-400">{t("activation.receiptHint")}</p>
               </div>
 
               <div className="space-y-2">
@@ -567,7 +567,7 @@ const ActivateAccountView = () => {
                 {t("activation.submit")}
               </Button>
 
-              <p className="t-body text-slate-500 leading-relaxed border-t border-white/5 pt-4">
+              <p className="t-body text-slate-400 leading-relaxed border-t border-white/5 pt-4">
                 {t("activation.riskDraft")}
               </p>
             </form>
@@ -577,7 +577,7 @@ const ActivateAccountView = () => {
 
       {history.length > 1 && (
         <div className="space-y-3">
-          <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-500">{t("onboarding.historyTitle")}</h3>
+          <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">{t("onboarding.historyTitle")}</h3>
           <div className="space-y-2">
             {history.map((row) => (
               <div key={row.id} className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5">
@@ -585,7 +585,7 @@ const ActivateAccountView = () => {
                   <StatusIcon status={row.status} />
                   <div>
                     <p className="t-label font-bold uppercase tracking-widest">{firmName(row.firm)} · {row.plan_name}</p>
-                    <p className="t-body text-slate-500">{row.submitted_at ?? row.created_at}</p>
+                    <p className="t-body text-slate-400">{row.submitted_at ?? row.created_at}</p>
                   </div>
                 </div>
                 <span className="t-label font-bold uppercase tracking-widest text-slate-400">

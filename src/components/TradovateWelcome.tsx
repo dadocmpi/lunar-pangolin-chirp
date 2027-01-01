@@ -72,7 +72,7 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
           className="t-small mt-10 w-full sm:w-auto h-14 px-10 bg-[#C5A059] hover:bg-[#C5A059]/85 text-black font-black uppercase tracking-[0.2em] inline-flex items-center justify-center gap-3 transition-colors"
         >
           {t("tradovate.connectCta")}
-          <ArrowRight size={18} />
+          <ArrowRight className="rtl:-scale-x-100" size={18} />
         </button>
 
         <div className="mt-6">
@@ -80,7 +80,7 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
             onClick={skip}
             disabled={skipping}
             className={cn(
-              "t-label font-bold uppercase tracking-widest text-slate-500 underline-offset-4 hover:text-slate-300 hover:underline transition-colors",
+              "t-label font-bold uppercase tracking-widest text-slate-400 underline-offset-4 hover:text-slate-300 hover:underline transition-colors",
               skipping && "opacity-40",
             )}
           >

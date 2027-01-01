@@ -41,7 +41,7 @@ export default function PlanSummaryCard({
 
       <dl className="mt-6 space-y-4 border-b border-white/5 pb-6">
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t("checkoutPage.planLabel")}
           </dt>
           <dd className="t-body font-bold uppercase tracking-wide text-white">
@@ -49,7 +49,7 @@ export default function PlanSummaryCard({
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t("checkoutPage.intervalLabel")}
           </dt>
           <dd className="t-label inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-300">
@@ -58,7 +58,7 @@ export default function PlanSummaryCard({
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
+          <dt className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t("checkoutPage.currencyLabel")}
           </dt>
           <dd className="t-label font-bold uppercase tracking-widest text-slate-300">
@@ -68,7 +68,7 @@ export default function PlanSummaryCard({
       </dl>
 
       <div className="mt-6 flex items-baseline justify-between gap-4">
-        <span className="t-label font-bold uppercase tracking-widest text-slate-500">
+        <span className="t-label font-bold uppercase tracking-widest text-slate-400">
           {t("checkout.amountToPay")}
         </span>
         <span className="t-section font-serif font-bold text-[#C5A059]">
@@ -76,7 +76,7 @@ export default function PlanSummaryCard({
         </span>
       </div>
 
-      <p className="t-body mt-4 leading-relaxed text-slate-500">
+      <p className="t-body mt-4 leading-relaxed text-slate-400">
         {t("checkoutPage.recurringDisclosure")}
       </p>
 
@@ -85,7 +85,7 @@ export default function PlanSummaryCard({
         className="t-label mt-6 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-400 underline-offset-4 transition-colors hover:text-[#C5A059] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B12]"
       >
         {t("checkoutPage.changePlan")}
-        <ArrowRight size={14} aria-hidden="true" />
+        <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
       </Link>
     </aside>
   );

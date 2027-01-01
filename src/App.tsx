@@ -100,7 +100,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={<RouteView><Index /></RouteView>} />
+            <Route path="/" element={<RouteView ownMain><Index /></RouteView>} />
             <Route path="/pricing" element={<RouteView><Pricing /></RouteView>} />
             <Route path="/early-access" element={<RouteView><EarlyAccess /></RouteView>} />
             <Route path="/faq" element={<RouteView><Faq /></RouteView>} />
@@ -126,8 +126,8 @@ const App = () => (
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />
             <Route path="/operator/payments" element={<RouteView><OperatorPayments /></RouteView>} />
             <Route path="/operator/archive" element={<RouteView><OperatorArchive /></RouteView>} />
-            <Route path="/apply" element={<RouteView><RequireSession><Apply /></RequireSession></RouteView>} />
-            <Route path="/application-received" element={<RouteView><ApplicationReceived /></RouteView>} />
+            <Route path="/apply" element={<RouteView ownMain><RequireSession><Apply /></RequireSession></RouteView>} />
+            <Route path="/application-received" element={<RouteView ownMain><ApplicationReceived /></RouteView>} />
             <Route path="/checkout" element={<RouteView ownMain><RequireSession><Checkout /></RequireSession></RouteView>} />
             <Route path="/checkout/success" element={<RouteView><CheckoutSuccess /></RouteView>} />
             <Route path="*" element={<RouteView><NotFound /></RouteView>} />

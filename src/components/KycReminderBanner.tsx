@@ -79,12 +79,12 @@ const KycReminderBanner = ({ status, onOpen }: Props) => {
           </p>
           <p className="t-body text-slate-400 mt-0.5">{t('dashboard.kycBannerHint')}</p>
         </div>
-        <ArrowUpRight size={16} className="shrink-0 text-slate-500" aria-hidden="true" />
+        <ArrowUpRight size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
       </button>
       <button
         onClick={dismiss}
         aria-label={t('dashboard.dismissBanner')}
-        className="shrink-0 text-slate-500 hover:text-white p-1"
+        className="shrink-0 text-slate-400 hover:text-white p-1"
       >
         <X size={16} aria-hidden="true" />
       </button>

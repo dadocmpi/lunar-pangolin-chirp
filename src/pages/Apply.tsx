@@ -250,9 +250,9 @@ const Apply = () => {
       <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <Link
           to="/pricing"
-          className="t-label mb-10 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+          className="t-label mb-10 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-400 transition-colors hover:text-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
         >
-          <ArrowLeft size={14} aria-hidden="true" /> {t("nav.pricing")}
+          <ArrowLeft className="rtl:-scale-x-100" size={14} aria-hidden="true" /> {t("nav.pricing")}
         </Link>
         {children}
       </main>
@@ -378,7 +378,7 @@ const Apply = () => {
               aria-describedby="apply-note-limit"
               className="t-small w-full rounded-none border border-white/10 bg-white/5 px-3 py-3 font-medium text-white placeholder:text-slate-700 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
-            <p id="apply-note-limit" className="t-label uppercase tracking-widest text-slate-600">
+            <p id="apply-note-limit" className="t-label uppercase tracking-widest text-slate-400">
               {t("application.note_limit", { count: NOTE_LIMIT })}
             </p>
           </div>

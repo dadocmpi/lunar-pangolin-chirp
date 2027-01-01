@@ -34,7 +34,7 @@ export const SectionHeader = ({ eyebrow, title, hint }: SectionHeaderProps) => (
       {eyebrow}
     </span>
     <h2 className="t-section font-black uppercase tracking-tighter">{title}</h2>
-    {hint && <p className="t-body text-slate-500 mt-2 max-w-2xl">{hint}</p>}
+    {hint && <p className="t-body text-slate-400 mt-2 max-w-2xl">{hint}</p>}
   </div>
 );
 
@@ -74,9 +74,9 @@ export const EmptyState = ({
   hint?: string;
 }) => (
   <div className="p-10 border border-dashed border-white/10 text-center">
-    {icon && <div className="flex justify-center mb-4 text-slate-600">{icon}</div>}
+    {icon && <div className="flex justify-center mb-4 text-slate-400">{icon}</div>}
     <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{title}</p>
-    {hint && <p className="t-body text-slate-600 mt-2 max-w-md mx-auto">{hint}</p>}
+    {hint && <p className="t-body text-slate-400 mt-2 max-w-md mx-auto">{hint}</p>}
   </div>
 );
 
@@ -115,18 +115,18 @@ export const MetricCard = ({
   hint?: string;
 }) => (
   <div className="bg-[#1A1A1A] border border-white/10 p-5 md:p-6">
-    <p className="t-label text-slate-500 font-bold uppercase tracking-widest mb-2">{label}</p>
+    <p className="t-label text-slate-400 font-bold uppercase tracking-widest mb-2">{label}</p>
     <p
       className={cn(
         "t-card font-serif font-bold tabular-nums",
         tone === "positive" && "text-emerald-500",
         tone === "negative" && "text-red-400",
-        tone === "muted" && "t-body text-slate-500",
+        tone === "muted" && "t-body text-slate-400",
         tone === "neutral" && "text-white",
       )}
     >
       {value}
     </p>
-    {hint && <p className="t-body text-slate-600 mt-1">{hint}</p>}
+    {hint && <p className="t-body text-slate-400 mt-1">{hint}</p>}
   </div>
 );

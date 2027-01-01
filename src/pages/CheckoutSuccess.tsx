@@ -198,9 +198,9 @@ const CheckoutSuccess = () => {
         <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
           <Link
             to="/pricing"
-            className="t-label inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-500 hover:text-[#C5A059] mb-12 transition-colors"
+            className="t-label inline-flex items-center gap-2 font-bold uppercase tracking-widest text-slate-400 hover:text-[#C5A059] mb-12 transition-colors"
           >
-            <ArrowLeft size={14} /> {t("checkoutSuccess.backToPricing")}
+            <ArrowLeft className="rtl:-scale-x-100" size={14} /> {t("checkoutSuccess.backToPricing")}
           </Link>
           <div className="bg-[#080B12] border border-white/10 p-8 max-w-2xl">
             <div className="flex items-center gap-3 mb-4 text-yellow-300">
@@ -256,12 +256,12 @@ const CheckoutSuccess = () => {
 
             <div className="t-label grid grid-cols-1 md:grid-cols-2 gap-4 font-bold uppercase tracking-widest">
               <div className="p-4 bg-white/[0.02] border border-white/10">
-                <p className="text-slate-500">{t("checkoutSuccess.paymentId")}</p>
+                <p className="text-slate-400">{t("checkoutSuccess.paymentId")}</p>
                 <p className="text-slate-200 break-all mt-1">{pendingPaymentId}</p>
               </div>
               {applicationId && (
                 <div className="p-4 bg-white/[0.02] border border-white/10">
-                  <p className="text-slate-500">{t("checkoutSuccess.applicationId")}</p>
+                  <p className="text-slate-400">{t("checkoutSuccess.applicationId")}</p>
                   <p className="text-slate-200 break-all mt-1">{applicationId}</p>
                 </div>
               )}
@@ -269,13 +269,13 @@ const CheckoutSuccess = () => {
 
             <div className="p-4 bg-white/[0.02] border border-dashed border-white/10 flex items-start gap-3">
               <ShieldCheck size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400 leading-relaxed">
               {t("checkoutSuccess.securityNotice")}
             </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild className="t-label bg-[#C5A059] hover:bg-[#C5A059]/80 text-white rounded-none h-12 px-6 font-black uppercase tracking-[0.2em]">
+              <Button asChild className="t-label bg-[#C5A059] hover:bg-[#C5A059]/80 text-[#05070A] rounded-none h-12 px-6 font-black uppercase tracking-[0.2em]">
                 <Link to="/dashboard">{t("checkoutSuccess.goToDashboard")}</Link>
               </Button>
               <Button asChild variant="outline" className="t-label rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] border-white/10 text-white hover:bg-white/5">
@@ -313,7 +313,7 @@ const CheckoutSuccess = () => {
 
           {serverStatus?.status && (
             <div className="t-label p-4 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest">
-              <p className="text-slate-500">{t("checkoutSuccess.currentStatus")}</p>
+              <p className="text-slate-400">{t("checkoutSuccess.currentStatus")}</p>
               <p className="text-slate-200 mt-1">{String(serverStatus.status)}</p>
             </div>
           )}
@@ -329,14 +329,14 @@ const CheckoutSuccess = () => {
               {reconciling && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
               {t("checkoutSuccess.checkAgain")}
             </Button>
-            <p className="t-label uppercase tracking-widest text-slate-600 leading-relaxed">
+            <p className="t-label uppercase tracking-widest text-slate-400 leading-relaxed">
               {t("checkoutSuccess.checkAgainNote")}
             </p>
           </div>
 
           <div className="p-4 bg-white/[0.02] border border-dashed border-white/10 flex items-start gap-3">
             <ShieldCheck size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500 leading-relaxed">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400 leading-relaxed">
               {t("checkoutSuccess.urlSecurityNotice")}
             </p>
           </div>

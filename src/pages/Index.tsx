@@ -24,7 +24,7 @@ const Index = () => {
     <Navbar />
     <MarketTicker />
     <SupportChatbotBoundary><SupportChatbot /></SupportChatbotBoundary>
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <HomeHero />
       <BrandStatusRow />
       <LandingStory />

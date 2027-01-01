@@ -41,7 +41,7 @@ const OpenOrders = ({
         <div className="overflow-x-auto -mx-6 px-6">
           <table className="w-full min-w-[720px]">
             <thead>
-              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-500">
+              <tr className="t-label border-b border-white/10 font-bold uppercase tracking-widest text-slate-400">
                 <th scope="col" className="text-start py-3">{t("terminal.colInstrument")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colSide")}</th>
                 <th scope="col" className="text-start py-3">{t("terminal.colType")}</th>
@@ -79,7 +79,7 @@ const OpenOrders = ({
                   <td className="t-label py-3 font-bold uppercase tracking-widest text-[#D4AF37]">
                     {t(`terminal.orderStatus.${o.ordStatus}`, { defaultValue: o.ordStatus })}
                   </td>
-                  <td className="t-small py-3 text-slate-500">
+                  <td className="t-small py-3 text-slate-400">
                     {formatDateTime(o.timestamp, locale)}
                   </td>
                 </tr>

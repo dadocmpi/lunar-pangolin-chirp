@@ -42,7 +42,7 @@ export default function PaymentMethodSelector({ config, value, onChange }: Props
         >
           {t("checkout.selectPaymentMethod")}
         </h2>
-        <p className="t-body leading-relaxed text-slate-500">
+        <p className="t-body leading-relaxed text-slate-400">
           {t("checkoutPage.methodsDesc")}
         </p>
       </div>
@@ -78,13 +78,13 @@ export default function PaymentMethodSelector({ config, value, onChange }: Props
                 {selected ? (
                   <Check size={16} className="text-[#C5A059]" aria-hidden="true" />
                 ) : !availability.available ? (
-                  <Lock size={14} className="text-slate-600" aria-hidden="true" />
+                  <Lock size={14} className="text-slate-400" aria-hidden="true" />
                 ) : null}
               </span>
               <span className="t-label font-bold uppercase tracking-[0.2em] text-white">
                 {t(labelKey)}
               </span>
-              <span className="t-small leading-relaxed text-slate-500">{t(descKey)}</span>
+              <span className="t-small leading-relaxed text-slate-400">{t(descKey)}</span>
               {!availability.available && reasonKey && (
                 <span className="t-label font-bold uppercase tracking-widest text-[#E4C88B]">
                   {t(reasonKey)}

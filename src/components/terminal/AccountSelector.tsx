@@ -34,7 +34,7 @@ const AccountSelector = ({
         <span className="t-label font-bold uppercase tracking-widest text-slate-300">
           {labelOf(accounts[0])}
         </span>
-        <span className="t-label font-bold uppercase tracking-widest text-slate-500">
+        <span className="t-label font-bold uppercase tracking-widest text-slate-400">
           {t(`connectTradovate.environment.${accounts[0].environment}`)}
         </span>
       </div>
@@ -63,7 +63,7 @@ const AccountSelector = ({
       </select>
       <ChevronDown
         size={14}
-        className="absolute end-3 text-slate-500 pointer-events-none"
+        className="absolute end-3 text-slate-400 pointer-events-none"
         aria-hidden="true"
       />
     </label>

@@ -45,7 +45,7 @@ const Accounts = () => {
           <h1 className="t-hero font-serif font-bold uppercase tracking-tighter mb-6">{t('accounts.disabledTitle')}</h1>
           <p className="t-body text-slate-400 leading-relaxed mb-4">{t('accounts.disabledBody')}</p>
           <p className="t-body text-slate-400 leading-relaxed mb-4">{t('accounts.disabledProvider')}</p>
-          <p className="t-body text-slate-500 leading-relaxed mb-8">{t('accounts.affiliateNotice')}</p>
+          <p className="t-body text-slate-400 leading-relaxed mb-8">{t('accounts.affiliateNotice')}</p>
           <Link to="/contact?topic=access">
             <Button className="t-label bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-10 h-14 font-black uppercase tracking-[0.2em]">
               {t('accounts.disabledCta')}
@@ -61,7 +61,7 @@ const Accounts = () => {
     <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
       <Navbar />
 
-      <section className="relative pt-[160px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section dir="auto" className="relative pt-[160px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="max-w-3xl">
             <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('accounts.badge')}</span>
@@ -75,7 +75,7 @@ const Accounts = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 md:px-8 py-20 space-y-16">
+      <div className="container mx-auto px-6 md:px-8 py-20 space-y-16" dir="auto">
         {/* Affiliate disclosure — always visible. */}
         <div className="p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/5 flex items-start gap-4">
           <ShieldAlert className="text-[#D4AF37] shrink-0 mt-0.5" size={20} aria-hidden="true" />
@@ -88,12 +88,12 @@ const Accounts = () => {
 
           {loading ? (
             <div className="p-16 border border-dashed border-white/10 bg-[#080B12] text-center">
-              <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('accounts.loading')}</p>
+              <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('accounts.loading')}</p>
             </div>
           ) : config.firms.length === 0 ? (
             <div className="p-16 border border-dashed border-white/10 bg-[#080B12] text-center">
-              <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('accounts.noFirms')}</p>
-              <p className="t-body text-slate-600 mt-3">{t('accounts.noFirmsHint')}</p>
+              <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('accounts.noFirms')}</p>
+              <p className="t-body text-slate-400 mt-3">{t('accounts.noFirmsHint')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-white/5">
@@ -103,7 +103,7 @@ const Accounts = () => {
                     <CreditCard size={22} className="text-[#D4AF37]" />
                   </div>
                   <h3 className="t-card font-black uppercase tracking-tight text-white mb-3">{firm.name}</h3>
-                  <p className="t-body text-slate-500 leading-relaxed mb-8">{t('accounts.firmBody')}</p>
+                  <p className="t-body text-slate-400 leading-relaxed mb-8">{t('accounts.firmBody')}</p>
                   {/* rel="sponsored noopener noreferrer" — affiliate link, new tab. */}
                   <a
                     href={firm.url}
@@ -128,7 +128,7 @@ const Accounts = () => {
             <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-3 block">{t('accounts.planEyebrow')}</span>
             <h2 className="t-section font-black uppercase tracking-tighter mb-4">
               {config.plan.name}
-              {planPrice && <span className="text-[#D4AF37] ms-4">{planPrice}<span className="t-small text-slate-500">{t('accounts.perMonth')}</span></span>}
+              {planPrice && <span className="text-[#D4AF37] ms-4">{planPrice}<span className="t-small text-slate-400">{t('accounts.perMonth')}</span></span>}
             </h2>
             <p className="t-body text-slate-400 leading-relaxed max-w-2xl">{t('accounts.planBody')}</p>
           </section>
@@ -143,7 +143,7 @@ const Accounts = () => {
                 <span className="t-hero absolute top-8 end-8 font-serif font-black text-white/[0.04]">0{i + 1}</span>
                 <div className="text-[#D4AF37] mb-6">{step.icon}</div>
                 <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{step.title}</h3>
-                <p className="t-body text-slate-500 leading-relaxed">{step.body}</p>
+                <p className="t-body text-slate-400 leading-relaxed">{step.body}</p>
               </div>
             ))}
           </div>

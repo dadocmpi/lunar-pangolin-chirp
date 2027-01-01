@@ -46,7 +46,7 @@ const ProviderCompatibility = () => {
     <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
-      <section className="relative border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] pb-16 pt-[150px]">
+      <section dir="auto" className="relative border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)] pb-16 pt-[150px]">
         <div className="container mx-auto px-6 md:px-8">
           <span className="t-label mb-4 block font-bold uppercase tracking-[0.5em] text-[#C5A059]">{copy.eyebrow}</span>
           <h1 className="t-hero font-serif font-bold uppercase leading-[1.1] tracking-[-0.03em]">
@@ -60,20 +60,20 @@ const ProviderCompatibility = () => {
               className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
             >
               {copy.signupCta}
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
             </Link>
             <Link
               to="/pricing"
               className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
             >
               {PHASE1.home.secondaryCta}
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-[var(--section-space)]">
+      <section dir="auto" className="py-[var(--section-space)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="flex items-start gap-4 border border-[#C5A059]/25 bg-[#C5A059]/5 p-6">
             <AlertTriangle className="shrink-0 text-[#C5A059]" size={20} aria-hidden="true" />
@@ -104,7 +104,7 @@ const ProviderCompatibility = () => {
                 <li>Connect only through an official method when one is approved.</li>
                 <li>Disconnect and revoke access at any time from the dashboard.</li>
               </ul>
-              <p className="t-body mt-4 leading-relaxed text-slate-500">
+              <p className="t-body mt-4 leading-relaxed text-slate-400">
                 Live execution and authorized automation are disabled by default and rejected server-side.
               </p>
             </div>
@@ -116,7 +116,7 @@ const ProviderCompatibility = () => {
               The list below is the complete supported-provider list. A provider that is not listed is not supported.
             </p>
             {loading ? (
-              <p className="t-body mt-6 text-slate-500">Loading provider status…</p>
+              <p className="t-body mt-6 text-slate-400">Loading provider status…</p>
             ) : (
               <div className="mt-6 grid grid-cols-1 gap-px border border-white/5 bg-white/5 md:grid-cols-2 lg:grid-cols-3">
                 {config.providers.map((provider) => {
@@ -133,19 +133,19 @@ const ProviderCompatibility = () => {
                       <p className="t-body mt-3 leading-relaxed text-slate-400">{provider.explanation}</p>
                       <dl className="t-small mt-4 space-y-2">
                         <div className="flex justify-between gap-3">
-                          <dt className="text-slate-500">Connection</dt>
+                          <dt className="text-slate-400">Connection</dt>
                           <dd className="text-slate-300">{provider.connection === "unavailable" ? "Unavailable" : provider.connection.replace("_", "-")}</dd>
                         </div>
                         <div className="flex justify-between gap-3">
-                          <dt className="text-slate-500">Modes</dt>
+                          <dt className="text-slate-400">Modes</dt>
                           <dd className="text-end text-slate-300">{provider.availableModes.join(", ").replace(/_/g, "-")}</dd>
                         </div>
                         <div className="flex justify-between gap-3">
-                          <dt className="text-slate-500">Live execution</dt>
+                          <dt className="text-slate-400">Live execution</dt>
                           <dd className="text-red-400">Disabled</dd>
                         </div>
                         <div className="flex justify-between gap-3">
-                          <dt className="text-slate-500">Affiliate link</dt>
+                          <dt className="text-slate-400">Affiliate link</dt>
                           <dd className="text-slate-300">{provider.affiliateLinkApproved ? "Approved (shown only after sign-in)" : "Not published"}</dd>
                         </div>
                       </dl>
@@ -155,7 +155,7 @@ const ProviderCompatibility = () => {
                           className="t-label mt-5 inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white"
                         >
                           {copy.selectCta}
-                          <ArrowRight size={13} aria-hidden="true" />
+                          <ArrowRight className="rtl:-scale-x-100" size={13} aria-hidden="true" />
                         </Link>
                       )}
                     </article>
@@ -207,7 +207,7 @@ const ProviderCompatibility = () => {
               className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
             >
               {PHASE1.earlyAccess.cta}
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
             </Link>
             <Link to="/provider-disclosure" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
               <BadgeCheck size={14} aria-hidden="true" />

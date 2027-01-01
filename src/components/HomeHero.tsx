@@ -99,7 +99,7 @@ export default function HomeHero() {
         <p className="landing-lead mb-4 text-slate-200">{copy.subtitle}</p>
         <p className="t-body mb-8 leading-7 text-slate-300">{copy.body}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link to="/#plans" className="landing-button inline-flex items-center gap-2 bg-[#C5A059] px-7 font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{copy.plans}<ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link to="/#plans" className="landing-button inline-flex items-center gap-2 bg-[#C5A059] px-7 font-semibold text-[#111] transition-colors hover:bg-[#D6B874]">{copy.plans}<ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" /></Link>
           <Link
             to="/#how-it-works"
             onClick={handleHowItWorks}

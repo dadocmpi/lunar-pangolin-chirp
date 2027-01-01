@@ -287,7 +287,7 @@ const OperatorPayments = () => {
         </div>
 
         <div className="mb-8 space-y-1">
-          <label className="t-label font-bold uppercase tracking-widest text-slate-500">
+          <label className="t-label font-bold uppercase tracking-widest text-slate-400">
             {t("operatorPayments.filterStatus")}
           </label>
           <select
@@ -310,7 +310,7 @@ const OperatorPayments = () => {
           </div>
         ) : visibleRows.length === 0 ? (
           <div className="border border-dashed border-white/10 py-16 text-center">
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t("operatorPayments.noRows")}
             </p>
           </div>
@@ -335,7 +335,7 @@ const OperatorPayments = () => {
                   <tr key={row.id} className="t-small border-t border-white/5 text-slate-300">
                     <Td>
                       <div className="font-bold text-white">{row.customer_name ?? row.user_id.slice(0, 8)}</div>
-                      <div className="t-small text-slate-500">{row.customer_email ?? "—"}</div>
+                      <div className="t-small text-slate-400">{row.customer_email ?? "—"}</div>
                     </Td>
                     <Td>{row.plan_name ?? row.plan_id ?? "—"}</Td>
                     <Td>{t(methodLabelKey(row.method))}</Td>
@@ -397,7 +397,7 @@ const OperatorPayments = () => {
                       {t("operatorPayments.note")}: {mr.note ?? "—"}
                     </p>
                     {mr.submittedAt && (
-                      <p className="t-label uppercase tracking-widest text-slate-500">
+                      <p className="t-label uppercase tracking-widest text-slate-400">
                         {formatDateTime(mr.submittedAt)}
                       </p>
                     )}
@@ -412,7 +412,7 @@ const OperatorPayments = () => {
               <Detail label={t("operatorPayments.updated")} value={formatDateTime(detail.payment.updated_at)} />
 
               <div className="space-y-2">
-                <label className="t-label font-bold uppercase tracking-widest text-slate-500">
+                <label className="t-label font-bold uppercase tracking-widest text-slate-400">
                   {t("operatorPayments.note")}
                 </label>
                 <Textarea
@@ -437,11 +437,11 @@ const OperatorPayments = () => {
               </div>
 
               <div className="space-y-2 border-t border-white/10 pt-4">
-                <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+                <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                   {t("operatorPayments.audit")}
                 </p>
                 {detail.audit.length === 0 ? (
-                  <p className="t-body text-slate-500">{t("operatorPayments.auditEmpty")}</p>
+                  <p className="t-body text-slate-400">{t("operatorPayments.auditEmpty")}</p>
                 ) : (
                   <ul className="space-y-2">
                     {detail.audit.map((event) => (
@@ -451,7 +451,7 @@ const OperatorPayments = () => {
                           <span>{formatDateTime(event.created_at)}</span>
                         </div>
                         <p className="t-body mt-1 text-slate-400">{event.reason}</p>
-                        <p className="t-label mt-1 uppercase tracking-widest text-slate-600">
+                        <p className="t-label mt-1 uppercase tracking-widest text-slate-400">
                           {event.actor}{event.actor_id ? ` (${event.actor_id})` : ""} · {event.source} · {event.previous_status ?? "—"} → {event.new_status ?? "—"}
                         </p>
                       </li>
@@ -477,7 +477,7 @@ const Td = ({ children, className }: { children: React.ReactNode; className?: st
 );
 const Detail = ({ label, value }: { label: string; value: string }) => (
   <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-    <span className="t-label font-bold uppercase tracking-widest text-slate-500">{label}</span>
+    <span className="t-label font-bold uppercase tracking-widest text-slate-400">{label}</span>
     <span className="t-small break-all text-end text-slate-200">{value}</span>
   </div>
 );

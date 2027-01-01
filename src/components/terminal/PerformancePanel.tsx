@@ -148,7 +148,7 @@ const PerformancePanel = ({
             ))}
           </div>
         </div>
-        <div className="t-label flex items-center gap-4 mt-4 text-slate-500 font-bold uppercase tracking-widest">
+        <div className="t-label flex items-center gap-4 mt-4 text-slate-400 font-bold uppercase tracking-widest">
           <span className="flex items-center gap-1">
             <span className="w-3.5 h-3.5 bg-emerald-500/70" /> {t("terminal.calendarProfit")}
           </span>

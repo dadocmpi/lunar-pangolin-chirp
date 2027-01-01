@@ -52,7 +52,7 @@ const Shell = () => {
             <div className="t-body w-10 h-10 bg-[#D4AF37] rounded-full flex items-center justify-center text-black font-bold">J</div>
             <div className="overflow-hidden">
               <p className="t-label font-bold uppercase tracking-widest truncate">Joao Silva</p>
-              <p className="t-body text-slate-500 truncate">joao@email.com</p>
+              <p className="t-body text-slate-400 truncate">joao@email.com</p>
             </div>
           </div>
           <div className="t-label flex items-center gap-2 font-bold uppercase tracking-widest">
@@ -64,7 +64,7 @@ const Shell = () => {
           <button
             key={item.id}
             className={`w-full flex items-center gap-4 px-6 py-4 t-label font-bold uppercase tracking-[2px] border-l-2 ${
-              i === 0 ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-500"
+              i === 0 ? "bg-white/5 border-[#D4AF37] text-white" : "border-transparent text-slate-400"
             }`}
           >
             {item.icon}
@@ -93,12 +93,12 @@ const Shell = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { k: t('dashboard.balance'), v: "$0.00" },
-            { k: t('dashboard.totalProfit'), v: t('dashboard.noPerformanceData'), c: "t-body text-slate-500" },
-            { k: t('dashboard.drawdown'), v: t('dashboard.noPerformanceData'), c: "t-body text-slate-500" },
+            { k: t('dashboard.totalProfit'), v: t('dashboard.noPerformanceData'), c: "t-body text-slate-400" },
+            { k: t('dashboard.drawdown'), v: t('dashboard.noPerformanceData'), c: "t-body text-slate-400" },
             { k: t('dashboard.activeAlgos'), v: "0" },
           ].map((m) => (
             <div key={m.k} className="bg-[#1A1A1A] border border-white/10 p-6">
-              <p className="t-label text-slate-500 font-bold uppercase tracking-widest mb-2">{m.k}</p>
+              <p className="t-label text-slate-400 font-bold uppercase tracking-widest mb-2">{m.k}</p>
               <p className={`t-card font-serif font-bold ${m.c || "text-white"}`}>{m.v}</p>
             </div>
           ))}
@@ -111,13 +111,13 @@ const Shell = () => {
             <div className="flex justify-between items-start mb-6">
               <div>
                 <h3 className="t-card font-bold uppercase tracking-tight mb-1">Growth Plan</h3>
-                <p className="t-label text-slate-500 font-bold uppercase tracking-widest">ID: BX-2045</p>
+                <p className="t-label text-slate-400 font-bold uppercase tracking-widest">ID: BX-2045</p>
               </div>
               <div className="t-label px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-bold uppercase tracking-widest">
                 active
               </div>
             </div>
-            <p className="t-label text-slate-500 font-bold uppercase tracking-widest">{t('dashboard.balance')}</p>
+            <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t('dashboard.balance')}</p>
             <p className="t-card font-serif font-bold text-[#D4AF37]">$0.00</p>
           </div>
         </div>

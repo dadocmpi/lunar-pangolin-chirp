@@ -16,7 +16,7 @@ const EarlyAccess = () => {
     <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
-      <section className="relative pt-[150px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+      <section dir="auto" className="relative pt-[150px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="max-w-3xl">
             <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">{copy.eyebrow}</span>
@@ -31,7 +31,7 @@ const EarlyAccess = () => {
                 className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
               >
                 {copy.cta}
-                <ArrowRight size={15} aria-hidden="true" />
+                <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
               </Link>
               <Link
                 to="/pricing"
@@ -44,7 +44,7 @@ const EarlyAccess = () => {
         </div>
       </section>
 
-      <section className="py-[var(--section-space)]">
+      <section dir="auto" className="py-[var(--section-space)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-2">
             <div className="bg-[#080B12] p-8 md:p-12">
@@ -76,7 +76,7 @@ const EarlyAccess = () => {
             <p className="t-body mt-3 max-w-3xl leading-relaxed text-slate-300">{copy.pricingBody}</p>
             <Link to="/pricing" className="t-label mt-5 inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
               {copy.plansCta}
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight className="rtl:-scale-x-100" size={14} aria-hidden="true" />
             </Link>
           </div>
 

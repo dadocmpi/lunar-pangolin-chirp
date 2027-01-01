@@ -54,7 +54,7 @@ export default function BankTransferPanel({
     if (!value) return null;
     return (
       <div className="flex flex-col gap-1 border-b border-white/5 py-2 last:border-0">
-        <dt className="t-label font-bold uppercase tracking-widest text-slate-500">
+        <dt className="t-label font-bold uppercase tracking-widest text-slate-400">
           {t(labelKey)}
         </dt>
         <dd className="flex flex-wrap items-center justify-between gap-2">
@@ -75,7 +75,7 @@ export default function BankTransferPanel({
       </div>
 
       <p className="t-body flex items-start gap-2 leading-relaxed text-slate-400">
-        <Clock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-500" />
+        <Clock size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-slate-400" />
         {t("checkoutPage.bank.settlementNote")}
       </p>
 
@@ -123,7 +123,7 @@ export default function BankTransferPanel({
       )}
 
       {configUnavailable && !payment && (
-        <p className="t-label uppercase tracking-widest text-slate-500">
+        <p className="t-label uppercase tracking-widest text-slate-400">
           {t("checkoutPage.configUnavailable")}
         </p>
       )}
@@ -134,7 +134,7 @@ export default function BankTransferPanel({
 
           {wise?.payment_link && (
             <div className="space-y-2 border border-white/10 bg-[#05070A] p-3">
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.bank.paymentLinkLabel")}
               </p>
               <a
@@ -151,7 +151,7 @@ export default function BankTransferPanel({
 
           {wise?.recipient_name && (
             <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.bank.recipientLabel")}
               </p>
               <p className="t-body text-slate-200">{wise.recipient_name}</p>
@@ -171,7 +171,7 @@ export default function BankTransferPanel({
 
           {wise?.reference_instructions && (
             <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-              <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <p className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.bank.referenceInstructionsLabel")}
               </p>
               <p className="t-body leading-relaxed text-slate-200">
@@ -181,7 +181,7 @@ export default function BankTransferPanel({
           )}
 
           <div className="space-y-1 border border-white/10 bg-[#05070A] p-3">
-            <p className="t-label font-bold uppercase tracking-widest text-slate-500">
+            <p className="t-label font-bold uppercase tracking-widest text-slate-400">
               {t("checkoutPage.bank.verificationLabel")}
             </p>
             <p className="t-body leading-relaxed text-slate-200">
@@ -191,13 +191,13 @@ export default function BankTransferPanel({
 
           <dl className="t-small grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="border border-white/10 p-3">
-              <dt className="font-bold uppercase tracking-widest text-slate-500">
+              <dt className="font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.bank.amountToSendLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{formatUsd(payment.amount_cents / 100)}</dd>
             </div>
             <div className="border border-white/10 p-3">
-              <dt className="font-bold uppercase tracking-widest text-slate-500">
+              <dt className="font-bold uppercase tracking-widest text-slate-400">
                 {t("checkoutPage.currencyLabel")}
               </dt>
               <dd className="mt-1 text-slate-200">{wise?.currency ?? payment.currency ?? "USD"}</dd>
@@ -223,7 +223,7 @@ export default function BankTransferPanel({
             </CheckoutNotice>
           )}
 
-          <p className="t-label uppercase tracking-widest text-slate-600">
+          <p className="t-label uppercase tracking-widest text-slate-400">
             {t("checkoutPage.bank.notPaidNotice")}
           </p>
 

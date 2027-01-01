@@ -55,7 +55,7 @@ export default function CheckoutBillingForm({
         <h4 className="t-card font-bold uppercase tracking-widest text-white border-l-2 border-[#C5A059] pl-3">
           {t("checkoutBilling.title")}
         </h4>
-        <p className="t-label text-slate-500 uppercase tracking-widest leading-relaxed">
+        <p className="t-label text-slate-400 uppercase tracking-widest leading-relaxed">
           {t("checkoutBilling.description")}
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function CheckoutBillingForm({
           {t("checkoutBilling.email")}
         </label>
         <div className="relative">
-          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={16} />
+          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
           <Input
             type="email"
             value={billing.email}

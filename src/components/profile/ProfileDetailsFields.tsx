@@ -149,7 +149,7 @@ export default function ProfileDetailsFields({
                         />
                         <span className="me-2">{c.flag}</span>
                         <span className="flex-1">{c.name}</span>
-                        <span className="text-slate-500">{c.dialCode}</span>
+                        <span className="text-slate-400">{c.dialCode}</span>
                       </CommandItem>
                     ))}
                   </CommandGroup>
@@ -257,7 +257,7 @@ export default function ProfileDetailsFields({
       <div className="space-y-2">
         <label className={labelClass}>
           {t(`profileFields.complement`)}{" "}
-          <span className="text-slate-600 normal-case">({t(`profileFields.optional`)})</span>
+          <span className="text-slate-400 normal-case">({t(`profileFields.optional`)})</span>
         </label>
         {field("complement")}
       </div>

@@ -79,7 +79,7 @@ const TradingTerminal = () => {
           />
           {terminal.connected && (
             <>
-              <span className="t-label font-bold uppercase tracking-widest text-slate-500">
+              <span className="t-label font-bold uppercase tracking-widest text-slate-400">
                 {t("terminal.lastSynced")}: {formatRelative(terminal.lastSyncedAt, locale)}
                 {terminal.cached && ` · ${t("terminal.cached")}`}
               </span>
@@ -119,7 +119,7 @@ const TradingTerminal = () => {
             <Plug size={16} className="me-2" />
             {t("tradovate.connectCta")}
           </Button>
-          <p className="t-body text-slate-600 mt-5">{t("tradovate.emptyHint")}</p>
+          <p className="t-body text-slate-400 mt-5">{t("tradovate.emptyHint")}</p>
         </div>
       )}
 
@@ -150,11 +150,11 @@ const TradingTerminal = () => {
 
           {terminal.trades.length === 0 && !terminal.loading && (
             <div className="p-12 bg-[#1A1A1A] border border-white/10 text-center">
-              <Activity size={32} className="mx-auto text-slate-600 mb-4" aria-hidden="true" />
+              <Activity size={32} className="mx-auto text-slate-400 mb-4" aria-hidden="true" />
               <p className="t-small text-slate-400 font-bold uppercase tracking-widest">
                 {t("tradovate.noFills")}
               </p>
-              <p className="t-body text-slate-600 mt-2">{t("tradovate.noFillsHint")}</p>
+              <p className="t-body text-slate-400 mt-2">{t("tradovate.noFillsHint")}</p>
             </div>
           )}
 
