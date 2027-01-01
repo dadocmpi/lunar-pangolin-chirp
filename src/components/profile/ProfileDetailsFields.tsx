@@ -56,7 +56,7 @@ export default function ProfileDetailsFields({
   );
 
   const inputClass =
-    "t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]";
+    "t-body bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-500 focus:border-[#C5A059]";
   const labelClass =
     "t-label font-bold text-slate-400 uppercase tracking-widest";
 

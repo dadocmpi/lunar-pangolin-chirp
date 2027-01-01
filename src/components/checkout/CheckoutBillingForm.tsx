@@ -70,7 +70,7 @@ export default function CheckoutBillingForm({
             type="email"
             value={billing.email}
             onChange={(e) => onChange("email", e.target.value)}
-            className="t-small pl-12 bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+            className="t-small pl-12 bg-white/5 border-white/10 rounded-none h-12 font-medium text-white placeholder:text-slate-500 focus:border-[#C5A059]"
           />
         </div>
       </div>

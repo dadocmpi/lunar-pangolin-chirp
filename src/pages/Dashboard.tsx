@@ -101,7 +101,15 @@ function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
+  // Explicit 4-digit year: "short" can render a 2-digit year, which is
+  // ambiguous for an international audience.
+  return d.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 const DashboardInner = () => {
@@ -709,7 +717,14 @@ const DashboardInner = () => {
                     {t('accountsPage.activity.subtitle')}
                   </p>
                 </div>
-                <PaymentLifecycleCard response={paymentStatus.response} error={paymentStatus.error} />
+                {/* One empty state only: the lifecycle card appears when there
+                    is a payment (or a read failure); otherwise the history
+                    panel below already explains that nothing exists yet. */}
+                {(Boolean(paymentStatus.response?.payment) ||
+                  Boolean(paymentStatus.response?.lifecycle) ||
+                  Boolean(paymentStatus.error)) && (
+                  <PaymentLifecycleCard response={paymentStatus.response} error={paymentStatus.error} />
+                )}
                 <PaymentActivitySection
                   hideHeader
                   payments={accounts.payments}
@@ -768,7 +783,7 @@ const DashboardInner = () => {
             {activeView === 'activate' && !activationAvailable && (
               <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
-                <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <h1 className="t-hero mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h1>
                 <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.depositsUnavailable')}</p>
                 <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">{t('phase1.phase1Statement')}</p>
               </div>
@@ -782,7 +797,7 @@ const DashboardInner = () => {
               <div className="space-y-8">
                 <div>
                   <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.analytics')}</span>
-                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.performanceTitle')}</h2>
+                  <h1 className="t-hero font-black uppercase tracking-tighter">{t('dashboard.performanceTitle')}</h1>
                 </div>
 
                 <PerformancePanel stats={tradeStats} locale={locale} />
@@ -814,7 +829,7 @@ const DashboardInner = () => {
             {activeView === 'withdraw' && (
               <div className="border border-yellow-900/30 bg-yellow-950/10 p-8">
                 <ShieldAlert className="text-yellow-600" size={26} aria-hidden="true" />
-                <h2 className="t-section mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h2>
+                <h1 className="t-hero mt-4 font-black uppercase tracking-tighter">{t('phase1.unavailable')}</h1>
                 <p className="t-body mt-3 max-w-2xl leading-relaxed text-slate-400">{t('phase1.withdrawalsUnavailable')}</p>
                 <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">{t('phase1.phase1Statement')}</p>
               </div>
@@ -825,7 +840,7 @@ const DashboardInner = () => {
               <div className="space-y-8">
                 <div>
                   <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.operations')}</span>
-                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h2>
+                  <h1 className="t-hero font-black uppercase tracking-tighter">{t('dashboard.auditLogTitle')}</h1>
                   <p className="t-body text-slate-400 mt-2">{t('dashboard.auditLogDesc')}</p>
                 </div>
 
@@ -882,7 +897,7 @@ const DashboardInner = () => {
               <div className="space-y-8">
                 <div>
                   <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t('dashboard.settings')}</span>
-                  <h2 className="t-section font-black uppercase tracking-tighter">{t('dashboard.accountSettingsTitle')}</h2>
+                  <h1 className="t-hero font-black uppercase tracking-tighter">{t('dashboard.accountSettingsTitle')}</h1>
                 </div>
 
                 {/* Settings Tabs */}

@@ -51,9 +51,9 @@ const TradovateWelcome = ({ onConnected, onSkip }: Props) => {
         <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] block mb-3">
           {t("welcome.eyebrow")}
         </span>
-        <h2 className="t-section font-black uppercase tracking-tighter text-white">
+        <h1 className="t-hero font-black uppercase tracking-tighter text-white">
           {t("welcome.title")}
-        </h2>
+        </h1>
         <p className="t-body text-slate-400 mt-5 max-w-xl mx-auto leading-relaxed">
           {t("welcome.body")}
         </p>

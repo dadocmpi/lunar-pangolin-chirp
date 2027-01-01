@@ -52,11 +52,19 @@ const DISABLED_FEATURES = [
   "providerOnboarding.disabledFeatures.withdrawals",
 ];
 
-const formatDate = (value: string | null): string | null => {
+const formatDate = (value: string | null, locale?: string): string | null => {
   if (!value) return null;
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
+  // Explicit 4-digit year: "short" can render a 2-digit year, which is
+  // ambiguous for an international audience.
+  return d.toLocaleString(locale, {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
 
 const ProviderPanel = ({
@@ -69,7 +77,7 @@ const ProviderPanel = ({
   onDisconnect,
   className,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [disconnecting, setDisconnecting] = useState(false);
   const [disconnectError, setDisconnectError] = useState<string | null>(null);
 
@@ -79,7 +87,7 @@ const ProviderPanel = ({
   const available = AVAILABLE_BY_MODE[mode] ?? [];
   const planName = onboarding?.planId ? PLAN_PRICING[onboarding.planId]?.name ?? onboarding.planId : null;
   const lifecycle = paymentStatus?.lifecycle ?? null;
-  const lastSync = formatDate(onboarding?.lastSyncAt ?? null);
+  const lastSync = formatDate(onboarding?.lastSyncAt ?? null, i18n.language);
 
   const handleDisconnect = async () => {
     setDisconnecting(true);
@@ -96,9 +104,9 @@ const ProviderPanel = ({
           <span className="t-label block font-black uppercase tracking-[0.4em] text-[#C5A059]">
             {t("providerOnboarding.eyebrow")}
           </span>
-          <h2 id="provider-panel-title" className="t-section mt-2 font-black uppercase tracking-tight text-white">
+          <h1 id="provider-panel-title" className="t-hero mt-2 font-black uppercase tracking-tight text-white">
             {t("providerOnboarding.title")}
-          </h2>
+          </h1>
           <p className="t-body mt-2 max-w-2xl leading-relaxed text-slate-400">
             {t("providerOnboarding.subtitle")}
           </p>
