@@ -243,7 +243,7 @@ const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t('auth.emailPlaceholder')}
-                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                 />
               </div>
             </div>
@@ -261,7 +261,7 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('auth.password')}
-                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="t-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                 />
               </div>
             </div>

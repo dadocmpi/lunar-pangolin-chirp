@@ -247,7 +247,7 @@ const Register = () => {
   );
 
   const inputClass =
-    't-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-700 focus:border-[#C5A059]';
+    't-body pl-12 bg-white/5 border-white/10 rounded-none h-14 font-medium text-white placeholder:text-slate-500 focus:border-[#C5A059]';
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#05070A]">

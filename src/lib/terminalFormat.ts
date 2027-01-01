@@ -90,8 +90,11 @@ export function formatDateTime(iso: string | null | undefined, locale: string): 
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
   return new Intl.DateTimeFormat(intlLocale(locale), {
-    dateStyle: "short",
-    timeStyle: "short",
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
   }).format(d);
 }
 

@@ -297,7 +297,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                   onChange={(e) => setName(e.target.value)}
                   autoComplete="off"
                   placeholder={t("connectTradovate.usernamePlaceholder")}
-                  className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                 />
               </Field>
 
@@ -308,7 +308,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="new-password"
                   placeholder={t("connectTradovate.passwordPlaceholder")}
-                  className="ps-11 pe-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                  className="ps-11 pe-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                 />
                 <button
                   type="button"
@@ -344,7 +344,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                         onChange={(e) => setCid(e.target.value)}
                         autoComplete="off"
                         placeholder={t("connectTradovate.cidPlaceholder")}
-                        className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                        className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                       />
                     </Field>
                     <Field icon={<KeyRound size={16} />} label={t("connectTradovate.secLabel")}>
@@ -354,7 +354,7 @@ const TradovateConnectPanel = ({ open, onClose, onChanged }: Props) => {
                         onChange={(e) => setSec(e.target.value)}
                         autoComplete="new-password"
                         placeholder={t("connectTradovate.secPlaceholder")}
-                        className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-700 focus:border-[#C5A059]"
+                        className="ps-11 bg-white/5 border-white/10 rounded-none h-14 text-white placeholder:text-slate-500 focus:border-[#C5A059]"
                       />
                     </Field>
                     <p className="t-body md:col-span-2 text-slate-400 leading-relaxed">

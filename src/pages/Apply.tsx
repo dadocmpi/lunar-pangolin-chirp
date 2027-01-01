@@ -376,7 +376,7 @@ const Apply = () => {
               maxLength={NOTE_LIMIT}
               rows={3}
               aria-describedby="apply-note-limit"
-              className="t-small w-full rounded-none border border-white/10 bg-white/5 px-3 py-3 font-medium text-white placeholder:text-slate-700 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+              className="t-small w-full rounded-none border border-white/10 bg-white/5 px-3 py-3 font-medium text-white placeholder:text-slate-500 focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
             <p id="apply-note-limit" className="t-label uppercase tracking-widest text-slate-400">
               {t("application.note_limit", { count: NOTE_LIMIT })}

@@ -1080,6 +1080,7 @@ const enTranslation = {
     a4: "Contact support to discuss cancellation. Refund and cancellation terms are still pending legal confirmation and are shown on the legal pages."
   },
   dashboard: {
+    loading: "Loading…",
     dismissBanner: "Dismiss reminder",
     updatePassword: "Update password",
     serviceId: "ID: {{id}}",
@@ -3285,6 +3286,7 @@ const ptTranslation = {
     privacyRequired: "Aceite a Política de Privacidade para continuar."
   },
   dashboard: {
+    loading: "A carregar…",
     dismissBanner: "Dispensar lembrete",
     updatePassword: "Atualizar senha",
     serviceId: "ID: {{id}}",
@@ -5461,6 +5463,7 @@ const itTranslation = {
     privacyRequired: "Accetta l’Informativa sulla privacy per continuare."
   },
   dashboard: {
+    loading: "Caricamento…",
     dismissBanner: "Ignora promemoria",
     updatePassword: "Aggiorna password",
     serviceId: "ID: {{id}}",
@@ -7637,6 +7640,7 @@ const esTranslation = {
     privacyRequired: "Acepta la Política de Privacidad para continuar."
   },
   dashboard: {
+    loading: "Cargando…",
     dismissBanner: "Descartar recordatorio",
     updatePassword: "Actualizar contraseña",
     serviceId: "ID: {{id}}",
@@ -9813,6 +9817,7 @@ const frTranslation = {
     privacyRequired: "Veuillez accepter la Politique de confidentialité pour continuer."
   },
   dashboard: {
+    loading: "Chargement…",
     dismissBanner: "Ignorer le rappel",
     updatePassword: "Mettre à jour le mot de passe",
     serviceId: "ID : {{id}}",
@@ -11988,6 +11993,7 @@ const deTranslation = {
     privacyRequired: "Bitte akzeptieren Sie die Datenschutzrichtlinie, um fortzufahren."
   },
   dashboard: {
+    loading: "Wird geladen…",
     dismissBanner: "Erinnerung ausblenden",
     updatePassword: "Passwort aktualisieren",
     serviceId: "ID: {{id}}",
@@ -14164,6 +14170,7 @@ const ruTranslation = {
     privacyRequired: "Примите Политику конфиденциальности, чтобы продолжить."
   },
   dashboard: {
+    loading: "Загрузка…",
     dismissBanner: "Скрыть напоминание",
     updatePassword: "Обновить пароль",
     serviceId: "ID: {{id}}",
@@ -16272,6 +16279,7 @@ const zhTranslation = {
     privacyRequired: "请接受隐私政策以继续。"
   },
   dashboard: {
+    loading: "加载中…",
     dismissBanner: "关闭提醒",
     updatePassword: "更新密码",
     serviceId: "ID：{{id}}",
@@ -18444,6 +18452,7 @@ const jaTranslation = {
     privacyRequired: "続行するにはプライバシーポリシーに同意してください。"
   },
   dashboard: {
+    loading: "読み込み中…",
     dismissBanner: "リマインダーを閉じる",
     updatePassword: "パスワードを更新",
     serviceId: "ID: {{id}}",
@@ -20688,6 +20697,7 @@ const arTranslation = {
     privacyRequired: "يرجى قبول سياسة الخصوصية للمتابعة."
   },
   dashboard: {
+    loading: "جارٍ التحميل…",
     dismissBanner: "تجاهل التذكير",
     updatePassword: "تحديث كلمة المرور",
     serviceId: "المعرّف: {{id}}",
@@ -22867,6 +22877,7 @@ const heTranslation = {
     privacyRequired: "אנא אשר את מדיניות הפרטיות כדי להמשיך."
   },
   dashboard: {
+    loading: "טוען…",
     dismissBanner: "הסתר תזכורת",
     updatePassword: "עדכן סיסמה",
     serviceId: "מזהה: {{id}}",

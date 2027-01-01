@@ -26,17 +26,24 @@ interface SectionHeaderProps {
   eyebrow: string;
   title: string;
   hint?: string;
+  /** 1 when this header is the page title, 2 (default) for a section inside a page. */
+  level?: 1 | 2;
 }
 
-export const SectionHeader = ({ eyebrow, title, hint }: SectionHeaderProps) => (
-  <div>
-    <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
-      {eyebrow}
-    </span>
-    <h2 className="t-section font-black uppercase tracking-tighter">{title}</h2>
-    {hint && <p className="t-body text-slate-400 mt-2 max-w-2xl">{hint}</p>}
-  </div>
-);
+export const SectionHeader = ({ eyebrow, title, hint, level = 2 }: SectionHeaderProps) => {
+  const Heading = level === 1 ? "h1" : "h2";
+  return (
+    <div>
+      <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
+        {eyebrow}
+      </span>
+      <Heading className={`${level === 1 ? "t-hero" : "t-section"} font-black uppercase tracking-tighter`}>
+        {title}
+      </Heading>
+      {hint && <p className="t-body text-slate-400 mt-2 max-w-2xl">{hint}</p>}
+    </div>
+  );
+};
 
 /** A titled panel with a consistent terminal frame. */
 export const Panel = ({

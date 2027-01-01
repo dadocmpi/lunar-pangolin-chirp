@@ -65,6 +65,7 @@ const TradingTerminal = () => {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeader
+          level={1}
           eyebrow={t("tradovate.eyebrow")}
           title={t("terminal.title")}
           hint={terminal.connected ? t("terminal.subtitle") : undefined}
