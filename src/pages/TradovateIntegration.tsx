@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Lock, ShieldAlert, Unplug } from 'lucide-react';
+import { ArrowRight, Lock, ShieldAlert, Unplug } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -104,10 +104,6 @@ const TradovateIntegration = () => {
             >
               {copy.cta}
               <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
-            </Link>
-            <Link to="/faq" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <CheckCircle2 size={14} aria-hidden="true" />
-              Read the FAQ
             </Link>
           </div>
         </div>

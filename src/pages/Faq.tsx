@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldAlert } from 'lucide-react';
+import { ArrowRight, ShieldAlert } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -56,12 +56,14 @@ const Faq = () => {
             </div>
           </div>
 
-          <div className="t-label mt-10 flex flex-wrap gap-4 font-bold uppercase tracking-[0.2em]">
-            <Link to="/early-access" className="text-[#C5A059] hover:text-white">{t('nav.earlyAccess')}</Link>
-            <Link to="/pricing" className="text-[#C5A059] hover:text-white">{t('nav.plans')}</Link>
-            <Link to="/tradovate" className="text-[#C5A059] hover:text-white">{t('footer.tradovate')}</Link>
-            <Link to="/risk-disclosure" className="text-[#C5A059] hover:text-white">{t('footer.riskDisclosure')}</Link>
-            <Link to="/contact?topic=early-access" className="text-[#C5A059] hover:text-white">{t('nav.requestEarlyAccess')}</Link>
+          <div className="mt-10">
+            <Link
+              to="/contact?topic=early-access"
+              className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
+            >
+              {t('nav.requestEarlyAccess')}
+              <ArrowRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
+            </Link>
           </div>
         </div>
       </section>

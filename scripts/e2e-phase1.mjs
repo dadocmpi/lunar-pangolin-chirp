@@ -157,7 +157,7 @@ for (const [label, width, height] of [
   check('pricing shows eligibility', /Eligibility/i.test(body));
   check('pricing shows jurisdiction', /Jurisdiction/i.test(body));
   check('pricing shows risk disclosure', /Trading involves substantial risk of loss/i.test(body));
-  check('pricing says checkout is disabled', /Paid checkout is disabled/i.test(body));
+  check('pricing says checkout is disabled', /checkout is not open yet|not accepting payments/i.test(body));
 
   const buttons = await page.$$('button');
   let clicked = false;

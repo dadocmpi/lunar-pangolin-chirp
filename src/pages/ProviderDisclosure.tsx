@@ -132,14 +132,6 @@ const ProviderDisclosure = () => {
               {copy.cta}
               <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
             </Link>
-            <Link to="/tradovate" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <CheckCircle2 size={14} aria-hidden="true" />
-              Provider integration
-            </Link>
-            <Link to="/risk-disclosure" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <ShieldAlert size={14} aria-hidden="true" />
-              Risk disclosure
-            </Link>
           </div>
         </div>
       </section>

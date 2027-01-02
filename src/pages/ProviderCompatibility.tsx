@@ -201,23 +201,6 @@ const ProviderCompatibility = () => {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-5">
-            <Link
-              to="/onboarding"
-              className="t-label inline-flex h-12 items-center gap-2 bg-[#C5A059] px-7 font-black uppercase tracking-[0.18em] text-black transition-colors hover:bg-[#D6B874]"
-            >
-              {PHASE1.earlyAccess.cta}
-              <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
-            </Link>
-            <Link to="/provider-disclosure" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <BadgeCheck size={14} aria-hidden="true" />
-              Provider disclosure
-            </Link>
-            <Link to="/risk-disclosure" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <ShieldAlert size={14} aria-hidden="true" />
-              Risk disclosure
-            </Link>
-          </div>
         </div>
       </section>
 
