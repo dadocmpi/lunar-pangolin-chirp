@@ -102,7 +102,7 @@ export default function ProfileEditor() {
   return (
     <div className="max-w-3xl space-y-8">
       <div>
-        <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
+        <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">
           {t("profile.eyebrow")}
         </span>
         <h1 className="t-hero font-black uppercase tracking-tighter">
@@ -131,7 +131,7 @@ export default function ProfileEditor() {
         <Button
           type="submit"
           disabled={saving}
-          className="t-label bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 font-black uppercase tracking-widest"
+          className="t-label bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-12 font-black uppercase tracking-widest"
         >
           {saving ? <Loader2 size={16} className="me-2 animate-spin" /> : <Save size={16} className="me-2" />}
           {t("profile.save")}

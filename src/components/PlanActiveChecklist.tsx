@@ -70,7 +70,7 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         {/* Step 1: connect the execution tool */}
         <div className="p-6 bg-[#1A1A1A] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <Wrench size={16} className="text-[#D4AF37]" />
+            <Wrench size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step1Title")}</p>
           </div>
           <p className="t-body text-slate-400 leading-relaxed mb-4">{t("planActive.step1Body")}</p>
@@ -78,11 +78,11 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
             <div className="space-y-3">
               {steps.map((tool, i) => (
                 <div key={i} className="p-4 bg-white/[0.02] border border-white/5">
-                  <p className="t-label font-bold uppercase tracking-widest text-[#D4AF37] mb-2">{tool.name}</p>
+                  <p className="t-label font-bold uppercase tracking-widest text-[#C5A059] mb-2">{tool.name}</p>
                   <ul className="space-y-1.5">
                     {tool.steps.map((s, j) => (
                       <li key={j} className="t-body text-slate-400 flex items-start gap-2">
-                        <span className="text-[#D4AF37] mt-0.5">·</span>{s}
+                        <span className="text-[#C5A059] mt-0.5">·</span>{s}
                       </li>
                     ))}
                   </ul>
@@ -95,7 +95,7 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         {/* Step 2: how the signals arrive */}
         <div className="p-6 bg-[#1A1A1A] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <Radio size={16} className="text-[#D4AF37]" />
+            <Radio size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step2Title")}</p>
           </div>
           <p className="t-body text-slate-400 leading-relaxed">{t("planActive.step2Body")}</p>

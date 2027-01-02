@@ -105,9 +105,9 @@ const TradingTerminal = () => {
       </div>
 
       {!terminal.connected && (
-        <div className="p-10 md:p-14 bg-[#1A1A1A] border border-[#D4AF37]/20 text-center">
-          <div className="w-16 h-16 mx-auto bg-[#D4AF37]/10 flex items-center justify-center mb-6">
-            <Plug size={28} className="text-[#D4AF37]" aria-hidden="true" />
+        <div className="p-10 md:p-14 bg-[#1A1A1A] border border-[#C5A059]/20 text-center">
+          <div className="w-16 h-16 mx-auto bg-[#C5A059]/10 flex items-center justify-center mb-6">
+            <Plug size={28} className="text-[#C5A059]" aria-hidden="true" />
           </div>
           <h3 className="t-card font-black uppercase tracking-tight">{t("tradovate.emptyTitle")}</h3>
           <p className="t-body text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
@@ -115,7 +115,7 @@ const TradingTerminal = () => {
           </p>
           <Button
             onClick={() => setPanelOpen(true)}
-            className="t-label mt-8 bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]"
+            className="t-label mt-8 bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]"
           >
             <Plug size={16} className="me-2" />
             {t("tradovate.connectCta")}

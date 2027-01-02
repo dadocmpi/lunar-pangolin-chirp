@@ -53,14 +53,14 @@ const KycReminderBanner = ({ status, onOpen }: Props) => {
       ? "bg-yellow-500/10 border-yellow-500/30 hover:border-yellow-500/60"
       : status === "rejected"
       ? "bg-red-500/10 border-red-500/30 hover:border-red-500/60"
-      : "bg-[#D4AF37]/10 border-[#D4AF37]/30 hover:border-[#D4AF37]/60";
+      : "bg-[#C5A059]/10 border-[#C5A059]/30 hover:border-[#C5A059]/60";
 
   const text =
     status === "submitted"
       ? "text-yellow-500"
       : status === "rejected"
       ? "text-red-500"
-      : "text-[#D4AF37]";
+      : "text-[#C5A059]";
 
   return (
     <div className={cn("w-full p-4 flex items-center gap-4 border transition-colors", tone)}>

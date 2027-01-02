@@ -34,7 +34,7 @@ export const SectionHeader = ({ eyebrow, title, hint, level = 2 }: SectionHeader
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div>
-      <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
+      <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">
         {eyebrow}
       </span>
       <Heading className={`${level === 1 ? "t-hero" : "t-section"} font-black uppercase tracking-tighter`}>

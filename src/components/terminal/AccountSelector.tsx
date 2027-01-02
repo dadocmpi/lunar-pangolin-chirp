@@ -30,7 +30,7 @@ const AccountSelector = ({
   if (accounts.length === 1) {
     return (
       <div className="inline-flex items-center gap-2 px-3 h-10 border border-white/10 bg-white/[0.02]">
-        <Layers size={13} className="text-[#D4AF37]" aria-hidden="true" />
+        <Layers size={13} className="text-[#C5A059]" aria-hidden="true" />
         <span className="t-label font-bold uppercase tracking-widest text-slate-300">
           {labelOf(accounts[0])}
         </span>
@@ -46,14 +46,14 @@ const AccountSelector = ({
       <span className="sr-only">{t("terminal.accountSelectorLabel")}</span>
       <Layers
         size={13}
-        className="absolute start-3 text-[#D4AF37] pointer-events-none"
+        className="absolute start-3 text-[#C5A059] pointer-events-none"
         aria-hidden="true"
       />
       <select
         value={selected?.integrationId ?? ""}
         onChange={(e) => onSelect(e.target.value)}
         disabled={disabled}
-        className="t-label appearance-none h-10 ps-8 pe-9 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest text-slate-200 outline-none focus:border-[#D4AF37]/60 disabled:opacity-50"
+        className="t-label appearance-none h-10 ps-8 pe-9 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest text-slate-200 outline-none focus:border-[#C5A059]/60 disabled:opacity-50"
       >
         {accounts.map((a) => (
           <option key={a.integrationId} value={a.integrationId} className="bg-[#1A1A1A]">
