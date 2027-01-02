@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { ArrowUpRight, ShoppingCart, ShieldAlert, BadgeCheck, Wrench, CreditCard } from 'lucide-react';
+import { ArrowUpRight, ShoppingCart, ShieldAlert, BadgeCheck, Wrench, CreditCard, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navbar from '@/components/Navbar';
@@ -39,13 +39,26 @@ const Accounts = () => {
   // page never offers a firm or a plan the server would refuse.
   if (!loading && !config.enabled) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
         <Navbar />
-        <div className="container mx-auto px-6 md:px-8 pt-[160px] pb-24 max-w-2xl">
-          <h1 className="t-hero font-serif font-bold uppercase tracking-tighter mb-6">{t('accounts.disabledTitle')}</h1>
-          <p className="t-body text-slate-400 leading-relaxed mb-4">{t('accounts.disabledBody')}</p>
-          <p className="t-body text-slate-400 leading-relaxed mb-4">{t('accounts.disabledProvider')}</p>
-          <p className="t-body text-slate-400 leading-relaxed mb-8">{t('accounts.affiliateNotice')}</p>
+        <section dir="auto" className="relative pt-[160px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
+          <div className="container mx-auto px-6 md:px-8">
+            <div className="max-w-3xl">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center border border-[#C5A059]/25 bg-[#C5A059]/5">
+                <Lock size={28} strokeWidth={1.25} className="text-[#C5A059]" aria-hidden="true" />
+              </div>
+              <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">{t('accounts.badge')}</span>
+              <h1 className="t-hero font-serif font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">{t('accounts.disabledTitle')}</h1>
+              <p className="t-body font-sans text-slate-400 max-w-2xl leading-relaxed">{t('accounts.disabledBody')}</p>
+            </div>
+          </div>
+        </section>
+        <div className="container mx-auto px-6 md:px-8 py-16 max-w-3xl space-y-6" dir="auto">
+          <p className="t-body text-slate-400 leading-relaxed">{t('accounts.disabledProvider')}</p>
+          <div className="flex items-start gap-4 border border-[#C5A059]/25 bg-[#C5A059]/5 p-5">
+            <ShieldAlert className="shrink-0 mt-0.5 text-[#C5A059]" size={20} aria-hidden="true" />
+            <p className="t-body text-slate-300 leading-relaxed">{t('accounts.affiliateNotice')}</p>
+          </div>
           <Link to="/contact?topic=access">
             <Button className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none px-10 h-14 font-black uppercase tracking-[0.2em]">
               {t('accounts.disabledCta')}
