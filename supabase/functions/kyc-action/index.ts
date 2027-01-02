@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { sendUserEmailInBackground } from "../_shared/userEmail.ts";
+import { resolveAppUrl } from "../_shared/activation/lifecycle.ts";
 import { verifyActionToken } from "../_shared/kyc/actionToken.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
@@ -235,15 +236,19 @@ serve(async (req) => {
   sendUserEmailInBackground({
     to: email,
     subject: action === "approve"
-      ? "Verificacao de identidade aprovada — Braxel Markets"
-      : "Verificacao de identidade recusada — Braxel Markets",
+      ? "Identity verification approved — Braxel Markets"
+      : "Identity verification declined — Braxel Markets",
     heading: action === "approve"
-      ? "Verificacao aprovada"
-      : "Verificacao recusada",
+      ? "Verification approved"
+      : "Verification declined",
     body: action === "approve"
-      ? "A sua verificacao de identidade foi aprovada. Ja pode solicitar levantamentos."
-      : "A sua verificacao de identidade foi recusada. Pode reenviar os documentos a partir do painel.",
-    details: action === "deny" && reason ? [["Motivo", reason]] : undefined,
+      ? "Your identity verification was approved. You can now request withdrawals from your dashboard."
+      : "Your identity verification was declined. You can resubmit your documents from the dashboard.",
+    details: action === "deny" && reason ? [["Reason", reason]] : undefined,
+    cta: {
+      label: "Open your dashboard",
+      url: `${resolveAppUrl(Deno.env.get("APP_URL"))}/dashboard`,
+    },
   });
 
   return htmlResponse(

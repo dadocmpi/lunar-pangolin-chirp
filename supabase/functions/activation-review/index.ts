@@ -37,6 +37,7 @@ import {
 } from "../_shared/activation/activationService.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { sendUserEmailInBackground } from "../_shared/userEmail.ts";
+import { resolveAppUrl } from "../_shared/activation/lifecycle.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
@@ -300,47 +301,47 @@ function customerEmail(
   email: string | null,
 ) {
   const details: Array<[string, string]> = [
-    ["Mesa", row.firm],
-    ["Plano", row.plan_name],
+    ["Firm", row.firm],
+    ["Plan", row.plan_name],
   ];
-  if (row.braxel_plan_name) details.push(["Pacote Braxel", row.braxel_plan_name]);
-  if (note) details.push(["Observação", note]);
+  if (row.braxel_plan_name) details.push(["Braxel package", row.braxel_plan_name]);
+  if (note) details.push(["Note from our team", note]);
 
   const copy: Record<ActivationStatus, { subject: string; heading: string; body: string }> = {
     pending: {
-      subject: "Ativação recebida — Braxel Markets",
-      heading: "Ativação recebida",
-      body: "Recebemos a sua solicitação de ativação. Vamos analisar em breve.",
+      subject: "Activation request received — Braxel Markets",
+      heading: "Activation request received",
+      body: "We received your activation request. We will review it shortly.",
     },
     in_review: {
-      subject: "Ativação em análise — Braxel Markets",
-      heading: "Ativação em análise",
-      body: "A sua solicitação de ativação está em análise pela nossa equipe.",
+      subject: "Activation in review — Braxel Markets",
+      heading: "Activation in review",
+      body: "Your activation request is being reviewed by our team.",
     },
     info_requested: {
-      subject: "Precisamos de mais informação — Braxel Markets",
-      heading: "Precisamos de mais informação",
-      body: "Para concluir a sua ativação precisamos de informação adicional. Veja a observação abaixo e atualize a sua solicitação no painel.",
+      subject: "More information needed — Braxel Markets",
+      heading: "We need more information",
+      body: "To complete your activation we need additional information. See the note below and update your request in the dashboard.",
     },
     approved: {
-      subject: "Ativação aprovada — Braxel Markets",
-      heading: "Ativação aprovada",
-      body: "A sua ativação foi aprovada e o seu plano de sinais está ativo. No painel encontrará os próximos passos para conectar a sua ferramenta de execução.",
+      subject: "Activation approved — Braxel Markets",
+      heading: "Activation approved",
+      body: "Your activation has been approved and your signals plan is active. In the dashboard you will find the next steps to connect your execution tool.",
     },
     rejected: {
-      subject: "Ativação recusada — Braxel Markets",
-      heading: "Ativação recusada",
-      body: "A sua solicitação de ativação foi recusada. Veja a observação abaixo e, se aplicável, envie uma nova solicitação.",
+      subject: "Activation declined — Braxel Markets",
+      heading: "Activation declined",
+      body: "Your activation request was declined. See the note below and, if applicable, submit a new request from the dashboard.",
     },
     suspended: {
-      subject: "Vínculo de conta suspenso — Braxel Markets",
-      heading: "Vínculo de conta suspenso",
-      body: "O vínculo da sua conta foi suspenso. Veja a observação abaixo e contacte o suporte para mais detalhes.",
+      subject: "Account link suspended — Braxel Markets",
+      heading: "Account link suspended",
+      body: "Your account link has been suspended. See the note below and contact support for more details.",
     },
     disconnected: {
-      subject: "Vínculo de conta desligado — Braxel Markets",
-      heading: "Vínculo de conta desligado",
-      body: "O vínculo da sua conta foi desligado. Se ainda tiver um pagamento confirmado, pode enviar um novo pedido no painel.",
+      subject: "Account link disconnected — Braxel Markets",
+      heading: "Account link disconnected",
+      body: "Your account link has been disconnected. If you still have a confirmed payment, you can submit a new request from the dashboard.",
     },
   };
 
@@ -351,5 +352,9 @@ function customerEmail(
     heading: c.heading,
     body: c.body,
     details,
+    cta: {
+      label: "Open your dashboard",
+      url: `${resolveAppUrl(Deno.env.get("APP_URL"))}/dashboard`,
+    },
   };
 }
