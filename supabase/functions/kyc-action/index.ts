@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { sendUserEmailInBackground } from "../_shared/userEmail.ts";
+import { KYC_DECISION_EMAILS, EMAIL_UI, resolveEmailLocale } from "../_shared/emailLocale.ts";
 import { resolveAppUrl } from "../_shared/activation/lifecycle.ts";
 import { verifyActionToken } from "../_shared/kyc/actionToken.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
@@ -230,25 +231,27 @@ serve(async (req) => {
   });
 
   // Notify the user of the decision (Resend). Recipient is read server-side
-  // from the user record, never from the request.
+  // from the user record, never from the request. The subject/body follow the
+  // customer's stored language preference and always link to the dashboard.
   const { data: userData } = await admin.auth.admin.getUserById(userId);
   const email = userData?.user?.email ?? null;
+  const locale = resolveEmailLocale(
+    (userData?.user?.user_metadata as Record<string, unknown> | undefined)?.language,
+  );
+  const decision = KYC_DECISION_EMAILS[locale][action === "approve" ? "approved" : "declined"];
   sendUserEmailInBackground({
     to: email,
-    subject: action === "approve"
-      ? "Identity verification approved — Braxel Markets"
-      : "Identity verification declined — Braxel Markets",
-    heading: action === "approve"
-      ? "Verification approved"
-      : "Verification declined",
-    body: action === "approve"
-      ? "Your identity verification was approved. You can now request withdrawals from your dashboard."
-      : "Your identity verification was declined. You can resubmit your documents from the dashboard.",
-    details: action === "deny" && reason ? [["Reason", reason]] : undefined,
+    subject: decision.subject,
+    heading: decision.heading,
+    body: decision.body,
+    details: action === "deny" && reason
+      ? [[EMAIL_UI[locale].reason, reason]]
+      : undefined,
     cta: {
-      label: "Open your dashboard",
+      label: EMAIL_UI[locale].openDashboard,
       url: `${resolveAppUrl(Deno.env.get("APP_URL"))}/dashboard`,
     },
+    locale,
   });
 
   return htmlResponse(

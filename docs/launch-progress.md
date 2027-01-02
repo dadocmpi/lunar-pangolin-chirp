@@ -53,3 +53,17 @@ One commit per page. Update this file after each page so work can resume.
 - [x] Every customer-visible internal marker removed across pages, 11 locales and chatbot (`OWNER CONFIRMATION REQUIRED` block, "draft under legal review" banner, `[PLACEHOLDER: …]` legal strings, `activation.riskDraft` prefix, `planActive` placeholder tools, Phase 1 owner-approval phrasing, home FAQ cancel answer, `/accounts` affiliate-config note) — no invented facts; sections depending on missing data removed. Log: `docs/removed-content.md`.
 - [x] One purpose line per page in `docs/page-purpose.md`; duplicate risk/link blocks trimmed on `/pricing`, `/faq`, `/providers`, `/provider-disclosure`, `/tradovate`. Home unchanged.
 - [x] Gates updated to assert absence of internal placeholders; all gates + E2E green (phase1 1427, provider-flow 51, public-audit 350, support-chat 3149).
+
+## Final audit addendum (2027-01-02)
+- [x] Activation / KYC / account-activated customer emails localized into all
+  11 locales with a dashboard link (`_shared/emailLocale.ts`); the app
+  language persists to `user_metadata.language` from the language switcher
+  (`src/lib/userLanguage.ts`) and is consumed server-side.
+- [x] `email-locale-tests.ts` (412 checks) added to `make test-activation` and
+  `make test-payment-activation`.
+- [x] Design page matrix (`scripts/design-page-matrix.mjs`): every public,
+  signed-in and operator page captured at 1440 + 390 px and swept across all
+  11 locales. 43/43 pages pass desktop, mobile and languages (one mobile
+  clipping fix on `/provider-disclosure` wide-tracked headings). Screenshots
+  in `docs/assets/verification/`; report in `docs/design-verification.md`.
+- [x] Launch checklist updated (localized emails, secret scan re-run, matrix).

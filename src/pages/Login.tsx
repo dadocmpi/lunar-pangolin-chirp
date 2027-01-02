@@ -288,7 +288,7 @@ const Login = () => {
 
             <Button
               disabled={loading}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {loading ? <Loader2 className="animate-spin" /> : t('auth.btnAccess')}
             </Button>

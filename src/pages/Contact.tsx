@@ -239,7 +239,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 py-16 md:px-8 md:py-20" dir="auto">
+      <div className="container mx-auto px-6 py-[var(--section-space)] md:px-8" dir="auto">
         <section className="grid grid-cols-1 gap-px border border-white/5 bg-white/5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
           <div className="flex flex-col justify-center bg-[#080B12] p-8 md:p-12">
             <h2 className="t-section font-serif font-bold uppercase tracking-tight">CONTACT INFO</h2>

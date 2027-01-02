@@ -30,14 +30,18 @@ These are server-side Edge secrets. All default OFF and only the exact string
 - Frontend payments gate needs **both** `VITE_PAYMENTS_APPROVED=true` **and**
   (`VITE_PAYMENTS_ENABLED=true` or `VITE_TEST_PAYMENT_MODE=true`) before build.
 
-## 2. Owner-gated placeholders (must be confirmed before they can go live)
+## 2. Owner-gated facts (never invented, never machine-translated)
 
-Legal pages still carry `OWNER CONFIRMATION REQUIRED` / `[PLACEHOLDER]` for:
-legal entity, registration, address, licence, regulatory status, fee and
-Managed Capital definitions, custody, refunds/cancellation/chargeback, KYC/AML,
-provider relationships, affiliate disclosure, data controller/retention/
-transfers, cookie consent, SLA, founder-profile authorization and final risk
-wording. Do not machine-translate or invent these.
+Every customer-visible internal marker was removed from all 11 locales
+(`OWNER CONFIRMATION REQUIRED` / `[PLACEHOLDER]` strings, legal draft banner,
+`activation.riskDraft`, `planActive` tool placeholders, the FAQ cancel answer
+and the `/accounts` affiliate-config sentence). Owner-gated facts — legal
+entity, registration, address, licence, regulatory status, fee and account-size
+definitions, custody, refunds/cancellation/chargeback, KYC/AML, provider
+relationships, affiliate disclosure, data controller/retention/transfers,
+cookie consent, SLA, founder-profile authorization and final risk wording — are
+stated only where approved and omitted otherwise. Nothing is invented, and no
+legal/FAQ text is machine-translated: approved translations only.
 
 ## 3. Payments review (prepared, not enabled)
 
@@ -94,17 +98,25 @@ illustrations and the standard header treatment.
   `/operator/archive`) have noindex titles; the meta key for payments is
   `operatorPaymentsReview` so the `operatorPayments` namespace count stays 11.
 - `/disclaimer` redirects (`replace`) to `/risk-disclosure`.
-- Activation-review status emails and KYC decision emails are English with an
-  "Open your dashboard" link (matching the other customer templates); owner
-  notifications stay Portuguese (owner-facing).
+- Activation-review status emails, KYC decision emails and the "account is now
+  active" email are localized into all 11 site locales and always carry an
+  "Open your dashboard" link. The locale comes from the customer's stored
+  language preference (`user_metadata.language`, kept in sync by the language
+  switcher) and falls back to English. Owner notifications stay Portuguese
+  (owner-facing).
 - Dead i18n `faq` namespace (including the "Managed Capital" key) removed in
-  all 11 locales; the FAQ page renders `PHASE1.faq`.
+  all 11 locales; the FAQ page renders `PHASE1.faq`. The pricing meta
+  description no longer mentions the Managed Capital concept (guarded by
+  `check:phase1`).
 
 ## 7. Secret scan (report only)
 
-- Tracked tree: no real secret patterns. The only `sk_live_`/`sk_test_` hits are
-  documentation placeholders (`.env.example`, `HOW_TO_ENABLE_PAYMENTS.md`,
-  runbooks) and test fixtures (`sk_live_123`, a masked test key).
+- Tracked tree (re-scanned 2027-01-02, 602 files): no real secret patterns.
+  The only `sk_live_`/`sk_test_` hits are documentation placeholders
+  (`.env.example`, `HOW_TO_ENABLE_PAYMENTS.md`, runbooks) and test fixtures
+  (`sk_live_123`, a masked test key). No Resend, GitHub, Slack, AWS, Google,
+  `whsec_` or private-key patterns; the one "long key" hit is the
+  `EMAIL_TEST_SECRET=change-me-…` placeholder.
 - Available git history (27 commits — the clone is shallow): no strong secret
   patterns; `re_` hits are the identifier `re_pro…`, not Resend keys.
 - A full historical scan requires an unshallow clone (`git fetch --unshallow`).
@@ -122,7 +134,13 @@ BASE_URL=http://127.0.0.1:4321 npm run check:typography
 BASE_URL=http://127.0.0.1:4321 node scripts/e2e-phase1.mjs        # 1427 checks
 BASE_URL=http://127.0.0.1:4321 node scripts/e2e-provider-flow.mjs  # 51 checks
 BASE_URL=http://127.0.0.1:4321 node scripts/e2e-public-audit.mjs   # 350 checks
+deno run -A supabase/functions/_test/email-locale-tests.ts  # 412 checks
+BASE_URL=http://127.0.0.1:4322 node scripts/design-page-matrix.mjs  # per-page matrix
 ```
+The design page-matrix (`scripts/design-page-matrix.mjs`) must run against a
+mock build (`VITE_SUPABASE_URL=http://127.0.0.1:9999`) served on `:4322`; it
+captures desktop + mobile screenshots and the 11-locale sweep for every public,
+signed-in and operator page (see `docs/design-verification.md`).
 
 ## 9. Deploy order (after merge)
 

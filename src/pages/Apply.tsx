@@ -263,7 +263,7 @@ const Apply = () => {
   if (!isSupabaseConfigured() || !planKey) {
     return shell(
       <div className="max-w-xl border border-white/10 bg-[#080B12] p-8">
-        <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C88B]">
+        <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C980]">
           {t("checkout.invalidPlanTitle")}
         </h1>
         <p className="t-body mb-8 leading-relaxed text-slate-400">
@@ -402,7 +402,7 @@ const Apply = () => {
                 {t("application.terms_accepted")}{" "}
                 <Link
                   to="/terms"
-                  className="text-[#C5A059] underline hover:text-[#E4C88B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                  className="text-[#C5A059] underline hover:text-[#E4C980] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 >
                   {t("application.viewTerms")}
                 </Link>
@@ -423,7 +423,7 @@ const Apply = () => {
                 {t("application.privacy_accepted")}{" "}
                 <Link
                   to="/privacy"
-                  className="text-[#C5A059] underline hover:text-[#E4C88B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                  className="text-[#C5A059] underline hover:text-[#E4C980] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 >
                   {t("application.viewPrivacy")}
                 </Link>

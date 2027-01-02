@@ -620,7 +620,7 @@ const Checkout = () => {
         <Navbar />
         <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <div className="max-w-xl border border-white/10 bg-[#080B12] p-8">
-            <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C88B]">
+            <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C980]">
               {t("checkout.invalidPlanTitle")}
             </h1>
             <p className="t-body mb-8 leading-relaxed text-slate-400">

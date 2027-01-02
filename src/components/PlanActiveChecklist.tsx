@@ -63,7 +63,7 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">{t("planActive.checklistTitle")}</h3>
 
         {/* Step 1: connect the execution tool */}
-        <div className="p-6 bg-[#1A1A1A] border border-white/10">
+        <div className="p-6 bg-[#0A0E15] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
             <Wrench size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step1Title")}</p>
@@ -72,7 +72,7 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         </div>
 
         {/* Step 2: how the signals arrive */}
-        <div className="p-6 bg-[#1A1A1A] border border-white/10">
+        <div className="p-6 bg-[#0A0E15] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
             <Radio size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step2Title")}</p>

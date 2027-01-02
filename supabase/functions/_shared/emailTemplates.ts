@@ -17,6 +17,12 @@
 //   "Your Braxel Markets account is now active"
 // ============================================================================
 
+import {
+  ACCOUNT_ACTIVATED_EMAILS,
+  EMAIL_UI,
+  resolveEmailLocale,
+} from "./emailLocale.ts";
+
 export interface TransactionalEmail {
   /** Stable key used for logging and the provider idempotency header. */
   templateKey: string;
@@ -27,6 +33,8 @@ export interface TransactionalEmail {
   bullets?: string[];
   cta?: { label: string; url: string };
   footnote?: string;
+  /** Resolved email locale (en when unset). */
+  locale?: string;
 }
 
 export interface EmailContext {
@@ -44,6 +52,8 @@ export interface EmailContext {
   note?: string | null;
   dashboardUrl: string;
   supportEmail: string;
+  /** Customer locale (from user_metadata.language). Defaults to English. */
+  locale?: string | null;
 }
 
 export const ACTIVATION_SUBJECT = "Your Braxel Markets account is now active";
@@ -100,25 +110,27 @@ function withNote(
 }
 
 export function buildAccountActivatedEmail(ctx: EmailContext): TransactionalEmail {
+  const locale = resolveEmailLocale(ctx.locale);
+  const ui = EMAIL_UI[locale];
+  const copy = ACCOUNT_ACTIVATED_EMAILS[locale];
   const details: Array<[string, string]> = [
-    ["Account ID", ctx.accountId ?? "—"],
-    ["Plan", ctx.planName],
-    ["Account status", "Active"],
-    ["Activation date", formatIsoDate(ctx.activationDate)],
-    ["Payment reference", ctx.reference],
-    ["Support", ctx.supportEmail],
+    [ui.accountId, ctx.accountId ?? "—"],
+    [ui.plan, ctx.planName],
+    [ui.accountStatus, ui.statusActive],
+    [ui.activationDate, formatIsoDate(ctx.activationDate)],
+    [ui.paymentReference, ctx.reference],
+    [ui.support, ctx.supportEmail],
   ];
   return {
     templateKey: "account_activated",
-    subject: ACTIVATION_SUBJECT,
-    heading: "Your Braxel Markets account is now active",
-    body:
-      `Hi ${firstNameOr(ctx.firstName)}, your payment has been verified and your ` +
-      `Braxel Markets account is now active. Your ${ctx.planName} plan is ready to use.`,
+    subject: copy.subject,
+    heading: copy.heading,
+    body: copy.body(firstNameOr(ctx.firstName), ctx.planName),
     details,
-    bullets: NEXT_STEPS,
-    cta: { label: "Open your dashboard", url: ctx.dashboardUrl },
-    footnote: SECURITY_NOTICE,
+    bullets: copy.bullets,
+    cta: { label: ui.openDashboard, url: ctx.dashboardUrl },
+    footnote: copy.footnote,
+    locale,
   };
 }
 

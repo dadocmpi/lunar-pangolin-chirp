@@ -38,7 +38,7 @@ const Disclaimer = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 md:px-8 py-20" dir="auto">
+      <div className="container mx-auto px-4 py-[var(--section-space)] md:px-8" dir="auto">
         <section className="border border-white/10 bg-[#080B12] p-12 md:p-16">
           <div className="t-body max-w-4xl mx-auto space-y-12 text-slate-400 leading-relaxed">
             {PHASE1.legal.riskAdditions.map((section) => (

@@ -111,7 +111,7 @@ export default function ProfileEditor() {
         <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("profile.subtitle")}</p>
       </div>
 
-      <div className="bg-[#1A1A1A] border border-white/10 p-6 flex items-center gap-3">
+      <div className="bg-[#0A0E15] border border-white/10 p-6 flex items-center gap-3">
         <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
         <div className="min-w-0">
           <p className="t-label font-bold uppercase tracking-widest text-slate-400">{t("profile.emailLabel")}</p>
@@ -121,7 +121,7 @@ export default function ProfileEditor() {
         </div>
       </div>
 
-      <form className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6" onSubmit={handleSave}>
+      <form className="bg-[#0A0E15] border border-white/10 p-8 space-y-6" onSubmit={handleSave}>
         <ProfileDetailsFields
           fields={details}
           errors={errors}
@@ -131,7 +131,7 @@ export default function ProfileEditor() {
         <Button
           type="submit"
           disabled={saving}
-          className="t-label bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-12 font-black uppercase tracking-widest"
+          className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-12 font-black uppercase tracking-widest"
         >
           {saving ? <Loader2 size={16} className="me-2 animate-spin" /> : <Save size={16} className="me-2" />}
           {t("profile.save")}

@@ -37,6 +37,12 @@ import {
 } from "../_shared/activation/activationService.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { sendUserEmailInBackground } from "../_shared/userEmail.ts";
+import {
+  ACTIVATION_STATUS_EMAILS,
+  EMAIL_UI,
+  resolveEmailLocale,
+  type EmailLocale,
+} from "../_shared/emailLocale.ts";
 import { resolveAppUrl } from "../_shared/activation/lifecycle.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
@@ -288,7 +294,11 @@ serve(async (req) => {
   if (!activationEmailHandled) {
     const { data: userData } = await ctx.admin.auth.admin.getUserById(row.user_id);
     const email = userData?.user?.email ?? null;
-    sendUserEmailInBackground(customerEmail(to, row, note, email));
+    const locale = (userData?.user?.user_metadata as Record<string, unknown> | undefined)
+      ?.language as string | undefined;
+    sendUserEmailInBackground(
+      customerEmail(to, row, note, email, resolveEmailLocale(locale)),
+    );
   }
 
   return json({ ok: true, status: to, reviewedAt: now });
@@ -299,62 +309,27 @@ function customerEmail(
   row: { firm: string; plan_name: string; braxel_plan_name?: string | null },
   note: string,
   email: string | null,
+  locale: EmailLocale = "en",
 ) {
+  const ui = EMAIL_UI[locale];
+  const copy = ACTIVATION_STATUS_EMAILS[locale][to];
   const details: Array<[string, string]> = [
-    ["Firm", row.firm],
-    ["Plan", row.plan_name],
+    [ui.firm, row.firm],
+    [ui.plan, row.plan_name],
   ];
-  if (row.braxel_plan_name) details.push(["Braxel package", row.braxel_plan_name]);
-  if (note) details.push(["Note from our team", note]);
+  if (row.braxel_plan_name) details.push([ui.braxelPackage, row.braxel_plan_name]);
+  if (note) details.push([ui.noteFromTeam, note]);
 
-  const copy: Record<ActivationStatus, { subject: string; heading: string; body: string }> = {
-    pending: {
-      subject: "Activation request received — Braxel Markets",
-      heading: "Activation request received",
-      body: "We received your activation request. We will review it shortly.",
-    },
-    in_review: {
-      subject: "Activation in review — Braxel Markets",
-      heading: "Activation in review",
-      body: "Your activation request is being reviewed by our team.",
-    },
-    info_requested: {
-      subject: "More information needed — Braxel Markets",
-      heading: "We need more information",
-      body: "To complete your activation we need additional information. See the note below and update your request in the dashboard.",
-    },
-    approved: {
-      subject: "Activation approved — Braxel Markets",
-      heading: "Activation approved",
-      body: "Your activation has been approved and your signals plan is active. In the dashboard you will find the next steps to connect your execution tool.",
-    },
-    rejected: {
-      subject: "Activation declined — Braxel Markets",
-      heading: "Activation declined",
-      body: "Your activation request was declined. See the note below and, if applicable, submit a new request from the dashboard.",
-    },
-    suspended: {
-      subject: "Account link suspended — Braxel Markets",
-      heading: "Account link suspended",
-      body: "Your account link has been suspended. See the note below and contact support for more details.",
-    },
-    disconnected: {
-      subject: "Account link disconnected — Braxel Markets",
-      heading: "Account link disconnected",
-      body: "Your account link has been disconnected. If you still have a confirmed payment, you can submit a new request from the dashboard.",
-    },
-  };
-
-  const c = copy[to];
   return {
     to: email,
-    subject: c.subject,
-    heading: c.heading,
-    body: c.body,
+    subject: copy.subject,
+    heading: copy.heading,
+    body: copy.body,
     details,
     cta: {
-      label: "Open your dashboard",
+      label: ui.openDashboard,
       url: `${resolveAppUrl(Deno.env.get("APP_URL"))}/dashboard`,
     },
+    locale,
   };
 }

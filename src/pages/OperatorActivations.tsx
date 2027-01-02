@@ -254,7 +254,7 @@ const OperatorActivations = () => {
       {/* Detail modal */}
       {detail && (
         <div className="fixed inset-0 z-[1200] bg-black/80 flex items-start justify-center overflow-y-auto p-4">
-          <div className="w-full max-w-2xl bg-[#0B0E14] border border-white/10 mt-16">
+          <div className="w-full max-w-2xl bg-[#0A0E15] border border-white/10 mt-16">
             <div className="flex items-center justify-between p-5 border-b border-white/10">
               <h2 className="t-section font-bold uppercase tracking-widest">{t("operatorActivations.detailTitle")}</h2>
               <button onClick={() => setDetail(null)} aria-label={t("operatorActivations.close")}><X size={18} /></button>

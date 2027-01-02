@@ -376,7 +376,7 @@ const OperatorPayments = () => {
 
       {detail && (
         <div className="fixed inset-0 z-[1200] flex items-start justify-center overflow-y-auto bg-black/80 p-4">
-          <div className="mt-16 w-full max-w-3xl border border-white/10 bg-[#0B0E14]">
+          <div className="mt-16 w-full max-w-3xl border border-white/10 bg-[#0A0E15]">
             <div className="flex items-center justify-between border-b border-white/10 p-5">
               <h2 className="t-section font-bold uppercase tracking-widest">
                 {t("operatorPayments.detailTitle")}

@@ -15,7 +15,7 @@ const TONES: Record<
     Icon: AlertTriangle,
   },
   warning: {
-    className: "border-[#C5A059]/40 bg-[#C5A059]/10 text-[#E4C88B]",
+    className: "border-[#C5A059]/40 bg-[#C5A059]/10 text-[#E4C980]",
     Icon: AlertTriangle,
   },
   pending: {

@@ -28,7 +28,7 @@ const About = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-8 py-24 space-y-24" dir="auto">
+      <div className="container mx-auto px-8 py-[var(--section-space)] space-y-24" dir="auto">
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/5 border border-white/5 overflow-hidden">
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
             <h2 className="t-section font-serif font-bold tracking-tighter mb-8 uppercase">{t('about.historyTitle')}</h2>

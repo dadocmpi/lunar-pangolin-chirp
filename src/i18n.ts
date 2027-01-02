@@ -1564,7 +1564,7 @@ const enTranslation = {
     },
     pricing: {
       "title": "Plans & Access | Braxel Markets",
-      description: "Compare monthly access plans. Managed Capital is an account-size reference tier, not money held by Braxel."
+      description: "Compare monthly access plans."
     },
     about: {
       "title": "About Braxel Markets | Trading Signals & Tools",
@@ -3710,7 +3710,7 @@ const ptTranslation = {
     },
     pricing: {
       "title": "Planos e Acesso | Braxel Markets",
-      description: "Compare planos de acesso mensais. Capital Gerido é um nível de referência de tamanho de conta, não dinheiro detido pela Braxel."
+      description: "Compare planos de acesso mensais."
     },
     about: {
       "title": "Sobre a Braxel Markets | Sinais e Ferramentas",
@@ -5856,7 +5856,7 @@ const itTranslation = {
     },
     pricing: {
       "title": "Piani e Accesso | Braxel Markets",
-      description: "Confronta i piani di accesso mensili. Il Capitale Gestito è un livello di riferimento della dimensione dell’account, non denaro detenuto da Braxel."
+      description: "Confronta i piani di accesso mensili."
     },
     about: {
       "title": "Chi è Braxel Markets | Segnali e Strumenti",
@@ -8002,7 +8002,7 @@ const esTranslation = {
     },
     pricing: {
       "title": "Planes y Acceso | Braxel Markets",
-      description: "Compara planes de acceso mensuales. El Capital Gestionado es un nivel de referencia del tamaño de la cuenta, no dinero poseído por Braxel."
+      description: "Compara planes de acceso mensuales."
     },
     about: {
       "title": "Sobre Braxel Markets | Señales y Herramientas",
@@ -10148,7 +10148,7 @@ const frTranslation = {
     },
     pricing: {
       "title": "Plans et Accès | Braxel Markets",
-      description: "Comparez les plans d’accès mensuels. Le Capital Géré est un niveau de référence de la taille du compte, pas de l’argent détenu par Braxel."
+      description: "Comparez les plans d’accès mensuels."
     },
     about: {
       "title": "À propos de Braxel Markets | Signaux et Outils",
@@ -12292,7 +12292,7 @@ const deTranslation = {
     },
     pricing: {
       "title": "Pläne und Zugang | Braxel Markets",
-      description: "Vergleichen Sie monatliche Zugangspläne. Managed Capital ist eine Referenzstufe für die Kontogröße, kein von Braxel gehaltenes Geld."
+      description: "Vergleichen Sie monatliche Zugangspläne."
     },
     about: {
       "title": "Über Braxel Markets | Signale und Tools",
@@ -14440,7 +14440,7 @@ const ruTranslation = {
     },
     pricing: {
       "title": "Планы и доступ | Braxel Markets",
-      description: "Сравните ежемесячные планы доступа. Managed Capital — это ориентир размера счёта, а не деньги, которые хранит Braxel."
+      description: "Сравните ежемесячные планы доступа."
     },
     about: {
       "title": "О Braxel Markets | Сигналы и инструменты",
@@ -16582,7 +16582,7 @@ const zhTranslation = {
     },
     pricing: {
       "title": "计划与访问 | Braxel Markets",
-      description: "比较月度访问计划。Managed Capital 是账户规模参考层级，不是由 Braxel 持有的资金。"
+      description: "比较月度访问计划。"
     },
     about: {
       "title": "关于 Braxel Markets | 信号与工具",
@@ -18724,7 +18724,7 @@ const jaTranslation = {
     },
     pricing: {
       "title": "プランとアクセス | Braxel Markets",
-      description: "月額アクセスプランを比較。Managed Capital は口座サイズの参考階層であり、Braxel が保有する資金ではありません。"
+      description: "月額アクセスプランを比較。"
     },
     about: {
       "title": "Braxel Markets について | シグナルとツール",
@@ -20876,7 +20876,7 @@ const arTranslation = {
     },
     pricing: {
       "title": "الخطط والوصول | Braxel Markets",
-      description: "قارن خطط الوصول الشهرية. Managed Capital هو مستوى مرجعي لحجم الحساب، وليس أموالًا تحتفظ بها Braxel."
+      description: "قارن خطط الوصول الشهرية."
     },
     about: {
       "title": "حول Braxel Markets | الإشارات والأدوات",
@@ -23022,7 +23022,7 @@ const heTranslation = {
     },
     pricing: {
       "title": "תוכניות וגישה | Braxel Markets",
-      description: "השווה תוכניות גישה חודשיות. Managed Capital הוא רמת ייחוס לגודל החשבון, לא כסף המוחזק על ידי Braxel."
+      description: "השווה תוכניות גישה חודשיות."
     },
     about: {
       "title": "אודות Braxel Markets | איתותים וכלים",
@@ -23674,3 +23674,6 @@ function applyDirection(lng: string) {
 
 i18n.on('languageChanged', applyDirection);
 
+
+
+export default i18n;

@@ -243,6 +243,24 @@ for (const phrase of [
   );
 }
 
+// The dead "Managed Capital" concept must not survive in any browser meta
+// description (it slipped past `allSource`, which does not include i18n.ts).
+const i18nForMeta = read("src/i18n.ts");
+const pricingMetaDescriptions = [
+  ...i18nForMeta.matchAll(/pricing:\s*\{\s*\n\s*"title":[^\n]*\n\s*description:\s*"([^"]*)"/g),
+].map((m) => m[1]);
+check(
+  "all 11 pricing meta descriptions are present",
+  pricingMetaDescriptions.length === 11,
+  String(pricingMetaDescriptions.length),
+);
+check(
+  "no pricing meta description mentions the dead Managed Capital concept",
+  !pricingMetaDescriptions.some((d) =>
+    /managed capital|capital gerido|capitale gestito|capital gestionado|capital géré/i.test(d)
+  ),
+);
+
 // ---------------------------------------------------------------------------
 section("[5] Homepage, offer, pricing and FAQ tell the Phase 1 truth");
 const content = read("src/content/phase1.ts");

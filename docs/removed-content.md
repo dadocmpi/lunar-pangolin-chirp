@@ -96,3 +96,23 @@ disclosure.
 
 - `scripts/check-phase1.mjs` section [10] now asserts no internal placeholders/owner-placeholder component remain.
 - `scripts/e2e-phase1.mjs` and `scripts/e2e-public-audit.mjs` assert the legal pages contain no `OWNER CONFIRMATION REQUIRED`, `[PLACEHOLDER` or draft banner.
+
+## 9. Final audit addendum (2027-01-02, `design/site-standard` — PR #108 continuation)
+
+- Deleted dead code: `src/pages/OperatorDashboard.tsx` (superseded by the
+  per-domain operator routes; unreferenced repo-wide) and
+  `src/components/ApplicationCard.tsx` (unused by the apply/checkout flow).
+- Pricing meta descriptions in all 11 locales trimmed to the first sentence,
+  removing the "Managed Capital" concept from browser meta everywhere;
+  `scripts/check-phase1.mjs` now gates this.
+- Legacy design tokens normalized in page-owned files (surface
+  `#1A1A1A`/`#0B0E14` → `#0A0E15`, gold hover `#B08D48` → `#D6B874`, light gold
+  `#E4C88B` → `#E4C980`); the last raw arbitrary `text-[0.8rem]` was removed
+  from `src/components/ui/calendar.tsx` (`text-xs`).
+- `/provider-disclosure` wide-tracked headings (`tracking-[0.3em]`/`0.4em`)
+  gained `break-words` so long uppercase words can never overflow a 390 px
+  viewport (caught by the page-matrix mobile pass).
+- Activation-review status emails and KYC decision emails converted from
+  Portuguese-only to localized customer emails (all 11 locales), and the
+  account-activated email is localized too. Emails follow the customer's
+  stored language preference and always carry a dashboard link.

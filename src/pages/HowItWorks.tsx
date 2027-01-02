@@ -45,7 +45,7 @@ const steps: HowItWorksStep[] = (t('howItWorks.steps', { returnObjects: true }) 
         </div>
       </section>
 
-      <div className="container mx-auto px-8 py-24" dir="auto">
+      <div className="container mx-auto px-8 py-[var(--section-space)]" dir="auto">
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
           {steps.map((step, i) => (
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-start hover:bg-white/[0.02] transition-all relative group">

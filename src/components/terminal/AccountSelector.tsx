@@ -56,7 +56,7 @@ const AccountSelector = ({
         className="t-label appearance-none h-10 ps-8 pe-9 bg-white/[0.02] border border-white/10 font-bold uppercase tracking-widest text-slate-200 outline-none focus:border-[#C5A059]/60 disabled:opacity-50"
       >
         {accounts.map((a) => (
-          <option key={a.integrationId} value={a.integrationId} className="bg-[#1A1A1A]">
+          <option key={a.integrationId} value={a.integrationId} className="bg-[#0A0E15]">
             {labelOf(a)} · {t(`connectTradovate.environment.${a.environment}`)}
           </option>
         ))}

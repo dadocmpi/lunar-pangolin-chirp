@@ -53,7 +53,7 @@ const Accounts = () => {
             </div>
           </div>
         </section>
-        <div className="container mx-auto px-6 md:px-8 py-16 max-w-3xl space-y-6" dir="auto">
+        <div className="container mx-auto px-6 md:px-8 py-[var(--section-space)] max-w-3xl space-y-6" dir="auto">
           <p className="t-body text-slate-400 leading-relaxed">{t('accounts.disabledProvider')}</p>
           <div className="flex items-start gap-4 border border-[#C5A059]/25 bg-[#C5A059]/5 p-5">
             <ShieldAlert className="shrink-0 mt-0.5 text-[#C5A059]" size={20} aria-hidden="true" />
@@ -88,7 +88,7 @@ const Accounts = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 md:px-8 py-20 space-y-16" dir="auto">
+      <div className="container mx-auto px-6 md:px-8 py-[var(--section-space)] space-y-16" dir="auto">
         {/* Affiliate disclosure — always visible. */}
         <div className="p-6 border border-[#C5A059]/30 bg-[#C5A059]/5 flex items-start gap-4">
           <ShieldAlert className="text-[#C5A059] shrink-0 mt-0.5" size={20} aria-hidden="true" />

@@ -105,7 +105,7 @@ const TradingTerminal = () => {
       </div>
 
       {!terminal.connected && (
-        <div className="p-10 md:p-14 bg-[#1A1A1A] border border-[#C5A059]/20 text-center">
+        <div className="p-10 md:p-14 bg-[#0A0E15] border border-[#C5A059]/20 text-center">
           <div className="w-16 h-16 mx-auto bg-[#C5A059]/10 flex items-center justify-center mb-6">
             <Plug size={28} className="text-[#C5A059]" aria-hidden="true" />
           </div>
@@ -115,7 +115,7 @@ const TradingTerminal = () => {
           </p>
           <Button
             onClick={() => setPanelOpen(true)}
-            className="t-label mt-8 bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]"
+            className="t-label mt-8 bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]"
           >
             <Plug size={16} className="me-2" />
             {t("tradovate.connectCta")}
@@ -150,7 +150,7 @@ const TradingTerminal = () => {
           </div>
 
           {terminal.trades.length === 0 && !terminal.loading && (
-            <div className="p-12 bg-[#1A1A1A] border border-white/10 text-center">
+            <div className="p-12 bg-[#0A0E15] border border-white/10 text-center">
               <Activity size={32} className="mx-auto text-slate-400 mb-4" aria-hidden="true" />
               <p className="t-small text-slate-400 font-bold uppercase tracking-widest">
                 {t("tradovate.noFills")}

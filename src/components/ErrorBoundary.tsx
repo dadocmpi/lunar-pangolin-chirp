@@ -35,7 +35,7 @@ function ErrorFallback({ onRetry }: { onRetry: () => void }) {
           <button
             type="button"
             onClick={onRetry}
-            className="t-label bg-[#C5A059] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] transition-colors"
+            className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-12 px-6 font-black uppercase tracking-[0.2em] transition-colors"
           >
             {t("errorBoundary.retry")}
           </button>
