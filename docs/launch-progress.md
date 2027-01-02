@@ -48,3 +48,8 @@ One commit per page. Update this file after each page so work can resume.
 ## Finish
 - [x] build, lint, all check:* scripts, e2e.
 - [x] ONE PR with results table + screenshots + blocked list.
+
+## Follow-up addendum — internal notes + objective pass
+- [x] Every customer-visible internal marker removed across pages, 11 locales and chatbot (`OWNER CONFIRMATION REQUIRED` block, "draft under legal review" banner, `[PLACEHOLDER: …]` legal strings, `activation.riskDraft` prefix, `planActive` placeholder tools, Phase 1 owner-approval phrasing, home FAQ cancel answer, `/accounts` affiliate-config note) — no invented facts; sections depending on missing data removed. Log: `docs/removed-content.md`.
+- [x] One purpose line per page in `docs/page-purpose.md`; duplicate risk/link blocks trimmed on `/pricing`, `/faq`, `/providers`, `/provider-disclosure`, `/tradovate`. Home unchanged.
+- [x] Gates updated to assert absence of internal placeholders; all gates + E2E green (phase1 1427, provider-flow 51, public-audit 350, support-chat 3149).
