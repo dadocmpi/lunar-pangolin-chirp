@@ -219,11 +219,11 @@ await visit('/an-invalid-route');
 await page.screenshot({ path: `${OUT}/audit-404.png`, fullPage: true });
 
 // Legal draft + placeholders
-for (const path of ['/terms', '/privacy', '/disclaimer']) {
+for (const path of ['/terms', '/privacy', '/risk-disclosure']) {
   await visit(path);
   const text = await page.evaluate(() => document.body.innerText);
-  check(`${path} marks legal draft`, /draft under legal review|rascunho|draft/i.test(text));
-  check(`${path} keeps owner placeholders`, /\[PLACEHOLDER/i.test(text));
+  check(`${path} has no internal draft banner`, !/draft under legal review|rascunho|OWNER CONFIRMATION REQUIRED/i.test(text));
+  check(`${path} has no placeholder tokens`, !/\[PLACEHOLDER/i.test(text));
 }
 
 // RTL

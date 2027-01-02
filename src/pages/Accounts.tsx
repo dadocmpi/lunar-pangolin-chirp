@@ -173,11 +173,8 @@ const Accounts = () => {
           </Link>
         </section>
 
-        {/* Risk warning (draft — legal review) */}
+        {/* Risk warning */}
         <section className="p-8 border border-yellow-900/30 bg-yellow-950/10">
-          <div className="t-label mb-4 p-3 border border-yellow-700/40 bg-yellow-950/20 text-yellow-300 font-bold uppercase tracking-widest">
-            {t('legalDraftBanner')}
-          </div>
           <h3 className="t-card text-white font-bold uppercase tracking-[0.3em] mb-3">{t('accounts.riskTitle')}</h3>
           <p className="t-body text-slate-400 leading-relaxed">{t('accounts.riskBody')}</p>
         </section>

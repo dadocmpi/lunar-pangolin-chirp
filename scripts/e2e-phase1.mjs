@@ -238,12 +238,12 @@ for (const [label, width, height] of [
   await goto(page, '/risk-disclosure');
   const risk = await text(page);
   check('risk page has the approved Phase 1 statement', /Phase 1 provides access to software, signals, analytics and related platform features\. It does not accept, hold or manage customer investment capital\./i.test(risk));
-  check('risk page has owner placeholders', /OWNER CONFIRMATION REQUIRED/i.test(risk));
+  check('risk page has no internal placeholders', !/OWNER CONFIRMATION REQUIRED|\[PLACEHOLDER|draft under legal review/i.test(risk));
   check('risk page has no invented registration number', !/registration number:\s*\d/i.test(risk));
   await goto(page, '/terms');
-  check('terms has owner placeholders', /OWNER CONFIRMATION REQUIRED/i.test(await text(page)));
+  check('terms has no internal placeholders', !/OWNER CONFIRMATION REQUIRED|\[PLACEHOLDER|draft under legal review/i.test(await text(page)));
   await goto(page, '/privacy');
-  check('privacy has owner placeholders', /OWNER CONFIRMATION REQUIRED/i.test(await text(page)));
+  check('privacy has no internal placeholders', !/OWNER CONFIRMATION REQUIRED|\[PLACEHOLDER|draft under legal review/i.test(await text(page)));
   await page.close();
 }
 

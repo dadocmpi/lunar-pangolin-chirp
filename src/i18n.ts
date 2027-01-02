@@ -128,7 +128,6 @@ const enTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -1382,18 +1381,10 @@ const enTranslation = {
     useOfInfoText: "We use the information to manage your account, respond to support requests and send service updates. We do not sell your personal data.",
     securityTitle: "Security",
     securityText: "We implement rigorous security measures to protect against unauthorized access, alteration, or destruction of your personal data.",
-    legalBasisTitle: "Legal Basis for Processing",
-    legalBasisText: "Our legal basis for processing your personal data is [PLACEHOLDER: legal basis, e.g., consent, legitimate interest, contractual necessity].",
-    retentionTitle: "Data Retention Period",
-    retentionText: "We retain your personal data for [PLACEHOLDER: retention period] unless a longer period is required by law.",
-    thirdPartiesTitle: "Third Parties and Processors",
-    thirdPartiesText: "We may share your data with trusted third-party service providers such as [PLACEHOLDER: list of processors, e.g., payment processors, cloud hosting, email services] solely for the purposes outlined in this policy.",
     userRightsTitle: "Your Rights",
-    userRightsText: "Under applicable data protection laws such as the LGPD (Brazil) and GDPR (EU), you have the right to access, rectify, delete, and port your personal data, as well as to object to or restrict processing. To exercise these rights, please contact us at [PLACEHOLDER: contact for rights requests].",
+    userRightsText: "Under applicable data protection laws such as the LGPD (Brazil) and GDPR (EU), you have the right to access, rectify, delete, and port your personal data, as well as to object to or restrict processing.",
     cookiesTitle: "Cookies and Similar Technologies",
     cookiesText: "This website uses browser storage (localStorage) for language and session preferences. It does not use advertising cookies.",
-    contactTitle: "Contact and Data Protection Officer",
-    contactText: "For questions about this Privacy Policy or our data practices, please contact our Data Protection Officer at [PLACEHOLDER: DPO email or contact]."
   },
   disclaimerPage: {
     "title": "Financial Disclaimer",
@@ -1411,7 +1402,7 @@ const enTranslation = {
     pastPerformanceTitle: "Past Performance Not Indicative",
     pastPerformanceText: "Any historical performance shown is for illustrative purposes only and does not guarantee future results.",
     notLicensedTitle: "Regulatory Status",
-    notLicensedText: "Braxel Markets is not currently represented as a licensed or regulated financial institution in [PLACEHOLDER: jurisdiction]. Please verify the regulatory status applicable to your location.",
+    notLicensedText: "Braxel Markets is not currently represented as a licensed or regulated financial institution. Please verify the regulatory status applicable to your location.",
     noCapitalProtectionTitle: "No Principal Protection Guarantee",
     noCapitalProtectionText: "We do not offer any principal protection or guarantee against losses.",
     algorithmicRisksTitle: "Algorithmic/Automated Trading Risks",
@@ -1421,8 +1412,6 @@ const enTranslation = {
   },
   termsPage: {
     "title": "Terms of Service",
-    entityTitle: "Contracting Entity",
-    entityText: "[Legal Entity Name, Registration Number, Jurisdiction]",
     descriptionTitle: "Service Description",
     descriptionText: "Braxel Markets provides trading signals, account tools and onboarding support for self-directed traders.",
     feesTitle: "Fees and Payments",
@@ -1430,19 +1419,12 @@ const enTranslation = {
     eligibilityTitle: "Eligibility",
     eligibilityText: "Our services are available to individuals and entities that are at least 18 years old and comply with applicable identity verification requirements where required.",
     accountTerminationTitle: "Account Termination",
-    accountTerminationText: "Either party may terminate the account upon [PLACEHOLDER: notice period, e.g., 30 days] written notice. Braxel Markets may terminate immediately for breach of terms, illegal activity, or regulatory requirements.",
+    accountTerminationText: "Braxel Markets may terminate immediately for breach of terms, illegal activity, or regulatory requirements.",
     limitationOfLiabilityTitle: "Limitation of Liability",
     limitationOfLiabilityText: "To the maximum extent permitted by law, Braxel Markets shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, use, goodwill, or other intangible losses, resulting from your access to or use of our services.",
-    disputeResolutionTitle: "Dispute Resolution and Governing Law",
-    disputeResolutionText: "These Terms shall be governed by and construed in accordance with the laws of [PLACEHOLDER: jurisdiction]. Any dispute arising out of or in connection with these Terms shall be submitted to the exclusive jurisdiction of the courts of [PLACEHOLDER: jurisdiction].",
     changesToTermsTitle: "Changes to These Terms",
-    changesToTermsText: "We reserve the right to modify or replace these Terms at any time. If a revision is material we will provide at least [PLACEHOLDER: notice period, e.g., 30 days] notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.",
-    effectiveDateTitle: "Effective Date",
-    effectiveDateText: "Effective Date: [PLACEHOLDER: date]",
-    contactTitle: "Contact",
-    contactText: "For questions about these Terms, please contact us at [PLACEHOLDER: contact email or address]."
+    changesToTermsText: "We reserve the right to modify or replace these Terms at any time. What constitutes a material change will be determined at our sole discretion.",
   },
-  legalDraftBanner: "This page is a draft under legal review and is not yet final.",
   notFound: {
     "title": "404",
     message: "Sorry, the page you are looking for does not exist.",
@@ -1479,9 +1461,6 @@ const enTranslation = {
     "disputed": "Disputed",
     canceled: "Canceled",
     pending_manual: "Awaiting Manual Review"
-  },
-  legalReview: {
-    "title": "Draft under legal review"
   },
   operator: {
     "title": "Operator",
@@ -1865,7 +1844,7 @@ const enTranslation = {
     pendingHint: "Your request is awaiting review. You can submit a new one after a decision.",
     history: "Your requests",
     operatorNote: "Operator note",
-    riskDraft: "Draft text — pending legal review. Braxel Markets provides signals only. We do not operate your account, do not hold your funds and do not guarantee any result. Trading involves risk of loss.",
+    riskDraft: "Braxel Markets provides signals only. We do not operate your account, do not hold your funds and do not guarantee any result. Trading involves risk of loss.",
     status: {
       "pending": "Pending",
       in_review: "In review",
@@ -1968,25 +1947,7 @@ const enTranslation = {
     summary: "Your signals plan is active. You execute the signals yourself in your own account, with a tool of your choice. Braxel does not operate your account.",
     checklistTitle: "Next steps",
     step1Title: "Connect your execution tool",
-    step1Body: "Connect a third-party execution tool to your firm account. Follow the provider's instructions; the steps below are a placeholder.",
-    tools: [
-      {
-        name: "Execution tool A (placeholder)",
-        steps: [
-          "Install the tool and connect it to your firm account.",
-          "Follow the provider's guide to link signals or webhooks.",
-          "Set your own risk limits before enabling automation."
-        ]
-      },
-      {
-        name: "Execution tool B (placeholder)",
-        steps: [
-          "Create an account with the provider.",
-          "Link your firm account using the provider's instructions.",
-          "Confirm each signal before it is executed, if you prefer."
-        ]
-      }
-    ],
+    step1Body: "Connect a third-party execution tool to your firm account. Follow the provider's instructions.",
     step2Title: "How the signals arrive",
     step2Body: "Signals are published in the panel and delivered to your chosen tool. You decide whether to act on each one. Nothing is executed without your setup.",
     step3Title: "Risk warning",
@@ -2311,7 +2272,6 @@ const ptTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -2844,7 +2804,7 @@ const ptTranslation = {
     pastPerformanceTitle: "Desempenho Passado Não é Indicativo",
     pastPerformanceText: "Qualquer desempenho histórico exibido é apenas para fins ilustrativos e não garante resultados futuros.",
     notLicensedTitle: "Status Regulatório",
-    notLicensedText: "A Braxel Markets não é atualmente representada como instituição financeira licenciada ou regulada em [PLACEHOLDER: jurisdição]. Verifique o status regulatório aplicável à sua localização.",
+    notLicensedText: "A Braxel Markets não é atualmente representada como instituição financeira licenciada ou regulada. Verifique o status regulatório aplicável à sua localização.",
     noCapitalProtectionTitle: "Sem Garantia de Proteção de Capital",
     noCapitalProtectionText: "Não oferecemos qualquer proteção de capital ou garantia contra perdas.",
     algorithmicRisksTitle: "Riscos de Negociação Algorítmica/Automatizada",
@@ -2861,18 +2821,10 @@ const ptTranslation = {
     useOfInfoText: "Utilizamos as informações para gerir a sua conta, responder a pedidos de apoio e enviar atualizações do serviço. Não vendemos os seus dados pessoais.",
     securityTitle: "Segurança",
     securityText: "Implementamos medidas de segurança rigorosas para proteger contra acesso não autorizado, alteração ou destruição dos seus dados pessoais.",
-    legalBasisTitle: "Base Legal para o Tratamento",
-    legalBasisText: "Nossa base legal para o tratamento dos seus dados pessoais é [PLACEHOLDER: base legal, ex.: consentimento, interesse legítimo, necessidade contratual].",
-    retentionTitle: "Período de Retenção de Dados",
-    retentionText: "Retemos seus dados pessoais por [PLACEHOLDER: período de retenção], a menos que um período mais longo seja exigido por lei.",
-    thirdPartiesTitle: "Terceiros e Operadores",
-    thirdPartiesText: "Podemos compartilhar seus dados com prestadores de serviços terceirizados de confiança, como [PLACEHOLDER: lista de operadores, ex.: processadores de pagamento, hospedagem em nuvem, serviços de e-mail], exclusivamente para os fins descritos nesta política.",
     userRightsTitle: "Seus Direitos",
-    userRightsText: "Nos termos das leis de proteção de dados aplicáveis, como a LGPD (Brasil) e o GDPR (UE), você tem o direito de acessar, retificar, excluir e portar seus dados pessoais, bem como de se opor ou restringir o tratamento. Para exercer esses direitos, entre em contato conosco pelo [PLACEHOLDER: contato para solicitações de direitos].",
+    userRightsText: "Nos termos das leis de proteção de dados aplicáveis, como a LGPD (Brasil) e o GDPR (UE), você tem o direito de acessar, retificar, excluir e portar seus dados pessoais, bem como de se opor ou restringir o tratamento.",
     cookiesTitle: "Cookies e Tecnologias Semelhantes",
     cookiesText: "Este site utiliza armazenamento do navegador (localStorage) para preferências de idioma e sessão. Não utiliza cookies publicitários.",
-    contactTitle: "Contato e Encarregado de Proteção de Dados",
-    contactText: "Para dúvidas sobre esta Política de Privacidade ou nossas práticas de dados, entre em contato com nosso Encarregado de Proteção de Dados pelo [PLACEHOLDER: e-mail ou contato do DPO]."
   },
   contactEmail: {
     newSubmission: "Novo Envio de Formulário de Contato",
@@ -3606,8 +3558,6 @@ const ptTranslation = {
   },
   termsPage: {
     "title": "Termos de Serviço",
-    entityTitle: "Entidade Contratante",
-    entityText: "[Nome da Pessoa Jurídica, Número de Registro, Jurisdição]",
     descriptionTitle: "Descrição do Serviço",
     descriptionText: "A Braxel Markets fornece sinais de trading, ferramentas de conta e apoio de integração para traders autónomos.",
     feesTitle: "Taxas e Pagamentos",
@@ -3615,19 +3565,12 @@ const ptTranslation = {
     eligibilityTitle: "Elegibilidade",
     eligibilityText: "Os nossos serviços estão disponíveis para pessoas e entidades com pelo menos 18 anos que cumpram os requisitos aplicáveis de verificação de identidade, quando exigidos.",
     accountTerminationTitle: "Encerramento da Conta",
-    accountTerminationText: "Qualquer das partes pode encerrar a conta mediante aviso escrito de [PLACEHOLDER: prazo de aviso, ex.: 30 dias]. A Braxel Markets pode encerrar imediatamente em caso de violação dos termos, atividade ilegal ou exigências regulatórias.",
+    accountTerminationText: "A Braxel Markets pode encerrar imediatamente em caso de violação dos termos, atividade ilegal ou exigências regulatórias.",
     limitationOfLiabilityTitle: "Limitação de Responsabilidade",
     limitationOfLiabilityText: "Na máxima extensão permitida por lei, a Braxel Markets não será responsável por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos, nem por qualquer perda de dados, uso, fundo de comércio ou outras perdas intangíveis decorrentes do seu acesso ou uso dos nossos serviços.",
-    disputeResolutionTitle: "Resolução de Conflitos e Lei Aplicável",
-    disputeResolutionText: "Estes Termos serão regidos e interpretados de acordo com as leis de [PLACEHOLDER: jurisdição]. Qualquer disputa decorrente ou relacionada a estes Termos será submetida à jurisdição exclusiva dos tribunais de [PLACEHOLDER: jurisdição].",
     changesToTermsTitle: "Alterações a Estes Termos",
-    changesToTermsText: "Reservamo-nos o direito de modificar ou substituir estes Termos a qualquer momento. Se uma revisão for relevante, forneceremos um aviso de pelo menos [PLACEHOLDER: prazo de aviso, ex.: 30 dias] antes que os novos termos entrem em vigor. O que constitui uma alteração relevante será determinado a nosso exclusivo critério.",
-    effectiveDateTitle: "Data de Vigência",
-    effectiveDateText: "Data de Vigência: [PLACEHOLDER: data]",
-    contactTitle: "Contato",
-    contactText: "Para dúvidas sobre estes Termos, entre em contato conosco pelo [PLACEHOLDER: e-mail ou endereço de contato]."
+    changesToTermsText: "Reservamo-nos o direito de modificar ou substituir estes Termos a qualquer momento. O que constitui uma alteração relevante será determinado a nosso exclusivo critério.",
   },
-  legalDraftBanner: "Esta página é um rascunho em revisão jurídica e ainda não é final.",
   notFound: {
     "title": "404",
     message: "Desculpe, a página que você procura não existe.",
@@ -3664,9 +3607,6 @@ const ptTranslation = {
     "disputed": "Contestado",
     canceled: "Cancelado",
     pending_manual: "Aguardando Revisão Manual"
-  },
-  legalReview: {
-    "title": "Minuta em revisão jurídica"
   },
   operator: {
     "title": "Operador",
@@ -4050,7 +3990,7 @@ const ptTranslation = {
     pendingHint: "O seu pedido aguarda análise. Pode enviar um novo após uma decisão.",
     history: "Os seus pedidos",
     operatorNote: "Nota do operador",
-    riskDraft: "Texto provisório — aguarda revisão jurídica. A Braxel Markets fornece apenas sinais. Não operamos a sua conta, não detemos os seus fundos e não garantimos qualquer resultado. Negociar envolve risco de perda.",
+    riskDraft: "A Braxel Markets fornece apenas sinais. Não operamos a sua conta, não detemos os seus fundos e não garantimos qualquer resultado. Negociar envolve risco de perda.",
     status: {
       "pending": "Pendente",
       in_review: "Em análise",
@@ -4153,25 +4093,7 @@ const ptTranslation = {
     summary: "O seu plano de sinais está ativo. É você que executa os sinais, na sua própria conta, com uma ferramenta à sua escolha. A Braxel não opera a sua conta.",
     checklistTitle: "Próximos passos",
     step1Title: "Conecte a sua ferramenta de execução",
-    step1Body: "Conecte uma ferramenta de execução de terceiros à conta da sua mesa. Siga as instruções do fornecedor; os passos abaixo são um exemplo.",
-    tools: [
-      {
-        name: "Ferramenta de execução A (exemplo)",
-        steps: [
-          "Instale a ferramenta e conecte-a à conta da sua mesa.",
-          "Siga o guia do fornecedor para ligar sinais ou webhooks.",
-          "Defina os seus próprios limites de risco antes de ativar a automação."
-        ]
-      },
-      {
-        name: "Ferramenta de execução B (exemplo)",
-        steps: [
-          "Crie uma conta com o fornecedor.",
-          "Ligue a conta da sua mesa seguindo as instruções do fornecedor.",
-          "Confirme cada sinal antes de ser executado, se preferir."
-        ]
-      }
-    ],
+    step1Body: "Conecte uma ferramenta de execução de terceiros à conta da sua mesa. Siga as instruções do fornecedor.",
     step2Title: "Como chegam os sinais",
     step2Body: "Os sinais são publicados no painel e entregues à ferramenta que escolher. Decide se age em cada um. Nada é executado sem a sua configuração.",
     step3Title: "Aviso de risco",
@@ -4496,7 +4418,6 @@ const itTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -5029,7 +4950,7 @@ const itTranslation = {
     pastPerformanceTitle: "I risultati passati non sono indicativi",
     pastPerformanceText: "Qualsiasi risultato storico mostrato è solo a scopo illustrativo e non garantisce risultati futuri.",
     notLicensedTitle: "Status normativo",
-    notLicensedText: "Braxel Markets non è attualmente rappresentata come istituzione finanziaria autorizzata o regolamentata in [PLACEHOLDER: giurisdizione]. Ti invitiamo a verificare lo status normativo applicabile alla tua località.",
+    notLicensedText: "Braxel Markets non è attualmente rappresentata come istituzione finanziaria autorizzata o regolamentata. Ti invitiamo a verificare lo status normativo applicabile alla tua località.",
     noCapitalProtectionTitle: "Nessuna garanzia di protezione del capitale",
     noCapitalProtectionText: "Non offriamo alcuna protezione del capitale né garanzia contro le perdite.",
     algorithmicRisksTitle: "Rischi del trading algoritmico/automatico",
@@ -5046,18 +4967,10 @@ const itTranslation = {
     useOfInfoText: "Utilizziamo le informazioni per gestire il tuo account, rispondere alle richieste di supporto e inviare aggiornamenti sul servizio. Non vendiamo i tuoi dati personali.",
     securityTitle: "Sicurezza",
     securityText: "Adottiamo rigorose misure di sicurezza per proteggere dall’accesso non autorizzato, dalla modifica o dalla distruzione dei tuoi dati personali.",
-    legalBasisTitle: "Base giuridica del trattamento",
-    legalBasisText: "La nostra base giuridica per il trattamento dei tuoi dati personali è [PLACEHOLDER: base giuridica, es. consenso, interesse legittimo, necessità contrattuale].",
-    retentionTitle: "Periodo di conservazione dei dati",
-    retentionText: "Conserviamo i tuoi dati personali per [PLACEHOLDER: periodo di conservazione], salvo che la legge richieda un periodo più lungo.",
-    thirdPartiesTitle: "Terze parti e responsabili",
-    thirdPartiesText: "Possiamo condividere i tuoi dati con fornitori di servizi terzi affidabili come [PLACEHOLDER: elenco dei responsabili, es. processori di pagamento, hosting cloud, servizi email], esclusivamente per le finalità descritte nella presente politica.",
     userRightsTitle: "I tuoi diritti",
-    userRightsText: "Ai sensi delle leggi applicabili sulla protezione dei dati, come la LGPD (Brasile) e il GDPR (UE), hai il diritto di accedere, rettificare, cancellare e trasferire i tuoi dati personali, nonché di opporti o limitare il trattamento. Per esercitare tali diritti, contattaci all’indirizzo [PLACEHOLDER: contatto per richieste sui diritti].",
+    userRightsText: "Ai sensi delle leggi applicabili sulla protezione dei dati, come la LGPD (Brasile) e il GDPR (UE), hai il diritto di accedere, rettificare, cancellare e trasferire i tuoi dati personali, nonché di opporti o limitare il trattamento.",
     cookiesTitle: "Cookie e tecnologie simili",
     cookiesText: "Questo sito utilizza l’archiviazione del browser (localStorage) per le preferenze di lingua e sessione. Non utilizza cookie pubblicitari.",
-    contactTitle: "Contatti e responsabile della protezione dei dati",
-    contactText: "Per domande sulla presente Informativa sulla privacy o sulle nostre pratiche sui dati, contatta il nostro Responsabile della protezione dei dati all’indirizzo [PLACEHOLDER: email o contatto del DPO]."
   },
   contactEmail: {
     newSubmission: "Nuovo invio dal modulo di contatto",
@@ -5791,8 +5704,6 @@ const itTranslation = {
   },
   termsPage: {
     "title": "Termini di servizio",
-    entityTitle: "Entità contraente",
-    entityText: "[Ragione Sociale, Numero di Registrazione, Giurisdizione]",
     descriptionTitle: "Descrizione del servizio",
     descriptionText: "Braxel Markets fornisce segnali di trading, strumenti per l’account e supporto all’onboarding per trader autonomi.",
     feesTitle: "Commissioni e pagamenti",
@@ -5800,19 +5711,12 @@ const itTranslation = {
     eligibilityTitle: "Idoneità",
     eligibilityText: "I nostri servizi sono disponibili per persone ed entità di almeno 18 anni che rispettano i requisiti applicabili di verifica dell’identità, ove richiesti.",
     accountTerminationTitle: "Chiusura dell’account",
-    accountTerminationText: "Ciascuna parte può chiudere l’account con preavviso scritto di [PLACEHOLDER: periodo di preavviso, es. 30 giorni]. Braxel Markets può chiudere immediatamente in caso di violazione dei termini, attività illegale o requisiti normativi.",
+    accountTerminationText: "Braxel Markets può chiudere immediatamente in caso di violazione dei termini, attività illegale o requisiti normativi.",
     limitationOfLiabilityTitle: "Limitazione di responsabilità",
     limitationOfLiabilityText: "Nella misura massima consentita dalla legge, Braxel Markets non sarà responsabile per eventuali danni indiretti, incidentali, speciali, consequenziali o punitivi, né per qualsiasi perdita di dati, uso, avviamento o altre perdite immateriali derivanti dall’accesso o dall’uso dei nostri servizi.",
-    disputeResolutionTitle: "Risoluzione delle controversie e legge applicabile",
-    disputeResolutionText: "I presenti Termini sono regolati e interpretati in conformità con le leggi di [PLACEHOLDER: giurisdizione]. Qualsiasi controversia derivante o connessa ai presenti Termini sarà sottoposta alla giurisdizione esclusiva dei tribunali di [PLACEHOLDER: giurisdizione].",
     changesToTermsTitle: "Modifiche ai presenti Termini",
-    changesToTermsText: "Ci riserviamo il diritto di modificare o sostituire i presenti Termini in qualsiasi momento. Se una revisione è sostanziale, forniremo un preavviso di almeno [PLACEHOLDER: periodo di preavviso, es. 30 giorni] prima dell’entrata in vigore dei nuovi termini. Ciò che costituisce una modifica sostanziale sarà determinato a nostra esclusiva discrezione.",
-    effectiveDateTitle: "Data di entrata in vigore",
-    effectiveDateText: "Data di entrata in vigore: [PLACEHOLDER: data]",
-    contactTitle: "Contatti",
-    contactText: "Per domande sui presenti Termini, contattaci all’indirizzo [PLACEHOLDER: email o indirizzo di contatto]."
+    changesToTermsText: "Ci riserviamo il diritto di modificare o sostituire i presenti Termini in qualsiasi momento. Ciò che costituisce una modifica sostanziale sarà determinato a nostra esclusiva discrezione.",
   },
-  legalDraftBanner: "Questa pagina è una bozza in revisione legale e non è ancora definitiva.",
   notFound: {
     "title": "404",
     message: "Spiacenti, la pagina che stai cercando non esiste.",
@@ -5849,9 +5753,6 @@ const itTranslation = {
     "disputed": "Contestato",
     canceled: "Annullato",
     pending_manual: "In attesa di revisione manuale"
-  },
-  legalReview: {
-    "title": "Bozza in revisione legale"
   },
   operator: {
     "title": "Operatore",
@@ -6235,7 +6136,7 @@ const itTranslation = {
     pendingHint: "La tua richiesta è in attesa di esame. Puoi inviarne una nuova dopo una decisione.",
     history: "Le tue richieste",
     operatorNote: "Nota dell'operatore",
-    riskDraft: "Testo provvisorio — in attesa di revisione legale. Braxel Markets fornisce solo segnali. Non gestiamo il tuo account, non deteniamo i tuoi fondi e non garantiamo alcun risultato. Il trading comporta rischio di perdita.",
+    riskDraft: "Braxel Markets fornisce solo segnali. Non gestiamo il tuo account, non deteniamo i tuoi fondi e non garantiamo alcun risultato. Il trading comporta rischio di perdita.",
     status: {
       "pending": "In attesa",
       in_review: "In esame",
@@ -6338,25 +6239,7 @@ const itTranslation = {
     summary: "Il tuo piano di segnali è attivo. Sei tu a eseguire i segnali, nel tuo account, con lo strumento che preferisci. Braxel non gestisce il tuo account.",
     checklistTitle: "Prossimi passi",
     step1Title: "Collega il tuo strumento di esecuzione",
-    step1Body: "Collega uno strumento di esecuzione di terze parti all'account della tua firm. Segui le istruzioni del fornitore; i passaggi sotto sono un esempio.",
-    tools: [
-      {
-        name: "Strumento di esecuzione A (esempio)",
-        steps: [
-          "Installa lo strumento e collegalo all'account della tua firm.",
-          "Segui la guida del fornitore per collegare segnali o webhook.",
-          "Imposta i tuoi limiti di rischio prima di attivare l'automazione."
-        ]
-      },
-      {
-        name: "Strumento di esecuzione B (esempio)",
-        steps: [
-          "Crea un account con il fornitore.",
-          "Collega l'account della tua firm seguendo le istruzioni del fornitore.",
-          "Conferma ogni segnale prima dell'esecuzione, se preferisci."
-        ]
-      }
-    ],
+    step1Body: "Collega uno strumento di esecuzione di terze parti all'account della tua firm. Segui le istruzioni del fornitore.",
     step2Title: "Come arrivano i segnali",
     step2Body: "I segnali sono pubblicati nel pannello e consegnati allo strumento che scegli. Decidi se agire su ciascuno. Nulla viene eseguito senza la tua configurazione.",
     step3Title: "Avviso di rischio",
@@ -6681,7 +6564,6 @@ const esTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -7214,7 +7096,7 @@ const esTranslation = {
     pastPerformanceTitle: "El rendimiento pasado no es indicativo",
     pastPerformanceText: "Cualquier rendimiento histórico mostrado es solo a título ilustrativo y no garantiza resultados futuros.",
     notLicensedTitle: "Estado regulatorio",
-    notLicensedText: "Actualmente, Braxel Markets no está representada como una institución financiera autorizada o regulada en [PLACEHOLDER: jurisdicción]. Verifica el estado regulatorio aplicable a tu ubicación.",
+    notLicensedText: "Actualmente, Braxel Markets no está representada como una institución financiera autorizada o regulada. Verifica el estado regulatorio aplicable a tu ubicación.",
     noCapitalProtectionTitle: "Sin garantía de protección del capital",
     noCapitalProtectionText: "No ofrecemos ninguna protección del capital ni garantía contra pérdidas.",
     algorithmicRisksTitle: "Riesgos de la negociación algorítmica/automatizada",
@@ -7231,18 +7113,10 @@ const esTranslation = {
     useOfInfoText: "Utilizamos la información para gestionar tu cuenta, responder a solicitudes de soporte y enviar actualizaciones del servicio. No vendemos tus datos personales.",
     securityTitle: "Seguridad",
     securityText: "Implementamos rigurosas medidas de seguridad para proteger contra el acceso no autorizado, la alteración o la destrucción de tus datos personales.",
-    legalBasisTitle: "Base legal del tratamiento",
-    legalBasisText: "Nuestra base legal para el tratamiento de tus datos personales es [PLACEHOLDER: base legal, p. ej., consentimiento, interés legítimo, necesidad contractual].",
-    retentionTitle: "Periodo de conservación de datos",
-    retentionText: "Conservamos tus datos personales durante [PLACEHOLDER: periodo de conservación], salvo que la ley exija un periodo más largo.",
-    thirdPartiesTitle: "Terceros y encargados",
-    thirdPartiesText: "Podemos compartir tus datos con proveedores de servicios externos de confianza como [PLACEHOLDER: lista de encargados, p. ej., procesadores de pago, alojamiento en la nube, servicios de correo], exclusivamente para los fines descritos en esta política.",
     userRightsTitle: "Tus derechos",
-    userRightsText: "En virtud de las leyes de protección de datos aplicables, como la LGPD (Brasil) y el RGPD (UE), tienes derecho a acceder, rectificar, suprimir y portar tus datos personales, así como a oponerte o restringir el tratamiento. Para ejercer estos derechos, contáctanos en [PLACEHOLDER: contacto para solicitudes de derechos].",
+    userRightsText: "En virtud de las leyes de protección de datos aplicables, como la LGPD (Brasil) y el RGPD (UE), tienes derecho a acceder, rectificar, suprimir y portar tus datos personales, así como a oponerte o restringir el tratamiento.",
     cookiesTitle: "Cookies y tecnologías similares",
     cookiesText: "Este sitio utiliza almacenamiento del navegador (localStorage) para preferencias de idioma y sesión. No utiliza cookies publicitarias.",
-    contactTitle: "Contacto y Delegado de Protección de Datos",
-    contactText: "Para preguntas sobre esta Política de Privacidad o nuestras prácticas de datos, contacta con nuestro Delegado de Protección de Datos en [PLACEHOLDER: correo o contacto del DPO]."
   },
   contactEmail: {
     newSubmission: "Nuevo envío del formulario de contacto",
@@ -7976,8 +7850,6 @@ const esTranslation = {
   },
   termsPage: {
     "title": "Términos de servicio",
-    entityTitle: "Entidad contratante",
-    entityText: "[Nombre de la Entidad Legal, Número de Registro, Jurisdicción]",
     descriptionTitle: "Descripción del servicio",
     descriptionText: "Braxel Markets ofrece señales de trading, herramientas de cuenta y apoyo de incorporación para traders autónomos.",
     feesTitle: "Tarifas y pagos",
@@ -7985,19 +7857,12 @@ const esTranslation = {
     eligibilityTitle: "Elegibilidad",
     eligibilityText: "Nuestros servicios están disponibles para personas y entidades mayores de 18 años que cumplan los requisitos aplicables de verificación de identidad, cuando se exijan.",
     accountTerminationTitle: "Cancelación de la cuenta",
-    accountTerminationText: "Cualquiera de las partes puede cancelar la cuenta con un preaviso por escrito de [PLACEHOLDER: periodo de preaviso, p. ej., 30 días]. Braxel Markets puede cancelarla de inmediato por incumplimiento de los términos, actividad ilegal o requisitos regulatorios.",
+    accountTerminationText: "Braxel Markets puede cancelarla de inmediato por incumplimiento de los términos, actividad ilegal o requisitos regulatorios.",
     limitationOfLiabilityTitle: "Limitación de responsabilidad",
     limitationOfLiabilityText: "En la máxima medida permitida por la ley, Braxel Markets no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de ninguna pérdida de datos, uso, fondo de comercio u otras pérdidas intangibles derivadas de tu acceso o uso de nuestros servicios.",
-    disputeResolutionTitle: "Resolución de conflictos y ley aplicable",
-    disputeResolutionText: "Estos Términos se regirán e interpretarán de conformidad con las leyes de [PLACEHOLDER: jurisdicción]. Cualquier controversia derivada de o relacionada con estos Términos se someterá a la jurisdicción exclusiva de los tribunales de [PLACEHOLDER: jurisdicción].",
     changesToTermsTitle: "Cambios en estos Términos",
-    changesToTermsText: "Nos reservamos el derecho de modificar o sustituir estos Términos en cualquier momento. Si una revisión es sustancial, avisaremos con al menos [PLACEHOLDER: periodo de preaviso, p. ej., 30 días] antes de que entren en vigor los nuevos términos. Lo que constituye un cambio sustancial se determinará a nuestra entera discreción.",
-    effectiveDateTitle: "Fecha de entrada en vigor",
-    effectiveDateText: "Fecha de entrada en vigor: [PLACEHOLDER: fecha]",
-    contactTitle: "Contacto",
-    contactText: "Para preguntas sobre estos Términos, contáctanos en [PLACEHOLDER: correo o dirección de contacto]."
+    changesToTermsText: "Nos reservamos el derecho de modificar o sustituir estos Términos en cualquier momento. Lo que constituye un cambio sustancial se determinará a nuestra entera discreción.",
   },
-  legalDraftBanner: "Esta página es un borrador en revisión legal y aún no es definitiva.",
   notFound: {
     "title": "404",
     message: "Lo sentimos, la página que buscas no existe.",
@@ -8034,9 +7899,6 @@ const esTranslation = {
     "disputed": "En disputa",
     canceled: "Cancelado",
     pending_manual: "Esperando revisión manual"
-  },
-  legalReview: {
-    "title": "Borrador en revisión legal"
   },
   operator: {
     "title": "Operador",
@@ -8420,7 +8282,7 @@ const esTranslation = {
     pendingHint: "Tu solicitud está pendiente de revisión. Puedes enviar otra tras una decisión.",
     history: "Tus solicitudes",
     operatorNote: "Nota del operador",
-    riskDraft: "Texto provisional — pendiente de revisión legal. Braxel Markets solo proporciona señales. No operamos tu cuenta, no custodiamos tus fondos y no garantizamos ningún resultado. Operar implica riesgo de pérdida.",
+    riskDraft: "Braxel Markets solo proporciona señales. No operamos tu cuenta, no custodiamos tus fondos y no garantizamos ningún resultado. Operar implica riesgo de pérdida.",
     status: {
       "pending": "Pendiente",
       in_review: "En revisión",
@@ -8523,25 +8385,7 @@ const esTranslation = {
     summary: "Tu plan de señales está activo. Tú ejecutas las señales, en tu propia cuenta, con la herramienta que elijas. Braxel no opera tu cuenta.",
     checklistTitle: "Próximos pasos",
     step1Title: "Conecta tu herramienta de ejecución",
-    step1Body: "Conecta una herramienta de ejecución de terceros a la cuenta de tu firm. Sigue las instrucciones del proveedor; los pasos de abajo son un ejemplo.",
-    tools: [
-      {
-        name: "Herramienta de ejecución A (ejemplo)",
-        steps: [
-          "Instala la herramienta y conéctala a la cuenta de tu firm.",
-          "Sigue la guía del proveedor para enlazar señales o webhooks.",
-          "Define tus propios límites de riesgo antes de activar la automatización."
-        ]
-      },
-      {
-        name: "Herramienta de ejecución B (ejemplo)",
-        steps: [
-          "Crea una cuenta con el proveedor.",
-          "Enlaza la cuenta de tu firm siguiendo las instrucciones del proveedor.",
-          "Confirma cada señal antes de ejecutarla, si lo prefieres."
-        ]
-      }
-    ],
+    step1Body: "Conecta una herramienta de ejecución de terceros a la cuenta de tu firm. Sigue las instrucciones del proveedor.",
     step2Title: "Cómo llegan las señales",
     step2Body: "Las señales se publican en el panel y se entregan a la herramienta que elijas. Tú decides si actuar sobre cada una. Nada se ejecuta sin tu configuración.",
     step3Title: "Advertencia de riesgo",
@@ -8866,7 +8710,6 @@ const frTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -9399,7 +9242,7 @@ const frTranslation = {
     pastPerformanceTitle: "Les performances passées ne sont pas indicatives",
     pastPerformanceText: "Toute performance historique présentée est fournie à titre indicatif uniquement et ne garantit pas les résultats futurs.",
     notLicensedTitle: "Statut réglementaire",
-    notLicensedText: "Braxel Markets n’est actuellement pas présentée comme un établissement financier agréé ou réglementé en [PLACEHOLDER: juridiction]. Veuillez vérifier le statut réglementaire applicable à votre localisation.",
+    notLicensedText: "Braxel Markets n’est actuellement pas présentée comme un établissement financier agréé ou réglementé. Veuillez vérifier le statut réglementaire applicable à votre localisation.",
     noCapitalProtectionTitle: "Aucune garantie de protection du capital",
     noCapitalProtectionText: "Nous n’offrons aucune protection du capital ni garantie contre les pertes.",
     algorithmicRisksTitle: "Risques du trading algorithmique/automatisé",
@@ -9416,18 +9259,10 @@ const frTranslation = {
     useOfInfoText: "Nous utilisons ces informations pour gérer votre compte, répondre aux demandes d’assistance et envoyer des mises à jour du service. Nous ne vendons pas vos données personnelles.",
     securityTitle: "Sécurité",
     securityText: "Nous mettons en œuvre des mesures de sécurité rigoureuses pour protéger vos données personnelles contre tout accès, modification ou destruction non autorisés.",
-    legalBasisTitle: "Base légale du traitement",
-    legalBasisText: "Notre base légale pour le traitement de vos données personnelles est [PLACEHOLDER: base légale, p. ex. consentement, intérêt légitime, nécessité contractuelle].",
-    retentionTitle: "Durée de conservation des données",
-    retentionText: "Nous conservons vos données personnelles pendant [PLACEHOLDER: durée de conservation], sauf si la loi exige une durée plus longue.",
-    thirdPartiesTitle: "Tiers et sous-traitants",
-    thirdPartiesText: "Nous pouvons partager vos données avec des prestataires de services tiers de confiance tels que [PLACEHOLDER: liste des sous-traitants, p. ex. prestataires de paiement, hébergement cloud, services e-mail], uniquement aux fins décrites dans la présente politique.",
     userRightsTitle: "Vos droits",
-    userRightsText: "En vertu des lois applicables sur la protection des données, telles que la LGPD (Brésil) et le RGPD (UE), vous avez le droit d’accéder à vos données personnelles, de les rectifier, de les supprimer et de les porter, ainsi que de vous opposer ou de restreindre leur traitement. Pour exercer ces droits, contactez-nous à [PLACEHOLDER: contact pour les demandes de droits].",
+    userRightsText: "En vertu des lois applicables sur la protection des données, telles que la LGPD (Brésil) et le RGPD (UE), vous avez le droit d’accéder à vos données personnelles, de les rectifier, de les supprimer et de les porter, ainsi que de vous opposer ou de restreindre leur traitement.",
     cookiesTitle: "Cookies et technologies similaires",
     cookiesText: "Ce site utilise le stockage du navigateur (localStorage) pour les préférences de langue et de session. Il n’utilise pas de cookies publicitaires.",
-    contactTitle: "Contact et délégué à la protection des données",
-    contactText: "Pour toute question concernant la présente Politique de confidentialité ou nos pratiques en matière de données, contactez notre Délégué à la protection des données à [PLACEHOLDER: e-mail ou contact du DPO]."
   },
   contactEmail: {
     newSubmission: "Nouvel envoi du formulaire de contact",
@@ -10161,8 +9996,6 @@ const frTranslation = {
   },
   termsPage: {
     "title": "Conditions d’utilisation",
-    entityTitle: "Entité contractante",
-    entityText: "[Nom de l’entité juridique, numéro d’enregistrement, juridiction]",
     descriptionTitle: "Description du service",
     descriptionText: "Braxel Markets fournit des signaux de trading, des outils de compte et un accompagnement à l’intégration pour les traders autonomes.",
     feesTitle: "Frais et paiements",
@@ -10170,19 +10003,12 @@ const frTranslation = {
     eligibilityTitle: "Éligibilité",
     eligibilityText: "Nos services sont disponibles pour les personnes et entités âgées d’au moins 18 ans qui respectent les exigences applicables de vérification d’identité, lorsqu’elles sont requises.",
     accountTerminationTitle: "Résiliation du compte",
-    accountTerminationText: "Chaque partie peut résilier le compte moyennant un préavis écrit de [PLACEHOLDER: délai de préavis, p. ex. 30 jours]. Braxel Markets peut résilier immédiatement en cas de violation des conditions, d’activité illégale ou d’exigences réglementaires.",
+    accountTerminationText: "Braxel Markets peut résilier immédiatement en cas de violation des conditions, d’activité illégale ou d’exigences réglementaires.",
     limitationOfLiabilityTitle: "Limitation de responsabilité",
     limitationOfLiabilityText: "Dans toute la mesure permise par la loi, Braxel Markets ne saurait être tenue responsable des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, ni d’aucune perte de données, d’usage, de clientèle ou d’autres pertes immatérielles résultant de votre accès ou de votre utilisation de nos services.",
-    disputeResolutionTitle: "Résolution des litiges et droit applicable",
-    disputeResolutionText: "Les présentes Conditions sont régies par et interprétées conformément aux lois de [PLACEHOLDER: juridiction]. Tout litige découlant des présentes Conditions ou s’y rapportant sera soumis à la compétence exclusive des tribunaux de [PLACEHOLDER: juridiction].",
     changesToTermsTitle: "Modifications des présentes Conditions",
-    changesToTermsText: "Nous nous réservons le droit de modifier ou de remplacer les présentes Conditions à tout moment. Si une révision est substantielle, nous fournirons un préavis d’au moins [PLACEHOLDER: délai de préavis, p. ex. 30 jours] avant l’entrée en vigueur des nouvelles conditions. Ce qui constitue une modification substantielle sera déterminé à notre seule discrétion.",
-    effectiveDateTitle: "Date d’entrée en vigueur",
-    effectiveDateText: "Date d’entrée en vigueur : [PLACEHOLDER: date]",
-    contactTitle: "Contact",
-    contactText: "Pour toute question concernant les présentes Conditions, contactez-nous à [PLACEHOLDER: e-mail ou adresse de contact]."
+    changesToTermsText: "Nous nous réservons le droit de modifier ou de remplacer les présentes Conditions à tout moment. Ce qui constitue une modification substantielle sera déterminé à notre seule discrétion.",
   },
-  legalDraftBanner: "Cette page est un projet en cours de révision juridique et n’est pas encore définitive.",
   notFound: {
     "title": "404",
     message: "Désolé, la page que vous recherchez n’existe pas.",
@@ -10219,9 +10045,6 @@ const frTranslation = {
     "disputed": "Contesté",
     canceled: "Annulé",
     pending_manual: "En attente de vérification manuelle"
-  },
-  legalReview: {
-    "title": "Projet en cours de révision juridique"
   },
   operator: {
     "title": "Opérateur",
@@ -10605,7 +10428,7 @@ const frTranslation = {
     pendingHint: "Votre demande est en attente d'examen. Vous pouvez en envoyer une nouvelle après une décision.",
     history: "Vos demandes",
     operatorNote: "Note de l'opérateur",
-    riskDraft: "Texte provisoire — en attente de validation juridique. Braxel Markets fournit uniquement des signaux. Nous n'exploitons pas votre compte, ne détenons pas vos fonds et ne garantissons aucun résultat. Le trading comporte un risque de perte.",
+    riskDraft: "Braxel Markets fournit uniquement des signaux. Nous n'exploitons pas votre compte, ne détenons pas vos fonds et ne garantissons aucun résultat. Le trading comporte un risque de perte.",
     status: {
       "pending": "En attente",
       in_review: "En cours d'examen",
@@ -10708,25 +10531,7 @@ const frTranslation = {
     summary: "Votre plan de signaux est actif. Vous exécutez les signaux vous-même, sur votre propre compte, avec l'outil de votre choix. Braxel n'exploite pas votre compte.",
     checklistTitle: "Prochaines étapes",
     step1Title: "Connectez votre outil d'exécution",
-    step1Body: "Connectez un outil d'exécution tiers au compte de votre firm. Suivez les instructions du fournisseur ; les étapes ci-dessous sont un exemple.",
-    tools: [
-      {
-        name: "Outil d'exécution A (exemple)",
-        steps: [
-          "Installez l'outil et connectez-le au compte de votre firm.",
-          "Suivez le guide du fournisseur pour relier des signaux ou des webhooks.",
-          "Fixez vos propres limites de risque avant d'activer l'automatisation."
-        ]
-      },
-      {
-        name: "Outil d'exécution B (exemple)",
-        steps: [
-          "Créez un compte chez le fournisseur.",
-          "Reliez le compte de votre firm en suivant les instructions du fournisseur.",
-          "Confirmez chaque signal avant son exécution, si vous préférez."
-        ]
-      }
-    ],
+    step1Body: "Connectez un outil d'exécution tiers au compte de votre firm. Suivez les instructions du fournisseur.",
     step2Title: "Comment arrivent les signaux",
     step2Body: "Les signaux sont publiés dans le panneau et transmis à l'outil que vous choisissez. Vous décidez d'agir ou non sur chacun. Rien n'est exécuté sans votre configuration.",
     step3Title: "Avertissement sur les risques",
@@ -11051,7 +10856,6 @@ const deTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -11584,7 +11388,7 @@ const deTranslation = {
     pastPerformanceTitle: "Frühere Ergebnisse nicht aussagekräftig",
     pastPerformanceText: "Jegliche dargestellte historische Performance dient nur zur Veranschaulichung und garantiert keine zukünftigen Ergebnisse.",
     notLicensedTitle: "Regulierungsstatus",
-    notLicensedText: "Braxel Markets wird derzeit nicht als zugelassenes oder reguliertes Finanzinstitut in [PLACEHOLDER: Gerichtsstand] dargestellt. Bitte prüfen Sie den für Ihren Standort geltenden Regulierungsstatus.",
+    notLicensedText: "Braxel Markets wird derzeit nicht als zugelassenes oder reguliertes Finanzinstitut dargestellt. Bitte prüfen Sie den für Ihren Standort geltenden Regulierungsstatus.",
     noCapitalProtectionTitle: "Keine Kapitalschutzgarantie",
     noCapitalProtectionText: "Wir bieten keinen Kapitalschutz und keine Garantie gegen Verluste.",
     algorithmicRisksTitle: "Risiken des algorithmischen/automatisierten Handels",
@@ -11601,18 +11405,10 @@ const deTranslation = {
     useOfInfoText: "Wir verwenden die Informationen, um Ihr Konto zu verwalten, Support-Anfragen zu beantworten und Service-Updates zu senden. Wir verkaufen Ihre personenbezogenen Daten nicht.",
     securityTitle: "Sicherheit",
     securityText: "Wir setzen strenge Sicherheitsmaßnahmen ein, um Ihre personenbezogenen Daten vor unbefugtem Zugriff, Veränderung oder Zerstörung zu schützen.",
-    legalBasisTitle: "Rechtsgrundlage der Verarbeitung",
-    legalBasisText: "Unsere Rechtsgrundlage für die Verarbeitung Ihrer personenbezogenen Daten ist [PLACEHOLDER: Rechtsgrundlage, z. B. Einwilligung, berechtigtes Interesse, Vertragserfüllung].",
-    retentionTitle: "Speicherdauer",
-    retentionText: "Wir speichern Ihre personenbezogenen Daten für [PLACEHOLDER: Speicherdauer], sofern nicht gesetzlich eine längere Frist vorgeschrieben ist.",
-    thirdPartiesTitle: "Dritte und Auftragsverarbeiter",
-    thirdPartiesText: "Wir können Ihre Daten mit vertrauenswürdigen Dienstleistern Dritter wie [PLACEHOLDER: Liste der Auftragsverarbeiter, z. B. Zahlungsdienstleister, Cloud-Hosting, E-Mail-Dienste] ausschließlich zu den in dieser Richtlinie genannten Zwecken teilen.",
     userRightsTitle: "Ihre Rechte",
-    userRightsText: "Nach den geltenden Datenschutzgesetzen wie der LGPD (Brasilien) und der DSGVO (EU) haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Übertragbarkeit Ihrer personenbezogenen Daten sowie auf Widerspruch gegen oder Einschränkung der Verarbeitung. Um diese Rechte auszuüben, kontaktieren Sie uns bitte unter [PLACEHOLDER: Kontakt für Rechteanfragen].",
+    userRightsText: "Nach den geltenden Datenschutzgesetzen wie der LGPD (Brasilien) und der DSGVO (EU) haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Übertragbarkeit Ihrer personenbezogenen Daten sowie auf Widerspruch gegen oder Einschränkung der Verarbeitung.",
     cookiesTitle: "Cookies und ähnliche Technologien",
     cookiesText: "Diese Website verwendet Browser-Speicher (localStorage) für Sprach- und Sitzungseinstellungen. Sie verwendet keine Werbe-Cookies.",
-    contactTitle: "Kontakt und Datenschutzbeauftragter",
-    contactText: "Bei Fragen zu dieser Datenschutzrichtlinie oder unseren Datenpraktiken wenden Sie sich bitte an unseren Datenschutzbeauftragten unter [PLACEHOLDER: E-Mail oder Kontakt des DSB]."
   },
   contactEmail: {
     newSubmission: "Neue Kontaktformular-Einsendung",
@@ -12344,8 +12140,6 @@ const deTranslation = {
   },
   termsPage: {
     "title": "Nutzungsbedingungen",
-    entityTitle: "Vertragspartei",
-    entityText: "[Name der juristischen Person, Registernummer, Gerichtsstand]",
     descriptionTitle: "Leistungsbeschreibung",
     descriptionText: "Braxel Markets bietet Trading-Signale, Konto-Tools und Onboarding-Unterstützung für selbstständige Trader.",
     feesTitle: "Gebühren und Zahlungen",
@@ -12353,19 +12147,12 @@ const deTranslation = {
     eligibilityTitle: "Berechtigung",
     eligibilityText: "Unsere Dienste stehen Personen und Organisationen zur Verfügung, die mindestens 18 Jahre alt sind und die geltenden Identitätsprüfungsanforderungen erfüllen, sofern erforderlich.",
     accountTerminationTitle: "Kontokündigung",
-    accountTerminationText: "Jede Partei kann das Konto mit einer schriftlichen Kündigungsfrist von [PLACEHOLDER: Kündigungsfrist, z. B. 30 Tage] kündigen. Braxel Markets kann bei Verstoß gegen die Bedingungen, illegaler Aktivität oder regulatorischen Anforderungen sofort kündigen.",
+    accountTerminationText: "Braxel Markets kann bei Verstoß gegen die Bedingungen, illegaler Aktivität oder regulatorischen Anforderungen sofort kündigen.",
     limitationOfLiabilityTitle: "Haftungsbeschränkung",
     limitationOfLiabilityText: "Soweit gesetzlich zulässig, haftet Braxel Markets nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden oder für Daten-, Nutzungs-, Geschäftswert- oder sonstige immaterielle Verluste, die aus Ihrem Zugriff auf oder Ihrer Nutzung unserer Dienste resultieren.",
-    disputeResolutionTitle: "Streitbeilegung und anwendbares Recht",
-    disputeResolutionText: "Diese Bedingungen unterliegen dem Recht von [PLACEHOLDER: Gerichtsstand] und werden nach diesem ausgelegt. Alle Streitigkeiten, die sich aus oder im Zusammenhang mit diesen Bedingungen ergeben, unterliegen der ausschließlichen Zuständigkeit der Gerichte von [PLACEHOLDER: Gerichtsstand].",
     changesToTermsTitle: "Änderungen dieser Bedingungen",
-    changesToTermsText: "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern oder zu ersetzen. Bei einer wesentlichen Änderung kündigen wir mindestens [PLACEHOLDER: Kündigungsfrist, z. B. 30 Tage] vor Inkrafttreten der neuen Bedingungen an. Was eine wesentliche Änderung darstellt, liegt in unserem alleinigen Ermessen.",
-    effectiveDateTitle: "Datum des Inkrafttretens",
-    effectiveDateText: "Datum des Inkrafttretens: [PLACEHOLDER: Datum]",
-    contactTitle: "Kontakt",
-    contactText: "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter [PLACEHOLDER: Kontakt-E-Mail oder Adresse]."
+    changesToTermsText: "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern oder zu ersetzen. Was eine wesentliche Änderung darstellt, liegt in unserem alleinigen Ermessen.",
   },
-  legalDraftBanner: "Diese Seite ist ein Entwurf in rechtlicher Prüfung und noch nicht endgültig.",
   notFound: {
     "title": "404",
     message: "Entschuldigung, die gesuchte Seite existiert nicht.",
@@ -12402,9 +12189,6 @@ const deTranslation = {
     "disputed": "Angefochten",
     canceled: "Storniert",
     pending_manual: "Manuelle Prüfung ausstehend"
-  },
-  legalReview: {
-    "title": "Entwurf in rechtlicher Prüfung"
   },
   operator: {
     "title": "Betreiber",
@@ -12788,7 +12572,7 @@ const deTranslation = {
     pendingHint: "Deine Anfrage wird geprüft. Nach einer Entscheidung kannst du eine neue senden.",
     history: "Deine Anfragen",
     operatorNote: "Hinweis des Operators",
-    riskDraft: "Vorläufiger Text — juristische Prüfung ausstehend. Braxel Markets liefert nur Signale. Wir betreiben dein Konto nicht, halten deine Gelder nicht und garantieren kein Ergebnis. Der Handel birgt Verlustrisiko.",
+    riskDraft: "Braxel Markets liefert nur Signale. Wir betreiben dein Konto nicht, halten deine Gelder nicht und garantieren kein Ergebnis. Der Handel birgt Verlustrisiko.",
     status: {
       "pending": "Ausstehend",
       in_review: "In Prüfung",
@@ -12891,25 +12675,7 @@ const deTranslation = {
     summary: "Dein Signalplan ist aktiv. Du führst die Signale selbst in deinem eigenen Konto mit einem Tool deiner Wahl aus. Braxel betreibt dein Konto nicht.",
     checklistTitle: "Nächste Schritte",
     step1Title: "Ausführungstool verbinden",
-    step1Body: "Verbinde ein Drittanbieter-Ausführungstool mit deinem Firm-Konto. Folge den Anweisungen des Anbieters; die Schritte unten sind ein Platzhalter.",
-    tools: [
-      {
-        name: "Ausführungstool A (Platzhalter)",
-        steps: [
-          "Installiere das Tool und verbinde es mit deinem Firm-Konto.",
-          "Folge der Anleitung des Anbieters, um Signale oder Webhooks zu verknüpfen.",
-          "Setze eigene Risikolimits, bevor du die Automatisierung aktivierst."
-        ]
-      },
-      {
-        name: "Ausführungstool B (Platzhalter)",
-        steps: [
-          "Erstelle ein Konto beim Anbieter.",
-          "Verknüpfe dein Firm-Konto nach den Anweisungen des Anbieters.",
-          "Bestätige jedes Signal vor der Ausführung, wenn du möchtest."
-        ]
-      }
-    ],
+    step1Body: "Verbinde ein Drittanbieter-Ausführungstool mit deinem Firm-Konto. Folge den Anweisungen des Anbieters.",
     step2Title: "Wie die Signale eintreffen",
     step2Body: "Signale werden im Panel veröffentlicht und an dein gewähltes Tool geliefert. Du entscheidest, ob du darauf reagierst. Ohne deine Einrichtung wird nichts ausgeführt.",
     step3Title: "Risikohinweis",
@@ -13234,7 +13000,6 @@ const ruTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -13767,7 +13532,7 @@ const ruTranslation = {
     pastPerformanceTitle: "Прошлые результаты не показательны",
     pastPerformanceText: "Любые показанные исторические результаты приведены исключительно в иллюстративных целях и не гарантируют будущих результатов.",
     notLicensedTitle: "Регуляторный статус",
-    notLicensedText: "Braxel Markets в настоящее время не представлена как лицензированное или регулируемое финансовое учреждение в [PLACEHOLDER: юрисдикция]. Пожалуйста, проверьте регуляторный статус, применимый к вашему местоположению.",
+    notLicensedText: "Braxel Markets в настоящее время не представлена как лицензированное или регулируемое финансовое учреждение. Пожалуйста, проверьте регуляторный статус, применимый к вашему местоположению.",
     noCapitalProtectionTitle: "Без гарантии защиты капитала",
     noCapitalProtectionText: "Мы не предлагаем защиту капитала или гарантию от убытков.",
     algorithmicRisksTitle: "Риски алгоритмической/автоматизированной торговли",
@@ -13784,18 +13549,10 @@ const ruTranslation = {
     useOfInfoText: "Мы используем информацию для управления вашим аккаунтом, ответа на запросы в поддержку и отправки обновлений сервиса. Мы не продаём ваши персональные данные.",
     securityTitle: "Безопасность",
     securityText: "Мы применяем строгие меры безопасности для защиты ваших персональных данных от несанкционированного доступа, изменения или уничтожения.",
-    legalBasisTitle: "Правовое основание обработки",
-    legalBasisText: "Нашим правовым основанием для обработки ваших персональных данных является [PLACEHOLDER: правовое основание, например согласие, законный интерес, необходимость исполнения договора].",
-    retentionTitle: "Срок хранения данных",
-    retentionText: "Мы храним ваши персональные данные в течение [PLACEHOLDER: срок хранения], если законом не требуется более длительный срок.",
-    thirdPartiesTitle: "Третьи лица и обработчики",
-    thirdPartiesText: "Мы можем передавать ваши данные надёжным сторонним поставщикам услуг, таким как [PLACEHOLDER: список обработчиков, например платёжные системы, облачный хостинг, почтовые сервисы], исключительно для целей, указанных в настоящей политике.",
     userRightsTitle: "Ваши права",
-    userRightsText: "В соответствии с применимыми законами о защите данных, такими как LGPD (Бразилия) и GDPR (ЕС), вы имеете право на доступ, исправление, удаление и перенос ваших персональных данных, а также на возражение против обработки или её ограничение. Для реализации этих прав свяжитесь с нами по адресу [PLACEHOLDER: контакт для запросов о правах].",
+    userRightsText: "В соответствии с применимыми законами о защите данных, такими как LGPD (Бразилия) и GDPR (ЕС), вы имеете право на доступ, исправление, удаление и перенос ваших персональных данных, а также на возражение против обработки или её ограничение.",
     cookiesTitle: "Файлы cookie и аналогичные технологии",
     cookiesText: "Этот сайт использует хранилище браузера (localStorage) для языковых настроек и настроек сессии. Он не использует рекламные cookie.",
-    contactTitle: "Контакты и специалист по защите данных",
-    contactText: "По вопросам об этой Политике конфиденциальности или наших методах работы с данными обращайтесь к нашему специалисту по защите данных по адресу [PLACEHOLDER: электронная почта или контакт DPO]."
   },
   contactEmail: {
     newSubmission: "Новая заявка из контактной формы",
@@ -14531,8 +14288,6 @@ const ruTranslation = {
   },
   termsPage: {
     "title": "Условия использования",
-    entityTitle: "Договаривающаяся сторона",
-    entityText: "[Наименование юридического лица, регистрационный номер, юрисдикция]",
     descriptionTitle: "Описание услуги",
     descriptionText: "Braxel Markets предоставляет торговые сигналы, инструменты для аккаунта и помощь с подключением для самостоятельных трейдеров.",
     feesTitle: "Сборы и платежи",
@@ -14540,19 +14295,12 @@ const ruTranslation = {
     eligibilityTitle: "Право на использование",
     eligibilityText: "Наши услуги доступны лицам и организациям не моложе 18 лет, соблюдающим применимые требования к проверке личности, когда это необходимо.",
     accountTerminationTitle: "Закрытие аккаунта",
-    accountTerminationText: "Любая из сторон может закрыть аккаунт, уведомив письменно за [PLACEHOLDER: срок уведомления, например 30 дней]. Braxel Markets может закрыть аккаунт немедленно при нарушении условий, незаконной деятельности или требований регуляторов.",
+    accountTerminationText: "Braxel Markets может закрыть аккаунт немедленно при нарушении условий, незаконной деятельности или требований регуляторов.",
     limitationOfLiabilityTitle: "Ограничение ответственности",
     limitationOfLiabilityText: "В максимально допустимой законом степени Braxel Markets не несёт ответственности за косвенные, случайные, специальные, последующие или штрафные убытки, а также за потерю данных, использования, деловой репутации или иные нематериальные потери, возникшие в результате доступа к нашим услугам или их использования.",
-    disputeResolutionTitle: "Разрешение споров и применимое право",
-    disputeResolutionText: "Настоящие Условия регулируются и толкуются в соответствии с законодательством [PLACEHOLDER: юрисдикция]. Любой спор, возникающий из настоящих Условий или в связи с ними, подлежит исключительной юрисдикции судов [PLACEHOLDER: юрисдикция].",
     changesToTermsTitle: "Изменения настоящих Условий",
-    changesToTermsText: "Мы оставляем за собой право изменять или заменять настоящие Условия в любое время. При существенном изменении мы уведомим не менее чем за [PLACEHOLDER: срок уведомления, например 30 дней] до вступления новых условий в силу. Что считается существенным изменением, определяется нашим единоличным усмотрением.",
-    effectiveDateTitle: "Дата вступления в силу",
-    effectiveDateText: "Дата вступления в силу: [PLACEHOLDER: дата]",
-    contactTitle: "Контакты",
-    contactText: "По вопросам об этих Условиях обращайтесь к нам по адресу [PLACEHOLDER: контактная электронная почта или адрес]."
+    changesToTermsText: "Мы оставляем за собой право изменять или заменять настоящие Условия в любое время. Что считается существенным изменением, определяется нашим единоличным усмотрением.",
   },
-  legalDraftBanner: "Эта страница является черновиком на юридической проверке и ещё не является окончательной.",
   notFound: {
     "title": "404",
     message: "Извините, страница, которую вы ищете, не существует.",
@@ -14589,9 +14337,6 @@ const ruTranslation = {
     "disputed": "Оспорен",
     canceled: "Отменён",
     pending_manual: "Ожидание ручной проверки"
-  },
-  legalReview: {
-    "title": "Черновик на юридической проверке"
   },
   operator: {
     "title": "Оператор",
@@ -14975,7 +14720,7 @@ const ruTranslation = {
     pendingHint: "Ваш запрос ожидает рассмотрения. Новый можно отправить после решения.",
     history: "Ваши запросы",
     operatorNote: "Примечание оператора",
-    riskDraft: "Черновой текст — ожидает юридической проверки. Braxel Markets предоставляет только сигналы. Мы не управляем вашим счётом, не держим ваши средства и не гарантируем результат. Торговля связана с риском потерь.",
+    riskDraft: "Braxel Markets предоставляет только сигналы. Мы не управляем вашим счётом, не держим ваши средства и не гарантируем результат. Торговля связана с риском потерь.",
     status: {
       "pending": "В ожидании",
       in_review: "На рассмотрении",
@@ -15078,25 +14823,7 @@ const ruTranslation = {
     summary: "Ваш план сигналов активен. Вы исполняете сигналы сами в своём счёте с выбранным инструментом. Braxel не управляет вашим счётом.",
     checklistTitle: "Следующие шаги",
     step1Title: "Подключите инструмент исполнения",
-    step1Body: "Подключите сторонний инструмент исполнения к счёту вашей фирмы. Следуйте инструкциям провайдера; шаги ниже — пример.",
-    tools: [
-      {
-        name: "Инструмент исполнения A (пример)",
-        steps: [
-          "Установите инструмент и подключите его к счёту фирмы.",
-          "Следуйте руководству провайдера, чтобы связать сигналы или вебхуки.",
-          "Задайте свои лимиты риска перед включением автоматизации."
-        ]
-      },
-      {
-        name: "Инструмент исполнения B (пример)",
-        steps: [
-          "Создайте аккаунт у провайдера.",
-          "Свяжите счёт фирмы по инструкции провайдера.",
-          "Подтверждайте каждый сигнал перед исполнением, если хотите."
-        ]
-      }
-    ],
+    step1Body: "Подключите сторонний инструмент исполнения к счёту вашей фирмы. Следуйте инструкциям провайдера.",
     step2Title: "Как приходят сигналы",
     step2Body: "Сигналы публикуются в панели и доставляются в выбранный вами инструмент. Вы решаете, реагировать ли на каждый. Без вашей настройки ничего не исполняется.",
     step3Title: "Предупреждение о рисках",
@@ -15421,7 +15148,6 @@ const zhTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -15954,7 +15680,7 @@ const zhTranslation = {
     pastPerformanceTitle: "过往表现不具指示性",
     pastPerformanceText: "所展示的任何历史表现仅供参考，并不保证未来结果。",
     notLicensedTitle: "监管状态",
-    notLicensedText: "Braxel Markets 目前在 [PLACEHOLDER: 司法管辖区] 并未以持牌或受监管金融机构的身份出现。请核实适用于您所在地区的监管状态。",
+    notLicensedText: "Braxel Markets 目前并未以持牌或受监管金融机构的身份出现。请核实适用于您所在地区的监管状态。",
     noCapitalProtectionTitle: "不提供本金保护担保",
     noCapitalProtectionText: "我们不提供任何本金保护或损失担保。",
     algorithmicRisksTitle: "算法/自动化交易风险",
@@ -15971,18 +15697,10 @@ const zhTranslation = {
     useOfInfoText: "我们使用这些信息来管理您的账户、回复支持请求并发送服务更新。我们不会出售您的个人数据。",
     securityTitle: "安全",
     securityText: "我们实施严格的安全措施，防止您的个人数据遭到未经授权的访问、篡改或销毁。",
-    legalBasisTitle: "处理的法律依据",
-    legalBasisText: "我们处理您个人数据的法律依据是 [PLACEHOLDER: 法律依据，例如同意、合法利益、合同必要性]。",
-    retentionTitle: "数据保留期限",
-    retentionText: "我们将您的个人数据保留 [PLACEHOLDER: 保留期限]，除非法律要求更长的期限。",
-    thirdPartiesTitle: "第三方与处理者",
-    thirdPartiesText: "我们可能将您的数据分享给值得信赖的第三方服务提供商，例如 [PLACEHOLDER: 处理者清单，例如支付处理商、云托管、电子邮件服务]，仅用于本政策所述的目的。",
     userRightsTitle: "您的权利",
-    userRightsText: "根据适用的数据保护法律（如巴西 LGPD 和欧盟 GDPR），您有权访问、更正、删除和转移您的个人数据，并有权反对或限制处理。如需行使这些权利，请通过 [PLACEHOLDER: 权利请求联系方式] 与我们联系。",
+    userRightsText: "根据适用的数据保护法律（如巴西 LGPD 和欧盟 GDPR），您有权访问、更正、删除和转移您的个人数据，并有权反对或限制处理。",
     cookiesTitle: "Cookie 及类似技术",
     cookiesText: "本网站使用浏览器存储（localStorage）保存语言和会话偏好。它不使用广告 Cookie。",
-    contactTitle: "联系方式与数据保护官",
-    contactText: "如对本隐私政策或我们的数据实践有任何疑问，请通过 [PLACEHOLDER: DPO 邮箱或联系方式] 联系我们的数据保护官。"
   },
   contactEmail: {
     newSubmission: "新的联系表单提交",
@@ -16712,8 +16430,6 @@ const zhTranslation = {
   },
   termsPage: {
     "title": "服务条款",
-    entityTitle: "签约主体",
-    entityText: "[法人名称、注册号、司法管辖区]",
     descriptionTitle: "服务说明",
     descriptionText: "Braxel Markets 为自主交易者提供交易信号、账户工具和入门支持。",
     feesTitle: "费用与支付",
@@ -16721,19 +16437,12 @@ const zhTranslation = {
     eligibilityTitle: "资格",
     eligibilityText: "我们的服务面向年满 18 岁且遵守适用身份验证要求（如适用）的个人和实体。",
     accountTerminationTitle: "账户终止",
-    accountTerminationText: "任何一方均可提前 [PLACEHOLDER: 通知期限，例如 30 天] 书面通知后终止账户。若违反条款、从事非法活动或出于监管要求，Braxel Markets 可立即终止账户。",
+    accountTerminationText: "若违反条款、从事非法活动或出于监管要求，Braxel Markets 可立即终止账户。",
     limitationOfLiabilityTitle: "责任限制",
     limitationOfLiabilityText: "在法律允许的最大范围内，对于因您访问或使用我们的服务而产生的任何间接、附带、特殊、后果性或惩罚性损害，或任何数据、使用、商誉或其他无形损失，Braxel Markets 概不承担责任。",
-    disputeResolutionTitle: "争议解决与适用法律",
-    disputeResolutionText: "本条款受 [PLACEHOLDER: 司法管辖区] 法律管辖并据其解释。因本条款产生或与之相关的任何争议，均提交 [PLACEHOLDER: 司法管辖区] 法院专属管辖。",
     changesToTermsTitle: "本条款的变更",
-    changesToTermsText: "我们保留随时修改或替换本条款的权利。若修订为重大变更，我们将在新条款生效前至少提前 [PLACEHOLDER: 通知期限，例如 30 天] 通知。何为重大变更由我们全权决定。",
-    effectiveDateTitle: "生效日期",
-    effectiveDateText: "生效日期：[PLACEHOLDER: 日期]",
-    contactTitle: "联系方式",
-    contactText: "如对本条款有任何疑问，请通过 [PLACEHOLDER: 联系邮箱或地址] 与我们联系。"
+    changesToTermsText: "我们保留随时修改或替换本条款的权利。何为重大变更由我们全权决定。",
   },
-  legalDraftBanner: "本页面为法律审核中的草稿，尚未定稿。",
   notFound: {
     "title": "404",
     message: "抱歉，您要查找的页面不存在。",
@@ -16770,9 +16479,6 @@ const zhTranslation = {
     "disputed": "有争议",
     canceled: "已取消",
     pending_manual: "等待人工审核"
-  },
-  legalReview: {
-    "title": "法律审核中的草案"
   },
   operator: {
     "title": "运营方",
@@ -17156,7 +16862,7 @@ const zhTranslation = {
     pendingHint: "您的申请正在等待审核。作出决定后您可以提交新的申请。",
     history: "您的申请",
     operatorNote: "操作员备注",
-    riskDraft: "草案文本 — 待法律审核。Braxel Markets 仅提供信号。我们不操作您的账户，不持有您的资金，也不保证任何结果。交易存在亏损风险。",
+    riskDraft: "Braxel Markets 仅提供信号。我们不操作您的账户，不持有您的资金，也不保证任何结果。交易存在亏损风险。",
     status: {
       "pending": "待处理",
       in_review: "审核中",
@@ -17259,25 +16965,7 @@ const zhTranslation = {
     summary: "您的信号计划已激活。您使用自选工具在您自己的账户中自行执行信号。Braxel 不操作您的账户。",
     checklistTitle: "后续步骤",
     step1Title: "连接您的执行工具",
-    step1Body: "将第三方执行工具连接到您的公司账户。请遵循提供商的说明；以下步骤仅为占位示例。",
-    tools: [
-      {
-        name: "执行工具 A（占位）",
-        steps: [
-          "安装该工具并将其连接到您的公司账户。",
-          "按照提供商的指南关联信号或 webhook。",
-          "在启用自动化前设定您自己的风险限额。"
-        ]
-      },
-      {
-        name: "执行工具 B（占位）",
-        steps: [
-          "在提供商处创建账户。",
-          "按提供商的说明关联您的公司账户。",
-          "如您愿意，可在每次信号执行前进行确认。"
-        ]
-      }
-    ],
+    step1Body: "将第三方执行工具连接到您的公司账户。请遵循提供商的说明。",
     step2Title: "信号如何送达",
     step2Body: "信号会在面板中发布并送达您选择的工具。是否对每一条采取行动由您决定。没有您的设置，任何操作都不会被执行。",
     step3Title: "风险提示",
@@ -17602,7 +17290,6 @@ const jaTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -18135,7 +17822,7 @@ const jaTranslation = {
     pastPerformanceTitle: "過去の実績は指標となりません",
     pastPerformanceText: "表示される過去の実績はあくまで例示目的であり、将来の結果を保証するものではありません。",
     notLicensedTitle: "規制上の地位",
-    notLicensedText: "Braxel Markets は現在、[PLACEHOLDER: 管轄区域] において免許を有するまたは規制された金融機関として表明されていません。お住まいの地域に適用される規制上の地位をご確認ください。",
+    notLicensedText: "Braxel Markets は現在、免許を有するまたは規制された金融機関として表明されていません。お住まいの地域に適用される規制上の地位をご確認ください。",
     noCapitalProtectionTitle: "元本保護の保証なし",
     noCapitalProtectionText: "当社は、元本保護や損失に対する保証を一切提供しません。",
     algorithmicRisksTitle: "アルゴリズム/自動取引のリスク",
@@ -18152,18 +17839,10 @@ const jaTranslation = {
     useOfInfoText: "当社は、アカウントの管理、サポート依頼への対応、サービス更新の送信に情報を使用します。個人データを販売することはありません。",
     securityTitle: "セキュリティ",
     securityText: "当社は、お客様の個人データへの不正アクセス、改ざん、または破壊を防ぐため、厳格なセキュリティ対策を実施しています。",
-    legalBasisTitle: "処理の法的根拠",
-    legalBasisText: "お客様の個人データを処理する法的根拠は [PLACEHOLDER: 法的根拠、例：同意、正当な利益、契約上の必要性] です。",
-    retentionTitle: "データ保持期間",
-    retentionText: "当社は、法律により長期間が求められる場合を除き、お客様の個人データを [PLACEHOLDER: 保存期間] 保持します。",
-    thirdPartiesTitle: "第三者および処理者",
-    thirdPartiesText: "当社は、お客様のデータを、[PLACEHOLDER: 委託先の一覧、例：決済処理業者、クラウドホスティング、メールサービス] などの信頼できる第三者サービス提供者と、本ポリシーに記載された目的にのみ共有することがあります。",
     userRightsTitle: "お客様の権利",
-    userRightsText: "ブラジルの LGPD や EU の GDPR など適用されるデータ保護法の下で、お客様は自身の個人データにアクセスし、訂正し、削除し、移行する権利、ならびに処理に異議を述べるまたは制限する権利を有します。これらの権利を行使するには、[PLACEHOLDER: 権利行使の連絡先] までお問い合わせください。",
+    userRightsText: "ブラジルの LGPD や EU の GDPR など適用されるデータ保護法の下で、お客様は自身の個人データにアクセスし、訂正し、削除し、移行する権利、ならびに処理に異議を述べるまたは制限する権利を有します。",
     cookiesTitle: "Cookie および類似技術",
     cookiesText: "このサイトは、言語とセッションの設定にブラウザストレージ（localStorage）を使用します。広告 Cookie は使用しません。",
-    contactTitle: "お問い合わせとデータ保護責任者",
-    contactText: "本プライバシーポリシーまたは当社のデータ取扱いに関するご質問は、[PLACEHOLDER: DPO のメールアドレスまたは連絡先] までお問い合わせください。"
   },
   contactEmail: {
     newSubmission: "新しいお問い合わせフォームの送信",
@@ -18893,8 +18572,6 @@ const jaTranslation = {
   },
   termsPage: {
     "title": "利用規約",
-    entityTitle: "契約主体",
-    entityText: "[法人名、登録番号、管轄区域]",
     descriptionTitle: "サービスの説明",
     descriptionText: "Braxel Markets は、自主的なトレーダー向けにトレードシグナル、アカウントツール、オンボーディング支援を提供します。",
     feesTitle: "手数料と支払い",
@@ -18902,19 +18579,12 @@ const jaTranslation = {
     eligibilityTitle: "利用資格",
     eligibilityText: "当社のサービスは、18歳以上で、必要に応じて適用される本人確認要件を満たす個人および法人が利用できます。",
     accountTerminationTitle: "アカウントの解約",
-    accountTerminationText: "いずれの当事者も、[PLACEHOLDER: 通知期間、例：30 日] の書面による通知をもってアカウントを解約できます。Braxel Markets は、規約違反、違法行為、または規制上の要件がある場合、直ちに解約することがあります。",
+    accountTerminationText: "Braxel Markets は、規約違反、違法行為、または規制上の要件がある場合、直ちに解約することがあります。",
     limitationOfLiabilityTitle: "責任の制限",
     limitationOfLiabilityText: "法律で認められる最大限の範囲において、Braxel Markets は、当社サービスへのアクセスまたは利用に起因する間接的、偶発的、特別、結果的、または懲罰的損害、ならびにデータ、使用、のれん、その他の無形の損失について一切責任を負いません。",
-    disputeResolutionTitle: "紛争解決および準拠法",
-    disputeResolutionText: "本規約は [PLACEHOLDER: 管轄区域] の法律に準拠し、これに従って解釈されます。本規約に起因または関連して生じる紛争は、[PLACEHOLDER: 管轄区域] の裁判所の専属管轄に服します。",
     changesToTermsTitle: "本規約の変更",
-    changesToTermsText: "当社は、いつでも本規約を変更または代替する権利を留保します。重要な改定の場合、新しい規約の発効前に少なくとも [PLACEHOLDER: 通知期間、例：30 日] の通知を行います。重要な変更に該当するか否かは、当社の単独の裁量により判断されます。",
-    effectiveDateTitle: "発効日",
-    effectiveDateText: "発効日：[PLACEHOLDER: 日付]",
-    contactTitle: "お問い合わせ",
-    contactText: "本規約に関するご質問は、[PLACEHOLDER: 連絡先メールアドレスまたは住所] までお問い合わせください。"
+    changesToTermsText: "当社は、いつでも本規約を変更または代替する権利を留保します。重要な変更に該当するか否かは、当社の単独の裁量により判断されます。",
   },
-  legalDraftBanner: "このページは法的審査中の草案であり、まだ最終版ではありません。",
   notFound: {
     "title": "404",
     message: "申し訳ありません。お探しのページは存在しません。",
@@ -18951,9 +18621,6 @@ const jaTranslation = {
     "disputed": "係争中",
     canceled: "キャンセル済み",
     pending_manual: "手動レビュー待ち"
-  },
-  legalReview: {
-    "title": "法務レビュー中のドラフト"
   },
   operator: {
     "title": "オペレーター",
@@ -19337,7 +19004,7 @@ const jaTranslation = {
     pendingHint: "申請は確認待ちです。決定後に新しい申請を送信できます。",
     history: "あなたの申請",
     operatorNote: "オペレーターのメモ",
-    riskDraft: "草案テキスト — 法務レビュー待ち。Braxel Markets はシグナルのみを提供します。あなたの口座を運用せず、資金を保持せず、いかなる結果も保証しません。取引には損失リスクがあります。",
+    riskDraft: "Braxel Markets はシグナルのみを提供します。あなたの口座を運用せず、資金を保持せず、いかなる結果も保証しません。取引には損失リスクがあります。",
     status: {
       "pending": "保留中",
       in_review: "確認中",
@@ -19440,25 +19107,7 @@ const jaTranslation = {
     summary: "シグナルプランが有効です。シグナルの実行は、お好みのツールを使ってご自身の口座でご自身で行います。Braxel はあなたの口座を運用しません。",
     checklistTitle: "次のステップ",
     step1Title: "実行ツールを接続",
-    step1Body: "サードパーティ製の実行ツールをファーム口座に接続します。提供元の指示に従ってください。以下の手順はプレースホルダーです。",
-    tools: [
-      {
-        name: "実行ツール A（プレースホルダー）",
-        steps: [
-          "ツールをインストールし、ファーム口座に接続します。",
-          "提供元のガイドに従ってシグナルまたはwebhookを連携します。",
-          "自動化を有効にする前に、ご自身のリスク上限を設定します。"
-        ]
-      },
-      {
-        name: "実行ツール B（プレースホルダー）",
-        steps: [
-          "提供元でアカウントを作成します。",
-          "提供元の指示に従ってファーム口座を連携します。",
-          "必要に応じて、実行前に各シグナルを確認します。"
-        ]
-      }
-    ],
+    step1Body: "サードパーティ製の実行ツールをファーム口座に接続します。提供元の指示に従ってください。",
     step2Title: "シグナルの受け取り方",
     step2Body: "シグナルはパネルに公開され、選択したツールに配信されます。それぞれに従うかはご自身で判断します。あなたの設定なしに何も実行されません。",
     step3Title: "リスク警告",
@@ -19783,7 +19432,6 @@ const arTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -20316,7 +19964,7 @@ const arTranslation = {
     pastPerformanceTitle: "الأداء السابق غير مؤشر",
     pastPerformanceText: "أي أداء تاريخي معروض هو لأغراض توضيحية فقط ولا يضمن النتائج المستقبلية.",
     notLicensedTitle: "الوضع التنظيمي",
-    notLicensedText: "لا تُمثَّل Braxel Markets حاليًا كمؤسسة مالية مرخّصة أو خاضعة للتنظيم في [PLACEHOLDER: الاختصاص القضائي]. يرجى التحقق من الوضع التنظيمي المطبّق على موقعك.",
+    notLicensedText: "لا تُمثَّل Braxel Markets حاليًا كمؤسسة مالية مرخّصة أو خاضعة للتنظيم. يرجى التحقق من الوضع التنظيمي المطبّق على موقعك.",
     noCapitalProtectionTitle: "لا ضمان لحماية رأس المال",
     noCapitalProtectionText: "نحن لا نقدّم أي حماية لرأس المال أو ضمان ضد الخسائر.",
     algorithmicRisksTitle: "مخاطر التداول الخوارزمي/الآلي",
@@ -20333,18 +19981,10 @@ const arTranslation = {
     useOfInfoText: "نستخدم المعلومات لإدارة حسابك والرد على طلبات الدعم وإرسال تحديثات الخدمة. نحن لا نبيع بياناتك الشخصية.",
     securityTitle: "الأمان",
     securityText: "نطبّق إجراءات أمنية صارمة للحماية من الوصول غير المصرّح به إلى بياناتك الشخصية أو تغييرها أو إتلافها.",
-    legalBasisTitle: "الأساس القانوني للمعالجة",
-    legalBasisText: "الأساس القانوني لدينا لمعالجة بياناتك الشخصية هو [PLACEHOLDER: الأساس القانوني، مثل الموافقة أو المصلحة المشروعة أو الضرورة التعاقدية].",
-    retentionTitle: "فترة الاحتفاظ بالبيانات",
-    retentionText: "نحتفظ ببياناتك الشخصية لمدة [PLACEHOLDER: فترة الاحتفاظ]، ما لم يتطلب القانون فترة أطول.",
-    thirdPartiesTitle: "الأطراف الثالثة والمعالجون",
-    thirdPartiesText: "قد نشارك بياناتك مع مزوّدي خدمات خارجيين موثوقين مثل [PLACEHOLDER: قائمة المعالجين، مثل معالجات الدفع والاستضافة السحابية وخدمات البريد الإلكتروني] حصريًا للأغراض الموضّحة في هذه السياسة.",
     userRightsTitle: "حقوقك",
-    userRightsText: "بموجب قوانين حماية البيانات المعمول بها مثل LGPD (البرازيل) وGDPR (الاتحاد الأوروبي)، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها وحذفها ونقلها، فضلاً عن الاعتراض على المعالجة أو تقييدها. لممارسة هذه الحقوق، يرجى التواصل معنا على [PLACEHOLDER: جهة الاتصال لطلبات الحقوق].",
+    userRightsText: "بموجب قوانين حماية البيانات المعمول بها مثل LGPD (البرازيل) وGDPR (الاتحاد الأوروبي)، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها وحذفها ونقلها، فضلاً عن الاعتراض على المعالجة أو تقييدها.",
     cookiesTitle: "ملفات تعريف الارتباط والتقنيات المشابهة",
     cookiesText: "يستخدم هذا الموقع تخزين المتصفح (localStorage) لتفضيلات اللغة والجلسة. ولا يستخدم ملفات تعريف ارتباط إعلانية.",
-    contactTitle: "جهة الاتصال ومسؤول حماية البيانات",
-    contactText: "لأي أسئلة حول سياسة الخصوصية هذه أو ممارساتنا المتعلقة بالبيانات، يرجى التواصل مع مسؤول حماية البيانات لدينا على [PLACEHOLDER: بريد أو جهة اتصال مسؤول حماية البيانات]."
   },
   contactEmail: {
     newSubmission: "إرسال جديد لنموذج الاتصال",
@@ -21084,8 +20724,6 @@ const arTranslation = {
   },
   termsPage: {
     "title": "شروط الخدمة",
-    entityTitle: "الكيان المتعاقد",
-    entityText: "[اسم الكيان القانوني، رقم التسجيل، الاختصاص القضائي]",
     descriptionTitle: "وصف الخدمة",
     descriptionText: "تقدم Braxel Markets إشارات تداول وأدوات للحساب ودعمًا للتسجيل للمتداولين المستقلين.",
     feesTitle: "الرسوم والمدفوعات",
@@ -21093,19 +20731,12 @@ const arTranslation = {
     eligibilityTitle: "الأهلية",
     eligibilityText: "خدماتنا متاحة للأفراد والكيانات الذين لا يقل عمرهم عن 18 عامًا والذين يلتزمون بمتطلبات التحقق من الهوية المعمول بها عند الاقتضاء.",
     accountTerminationTitle: "إنهاء الحساب",
-    accountTerminationText: "يجوز لأي من الطرفين إنهاء الحساب بإشعار كتابي مدته [PLACEHOLDER: فترة الإشعار، مثل 30 يومًا]. ويجوز لـ Braxel Markets الإنهاء الفوري في حالة خرق الشروط أو النشاط غير القانوني أو المتطلبات التنظيمية.",
+    accountTerminationText: "ويجوز لـ Braxel Markets الإنهاء الفوري في حالة خرق الشروط أو النشاط غير القانوني أو المتطلبات التنظيمية.",
     limitationOfLiabilityTitle: "تحديد المسؤولية",
     limitationOfLiabilityText: "إلى أقصى حدّ يسمح به القانون، لا تتحمّل Braxel Markets المسؤولية عن أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية أو تأديبية، أو أي خسارة في البيانات أو الاستخدام أو السمعة أو غيرها من الخسائر غير المادية الناتجة عن وصولك إلى خدماتنا أو استخدامك لها.",
-    disputeResolutionTitle: "تسوية النزاعات والقانون الحاكم",
-    disputeResolutionText: "تخضع هذه الشروط وتُفسَّر وفقًا لقوانين [PLACEHOLDER: الاختصاص القضائي]. ويُحال أي نزاع ينشأ عن هذه الشروط أو يتعلق بها إلى الاختصاص القضائي الحصري لمحاكم [PLACEHOLDER: الاختصاص القضائي].",
     changesToTermsTitle: "التغييرات على هذه الشروط",
-    changesToTermsText: "نحتفظ بالحق في تعديل هذه الشروط أو استبدالها في أي وقت. وإذا كان التعديل جوهريًا، فسنقدّم إشعارًا لا يقل عن [PLACEHOLDER: فترة الإشعار، مثل 30 يومًا] قبل سريان الشروط الجديدة. ويُحدَّد ما يُعدّ تعديلًا جوهريًا وفقًا لتقديرنا المنفرد.",
-    effectiveDateTitle: "تاريخ النفاذ",
-    effectiveDateText: "تاريخ النفاذ: [PLACEHOLDER: التاريخ]",
-    contactTitle: "اتصل بنا",
-    contactText: "لأي أسئلة حول هذه الشروط، يرجى التواصل معنا على [PLACEHOLDER: البريد الإلكتروني أو العنوان]."
+    changesToTermsText: "نحتفظ بالحق في تعديل هذه الشروط أو استبدالها في أي وقت. ويُحدَّد ما يُعدّ تعديلًا جوهريًا وفقًا لتقديرنا المنفرد.",
   },
-  legalDraftBanner: "هذه الصفحة مسودة قيد المراجعة القانونية وليست نهائية بعد.",
   notFound: {
     "title": "404",
     message: "عذرًا، الصفحة التي تبحث عنها غير موجودة.",
@@ -21142,9 +20773,6 @@ const arTranslation = {
     "disputed": "متنازع عليه",
     canceled: "ملغى",
     pending_manual: "في انتظار المراجعة اليدوية"
-  },
-  legalReview: {
-    "title": "مسودة قيد المراجعة القانونية"
   },
   operator: {
     "title": "المشغّل",
@@ -21528,7 +21156,7 @@ const arTranslation = {
     pendingHint: "طلبك في انتظار المراجعة. يمكنك إرسال طلب جديد بعد صدور قرار.",
     history: "طلباتك",
     operatorNote: "ملاحظة المشغّل",
-    riskDraft: "نص مسودة — في انتظار المراجعة القانونية. تقدّم Braxel Markets الإشارات فقط. نحن لا ندير حسابك ولا نحتفظ بأموالك ولا نضمن أي نتيجة. ينطوي التداول على مخاطر خسارة.",
+    riskDraft: "تقدّم Braxel Markets الإشارات فقط. نحن لا ندير حسابك ولا نحتفظ بأموالك ولا نضمن أي نتيجة. ينطوي التداول على مخاطر خسارة.",
     status: {
       "pending": "قيد الانتظار",
       in_review: "قيد المراجعة",
@@ -21631,25 +21259,7 @@ const arTranslation = {
     summary: "خطة الإشارات الخاصة بك نشطة. تنفّذ الإشارات بنفسك في حسابك الخاص بأداة تختارها. لا تدير Braxel حسابك.",
     checklistTitle: "الخطوات التالية",
     step1Title: "اربط أداة التنفيذ",
-    step1Body: "اربط أداة تنفيذ من طرف ثالث بحساب شركتك. اتبع تعليمات المزوّد؛ الخطوات أدناه مجرد مثال.",
-    tools: [
-      {
-        name: "أداة التنفيذ أ (مثال)",
-        steps: [
-          "ثبّت الأداة واربطها بحساب شركتك.",
-          "اتبع دليل المزوّد لربط الإشارات أو webhooks.",
-          "حدّد حدود المخاطر الخاصة بك قبل تفعيل الأتمتة."
-        ]
-      },
-      {
-        name: "أداة التنفيذ ب (مثال)",
-        steps: [
-          "أنشئ حسابًا لدى المزوّد.",
-          "اربط حساب شركتك باتباع تعليمات المزوّد.",
-          "أكّد كل إشارة قبل تنفيذها إن أردت."
-        ]
-      }
-    ],
+    step1Body: "اربط أداة تنفيذ من طرف ثالث بحساب شركتك. اتبع تعليمات المزوّد.",
     step2Title: "كيف تصل الإشارات",
     step2Body: "تُنشر الإشارات في اللوحة وتُسلّم إلى الأداة التي تختارها. أنت تقرر التصرف تجاه كل منها. لا شيء يُنفّذ دون إعدادك.",
     step3Title: "تحذير المخاطر",
@@ -21974,7 +21584,6 @@ const heTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -22507,7 +22116,7 @@ const heTranslation = {
     pastPerformanceTitle: "ביצועי עבר אינם מעידים",
     pastPerformanceText: "כל ביצועי עבר המוצגים הם להמחשה בלבד ואינם מבטיחים תוצאות עתידיות.",
     notLicensedTitle: "סטטוס רגולטורי",
-    notLicensedText: "Braxel Markets אינה מיוצגת כיום כמוסד פיננסי מורשה או מפוקח ב-[PLACEHOLDER: סמכות שיפוט]. אנא בדוק את הסטטוס הרגולטורי החל על מיקומך.",
+    notLicensedText: "Braxel Markets אינה מיוצגת כיום כמוסד פיננסי מורשה או מפוקח. אנא בדוק את הסטטוס הרגולטורי החל על מיקומך.",
     noCapitalProtectionTitle: "אין ערובת הגנת הון",
     noCapitalProtectionText: "איננו מציעים הגנת הון או ערובה מפני הפסדים.",
     algorithmicRisksTitle: "סיכוני מסחר אלגוריתמי/אוטומטי",
@@ -22524,18 +22133,10 @@ const heTranslation = {
     useOfInfoText: "אנו משתמשים במידע לניהול החשבון, למענה לבקשות תמיכה ולשליחת עדכוני שירות. איננו מוכרים את הנתונים האישיים שלך.",
     securityTitle: "אבטחה",
     securityText: "אנו מיישמים אמצעי אבטחה קפדניים כדי להגן מפני גישה בלתי מורשית, שינוי או השמדה של הנתונים האישיים שלך.",
-    legalBasisTitle: "בסיס משפטי לעיבוד",
-    legalBasisText: "הבסיס המשפטי שלנו לעיבוד הנתונים האישיים שלך הוא [PLACEHOLDER: בסיס משפטי, למשל הסכמה, אינטרס לגיטימי, נחיצות חוזית].",
-    retentionTitle: "תקופת שמירת נתונים",
-    retentionText: "אנו שומרים את הנתונים האישיים שלך במשך [PLACEHOLDER: תקופת שמירה], אלא אם החוק מחייב תקופה ארוכה יותר.",
-    thirdPartiesTitle: "צדדים שלישיים ומעבדים",
-    thirdPartiesText: "אנו עשויים לשתף את הנתונים שלך עם ספקי שירות חיצוניים מהימנים כגון [PLACEHOLDER: רשימת מעבדים, למשל ספקי סליקה, אחסון בענן, שירותי דואר אלקטרוני] אך ורק למטרות המפורטות במדיניות זו.",
     userRightsTitle: "הזכויות שלך",
-    userRightsText: "בהתאם לחוקי הגנת הנתונים החלים, כגון LGPD (ברזיל) ו-GDPR (האיחוד האירופי), יש לך הזכות לגשת לנתונים האישיים שלך, לתקנם, למחקם ולהעבירם, כמו גם להתנגד לעיבוד או להגבילו. למימוש זכויות אלה, אנא צור קשר בכתובת [PLACEHOLDER: איש קשר לבקשות זכויות].",
+    userRightsText: "בהתאם לחוקי הגנת הנתונים החלים, כגון LGPD (ברזיל) ו-GDPR (האיחוד האירופי), יש לך הזכות לגשת לנתונים האישיים שלך, לתקנם, למחקם ולהעבירם, כמו גם להתנגד לעיבוד או להגבילו.",
     cookiesTitle: "קובצי Cookie וטכנולוגיות דומות",
     cookiesText: "אתר זה משתמש באחסון הדפדפן (localStorage) להעדפות שפה וסשן. הוא אינו משתמש בקובצי Cookie פרסומיים.",
-    contactTitle: "יצירת קשר וממונה הגנת הנתונים",
-    contactText: "לשאלות בנוגע למדיניות פרטיות זו או לנוהלי הנתונים שלנו, אנא צור קשר עם ממונה הגנת הנתונים בכתובת [PLACEHOLDER: אימייל או איש קשר של ה-DPO]."
   },
   contactEmail: {
     newSubmission: "שליחת טופס יצירת קשר חדשה",
@@ -23269,8 +22870,6 @@ const heTranslation = {
   },
   termsPage: {
     "title": "תנאי שירות",
-    entityTitle: "הישות המתקשרת",
-    entityText: "[שם הישות המשפטית, מספר רישום, סמכות שיפוט]",
     descriptionTitle: "תיאור השירות",
     descriptionText: "Braxel Markets מספקת איתותי מסחר, כלי חשבון ותמיכה בהצטרפות לסוחרים עצמאיים.",
     feesTitle: "עמלות ותשלומים",
@@ -23278,19 +22877,12 @@ const heTranslation = {
     eligibilityTitle: "זכאות",
     eligibilityText: "השירותים שלנו זמינים ליחידים ולתאגידים בני 18 ומעלה העומדים בדרישות אימות הזהות החלות, כאשר נדרש.",
     accountTerminationTitle: "סגירת חשבון",
-    accountTerminationText: "כל צד רשאי לסגור את החשבון בהודעה מראש בכתב של [PLACEHOLDER: תקופת הודעה, למשל 30 יום]. Braxel Markets רשאית לסגור את החשבון באופן מיידי במקרה של הפרת התנאים, פעילות בלתי חוקית או דרישות רגולטוריות.",
+    accountTerminationText: "Braxel Markets רשאית לסגור את החשבון באופן מיידי במקרה של הפרת התנאים, פעילות בלתי חוקית או דרישות רגולטוריות.",
     limitationOfLiabilityTitle: "הגבלת אחריות",
     limitationOfLiabilityText: "במידה המרבית המותרת בחוק, Braxel Markets לא תישא באחריות לכל נזק עקיף, מקרי, מיוחד, תוצאתי או עונשי, או לכל אובדן של נתונים, שימוש, מוניטין או הפסדים בלתי מוחשיים אחרים, הנובעים מגישתך לשירותים שלנו או משימושך בהם.",
-    disputeResolutionTitle: "יישוב סכסוכים ודין חל",
-    disputeResolutionText: "תנאים אלה ייקבעו ויפורשו בהתאם לחוקי [PLACEHOLDER: סמכות שיפוט]. כל מחלוקת הנובעת מתנאים אלה או הקשורה להם תוגש לסמכות השיפוט הבלעדית של בתי המשפט של [PLACEHOLDER: סמכות שיפוט].",
     changesToTermsTitle: "שינויים בתנאים אלה",
-    changesToTermsText: "אנו שומרים לעצמנו את הזכות לשנות או להחליף תנאים אלה בכל עת. אם השינוי מהותי, נודיע לפחות [PLACEHOLDER: תקופת הודעה, למשל 30 יום] לפני כניסת התנאים החדשים לתוקף. מה נחשב שינוי מהותי ייקבע לפי שיקול דעתנו הבלעדי.",
-    effectiveDateTitle: "תאריך תחילה",
-    effectiveDateText: "תאריך תחילה: [PLACEHOLDER: תאריך]",
-    contactTitle: "צור קשר",
-    contactText: "לשאלות בנוגע לתנאים אלה, אנא צור קשר בכתובת [PLACEHOLDER: אימייל או כתובת ליצירת קשר]."
+    changesToTermsText: "אנו שומרים לעצמנו את הזכות לשנות או להחליף תנאים אלה בכל עת. מה נחשב שינוי מהותי ייקבע לפי שיקול דעתנו הבלעדי.",
   },
-  legalDraftBanner: "עמוד זה הוא טיוטה בבדיקה משפטית ואינו סופי עדיין.",
   notFound: {
     "title": "404",
     message: "מצטערים, הדף שחיפשת אינו קיים.",
@@ -23327,9 +22919,6 @@ const heTranslation = {
     "disputed": "במחלוקת",
     canceled: "בוטל",
     pending_manual: "ממתין לבדיקה ידנית"
-  },
-  legalReview: {
-    "title": "טיוטה בבדיקה משפטית"
   },
   operator: {
     "title": "מפעיל",
@@ -23713,7 +23302,7 @@ const heTranslation = {
     pendingHint: "בקשתך ממתינה לבדיקה. תוכל לשלוח בקשה חדשה לאחר החלטה.",
     history: "הבקשות שלך",
     operatorNote: "הערת המפעיל",
-    riskDraft: "טקסט טיוטה — ממתין לבדיקה משפטית. Braxel Markets מספקת איתותים בלבד. אנו אינם מנהלים את חשבונך, אינם מחזיקים בכספיך ואינם מבטיחים תוצאה כלשהי. מסחר כרוך בסיכון להפסד.",
+    riskDraft: "Braxel Markets מספקת איתותים בלבד. אנו אינם מנהלים את חשבונך, אינם מחזיקים בכספיך ואינם מבטיחים תוצאה כלשהי. מסחר כרוך בסיכון להפסד.",
     status: {
       "pending": "ממתין",
       in_review: "בבדיקה",
@@ -23816,25 +23405,7 @@ const heTranslation = {
     summary: "תוכנית האיתותים שלך פעילה. אתה מבצע את האיתותים בעצמך בחשבונך שלך, בכלי שתבחר. Braxel אינה מנהלת את חשבונך.",
     checklistTitle: "השלבים הבאים",
     step1Title: "חבר את כלי הביצוע שלך",
-    step1Body: "חבר כלי ביצוע של צד שלישי לחשבון החברה שלך. פעל לפי הוראות הספק; השלבים שלהלן הם דוגמה בלבד.",
-    tools: [
-      {
-        name: "כלי ביצוע א (דוגמה)",
-        steps: [
-          "התקן את הכלי וחבר אותו לחשבון החברה שלך.",
-          "פעל לפי מדריך הספק לחיבור איתותים או webhooks.",
-          "קבע מגבלות סיכון משלך לפני הפעלת האוטומציה."
-        ]
-      },
-      {
-        name: "כלי ביצוע ב (דוגמה)",
-        steps: [
-          "צור חשבון אצל הספק.",
-          "חבר את חשבון החברה לפי הוראות הספק.",
-          "אשר כל איתות לפני ביצועו, אם תרצה."
-        ]
-      }
-    ],
+    step1Body: "חבר כלי ביצוע של צד שלישי לחשבון החברה שלך. פעל לפי הוראות הספק.",
     step2Title: "איך מגיעים האיתותים",
     step2Body: "האיתותים מפורסמים בפאנל ונשלחים לכלי שבחרת. אתה מחליט אם לפעול לפי כל אחד. שום דבר אינו מבוצע ללא ההגדרה שלך.",
     step3Title: "אזהרת סיכון",

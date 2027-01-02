@@ -432,15 +432,16 @@ check("tradovate tracks connection started", /tradovate_connection_started/.test
 check("tradovate tracks connection completed", /tradovate_connection_completed/.test(connectPanel));
 
 // ---------------------------------------------------------------------------
-section("[10] Legal and owner placeholders are explicit");
+section("[10] Legal pages carry no internal notes or placeholders");
 const disclaimer = read("src/pages/Disclaimer.tsx");
 check("risk page uses Phase 1 additions", /PHASE1\.legal\.riskAdditions/.test(disclaimer));
-check("risk page renders owner placeholders", /LegalOwnerPlaceholders/.test(disclaimer));
-check("terms renders owner placeholders", /LegalOwnerPlaceholders/.test(read("src/pages/Terms.tsx")));
-check("privacy renders owner placeholders", /LegalOwnerPlaceholders/.test(read("src/pages/Privacy.tsx")));
-const placeholders = read("src/components/LegalOwnerPlaceholders.tsx");
-check("placeholders are labelled", /OWNER CONFIRMATION REQUIRED/.test(placeholders));
-check("legal entity is not invented", !/registration number:\s*[0-9]/i.test(placeholders));
+const legalPages = disclaimer + read("src/pages/Terms.tsx") + read("src/pages/Privacy.tsx") + read("src/pages/Accounts.tsx") + read("src/components/PlanActiveChecklist.tsx");
+check("no legal/dashboard page renders owner placeholders", !/LegalOwnerPlaceholders|legalDraftBanner/i.test(legalPages));
+check("owner-placeholder component is removed", !existsSync(join(root, "src/components/LegalOwnerPlaceholders.tsx")));
+const i18nSource = read("src/i18n.ts");
+check("no placeholder tokens in any locale", !/\[PLACEHOLDER|OWNER CONFIRMATION REQUIRED|legalDraftBanner|ownerPlaceholders|legalReview/i.test(i18nSource + content));
+check("no placeholder tokens in pages", !/OWNER CONFIRMATION REQUIRED|\[PLACEHOLDER|legalDraftBanner/i.test(legalPages));
+check("legal entity is not invented", !/registration number:\s*[0-9]/i.test(content));
 check("no performance statistic is invented", !/\d+% (profit|return|win)/i.test(content));
 
 // ---------------------------------------------------------------------------
