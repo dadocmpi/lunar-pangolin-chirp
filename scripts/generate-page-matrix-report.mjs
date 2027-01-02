@@ -33,7 +33,7 @@ overflow.
 `;
 
 for (const r of rows) {
-  md += `| ${r.label} | \`${r.path}\` | ${r.access} | ${status(r.matchesDesktop)} | ${status(r.matchesMobile)} | ${status(r.languagesOk)} | [PNG](${r.desktopShot}) | [PNG](${r.mobileShot}) |\n`;
+  md += `| ${r.label} | \`${r.path}\` | ${r.access} | ${status(r.matchesDesktop)} | ${status(r.matchesMobile)} | ${status(r.languagesOk)} | [PNG](${r.desktopShot.replace("docs/", "")}) | [PNG](${r.mobileShot.replace("docs/", "")}) |\n`;
 }
 
 const bad = rows.filter((r) => !(r.matchesDesktop && r.matchesMobile && r.languagesOk));
@@ -50,8 +50,8 @@ md += `\n## Design-token audit\n\n${json.tokenAudit.ok
   ? "No legacy gold/panel tokens in page-owned files (frozen home components are the reference)."
   : `Legacy tokens remaining in: ${json.tokenAudit.files.join(", ")}`}
 
-Screenshots: \`docs/assets/verification/*-desktop.png\` / \`*-mobile.png\`.
-Machine-readable report: \`docs/qa/page-matrix.json\`.
+Screenshots: \`assets/verification/*-desktop.png\` / \`*-mobile.png\`.
+Machine-readable report: \`qa/page-matrix.json\`.
 `;
 
 fs.writeFileSync("docs/design-verification.md", md);
