@@ -47,7 +47,7 @@ const Accounts = () => {
           <p className="t-body text-slate-400 leading-relaxed mb-4">{t('accounts.disabledProvider')}</p>
           <p className="t-body text-slate-400 leading-relaxed mb-8">{t('accounts.affiliateNotice')}</p>
           <Link to="/contact?topic=access">
-            <Button className="t-label bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-10 h-14 font-black uppercase tracking-[0.2em]">
+            <Button className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none px-10 h-14 font-black uppercase tracking-[0.2em]">
               {t('accounts.disabledCta')}
             </Button>
           </Link>
@@ -58,13 +58,13 @@ const Accounts = () => {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
       <section dir="auto" className="relative pt-[160px] pb-16 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-6 md:px-8">
           <div className="max-w-3xl">
-            <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('accounts.badge')}</span>
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">{t('accounts.badge')}</span>
             <h1 className="t-hero font-serif font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">
               {t('accounts.title')}
             </h1>
@@ -77,8 +77,8 @@ const Accounts = () => {
 
       <div className="container mx-auto px-6 md:px-8 py-20 space-y-16" dir="auto">
         {/* Affiliate disclosure — always visible. */}
-        <div className="p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/5 flex items-start gap-4">
-          <ShieldAlert className="text-[#D4AF37] shrink-0 mt-0.5" size={20} aria-hidden="true" />
+        <div className="p-6 border border-[#C5A059]/30 bg-[#C5A059]/5 flex items-start gap-4">
+          <ShieldAlert className="text-[#C5A059] shrink-0 mt-0.5" size={20} aria-hidden="true" />
           <p className="t-body text-slate-300 leading-relaxed">{t('accounts.affiliateNotice')}</p>
         </div>
 
@@ -99,8 +99,8 @@ const Accounts = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-white/5">
               {config.firms.map((firm) => (
                 <div key={firm.id} className="p-10 bg-[#080B12] flex flex-col items-start">
-                  <div className="w-12 h-12 bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mb-6">
-                    <CreditCard size={22} className="text-[#D4AF37]" />
+                  <div className="w-12 h-12 bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center mb-6">
+                    <CreditCard size={22} className="text-[#C5A059]" />
                   </div>
                   <h3 className="t-card font-black uppercase tracking-tight text-white mb-3">{firm.name}</h3>
                   <p className="t-body text-slate-400 leading-relaxed mb-8">{t('accounts.firmBody')}</p>
@@ -111,7 +111,7 @@ const Accounts = () => {
                     rel="sponsored noopener noreferrer"
                     className="mt-auto"
                   >
-                    <Button className="t-label bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]">
+                    <Button className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-14 px-8 font-black uppercase tracking-[0.2em]">
                       {t('accounts.buyCta', { firm: firm.name })}
                       <ArrowUpRight size={16} className="ms-2" />
                     </Button>
@@ -125,10 +125,10 @@ const Accounts = () => {
         {/* Signals plan */}
         {config.enabled && (
           <section className="p-10 border border-white/10 bg-[#080B12]">
-            <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-3 block">{t('accounts.planEyebrow')}</span>
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-3 block">{t('accounts.planEyebrow')}</span>
             <h2 className="t-section font-black uppercase tracking-tighter mb-4">
               {config.plan.name}
-              {planPrice && <span className="text-[#D4AF37] ms-4">{planPrice}<span className="t-small text-slate-400">{t('accounts.perMonth')}</span></span>}
+              {planPrice && <span className="text-[#C5A059] ms-4">{planPrice}<span className="t-small text-slate-400">{t('accounts.perMonth')}</span></span>}
             </h2>
             <p className="t-body text-slate-400 leading-relaxed max-w-2xl">{t('accounts.planBody')}</p>
           </section>
@@ -141,7 +141,7 @@ const Accounts = () => {
             {steps.map((step, i) => (
               <div key={i} className="p-10 bg-[#080B12] relative">
                 <span className="t-hero absolute top-8 end-8 font-serif font-black text-white/[0.04]">0{i + 1}</span>
-                <div className="text-[#D4AF37] mb-6">{step.icon}</div>
+                <div className="text-[#C5A059] mb-6">{step.icon}</div>
                 <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{step.title}</h3>
                 <p className="t-body text-slate-400 leading-relaxed">{step.body}</p>
               </div>
@@ -154,7 +154,7 @@ const Accounts = () => {
           <h2 className="t-section font-serif font-bold uppercase tracking-tighter mb-6">{t('accounts.ctaTitle')}</h2>
           <p className="t-body text-slate-400 leading-relaxed max-w-xl mx-auto mb-10">{t('accounts.ctaBody')}</p>
           <Link to="/dashboard">
-            <Button className="t-small bg-[#D4AF37] hover:bg-[#C9A227] text-black rounded-none px-12 h-16 font-black uppercase tracking-[2px]">
+            <Button className="t-small bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none px-12 h-16 font-black uppercase tracking-[2px]">
               {t('accounts.ctaButton')}
             </Button>
           </Link>

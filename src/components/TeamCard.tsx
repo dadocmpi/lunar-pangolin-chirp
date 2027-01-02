@@ -12,7 +12,7 @@ interface TeamCardProps {
 const TeamCard = ({ name, role, bio, photo }: TeamCardProps) => {
   return (
     <div className="p-12 bg-[#080B12] flex flex-col items-center text-center hover:bg-white/[0.02] transition-all group">
-      <div className="w-40 h-40 mb-8 rounded-full overflow-hidden bg-white/5 border border-white/10 group-hover:border-[#D4AF37]/40 transition-all">
+      <div className="w-40 h-40 mb-8 rounded-full overflow-hidden bg-white/5 border border-white/10 group-hover:border-[#C5A059]/40 transition-all">
         {photo ? (
           <img 
             src={photo} 
@@ -27,12 +27,12 @@ const TeamCard = ({ name, role, bio, photo }: TeamCardProps) => {
             }}
           />
         ) : null}
-        <div className="t-hero avatar-fallback hidden w-full h-full flex items-center justify-center text-[#D4AF37] font-serif font-bold">
+        <div className="t-hero avatar-fallback hidden w-full h-full flex items-center justify-center text-[#C5A059] font-serif font-bold">
           {name.split(' ').map(n => n[0]).join('')}
         </div>
       </div>
       <h3 className="t-card font-bold uppercase tracking-[0.15em] mb-2 text-white">{name}</h3>
-      <p className="t-label font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-6">{role}</p>
+      <p className="t-label font-bold uppercase tracking-[0.2em] text-[#C5A059] mb-6">{role}</p>
       <p className="t-body text-slate-400 leading-relaxed max-w-xs">{bio}</p>
     </div>
   );
