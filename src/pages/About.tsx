@@ -11,12 +11,12 @@ const About = () => {
   useDocumentMeta('about');
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-black text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
       <section dir="auto" className="relative pt-[140px] pb-20 border-b border-white/5 bg-[linear-gradient(135deg,#000000_0%,#0a0e27_100%)]">
         <div className="container mx-auto px-8">
           <div className="max-w-3xl animate-fadeInUp">
-            <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
+            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.5em] mb-4 block">{t('about.badge')}</span>
             <h1 className="t-hero font-serif font-bold leading-[1.1] mb-6 tracking-[-0.03em] uppercase">
               {t('about.title')} <br />
               <span className="text-white">{t('about.subtitle')}</span>
@@ -28,7 +28,7 @@ const About = () => {
         </div>
       </section>
 
-      <div className="container mx-auto px-8 py-24 space-y-24" dir="auto">
+      <div className="container mx-auto px-8 py-[var(--section-space)] space-y-24" dir="auto">
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/5 border border-white/5 overflow-hidden">
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
             <h2 className="t-section font-serif font-bold tracking-tighter mb-8 uppercase">{t('about.historyTitle')}</h2>
@@ -41,7 +41,7 @@ const About = () => {
           </div>
           <div className="p-12 md:p-16 bg-[#080B12] flex flex-col justify-center">
             <div className="flex items-start gap-4">
-              <Info className="text-[#D4AF37] shrink-0 mt-1" size={22} aria-hidden="true" />
+              <Info className="text-[#C5A059] shrink-0 mt-1" size={22} aria-hidden="true" />
               <p className="t-body text-slate-300 leading-relaxed">{t('truth.body')}</p>
             </div>
           </div>
@@ -54,7 +54,7 @@ const About = () => {
             { icon: <Shield size={32} />, title: t('about.values.values'), desc: t('about.values.valuesDesc') },
           ].map((item, i) => (
             <div key={i} className="p-12 bg-[#080B12] flex flex-col items-center text-center hover:bg-white/[0.02] transition-all group">
-              <div className="text-[#D4AF37] mb-8 group-hover:scale-110 transition-transform">{item.icon}</div>
+              <div className="text-[#C5A059] mb-8 group-hover:scale-110 transition-transform">{item.icon}</div>
               <h3 className="t-card font-bold uppercase tracking-[3px] mb-4 text-white">{item.title}</h3>
               <p className="t-body text-slate-400 leading-relaxed">{item.desc}</p>
             </div>

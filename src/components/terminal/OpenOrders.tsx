@@ -76,7 +76,7 @@ const OpenOrders = ({
                   <td className="t-small py-3 text-end tabular-nums text-slate-300">
                     {formatPrice(o.price ?? o.stopPrice, locale)}
                   </td>
-                  <td className="t-label py-3 font-bold uppercase tracking-widest text-[#D4AF37]">
+                  <td className="t-label py-3 font-bold uppercase tracking-widest text-[#C5A059]">
                     {t(`terminal.orderStatus.${o.ordStatus}`, { defaultValue: o.ordStatus })}
                   </td>
                   <td className="t-small py-3 text-slate-400">

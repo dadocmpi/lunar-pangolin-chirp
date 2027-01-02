@@ -217,7 +217,7 @@ const ResetPassword = () => {
             </p>
             <Button
               onClick={() => navigate('/login', { replace: true })}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em]"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em]"
             >
               {t('authCallback.goToLogin')}
             </Button>
@@ -265,7 +265,7 @@ const ResetPassword = () => {
             <Button
               type="submit"
               disabled={saving}
-              className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+              className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
             >
               {saving ? <Loader2 className="animate-spin" /> : (
                 <span className="inline-flex items-center gap-2">

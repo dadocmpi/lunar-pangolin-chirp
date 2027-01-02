@@ -36,6 +36,7 @@ import {
   type TransactionalTemplateKey,
 } from "../emailTemplates.ts";
 import { sendUserEmail } from "../userEmail.ts";
+import { resolveEmailLocale } from "../emailLocale.ts";
 
 // The Supabase client type differs between the versions pinned by different
 // Edge Functions (2.45.0 vs 2.99.0). This helper is deliberately version
@@ -504,6 +505,7 @@ export async function setActivationStatus(args: {
 interface CustomerIdentity {
   email: string | null;
   firstName: string;
+  locale: string;
 }
 
 async function loadCustomer(
@@ -512,6 +514,7 @@ async function loadCustomer(
 ): Promise<CustomerIdentity> {
   let email: string | null = null;
   let firstName = "";
+  let locale: unknown = "en";
   try {
     const { data } = await admin.auth.admin.getUserById(userId);
     email = data?.user?.email ?? null;
@@ -519,6 +522,8 @@ async function loadCustomer(
     if (typeof meta.full_name === "string") {
       firstName = meta.full_name.trim().split(/\s+/)[0] ?? "";
     }
+    if (typeof meta.language === "string" && meta.language) locale = meta.language;
+    else if (typeof meta.locale === "string" && meta.locale) locale = meta.locale;
   } catch (err) {
     console.error("customer_identity_failed", {
       error: err instanceof Error ? err.message : String(err),
@@ -539,7 +544,7 @@ async function loadCustomer(
   } catch {
     // A missing profile must not block the email.
   }
-  return { email, firstName: firstName || "there" };
+  return { email, firstName: firstName || "there", locale: resolveEmailLocale(locale) };
 }
 
 function supportEmail(): string {
@@ -567,6 +572,7 @@ function contextFor(
   return {
     firstName: customer.firstName,
     planName: args.planName,
+    locale: customer.locale,
     amountFormatted: args.amountFormatted,
     method: args.method,
     reference: args.reference,
@@ -595,6 +601,7 @@ async function deliver(
     footnote: template.footnote,
     idempotencyKey,
     templateKey: template.templateKey,
+    locale: template.locale,
   });
 }
 

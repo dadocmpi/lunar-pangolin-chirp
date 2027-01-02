@@ -127,7 +127,7 @@ export const PHASE1 = {
     ],
     pricingTitle: "Early-access pricing",
     pricingBody:
-      "Plans are monthly software/access subscriptions quoted in USD. Paid checkout is disabled unless the owner confirms that the subscription is legally and operationally approved. Until then, every plan CTA opens an access request.",
+      "Plans are monthly software/access subscriptions quoted in USD. Paid checkout is not open yet; every plan CTA opens an access request.",
     cta: "Request Early Access",
     plansCta: "View Plans",
   },
@@ -142,16 +142,16 @@ export const PHASE1 = {
     billingValue: "Monthly, in USD",
     availabilityLabel: "Availability",
     availabilityValue:
-      "Available during onboarding. Paid checkout is disabled unless the owner approves the software subscription.",
+      "Available during onboarding.",
     cancellationLabel: "Cancellation",
     cancellationValue:
-      "Contact support to cancel. Cancellation terms are pending final legal confirmation.",
+      "Contact support to cancel.",
     refundsLabel: "Refunds",
     refundsValue:
-      "Refund terms are pending final legal confirmation. No refund is promised on this page.",
+      "No refund is promised.",
     renewalLabel: "Renewal",
     renewalValue:
-      "Monthly renewal while the subscription is active. Renewal terms are pending final legal confirmation.",
+      "Monthly renewal while the subscription is active.",
     eligibilityLabel: "Eligibility",
     eligibilityValue:
       "Adults (18+) who can lawfully use trading software in their jurisdiction and who hold an eligible client-owned account with the external provider. Eligibility is confirmed during onboarding.",
@@ -208,10 +208,10 @@ export const PHASE1 = {
       "Braxel cannot guarantee account approval, continued eligibility, payouts or account survival.",
     ],
     noPartnershipClaim:
-      "Braxel does not claim a Lucid partnership, authorization, affiliate relationship or integration unless the owner has verified and approved it.",
+      "Braxel does not claim a Lucid partnership, authorization, affiliate relationship or integration.",
     relationshipStatusTitle: "Provider relationship status",
     relationshipStatusConfirmed:
-      "The owner has confirmed a verified provider relationship. Approval details are shown during onboarding.",
+      "A verified provider relationship is confirmed. Details are shown during onboarding.",
     relationshipStatusUnconfirmed:
       "No verified provider relationship is confirmed. Braxel does not claim a partnership or authorization.",
     rulesTitle: "Provider rules and customer responsibility",
@@ -403,11 +403,11 @@ export const PHASE1 = {
       },
       {
         q: "How is billing handled?",
-        a: "Plans are monthly software subscriptions quoted in USD. Paid checkout is disabled unless the owner confirms that billing is legally and operationally approved.",
+        a: "Plans are monthly software subscriptions quoted in USD. Paid checkout is not open yet.",
       },
       {
         q: "Can I cancel?",
-        a: "Contact support to cancel. Cancellation and refund terms are pending final legal confirmation and are shown on the legal pages.",
+        a: "Contact support to cancel.",
       },
       {
         q: "Does Braxel guarantee results?",
@@ -466,18 +466,6 @@ export const PHASE1 = {
   },
 
   legal: {
-    ownerPlaceholders: [
-      "Legal entity name, registration number and registered address",
-      "Regulatory status, licence or exemption, and the jurisdictions served",
-      "Fee, renewal, cancellation and refund definitions",
-      "Custody statement (none in Phase 1) and provider relationships",
-      "KYC/AML policy and whether identity verification applies",
-      "Data controller, retention periods and international transfers",
-      "Affiliate disclosure and any commercial relationships",
-      "Service levels and support hours",
-      "Founder/profile claims and authorisation to publish them",
-      "Final risk wording approved by counsel",
-    ],
     termsAdditions: [
       {
         title: "Phase 1 service description",
@@ -493,7 +481,7 @@ export const PHASE1 = {
       },
       {
         title: "Subscriptions",
-        body: "A plan is a monthly software/access subscription quoted in USD. Paid checkout is disabled unless the owner confirms that the subscription is legally and operationally approved. Renewal, cancellation and refund terms require final legal confirmation.",
+        body: "A plan is a monthly software/access subscription quoted in USD. Paid checkout is not open yet.",
       },
     ],
     privacyAdditions: [

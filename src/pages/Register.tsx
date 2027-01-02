@@ -307,7 +307,7 @@ const Register = () => {
               <Link
                 to="/login"
                 state={{ from, plan }}
-                className="t-label inline-block w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] h-14 leading-[3.5rem] font-black uppercase tracking-[0.2em] transition-all"
+                className="t-label inline-block w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] h-14 leading-[3.5rem] font-black uppercase tracking-[0.2em] transition-all"
               >
                 {t('auth.loginLink')}
               </Link>
@@ -416,7 +416,7 @@ const Register = () => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+                className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
               >
                 {loading ? <Loader2 className="animate-spin" /> : t('auth.btnCreate')}
               </Button>
@@ -433,7 +433,7 @@ const Register = () => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="t-label w-full bg-[#C5A059] hover:bg-[#B08D48] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
+                className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-[#05070A] rounded-none h-14 font-black uppercase tracking-[0.2em] transition-all border-none"
               >
                 {loading ? <Loader2 className="animate-spin" /> : t('signup.finish')}
               </Button>

@@ -3,9 +3,7 @@
 // is approved.
 //
 // The customer executes the signals themselves in their own account, with a
-// third-party tool. Braxel never operates the account. The tool setup content
-// is a PLACEHOLDER (per-tool copy lives in i18n under `planActive.tools.*`);
-// the risk notice is draft text pending legal review.
+// third-party tool. Braxel never operates the account.
 // ============================================================================
 
 import React from "react";
@@ -27,9 +25,6 @@ interface Props {
 const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting }: Props) => {
   const { t } = useTranslation();
   const { config } = useActivationConfig();
-
-  const tools = (t("planActive.tools", { returnObjects: true }) as unknown as Array<{ name: string; steps: string[] }>);
-  const steps = Array.isArray(tools) ? tools : [];
 
   return (
     <div className="space-y-8">
@@ -68,47 +63,28 @@ const PlanActiveChecklist = ({ activation, firmName, onDisconnect, disconnecting
         <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">{t("planActive.checklistTitle")}</h3>
 
         {/* Step 1: connect the execution tool */}
-        <div className="p-6 bg-[#1A1A1A] border border-white/10">
+        <div className="p-6 bg-[#0A0E15] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <Wrench size={16} className="text-[#D4AF37]" />
+            <Wrench size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step1Title")}</p>
           </div>
-          <p className="t-body text-slate-400 leading-relaxed mb-4">{t("planActive.step1Body")}</p>
-          {steps.length > 0 && (
-            <div className="space-y-3">
-              {steps.map((tool, i) => (
-                <div key={i} className="p-4 bg-white/[0.02] border border-white/5">
-                  <p className="t-label font-bold uppercase tracking-widest text-[#D4AF37] mb-2">{tool.name}</p>
-                  <ul className="space-y-1.5">
-                    {tool.steps.map((s, j) => (
-                      <li key={j} className="t-body text-slate-400 flex items-start gap-2">
-                        <span className="text-[#D4AF37] mt-0.5">·</span>{s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
+          <p className="t-body text-slate-400 leading-relaxed">{t("planActive.step1Body")}</p>
         </div>
 
         {/* Step 2: how the signals arrive */}
-        <div className="p-6 bg-[#1A1A1A] border border-white/10">
+        <div className="p-6 bg-[#0A0E15] border border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <Radio size={16} className="text-[#D4AF37]" />
+            <Radio size={16} className="text-[#C5A059]" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step2Title")}</p>
           </div>
           <p className="t-body text-slate-400 leading-relaxed">{t("planActive.step2Body")}</p>
         </div>
 
-        {/* Step 3: risk notice (draft) */}
+        {/* Step 3: risk notice */}
         <div className="p-6 border border-yellow-900/30 bg-yellow-950/10">
           <div className="flex items-center gap-3 mb-3">
             <ShieldAlert size={16} className="text-yellow-400" />
             <p className="t-label font-bold uppercase tracking-widest text-white">{t("planActive.step3Title")}</p>
-          </div>
-          <div className="t-label mb-3 p-2 border border-yellow-700/40 bg-yellow-950/20 text-yellow-300 font-bold uppercase tracking-widest">
-            {t("legalDraftBanner")}
           </div>
           <p className="t-body text-slate-400 leading-relaxed">{t("planActive.step3Body")}</p>
         </div>

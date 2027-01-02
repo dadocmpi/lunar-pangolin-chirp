@@ -73,7 +73,7 @@ const ProfileHeader = ({
             aria-label={t("accountsPage.nav.profile")}
             className="group flex h-10 items-center gap-2 rounded-full border border-white/10 bg-[#0A0E15] pe-2.5 ps-1 outline-none transition-colors hover:border-[#C5A059]/40 focus-visible:ring-2 focus-visible:ring-[#C5A059]"
           >
-            <span className="t-small relative flex h-8 w-8 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] font-black text-[#E4C980]">
+            <span className="t-small relative flex h-8 w-8 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0A0E15] font-black text-[#E4C980]">
               {badge || <UserRound size={14} aria-hidden="true" />}
               <span
                 aria-hidden="true"
@@ -94,7 +94,7 @@ const ProfileHeader = ({
         >
           <div className="border-b border-white/10 px-4 py-4">
             <div className="flex items-center gap-3">
-              <span className="t-small flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0C111A] font-black text-[#E4C980]">
+              <span className="t-small flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#0A0E15] font-black text-[#E4C980]">
                 {badge || <UserRound size={15} aria-hidden="true" />}
               </span>
               <div className="min-w-0">

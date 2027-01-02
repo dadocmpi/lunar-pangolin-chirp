@@ -9,6 +9,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import {
   Archive,
   CheckCircle2,
@@ -82,6 +83,7 @@ function formatAmount(cents: number | null, currency: string | null): string {
 }
 
 const OperatorArchive = () => {
+  useDocumentMeta("operatorArchive", { noIndex: true });
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -279,7 +281,7 @@ const OperatorArchive = () => {
           </Link>
         </div>
 
-        <div className="mb-6 grid gap-4 border border-white/10 bg-[#0C0F16] p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end">
+        <div className="mb-6 grid gap-4 border border-white/10 bg-[#0A0E15] p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end">
           <label className="space-y-1">
             <span className="t-label block font-black uppercase tracking-widest text-slate-400">
               {t("operatorArchive.userIdLabel")}
@@ -426,7 +428,7 @@ const OperatorArchive = () => {
           </div>
         )}
 
-        <div className="mt-10 border border-white/10 bg-[#0C0F16] p-5">
+        <div className="mt-10 border border-white/10 bg-[#0A0E15] p-5">
           <h2 className="t-section font-black uppercase tracking-[0.25em] text-white">
             {t("operatorArchive.confirmTitle")}
           </h2>

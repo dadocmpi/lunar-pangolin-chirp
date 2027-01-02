@@ -66,6 +66,8 @@ dist-ssr
 *.png
 !.public/
 !docs/assets/*.png
+!docs/assets/verification/
+!docs/assets/verification/*.png
 
 # Mock-build output used by the QA scripts
 dist-mock

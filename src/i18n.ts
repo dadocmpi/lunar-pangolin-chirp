@@ -128,7 +128,6 @@ const enTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -181,7 +180,7 @@ const enTranslation = {
     },
     summary: {
       total: "Total accounts",
-      active: "Active accounts",
+      "active": "Active accounts",
       review: "Under review",
       integrations: "Connected integrations"
     },
@@ -207,7 +206,7 @@ const enTranslation = {
       language: "Language",
       edit: "Edit profile",
       kyc: {
-        pending: "Verification not submitted",
+        "pending": "Verification not submitted",
         submitted: "Verification in review",
         approved: "Verified",
         rejected: "Verification rejected"
@@ -220,8 +219,8 @@ const enTranslation = {
       "title": "Your accounts",
       "subtitle": "A high-level view of your accounts and the sections of your portal.",
       total: "Total accounts",
-      active: "Active",
-      pending: "In progress",
+      "active": "Active",
+      "pending": "In progress",
       attention: "Needs attention",
       totalPaid: "Total paid",
       viewAccounts: "View all accounts",
@@ -236,7 +235,7 @@ const enTranslation = {
       "emptyBody": "Choose a plan to begin your Braxel onboarding.",
       browsePlans: "View plans",
       loading: "Loading your accounts",
-      retry: "Try again",
+      "retry": "Try again",
       refresh: "Refresh status",
       details: "Details",
       viewAccount: "Open account",
@@ -250,7 +249,7 @@ const enTranslation = {
       payment_submitted: "Payment submitted",
       payment_reviewed: "Payment reviewed",
       payment_confirmed: "Payment confirmed",
-      activation_pending: "Activation pending",
+      "activation_pending": "Activation pending",
       activation_in_review: "Activation in review",
       account_activated: "Account activated",
       integration_connected: "Integration connected"
@@ -260,7 +259,7 @@ const enTranslation = {
     },
     activationStatus: {
       not_started: "Not started",
-      pending: "Pending activation",
+      "pending": "Pending activation",
       in_review: "In review",
       activated: "Activated",
       rejected: "Rejected",
@@ -269,7 +268,7 @@ const enTranslation = {
     },
     integrationStatus: {
       not_connected: "Not connected",
-      pending: "Connection pending",
+      "pending": "Connection pending",
       connected: "Connected",
       read_only: "Read-only",
       unavailable: "Unavailable",
@@ -409,10 +408,10 @@ const enTranslation = {
     detailsSaved: "Details saved successfully."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Manual review",
         notice: "This method is handled by manual review. After you send the payment, submit the reference below so our team can verify it. Submitting does not confirm the payment.",
-        noDestination: "Crypto payment is currently handled by manual review. Contact support for the current payment instructions.",
+        "noDestination": "Crypto payment is currently handled by manual review. Contact support for the current payment instructions.",
         referenceLabel: "Transaction or reference ID (optional)",
         referencePlaceholder: "e.g. transaction hash or transfer reference",
         noteLabel: "Note (optional)",
@@ -439,8 +438,8 @@ const enTranslation = {
       methodsDesc: "Choose how you want to pay. Availability depends on your country, currency and payment provider.",
       copy: "Copy",
       confirmedCta: "Continue to onboarding",
-      retry: "Try again",
-      contactSupport: "Contact support",
+      "retry": "Try again",
+      "contactSupport": "Contact support",
       configUnavailable: "Payment availability could not be loaded. The provider will confirm availability when you continue.",
       serverTruthNote: "Plan, price, currency and payment status are confirmed by the server. A browser redirect never grants access.",
       methods: {
@@ -463,41 +462,41 @@ const enTranslation = {
         pendingTitle: "Awaiting your transfer",
         pendingDesc: "Send the amount shown to the address above. Access is granted only after the payment is verified on-chain.",
         networkLabel: "Network",
-        destinationLabel: "Destination address",
-        confirmationsLabel: "Confirmations",
+        "destinationLabel": "Destination address",
+        "confirmationsLabel": "Confirmations",
         expiryLabel: "Expires at",
-        amountToSendLabel: "Amount to send",
-        requiredConfirmationsLabel: "Required confirmations",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Payment verification",
-        verificationDefault: "Our team verifies the transfer before your plan is activated."
+        "amountToSendLabel": "Amount to send",
+        "requiredConfirmationsLabel": "Required confirmations",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated."
       },
       bank: {
         settlementNote: "Bank transfers can take one to three business days to settle. Access is granted only after the transfer is verified.",
-        destinationMissing: "Bank transfer is currently handled by manual review. Contact support for the current payment instructions.",
-        paymentLinkLabel: "Wise payment link",
-        recipientLabel: "Recipient",
-        referenceInstructionsLabel: "Reference instructions",
+        "destinationMissing": "Bank transfer is currently handled by manual review. Contact support for the current payment instructions.",
+        "paymentLinkLabel": "Wise payment link",
+        "recipientLabel": "Recipient",
+        "referenceInstructionsLabel": "Reference instructions",
         createInstruction: "Get transfer instructions",
         pendingTitle: "Awaiting your transfer",
         pendingDesc: "Send the amount shown with the reference above. Each transfer is verified manually, so access may take a little longer.",
         notPaidNotice: "Generating these instructions does not mark the payment as paid.",
         expiryLabel: "Expires at",
-        amountToSendLabel: "Amount to send",
-        verificationLabel: "Payment verification",
-        verificationDefault: "Our team verifies the transfer before your plan is activated."
+        "amountToSendLabel": "Amount to send",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated."
       },
       notices: {
-        confirmed: "Payment confirmed by the server. You can continue to onboarding.",
-        pending: "Payment registered. We are waiting for the provider to confirm it.",
+        "confirmed": "Payment confirmed by the server. You can continue to onboarding.",
+        "pending": "Payment registered. We are waiting for the provider to confirm it.",
         webhookDelayed: "Payment received. We are waiting for the provider confirmation; this page updates automatically.",
-        failed: "The payment failed or was rejected. No access was granted. You can try again.",
-        expired: "This checkout session expired. Start a new checkout to continue.",
-        manualReview: "This payment requires manual review. Our team will verify it before granting access."
+        "failed": "The payment failed or was rejected. No access was granted. You can try again.",
+        "expired": "This checkout session expired. Start a new checkout to continue.",
+        "manualReview": "This payment requires manual review. Our team will verify it before granting access."
       },
       errors: {
         generic: "We could not start the payment. Please try again.",
-        manualReview: "This payment is handled by manual review. Contact support for the current payment instructions.",
+        "manualReview": "This payment is handled by manual review. Contact support for the current payment instructions.",
         providerUnavailable: "This payment method is not available right now. Choose another method or contact support.",
         rateLimited: "Too many attempts. Please wait a moment and try again.",
         "duplicateCheckout": "A checkout for this plan is already in progress. Check its status before starting another.",
@@ -1067,18 +1066,6 @@ const enTranslation = {
     badgeLegal: "LEGAL",
     termsTitle: "TERMS OF SERVICE"
   },
-  faq: {
-    "title": "FREQUENTLY ASKED QUESTIONS",
-    badge: "FAQ",
-    q1: "Does Braxel trade on my behalf?",
-    a1: "No. Braxel provides signals, tools and onboarding support. You place your own trades in your own account.",
-    q2: "Does Braxel hold my money?",
-    a2: "No. Braxel does not hold, manage, custody or guarantee customer funds. Access fees are processed by third-party providers only when payments are enabled.",
-    q3: "What is Managed Capital?",
-    a3: "Managed Capital is an account-size reference tier used to describe a plan. It is not money held or managed by Braxel.",
-    q4: "Can I cancel?",
-    a4: "Contact support to discuss cancellation. Refund and cancellation terms are still pending legal confirmation and are shown on the legal pages."
-  },
   dashboard: {
     loading: "Loading…",
     dismissBanner: "Dismiss reminder",
@@ -1365,8 +1352,8 @@ const enTranslation = {
     reference: "Application reference"
   },
   checkoutSuccess: {
-    checkAgain: "Check payment again",
-    checkAgainNote: "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
+    "checkAgain": "Check payment again",
+    "checkAgainNote": "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
     verifying: "Verifying payment…",
     backToPricing: "Back to pricing",
     couldNotVerify: "We could not verify your payment yet",
@@ -1378,7 +1365,7 @@ const enTranslation = {
     applicationId: "Application ID",
     securityNotice: "Access is activated automatically once the payment provider confirms your payment. A bank transfer is confirmed manually by our team.",
     goToDashboard: "Go to dashboard",
-    contactSupport: "Contact support",
+    "contactSupport": "Contact support",
     verifyingBadge: "Verifying",
     paymentReceived: "Payment received. We are verifying the payment.",
     beingVerified: "Your payment is being verified. This page will update automatically once your payment is confirmed. Do not close this window.",
@@ -1394,18 +1381,10 @@ const enTranslation = {
     useOfInfoText: "We use the information to manage your account, respond to support requests and send service updates. We do not sell your personal data.",
     securityTitle: "Security",
     securityText: "We implement rigorous security measures to protect against unauthorized access, alteration, or destruction of your personal data.",
-    legalBasisTitle: "Legal Basis for Processing",
-    legalBasisText: "Our legal basis for processing your personal data is [PLACEHOLDER: legal basis, e.g., consent, legitimate interest, contractual necessity].",
-    retentionTitle: "Data Retention Period",
-    retentionText: "We retain your personal data for [PLACEHOLDER: retention period] unless a longer period is required by law.",
-    thirdPartiesTitle: "Third Parties and Processors",
-    thirdPartiesText: "We may share your data with trusted third-party service providers such as [PLACEHOLDER: list of processors, e.g., payment processors, cloud hosting, email services] solely for the purposes outlined in this policy.",
     userRightsTitle: "Your Rights",
-    userRightsText: "Under applicable data protection laws such as the LGPD (Brazil) and GDPR (EU), you have the right to access, rectify, delete, and port your personal data, as well as to object to or restrict processing. To exercise these rights, please contact us at [PLACEHOLDER: contact for rights requests].",
+    userRightsText: "Under applicable data protection laws such as the LGPD (Brazil) and GDPR (EU), you have the right to access, rectify, delete, and port your personal data, as well as to object to or restrict processing.",
     cookiesTitle: "Cookies and Similar Technologies",
     cookiesText: "This website uses browser storage (localStorage) for language and session preferences. It does not use advertising cookies.",
-    contactTitle: "Contact and Data Protection Officer",
-    contactText: "For questions about this Privacy Policy or our data practices, please contact our Data Protection Officer at [PLACEHOLDER: DPO email or contact]."
   },
   disclaimerPage: {
     "title": "Financial Disclaimer",
@@ -1423,7 +1402,7 @@ const enTranslation = {
     pastPerformanceTitle: "Past Performance Not Indicative",
     pastPerformanceText: "Any historical performance shown is for illustrative purposes only and does not guarantee future results.",
     notLicensedTitle: "Regulatory Status",
-    notLicensedText: "Braxel Markets is not currently represented as a licensed or regulated financial institution in [PLACEHOLDER: jurisdiction]. Please verify the regulatory status applicable to your location.",
+    notLicensedText: "Braxel Markets is not currently represented as a licensed or regulated financial institution. Please verify the regulatory status applicable to your location.",
     noCapitalProtectionTitle: "No Principal Protection Guarantee",
     noCapitalProtectionText: "We do not offer any principal protection or guarantee against losses.",
     algorithmicRisksTitle: "Algorithmic/Automated Trading Risks",
@@ -1433,8 +1412,6 @@ const enTranslation = {
   },
   termsPage: {
     "title": "Terms of Service",
-    entityTitle: "Contracting Entity",
-    entityText: "[Legal Entity Name, Registration Number, Jurisdiction]",
     descriptionTitle: "Service Description",
     descriptionText: "Braxel Markets provides trading signals, account tools and onboarding support for self-directed traders.",
     feesTitle: "Fees and Payments",
@@ -1442,19 +1419,12 @@ const enTranslation = {
     eligibilityTitle: "Eligibility",
     eligibilityText: "Our services are available to individuals and entities that are at least 18 years old and comply with applicable identity verification requirements where required.",
     accountTerminationTitle: "Account Termination",
-    accountTerminationText: "Either party may terminate the account upon [PLACEHOLDER: notice period, e.g., 30 days] written notice. Braxel Markets may terminate immediately for breach of terms, illegal activity, or regulatory requirements.",
+    accountTerminationText: "Braxel Markets may terminate immediately for breach of terms, illegal activity, or regulatory requirements.",
     limitationOfLiabilityTitle: "Limitation of Liability",
     limitationOfLiabilityText: "To the maximum extent permitted by law, Braxel Markets shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, use, goodwill, or other intangible losses, resulting from your access to or use of our services.",
-    disputeResolutionTitle: "Dispute Resolution and Governing Law",
-    disputeResolutionText: "These Terms shall be governed by and construed in accordance with the laws of [PLACEHOLDER: jurisdiction]. Any dispute arising out of or in connection with these Terms shall be submitted to the exclusive jurisdiction of the courts of [PLACEHOLDER: jurisdiction].",
     changesToTermsTitle: "Changes to These Terms",
-    changesToTermsText: "We reserve the right to modify or replace these Terms at any time. If a revision is material we will provide at least [PLACEHOLDER: notice period, e.g., 30 days] notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.",
-    effectiveDateTitle: "Effective Date",
-    effectiveDateText: "Effective Date: [PLACEHOLDER: date]",
-    contactTitle: "Contact",
-    contactText: "For questions about these Terms, please contact us at [PLACEHOLDER: contact email or address]."
+    changesToTermsText: "We reserve the right to modify or replace these Terms at any time. What constitutes a material change will be determined at our sole discretion.",
   },
-  legalDraftBanner: "This page is a draft under legal review and is not yet final.",
   notFound: {
     "title": "404",
     message: "Sorry, the page you are looking for does not exist.",
@@ -1481,19 +1451,16 @@ const enTranslation = {
     contactCta: "Request access"
   },
   checkoutStatus: {
-    created: "Created",
-    pending: "Awaiting Payment",
-    processing: "Verifying On-Chain",
-    confirmed: "Confirmed",
-    failed: "Failed",
+    "created": "Created",
+    "pending": "Awaiting Payment",
+    "processing": "Verifying On-Chain",
+    "confirmed": "Confirmed",
+    "failed": "Failed",
     rejected: "Rejected",
-    refunded: "Refunded",
-    disputed: "Disputed",
+    "refunded": "Refunded",
+    "disputed": "Disputed",
     canceled: "Canceled",
     pending_manual: "Awaiting Manual Review"
-  },
-  legalReview: {
-    "title": "Draft under legal review"
   },
   operator: {
     "title": "Operator",
@@ -1518,10 +1485,10 @@ const enTranslation = {
       rejection_failed: "Failed to reject the application."
     },
     status: {
-      activation_pending: "Activation pending",
+      "activation_pending": "Activation pending",
       account_active: "Account active",
       rejected: "Rejected",
-      manual_review: "Manual review"
+      "manual_review": "Manual review"
     }
   },
   profitCalculator: {
@@ -1538,6 +1505,26 @@ const enTranslation = {
     disclaimer: "* Disclaimer: Past performance does not guarantee future results. Projections are for illustrative purposes only."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -1577,7 +1564,7 @@ const enTranslation = {
     },
     pricing: {
       "title": "Plans & Access | Braxel Markets",
-      description: "Compare monthly access plans. Managed Capital is an account-size reference tier, not money held by Braxel."
+      description: "Compare monthly access plans."
     },
     about: {
       "title": "About Braxel Markets | Trading Signals & Tools",
@@ -1824,7 +1811,7 @@ const enTranslation = {
     riskTitle: "Risk warning",
     riskBody: "Trading in financial markets involves a substantial risk of loss and is not suitable for all investors. Signals are informational and are not investment advice. You execute every operation yourself, in your own account and at your own risk. Past performance is not indicative of future results.",
     disabledTitle: "Request account access",
-    disabledBody: "The account activation flow is not open right now. You can still request access and we will explain the next step. Provider links appear only when an official affiliate link is configured.",
+    disabledBody: "The account activation flow is not open right now. You can still request access and we will explain the next step.",
     disabledProvider: "Accounts are provided by third-party prop firms. Braxel is a technology and signals provider, not the account provider, and does not hold or manage your funds.",
     disabledCta: "CONTACT US"
   },
@@ -1857,9 +1844,9 @@ const enTranslation = {
     pendingHint: "Your request is awaiting review. You can submit a new one after a decision.",
     history: "Your requests",
     operatorNote: "Operator note",
-    riskDraft: "Draft text — pending legal review. Braxel Markets provides signals only. We do not operate your account, do not hold your funds and do not guarantee any result. Trading involves risk of loss.",
+    riskDraft: "Braxel Markets provides signals only. We do not operate your account, do not hold your funds and do not guarantee any result. Trading involves risk of loss.",
     status: {
-      pending: "Pending",
+      "pending": "Pending",
       in_review: "In review",
       info_requested: "Information needed",
       approved: "Approved",
@@ -1908,7 +1895,7 @@ const enTranslation = {
     },
     statusTitle: "Your account link",
     status: {
-      pending: "Pending review",
+      "pending": "Pending review",
       in_review: "In review",
       info_requested: "Information needed",
       approved: "Approved",
@@ -1960,25 +1947,7 @@ const enTranslation = {
     summary: "Your signals plan is active. You execute the signals yourself in your own account, with a tool of your choice. Braxel does not operate your account.",
     checklistTitle: "Next steps",
     step1Title: "Connect your execution tool",
-    step1Body: "Connect a third-party execution tool to your firm account. Follow the provider's instructions; the steps below are a placeholder.",
-    tools: [
-      {
-        name: "Execution tool A (placeholder)",
-        steps: [
-          "Install the tool and connect it to your firm account.",
-          "Follow the provider's guide to link signals or webhooks.",
-          "Set your own risk limits before enabling automation."
-        ]
-      },
-      {
-        name: "Execution tool B (placeholder)",
-        steps: [
-          "Create an account with the provider.",
-          "Link your firm account using the provider's instructions.",
-          "Confirm each signal before it is executed, if you prefer."
-        ]
-      }
-    ],
+    step1Body: "Connect a third-party execution tool to your firm account. Follow the provider's instructions.",
     step2Title: "How the signals arrive",
     step2Body: "Signals are published in the panel and delivered to your chosen tool. You decide whether to act on each one. Nothing is executed without your setup.",
     step3Title: "Risk warning",
@@ -2035,7 +2004,7 @@ const enTranslation = {
     activationNotStarted: "Not started",
     activationPendingTitle: "Activation pending",
     activationPendingNotice: "Your payment is confirmed. Your account is not active yet — activation is pending review.",
-    created: "Created",
+    "created": "Created",
     updated: "Last updated",
     nextAction: "Next action",
     expiresIn: "Expires in {{time}}",
@@ -2052,19 +2021,19 @@ const enTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Created",
-      pending: "Pending",
-      processing: "Processing",
-      manual_review: "Manual review",
-      confirmed: "Confirmed",
-      activation_pending: "Activation pending",
-      active: "Active",
-      failed: "Failed",
-      expired: "Expired",
-      cancelled: "Cancelled",
-      refunded: "Refunded",
-      disputed: "Disputed",
-      past_due: "Past due",
+      "created": "Created",
+      "pending": "Pending",
+      "processing": "Processing",
+      "manual_review": "Manual review",
+      "confirmed": "Confirmed",
+      "activation_pending": "Activation pending",
+      "active": "Active",
+      "failed": "Failed",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "disputed": "Disputed",
+      "past_due": "Past due",
       suspended: "Suspended",
       disconnected: "Disconnected"
     },
@@ -2136,7 +2105,7 @@ const enTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Manual review submission",
+    "manualReviewSubmission": "Manual review submission",
     "title": "Payments & activations",
     "subtitle": "Review payments, confirm manual transfers and manage activations.",
     refresh: "Refresh",
@@ -2174,7 +2143,7 @@ const enTranslation = {
   errorBoundary: {
     "title": "Something went wrong",
     message: "This page could not be loaded. Please try again.",
-    retry: "Reload page",
+    "retry": "Reload page",
     home: "Back to home"
   },
   truth: {
@@ -2303,7 +2272,6 @@ const ptTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -2356,7 +2324,7 @@ const ptTranslation = {
     },
     summary: {
       total: "Total de contas",
-      active: "Contas ativas",
+      "active": "Contas ativas",
       review: "Em análise",
       integrations: "Integrações conectadas"
     },
@@ -2382,7 +2350,7 @@ const ptTranslation = {
       language: "Idioma",
       edit: "Editar perfil",
       kyc: {
-        pending: "Verificação não enviada",
+        "pending": "Verificação não enviada",
         submitted: "Verificação em análise",
         approved: "Verificado",
         rejected: "Verificação rejeitada"
@@ -2395,8 +2363,8 @@ const ptTranslation = {
       "title": "Suas contas",
       "subtitle": "Uma visão geral das suas contas e das seções do seu portal.",
       total: "Total de contas",
-      active: "Ativas",
-      pending: "Em andamento",
+      "active": "Ativas",
+      "pending": "Em andamento",
       attention: "Precisa de atenção",
       totalPaid: "Total pago",
       viewAccounts: "Ver todas as contas",
@@ -2411,7 +2379,7 @@ const ptTranslation = {
       "emptyBody": "Escolha um plano para criar sua primeira conta Braxel. Sua conta aparecerá aqui assim que o pagamento for registrado.",
       browsePlans: "Ver planos",
       loading: "Carregando suas contas",
-      retry: "Tentar novamente",
+      "retry": "Tentar novamente",
       refresh: "Atualizar status",
       details: "Detalhes",
       viewAccount: "Ver conta",
@@ -2425,7 +2393,7 @@ const ptTranslation = {
       payment_submitted: "Pagamento enviado",
       payment_reviewed: "Pagamento revisado",
       payment_confirmed: "Pagamento confirmado",
-      activation_pending: "Ativação pendente",
+      "activation_pending": "Ativação pendente",
       activation_in_review: "Ativação em análise",
       account_activated: "Conta ativada",
       integration_connected: "Integração conectada"
@@ -2435,7 +2403,7 @@ const ptTranslation = {
     },
     activationStatus: {
       not_started: "Não iniciada",
-      pending: "Ativação pendente",
+      "pending": "Ativação pendente",
       in_review: "Em análise",
       activated: "Ativada",
       rejected: "Rejeitada",
@@ -2444,7 +2412,7 @@ const ptTranslation = {
     },
     integrationStatus: {
       not_connected: "Não conectada",
-      pending: "Conexão pendente",
+      "pending": "Conexão pendente",
       connected: "Conectada",
       read_only: "Somente leitura",
       unavailable: "Indisponível",
@@ -2584,10 +2552,10 @@ const ptTranslation = {
     detailsSaved: "Dados guardados com sucesso."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisão manual",
         notice: "Este método é tratado por revisão manual. Depois de enviar o pagamento, submeta a referência abaixo para a nossa equipa verificar. A submissão não confirma o pagamento.",
-        noDestination: "O pagamento em criptomoedas é atualmente tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "noDestination": "O pagamento em criptomoedas é atualmente tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
         referenceLabel: "ID da transação ou referência (opcional)",
         referencePlaceholder: "ex.: hash da transação ou referência da transferência",
         noteLabel: "Nota (opcional)",
@@ -2614,8 +2582,8 @@ const ptTranslation = {
       methodsDesc: "Escolha como quer pagar. A disponibilidade depende do seu país, da moeda e do prestador de pagamentos.",
       copy: "Copiar",
       confirmedCta: "Continuar para a integração",
-      retry: "Tentar novamente",
-      contactSupport: "Contactar o suporte",
+      "retry": "Tentar novamente",
+      "contactSupport": "Contactar o suporte",
       configUnavailable: "Não foi possível carregar a disponibilidade dos pagamentos. O prestador confirmará a disponibilidade quando continuar.",
       serverTruthNote: "Plano, preço, moeda e estado do pagamento são confirmados pelo servidor. Um redirecionamento no navegador nunca concede acesso.",
       methods: {
@@ -2638,41 +2606,41 @@ const ptTranslation = {
         pendingTitle: "A aguardar a sua transferência",
         pendingDesc: "Envie o valor indicado para o endereço acima. O acesso só é concedido após a verificação do pagamento na rede.",
         networkLabel: "Rede",
-        destinationLabel: "Endereço de destino",
-        confirmationsLabel: "Confirmações",
+        "destinationLabel": "Endereço de destino",
+        "confirmationsLabel": "Confirmações",
         expiryLabel: "Expira em",
-        amountToSendLabel: "Valor a enviar",
-        requiredConfirmationsLabel: "Confirmações necessárias",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Verificação do pagamento",
-        verificationDefault: "A nossa equipa verifica a transferência antes de ativar o seu plano."
+        "amountToSendLabel": "Valor a enviar",
+        "requiredConfirmationsLabel": "Confirmações necessárias",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano."
       },
       bank: {
         settlementNote: "As transferências bancárias podem demorar um a três dias úteis a compensar. O acesso só é concedido após a verificação da transferência.",
-        destinationMissing: "A transferência bancária é atualmente tratada por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
-        paymentLinkLabel: "Link de pagamento Wise",
-        recipientLabel: "Destinatário",
-        referenceInstructionsLabel: "Instruções de referência",
+        "destinationMissing": "A transferência bancária é atualmente tratada por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "paymentLinkLabel": "Link de pagamento Wise",
+        "recipientLabel": "Destinatário",
+        "referenceInstructionsLabel": "Instruções de referência",
         createInstruction: "Obter instruções de transferência",
         pendingTitle: "A aguardar a sua transferência",
         pendingDesc: "Envie o valor indicado com a referência acima. Cada transferência é verificada manualmente, pelo que o acesso pode demorar um pouco mais.",
         notPaidNotice: "Gerar estas instruções não marca o pagamento como pago.",
         expiryLabel: "Expira em",
-        amountToSendLabel: "Valor a enviar",
-        verificationLabel: "Verificação do pagamento",
-        verificationDefault: "A nossa equipa verifica a transferência antes de ativar o seu plano."
+        "amountToSendLabel": "Valor a enviar",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano."
       },
       notices: {
-        confirmed: "Pagamento confirmado pelo servidor. Pode continuar para a integração.",
-        pending: "Pagamento registado. Aguardamos a confirmação do prestador.",
+        "confirmed": "Pagamento confirmado pelo servidor. Pode continuar para a integração.",
+        "pending": "Pagamento registado. Aguardamos a confirmação do prestador.",
         webhookDelayed: "Pagamento recebido. Aguardamos a confirmação do prestador; esta página atualiza automaticamente.",
-        failed: "O pagamento falhou ou foi rejeitado. Nenhum acesso foi concedido. Pode tentar novamente.",
-        expired: "Esta sessão de checkout expirou. Inicie um novo checkout para continuar.",
-        manualReview: "Este pagamento requer revisão manual. A nossa equipa irá verificá-lo antes de conceder acesso."
+        "failed": "O pagamento falhou ou foi rejeitado. Nenhum acesso foi concedido. Pode tentar novamente.",
+        "expired": "Esta sessão de checkout expirou. Inicie um novo checkout para continuar.",
+        "manualReview": "Este pagamento requer revisão manual. A nossa equipa irá verificá-lo antes de conceder acesso."
       },
       errors: {
         generic: "Não foi possível iniciar o pagamento. Tente novamente.",
-        manualReview: "Este pagamento é tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "manualReview": "Este pagamento é tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
         providerUnavailable: "Esta forma de pagamento não está disponível neste momento. Escolha outra ou contacte o suporte.",
         rateLimited: "Demasiadas tentativas. Aguarde um momento e tente novamente.",
         "duplicateCheckout": "Já existe um checkout em curso para este plano. Verifique o estado antes de iniciar outro.",
@@ -2836,7 +2804,7 @@ const ptTranslation = {
     pastPerformanceTitle: "Desempenho Passado Não é Indicativo",
     pastPerformanceText: "Qualquer desempenho histórico exibido é apenas para fins ilustrativos e não garante resultados futuros.",
     notLicensedTitle: "Status Regulatório",
-    notLicensedText: "A Braxel Markets não é atualmente representada como instituição financeira licenciada ou regulada em [PLACEHOLDER: jurisdição]. Verifique o status regulatório aplicável à sua localização.",
+    notLicensedText: "A Braxel Markets não é atualmente representada como instituição financeira licenciada ou regulada. Verifique o status regulatório aplicável à sua localização.",
     noCapitalProtectionTitle: "Sem Garantia de Proteção de Capital",
     noCapitalProtectionText: "Não oferecemos qualquer proteção de capital ou garantia contra perdas.",
     algorithmicRisksTitle: "Riscos de Negociação Algorítmica/Automatizada",
@@ -2853,18 +2821,10 @@ const ptTranslation = {
     useOfInfoText: "Utilizamos as informações para gerir a sua conta, responder a pedidos de apoio e enviar atualizações do serviço. Não vendemos os seus dados pessoais.",
     securityTitle: "Segurança",
     securityText: "Implementamos medidas de segurança rigorosas para proteger contra acesso não autorizado, alteração ou destruição dos seus dados pessoais.",
-    legalBasisTitle: "Base Legal para o Tratamento",
-    legalBasisText: "Nossa base legal para o tratamento dos seus dados pessoais é [PLACEHOLDER: base legal, ex.: consentimento, interesse legítimo, necessidade contratual].",
-    retentionTitle: "Período de Retenção de Dados",
-    retentionText: "Retemos seus dados pessoais por [PLACEHOLDER: período de retenção], a menos que um período mais longo seja exigido por lei.",
-    thirdPartiesTitle: "Terceiros e Operadores",
-    thirdPartiesText: "Podemos compartilhar seus dados com prestadores de serviços terceirizados de confiança, como [PLACEHOLDER: lista de operadores, ex.: processadores de pagamento, hospedagem em nuvem, serviços de e-mail], exclusivamente para os fins descritos nesta política.",
     userRightsTitle: "Seus Direitos",
-    userRightsText: "Nos termos das leis de proteção de dados aplicáveis, como a LGPD (Brasil) e o GDPR (UE), você tem o direito de acessar, retificar, excluir e portar seus dados pessoais, bem como de se opor ou restringir o tratamento. Para exercer esses direitos, entre em contato conosco pelo [PLACEHOLDER: contato para solicitações de direitos].",
+    userRightsText: "Nos termos das leis de proteção de dados aplicáveis, como a LGPD (Brasil) e o GDPR (UE), você tem o direito de acessar, retificar, excluir e portar seus dados pessoais, bem como de se opor ou restringir o tratamento.",
     cookiesTitle: "Cookies e Tecnologias Semelhantes",
     cookiesText: "Este site utiliza armazenamento do navegador (localStorage) para preferências de idioma e sessão. Não utiliza cookies publicitários.",
-    contactTitle: "Contato e Encarregado de Proteção de Dados",
-    contactText: "Para dúvidas sobre esta Política de Privacidade ou nossas práticas de dados, entre em contato com nosso Encarregado de Proteção de Dados pelo [PLACEHOLDER: e-mail ou contato do DPO]."
   },
   contactEmail: {
     newSubmission: "Novo Envio de Formulário de Contato",
@@ -3518,18 +3478,6 @@ const ptTranslation = {
     badgeLegal: "JURÍDICO",
     termsTitle: "TERMOS DE SERVIÇO"
   },
-  faq: {
-    "title": "PERGUNTAS FREQUENTES",
-    badge: "PERGUNTAS FREQUENTES",
-    q1: "A Braxel negoceia por mim?",
-    a1: "Não. A Braxel fornece sinais, ferramentas e apoio de integração. É você que coloca as suas ordens na sua própria conta.",
-    q2: "A Braxel guarda o meu dinheiro?",
-    a2: "Não. A Braxel não detém, gere, custodia nem garante fundos de clientes. As taxas de acesso são processadas por fornecedores terceiros apenas quando os pagamentos estão ativados.",
-    q3: "O que é Capital Gerido?",
-    a3: "Capital Gerido é um nível de referência de tamanho de conta usado para descrever um plano. Não é dinheiro detido ou gerido pela Braxel.",
-    q4: "Posso cancelar?",
-    a4: "Contacte o apoio para discutir o cancelamento. Os termos de reembolso e cancelamento aguardam confirmação jurídica e estão nas páginas legais."
-  },
   application: {
     "title": "INSCRIÇÃO",
     "subtitle": "OS SEUS DADOS",
@@ -3588,8 +3536,8 @@ const ptTranslation = {
     reference: "Referência da candidatura"
   },
   checkoutSuccess: {
-    checkAgain: "Verificar pagamento novamente",
-    checkAgainNote: "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
+    "checkAgain": "Verificar pagamento novamente",
+    "checkAgainNote": "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
     verifying: "Verificando pagamento…",
     backToPricing: "Voltar para os planos",
     couldNotVerify: "Ainda não foi possível verificar o seu pagamento",
@@ -3601,7 +3549,7 @@ const ptTranslation = {
     applicationId: "ID da Inscrição",
     securityNotice: "O acesso é ativado automaticamente assim que o fornecedor de pagamento confirmar o pagamento. Uma transferência bancária é confirmada manualmente pela nossa equipa.",
     goToDashboard: "Ir para o painel",
-    contactSupport: "Falar com o suporte",
+    "contactSupport": "Falar com o suporte",
     verifyingBadge: "Verificando",
     paymentReceived: "Pagamento recebido. Estamos verificando o pagamento.",
     beingVerified: "O seu pagamento está sendo verificado. Esta página será atualizada automaticamente assim que o pagamento for confirmado. Não feche esta janela.",
@@ -3610,8 +3558,6 @@ const ptTranslation = {
   },
   termsPage: {
     "title": "Termos de Serviço",
-    entityTitle: "Entidade Contratante",
-    entityText: "[Nome da Pessoa Jurídica, Número de Registro, Jurisdição]",
     descriptionTitle: "Descrição do Serviço",
     descriptionText: "A Braxel Markets fornece sinais de trading, ferramentas de conta e apoio de integração para traders autónomos.",
     feesTitle: "Taxas e Pagamentos",
@@ -3619,19 +3565,12 @@ const ptTranslation = {
     eligibilityTitle: "Elegibilidade",
     eligibilityText: "Os nossos serviços estão disponíveis para pessoas e entidades com pelo menos 18 anos que cumpram os requisitos aplicáveis de verificação de identidade, quando exigidos.",
     accountTerminationTitle: "Encerramento da Conta",
-    accountTerminationText: "Qualquer das partes pode encerrar a conta mediante aviso escrito de [PLACEHOLDER: prazo de aviso, ex.: 30 dias]. A Braxel Markets pode encerrar imediatamente em caso de violação dos termos, atividade ilegal ou exigências regulatórias.",
+    accountTerminationText: "A Braxel Markets pode encerrar imediatamente em caso de violação dos termos, atividade ilegal ou exigências regulatórias.",
     limitationOfLiabilityTitle: "Limitação de Responsabilidade",
     limitationOfLiabilityText: "Na máxima extensão permitida por lei, a Braxel Markets não será responsável por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos, nem por qualquer perda de dados, uso, fundo de comércio ou outras perdas intangíveis decorrentes do seu acesso ou uso dos nossos serviços.",
-    disputeResolutionTitle: "Resolução de Conflitos e Lei Aplicável",
-    disputeResolutionText: "Estes Termos serão regidos e interpretados de acordo com as leis de [PLACEHOLDER: jurisdição]. Qualquer disputa decorrente ou relacionada a estes Termos será submetida à jurisdição exclusiva dos tribunais de [PLACEHOLDER: jurisdição].",
     changesToTermsTitle: "Alterações a Estes Termos",
-    changesToTermsText: "Reservamo-nos o direito de modificar ou substituir estes Termos a qualquer momento. Se uma revisão for relevante, forneceremos um aviso de pelo menos [PLACEHOLDER: prazo de aviso, ex.: 30 dias] antes que os novos termos entrem em vigor. O que constitui uma alteração relevante será determinado a nosso exclusivo critério.",
-    effectiveDateTitle: "Data de Vigência",
-    effectiveDateText: "Data de Vigência: [PLACEHOLDER: data]",
-    contactTitle: "Contato",
-    contactText: "Para dúvidas sobre estes Termos, entre em contato conosco pelo [PLACEHOLDER: e-mail ou endereço de contato]."
+    changesToTermsText: "Reservamo-nos o direito de modificar ou substituir estes Termos a qualquer momento. O que constitui uma alteração relevante será determinado a nosso exclusivo critério.",
   },
-  legalDraftBanner: "Esta página é um rascunho em revisão jurídica e ainda não é final.",
   notFound: {
     "title": "404",
     message: "Desculpe, a página que você procura não existe.",
@@ -3658,19 +3597,16 @@ const ptTranslation = {
     contactCta: "Pedir acesso"
   },
   checkoutStatus: {
-    created: "Criado",
-    pending: "Aguardando Pagamento",
-    processing: "Verificando On-Chain",
-    confirmed: "Confirmado",
-    failed: "Falhou",
+    "created": "Criado",
+    "pending": "Aguardando Pagamento",
+    "processing": "Verificando On-Chain",
+    "confirmed": "Confirmado",
+    "failed": "Falhou",
     rejected: "Rejeitado",
-    refunded: "Reembolsado",
-    disputed: "Contestado",
+    "refunded": "Reembolsado",
+    "disputed": "Contestado",
     canceled: "Cancelado",
     pending_manual: "Aguardando Revisão Manual"
-  },
-  legalReview: {
-    "title": "Minuta em revisão jurídica"
   },
   operator: {
     "title": "Operador",
@@ -3695,10 +3631,10 @@ const ptTranslation = {
       rejection_failed: "Falha ao rejeitar a solicitação."
     },
     status: {
-      activation_pending: "Ativação pendente",
+      "activation_pending": "Ativação pendente",
       account_active: "Conta ativa",
       rejected: "Rejeitado",
-      manual_review: "Revisão manual"
+      "manual_review": "Revisão manual"
     }
   },
   profitCalculator: {
@@ -3715,6 +3651,26 @@ const ptTranslation = {
     disclaimer: "* Aviso: O desempenho passado não garante resultados futuros. As projeções são apenas ilustrativas."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -3754,7 +3710,7 @@ const ptTranslation = {
     },
     pricing: {
       "title": "Planos e Acesso | Braxel Markets",
-      description: "Compare planos de acesso mensais. Capital Gerido é um nível de referência de tamanho de conta, não dinheiro detido pela Braxel."
+      description: "Compare planos de acesso mensais."
     },
     about: {
       "title": "Sobre a Braxel Markets | Sinais e Ferramentas",
@@ -4001,7 +3957,7 @@ const ptTranslation = {
     riskTitle: "Aviso de risco",
     riskBody: "Negociar em mercados financeiros envolve um risco substancial de perda e não é adequado a todos os investidores. Os sinais são informativos e não constituem aconselhamento de investimento. É você que executa cada operação, na sua conta e por sua conta e risco. O desempenho passado não é indicativo de resultados futuros.",
     disabledTitle: "Pedir acesso a conta",
-    disabledBody: "O fluxo de ativação de conta não está aberto neste momento. Pode ainda pedir acesso e explicamos o próximo passo. Os links de fornecedores aparecem apenas quando existe um link de afiliado oficial configurado.",
+    disabledBody: "O fluxo de ativação de conta não está aberto neste momento. Pode ainda pedir acesso e explicamos o próximo passo.",
     disabledProvider: "As contas são fornecidas por empresas de prop trading terceiras. A Braxel é fornecedora de tecnologia e sinais, não é a fornecedora da conta e não detém nem gere os seus fundos.",
     disabledCta: "CONTACTAR-NOS"
   },
@@ -4034,9 +3990,9 @@ const ptTranslation = {
     pendingHint: "O seu pedido aguarda análise. Pode enviar um novo após uma decisão.",
     history: "Os seus pedidos",
     operatorNote: "Nota do operador",
-    riskDraft: "Texto provisório — aguarda revisão jurídica. A Braxel Markets fornece apenas sinais. Não operamos a sua conta, não detemos os seus fundos e não garantimos qualquer resultado. Negociar envolve risco de perda.",
+    riskDraft: "A Braxel Markets fornece apenas sinais. Não operamos a sua conta, não detemos os seus fundos e não garantimos qualquer resultado. Negociar envolve risco de perda.",
     status: {
-      pending: "Pendente",
+      "pending": "Pendente",
       in_review: "Em análise",
       info_requested: "Precisa de informação",
       approved: "Aprovada",
@@ -4085,7 +4041,7 @@ const ptTranslation = {
     },
     statusTitle: "O seu vínculo de conta",
     status: {
-      pending: "Aguarda revisão",
+      "pending": "Aguarda revisão",
       in_review: "Em análise",
       info_requested: "Informação necessária",
       approved: "Aprovado",
@@ -4137,25 +4093,7 @@ const ptTranslation = {
     summary: "O seu plano de sinais está ativo. É você que executa os sinais, na sua própria conta, com uma ferramenta à sua escolha. A Braxel não opera a sua conta.",
     checklistTitle: "Próximos passos",
     step1Title: "Conecte a sua ferramenta de execução",
-    step1Body: "Conecte uma ferramenta de execução de terceiros à conta da sua mesa. Siga as instruções do fornecedor; os passos abaixo são um exemplo.",
-    tools: [
-      {
-        name: "Ferramenta de execução A (exemplo)",
-        steps: [
-          "Instale a ferramenta e conecte-a à conta da sua mesa.",
-          "Siga o guia do fornecedor para ligar sinais ou webhooks.",
-          "Defina os seus próprios limites de risco antes de ativar a automação."
-        ]
-      },
-      {
-        name: "Ferramenta de execução B (exemplo)",
-        steps: [
-          "Crie uma conta com o fornecedor.",
-          "Ligue a conta da sua mesa seguindo as instruções do fornecedor.",
-          "Confirme cada sinal antes de ser executado, se preferir."
-        ]
-      }
-    ],
+    step1Body: "Conecte uma ferramenta de execução de terceiros à conta da sua mesa. Siga as instruções do fornecedor.",
     step2Title: "Como chegam os sinais",
     step2Body: "Os sinais são publicados no painel e entregues à ferramenta que escolher. Decide se age em cada um. Nada é executado sem a sua configuração.",
     step3Title: "Aviso de risco",
@@ -4212,7 +4150,7 @@ const ptTranslation = {
     activationNotStarted: "Não iniciada",
     activationPendingTitle: "Ativação pendente",
     activationPendingNotice: "Seu pagamento está confirmado. Sua conta ainda não está ativa — a ativação está aguardando revisão.",
-    created: "Criado",
+    "created": "Criado",
     updated: "Última atualização",
     nextAction: "Próxima ação",
     expiresIn: "Expira em {{time}}",
@@ -4229,19 +4167,19 @@ const ptTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Criado",
-      pending: "Pendente",
-      processing: "Em processamento",
-      manual_review: "Revisão manual",
-      confirmed: "Confirmado",
-      activation_pending: "Ativação pendente",
-      active: "Ativo",
-      failed: "Falhou",
-      expired: "Expirado",
-      cancelled: "Cancelado",
-      refunded: "Reembolsado",
-      disputed: "Em disputa",
-      past_due: "Em atraso",
+      "created": "Criado",
+      "pending": "Pendente",
+      "processing": "Em processamento",
+      "manual_review": "Revisão manual",
+      "confirmed": "Confirmado",
+      "activation_pending": "Ativação pendente",
+      "active": "Ativo",
+      "failed": "Falhou",
+      "expired": "Expirado",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado",
+      "disputed": "Em disputa",
+      "past_due": "Em atraso",
       suspended: "Suspenso",
       disconnected: "Desligado"
     },
@@ -4313,7 +4251,7 @@ const ptTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Submissão para revisão manual",
+    "manualReviewSubmission": "Submissão para revisão manual",
     "title": "Pagamentos e ativações",
     "subtitle": "Reveja pagamentos, confirme transferências manuais e gerencie ativações.",
     refresh: "Atualizar",
@@ -4351,7 +4289,7 @@ const ptTranslation = {
   errorBoundary: {
     "title": "Algo deu errado",
     message: "Não foi possível carregar esta página. Tente novamente.",
-    retry: "Recarregar página",
+    "retry": "Recarregar página",
     home: "Voltar ao início"
   },
   truth: {
@@ -4480,7 +4418,6 @@ const itTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -4533,7 +4470,7 @@ const itTranslation = {
     },
     summary: {
       total: "Conti totali",
-      active: "Conti attivi",
+      "active": "Conti attivi",
       review: "In revisione",
       integrations: "Integrazioni connesse"
     },
@@ -4559,7 +4496,7 @@ const itTranslation = {
       language: "Lingua",
       edit: "Modifica profilo",
       kyc: {
-        pending: "Verifica non inviata",
+        "pending": "Verifica non inviata",
         submitted: "Verifica in revisione",
         approved: "Verificato",
         rejected: "Verifica rifiutata"
@@ -4572,8 +4509,8 @@ const itTranslation = {
       "title": "I tuoi conti",
       "subtitle": "Una panoramica dei tuoi conti e delle sezioni del portale.",
       total: "Conti totali",
-      active: "Attivi",
-      pending: "In corso",
+      "active": "Attivi",
+      "pending": "In corso",
       attention: "Richiede attenzione",
       totalPaid: "Totale pagato",
       viewAccounts: "Vedi tutti i conti",
@@ -4588,7 +4525,7 @@ const itTranslation = {
       "emptyBody": "Scegli un piano per creare il tuo primo conto Braxel. Il conto apparirà qui quando il pagamento sarà registrato.",
       browsePlans: "Vedi i piani",
       loading: "Caricamento dei conti",
-      retry: "Riprova",
+      "retry": "Riprova",
       refresh: "Aggiorna stato",
       details: "Dettagli",
       viewAccount: "Visualizza conto",
@@ -4602,7 +4539,7 @@ const itTranslation = {
       payment_submitted: "Pagamento inviato",
       payment_reviewed: "Pagamento revisionato",
       payment_confirmed: "Pagamento confermato",
-      activation_pending: "Attivazione in attesa",
+      "activation_pending": "Attivazione in attesa",
       activation_in_review: "Attivazione in revisione",
       account_activated: "Conto attivato",
       integration_connected: "Integrazione connessa"
@@ -4612,7 +4549,7 @@ const itTranslation = {
     },
     activationStatus: {
       not_started: "Non avviata",
-      pending: "Attivazione in attesa",
+      "pending": "Attivazione in attesa",
       in_review: "In revisione",
       activated: "Attivata",
       rejected: "Rifiutata",
@@ -4621,7 +4558,7 @@ const itTranslation = {
     },
     integrationStatus: {
       not_connected: "Non connessa",
-      pending: "Connessione in attesa",
+      "pending": "Connessione in attesa",
       connected: "Connessa",
       read_only: "Sola lettura",
       unavailable: "Non disponibile",
@@ -4761,10 +4698,10 @@ const itTranslation = {
     detailsSaved: "Dati salvati correttamente."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisione manuale",
         notice: "Questo metodo è gestito tramite revisione manuale. Dopo aver inviato il pagamento, invia il riferimento qui sotto così che il nostro team possa verificarlo. L'invio non conferma il pagamento.",
-        noDestination: "Il pagamento in criptovaluta è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "noDestination": "Il pagamento in criptovaluta è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
         referenceLabel: "ID transazione o riferimento (facoltativo)",
         referencePlaceholder: "es. hash della transazione o riferimento del bonifico",
         noteLabel: "Nota (facoltativa)",
@@ -4791,8 +4728,8 @@ const itTranslation = {
       methodsDesc: "Scegli come pagare. La disponibilità dipende dal Paese, dalla valuta e dal fornitore di pagamento.",
       copy: "Copia",
       confirmedCta: "Prosegui all'onboarding",
-      retry: "Riprova",
-      contactSupport: "Contatta il supporto",
+      "retry": "Riprova",
+      "contactSupport": "Contatta il supporto",
       configUnavailable: "Impossibile caricare la disponibilità dei pagamenti. Il fornitore confermerà la disponibilità quando continui.",
       serverTruthNote: "Piano, prezzo, valuta e stato del pagamento sono confermati dal server. Un reindirizzamento del browser non concede mai l'accesso.",
       methods: {
@@ -4815,41 +4752,41 @@ const itTranslation = {
         pendingTitle: "In attesa del tuo trasferimento",
         pendingDesc: "Invia l'importo indicato all'indirizzo sopra. L'accesso viene concesso solo dopo la verifica del pagamento sulla rete.",
         networkLabel: "Rete",
-        destinationLabel: "Indirizzo di destinazione",
-        confirmationsLabel: "Conferme",
+        "destinationLabel": "Indirizzo di destinazione",
+        "confirmationsLabel": "Conferme",
         expiryLabel: "Scade il",
-        amountToSendLabel: "Importo da inviare",
-        requiredConfirmationsLabel: "Conferme richieste",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Verifica del pagamento",
-        verificationDefault: "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
+        "amountToSendLabel": "Importo da inviare",
+        "requiredConfirmationsLabel": "Conferme richieste",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
       },
       bank: {
         settlementNote: "I bonifici bancari possono richiedere da uno a tre giorni lavorativi. L'accesso viene concesso solo dopo la verifica del bonifico.",
-        destinationMissing: "Il bonifico bancario è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
-        paymentLinkLabel: "Link di pagamento Wise",
-        recipientLabel: "Destinatario",
-        referenceInstructionsLabel: "Istruzioni per la causale",
+        "destinationMissing": "Il bonifico bancario è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "paymentLinkLabel": "Link di pagamento Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Istruzioni per la causale",
         createInstruction: "Ottieni istruzioni di bonifico",
         pendingTitle: "In attesa del tuo bonifico",
         pendingDesc: "Invia l'importo indicato con il riferimento sopra. Ogni bonifico viene verificato manualmente, quindi l'accesso può richiedere più tempo.",
         notPaidNotice: "Generare queste istruzioni non segna il pagamento come pagato.",
         expiryLabel: "Scade il",
-        amountToSendLabel: "Importo da inviare",
-        verificationLabel: "Verifica del pagamento",
-        verificationDefault: "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
+        "amountToSendLabel": "Importo da inviare",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
       },
       notices: {
-        confirmed: "Pagamento confermato dal server. Puoi procedere all'onboarding.",
-        pending: "Pagamento registrato. Attendiamo la conferma del fornitore.",
+        "confirmed": "Pagamento confermato dal server. Puoi procedere all'onboarding.",
+        "pending": "Pagamento registrato. Attendiamo la conferma del fornitore.",
         webhookDelayed: "Pagamento ricevuto. Attendiamo la conferma del fornitore; questa pagina si aggiorna automaticamente.",
-        failed: "Il pagamento non è riuscito o è stato rifiutato. Nessun accesso è stato concesso. Puoi riprovare.",
-        expired: "Questa sessione di checkout è scaduta. Avvia un nuovo checkout per continuare.",
-        manualReview: "Questo pagamento richiede una revisione manuale. Il nostro team lo verificherà prima di concedere l'accesso."
+        "failed": "Il pagamento non è riuscito o è stato rifiutato. Nessun accesso è stato concesso. Puoi riprovare.",
+        "expired": "Questa sessione di checkout è scaduta. Avvia un nuovo checkout per continuare.",
+        "manualReview": "Questo pagamento richiede una revisione manuale. Il nostro team lo verificherà prima di concedere l'accesso."
       },
       errors: {
         generic: "Impossibile avviare il pagamento. Riprova.",
-        manualReview: "Questo pagamento è gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "manualReview": "Questo pagamento è gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
         providerUnavailable: "Questo metodo di pagamento non è disponibile al momento. Scegline un altro o contatta l'assistenza.",
         rateLimited: "Troppi tentativi. Attendi un momento e riprova.",
         "duplicateCheckout": "È già in corso un checkout per questo piano. Controlla lo stato prima di avviarne un altro.",
@@ -5013,7 +4950,7 @@ const itTranslation = {
     pastPerformanceTitle: "I risultati passati non sono indicativi",
     pastPerformanceText: "Qualsiasi risultato storico mostrato è solo a scopo illustrativo e non garantisce risultati futuri.",
     notLicensedTitle: "Status normativo",
-    notLicensedText: "Braxel Markets non è attualmente rappresentata come istituzione finanziaria autorizzata o regolamentata in [PLACEHOLDER: giurisdizione]. Ti invitiamo a verificare lo status normativo applicabile alla tua località.",
+    notLicensedText: "Braxel Markets non è attualmente rappresentata come istituzione finanziaria autorizzata o regolamentata. Ti invitiamo a verificare lo status normativo applicabile alla tua località.",
     noCapitalProtectionTitle: "Nessuna garanzia di protezione del capitale",
     noCapitalProtectionText: "Non offriamo alcuna protezione del capitale né garanzia contro le perdite.",
     algorithmicRisksTitle: "Rischi del trading algoritmico/automatico",
@@ -5030,18 +4967,10 @@ const itTranslation = {
     useOfInfoText: "Utilizziamo le informazioni per gestire il tuo account, rispondere alle richieste di supporto e inviare aggiornamenti sul servizio. Non vendiamo i tuoi dati personali.",
     securityTitle: "Sicurezza",
     securityText: "Adottiamo rigorose misure di sicurezza per proteggere dall’accesso non autorizzato, dalla modifica o dalla distruzione dei tuoi dati personali.",
-    legalBasisTitle: "Base giuridica del trattamento",
-    legalBasisText: "La nostra base giuridica per il trattamento dei tuoi dati personali è [PLACEHOLDER: base giuridica, es. consenso, interesse legittimo, necessità contrattuale].",
-    retentionTitle: "Periodo di conservazione dei dati",
-    retentionText: "Conserviamo i tuoi dati personali per [PLACEHOLDER: periodo di conservazione], salvo che la legge richieda un periodo più lungo.",
-    thirdPartiesTitle: "Terze parti e responsabili",
-    thirdPartiesText: "Possiamo condividere i tuoi dati con fornitori di servizi terzi affidabili come [PLACEHOLDER: elenco dei responsabili, es. processori di pagamento, hosting cloud, servizi email], esclusivamente per le finalità descritte nella presente politica.",
     userRightsTitle: "I tuoi diritti",
-    userRightsText: "Ai sensi delle leggi applicabili sulla protezione dei dati, come la LGPD (Brasile) e il GDPR (UE), hai il diritto di accedere, rettificare, cancellare e trasferire i tuoi dati personali, nonché di opporti o limitare il trattamento. Per esercitare tali diritti, contattaci all’indirizzo [PLACEHOLDER: contatto per richieste sui diritti].",
+    userRightsText: "Ai sensi delle leggi applicabili sulla protezione dei dati, come la LGPD (Brasile) e il GDPR (UE), hai il diritto di accedere, rettificare, cancellare e trasferire i tuoi dati personali, nonché di opporti o limitare il trattamento.",
     cookiesTitle: "Cookie e tecnologie simili",
     cookiesText: "Questo sito utilizza l’archiviazione del browser (localStorage) per le preferenze di lingua e sessione. Non utilizza cookie pubblicitari.",
-    contactTitle: "Contatti e responsabile della protezione dei dati",
-    contactText: "Per domande sulla presente Informativa sulla privacy o sulle nostre pratiche sui dati, contatta il nostro Responsabile della protezione dei dati all’indirizzo [PLACEHOLDER: email o contatto del DPO]."
   },
   contactEmail: {
     newSubmission: "Nuovo invio dal modulo di contatto",
@@ -5695,18 +5624,6 @@ const itTranslation = {
     badgeLegal: "LEGALE",
     termsTitle: "TERMINI DI SERVIZIO"
   },
-  faq: {
-    "title": "DOMANDE FREQUENTI",
-    badge: "DOMANDE FREQUENTI",
-    q1: "Braxel fa trading per me?",
-    a1: "No. Braxel fornisce segnali, strumenti e supporto all’onboarding. Sei tu a inserire gli ordini nel tuo account.",
-    q2: "Braxel custodisce il mio denaro?",
-    a2: "No. Braxel non detiene, gestisce, custodisce né garantisce fondi dei clienti. Le quote di accesso sono elaborate da fornitori terzi solo quando i pagamenti sono attivi.",
-    q3: "Cos’è il Capitale Gestito?",
-    a3: "Il Capitale Gestito è un livello di riferimento della dimensione dell’account usato per descrivere un piano. Non è denaro detenuto o gestito da Braxel.",
-    q4: "Posso annullare?",
-    a4: "Contatta il supporto per discutere l’annullamento. I termini di rimborso e annullamento attendono conferma legale e sono nelle pagine legali."
-  },
   application: {
     "title": "DOMANDA",
     "subtitle": "I TUOI DATI",
@@ -5765,8 +5682,8 @@ const itTranslation = {
     reference: "Riferimento della domanda"
   },
   checkoutSuccess: {
-    checkAgain: "Controlla di nuovo il pagamento",
-    checkAgainNote: "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
+    "checkAgain": "Controlla di nuovo il pagamento",
+    "checkAgainNote": "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
     verifying: "Verifica del pagamento…",
     backToPricing: "Torna ai piani",
     couldNotVerify: "Non è ancora stato possibile verificare il tuo pagamento",
@@ -5778,7 +5695,7 @@ const itTranslation = {
     applicationId: "ID Domanda",
     securityNotice: "L'accesso viene attivato automaticamente quando il fornitore di pagamento conferma il pagamento. Un bonifico bancario viene confermato manualmente dal nostro team.",
     goToDashboard: "Vai al pannello",
-    contactSupport: "Contatta il supporto",
+    "contactSupport": "Contatta il supporto",
     verifyingBadge: "Verifica in corso",
     paymentReceived: "Pagamento ricevuto. Stiamo verificando il pagamento.",
     beingVerified: "Il tuo pagamento è in fase di verifica. Questa pagina si aggiornerà automaticamente una volta confermato il pagamento. Non chiudere questa finestra.",
@@ -5787,8 +5704,6 @@ const itTranslation = {
   },
   termsPage: {
     "title": "Termini di servizio",
-    entityTitle: "Entità contraente",
-    entityText: "[Ragione Sociale, Numero di Registrazione, Giurisdizione]",
     descriptionTitle: "Descrizione del servizio",
     descriptionText: "Braxel Markets fornisce segnali di trading, strumenti per l’account e supporto all’onboarding per trader autonomi.",
     feesTitle: "Commissioni e pagamenti",
@@ -5796,19 +5711,12 @@ const itTranslation = {
     eligibilityTitle: "Idoneità",
     eligibilityText: "I nostri servizi sono disponibili per persone ed entità di almeno 18 anni che rispettano i requisiti applicabili di verifica dell’identità, ove richiesti.",
     accountTerminationTitle: "Chiusura dell’account",
-    accountTerminationText: "Ciascuna parte può chiudere l’account con preavviso scritto di [PLACEHOLDER: periodo di preavviso, es. 30 giorni]. Braxel Markets può chiudere immediatamente in caso di violazione dei termini, attività illegale o requisiti normativi.",
+    accountTerminationText: "Braxel Markets può chiudere immediatamente in caso di violazione dei termini, attività illegale o requisiti normativi.",
     limitationOfLiabilityTitle: "Limitazione di responsabilità",
     limitationOfLiabilityText: "Nella misura massima consentita dalla legge, Braxel Markets non sarà responsabile per eventuali danni indiretti, incidentali, speciali, consequenziali o punitivi, né per qualsiasi perdita di dati, uso, avviamento o altre perdite immateriali derivanti dall’accesso o dall’uso dei nostri servizi.",
-    disputeResolutionTitle: "Risoluzione delle controversie e legge applicabile",
-    disputeResolutionText: "I presenti Termini sono regolati e interpretati in conformità con le leggi di [PLACEHOLDER: giurisdizione]. Qualsiasi controversia derivante o connessa ai presenti Termini sarà sottoposta alla giurisdizione esclusiva dei tribunali di [PLACEHOLDER: giurisdizione].",
     changesToTermsTitle: "Modifiche ai presenti Termini",
-    changesToTermsText: "Ci riserviamo il diritto di modificare o sostituire i presenti Termini in qualsiasi momento. Se una revisione è sostanziale, forniremo un preavviso di almeno [PLACEHOLDER: periodo di preavviso, es. 30 giorni] prima dell’entrata in vigore dei nuovi termini. Ciò che costituisce una modifica sostanziale sarà determinato a nostra esclusiva discrezione.",
-    effectiveDateTitle: "Data di entrata in vigore",
-    effectiveDateText: "Data di entrata in vigore: [PLACEHOLDER: data]",
-    contactTitle: "Contatti",
-    contactText: "Per domande sui presenti Termini, contattaci all’indirizzo [PLACEHOLDER: email o indirizzo di contatto]."
+    changesToTermsText: "Ci riserviamo il diritto di modificare o sostituire i presenti Termini in qualsiasi momento. Ciò che costituisce una modifica sostanziale sarà determinato a nostra esclusiva discrezione.",
   },
-  legalDraftBanner: "Questa pagina è una bozza in revisione legale e non è ancora definitiva.",
   notFound: {
     "title": "404",
     message: "Spiacenti, la pagina che stai cercando non esiste.",
@@ -5835,19 +5743,16 @@ const itTranslation = {
     contactCta: "Richiedi accesso"
   },
   checkoutStatus: {
-    created: "Creato",
-    pending: "In attesa di pagamento",
-    processing: "Verifica on-chain",
-    confirmed: "Confermato",
-    failed: "Non riuscito",
+    "created": "Creato",
+    "pending": "In attesa di pagamento",
+    "processing": "Verifica on-chain",
+    "confirmed": "Confermato",
+    "failed": "Non riuscito",
     rejected: "Rifiutato",
-    refunded: "Rimborsato",
-    disputed: "Contestato",
+    "refunded": "Rimborsato",
+    "disputed": "Contestato",
     canceled: "Annullato",
     pending_manual: "In attesa di revisione manuale"
-  },
-  legalReview: {
-    "title": "Bozza in revisione legale"
   },
   operator: {
     "title": "Operatore",
@@ -5872,10 +5777,10 @@ const itTranslation = {
       rejection_failed: "Rifiuto della richiesta non riuscito."
     },
     status: {
-      activation_pending: "Attivazione in sospeso",
+      "activation_pending": "Attivazione in sospeso",
       account_active: "Account attivo",
       rejected: "Rifiutato",
-      manual_review: "Revisione manuale"
+      "manual_review": "Revisione manuale"
     }
   },
   profitCalculator: {
@@ -5892,6 +5797,26 @@ const itTranslation = {
     disclaimer: "* Avvertenza: I risultati passati non garantiscono quelli futuri. Le proiezioni sono solo a scopo illustrativo."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -5931,7 +5856,7 @@ const itTranslation = {
     },
     pricing: {
       "title": "Piani e Accesso | Braxel Markets",
-      description: "Confronta i piani di accesso mensili. Il Capitale Gestito è un livello di riferimento della dimensione dell’account, non denaro detenuto da Braxel."
+      description: "Confronta i piani di accesso mensili."
     },
     about: {
       "title": "Chi è Braxel Markets | Segnali e Strumenti",
@@ -6178,7 +6103,7 @@ const itTranslation = {
     riskTitle: "Avviso di rischio",
     riskBody: "Il trading sui mercati finanziari comporta un rischio sostanziale di perdita e non è adatto a tutti gli investitori. I segnali sono informativi e non costituiscono consulenza di investimento. Sei tu a eseguire ogni operazione, nel tuo account e a tuo rischio. I risultati passati non sono indicativi di quelli futuri.",
     disabledTitle: "Richiedi accesso account",
-    disabledBody: "Il flusso di attivazione dell’account non è aperto al momento. Puoi comunque richiedere accesso e ti spieghiamo il passo successivo. I link dei fornitori compaiono solo quando è configurato un link di affiliazione ufficiale.",
+    disabledBody: "Il flusso di attivazione dell’account non è aperto al momento. Puoi comunque richiedere accesso e ti spieghiamo il passo successivo.",
     disabledProvider: "Gli account sono forniti da società di prop trading di terze parti. Braxel è un fornitore di tecnologia e segnali, non il fornitore dell'account, e non detiene né gestisce i tuoi fondi.",
     disabledCta: "CONTATTACI"
   },
@@ -6211,9 +6136,9 @@ const itTranslation = {
     pendingHint: "La tua richiesta è in attesa di esame. Puoi inviarne una nuova dopo una decisione.",
     history: "Le tue richieste",
     operatorNote: "Nota dell'operatore",
-    riskDraft: "Testo provvisorio — in attesa di revisione legale. Braxel Markets fornisce solo segnali. Non gestiamo il tuo account, non deteniamo i tuoi fondi e non garantiamo alcun risultato. Il trading comporta rischio di perdita.",
+    riskDraft: "Braxel Markets fornisce solo segnali. Non gestiamo il tuo account, non deteniamo i tuoi fondi e non garantiamo alcun risultato. Il trading comporta rischio di perdita.",
     status: {
-      pending: "In attesa",
+      "pending": "In attesa",
       in_review: "In esame",
       info_requested: "Informazioni necessarie",
       approved: "Approvata",
@@ -6262,7 +6187,7 @@ const itTranslation = {
     },
     statusTitle: "Il tuo collegamento del conto",
     status: {
-      pending: "In attesa di verifica",
+      "pending": "In attesa di verifica",
       in_review: "In verifica",
       info_requested: "Informazioni necessarie",
       approved: "Approvato",
@@ -6314,25 +6239,7 @@ const itTranslation = {
     summary: "Il tuo piano di segnali è attivo. Sei tu a eseguire i segnali, nel tuo account, con lo strumento che preferisci. Braxel non gestisce il tuo account.",
     checklistTitle: "Prossimi passi",
     step1Title: "Collega il tuo strumento di esecuzione",
-    step1Body: "Collega uno strumento di esecuzione di terze parti all'account della tua firm. Segui le istruzioni del fornitore; i passaggi sotto sono un esempio.",
-    tools: [
-      {
-        name: "Strumento di esecuzione A (esempio)",
-        steps: [
-          "Installa lo strumento e collegalo all'account della tua firm.",
-          "Segui la guida del fornitore per collegare segnali o webhook.",
-          "Imposta i tuoi limiti di rischio prima di attivare l'automazione."
-        ]
-      },
-      {
-        name: "Strumento di esecuzione B (esempio)",
-        steps: [
-          "Crea un account con il fornitore.",
-          "Collega l'account della tua firm seguendo le istruzioni del fornitore.",
-          "Conferma ogni segnale prima dell'esecuzione, se preferisci."
-        ]
-      }
-    ],
+    step1Body: "Collega uno strumento di esecuzione di terze parti all'account della tua firm. Segui le istruzioni del fornitore.",
     step2Title: "Come arrivano i segnali",
     step2Body: "I segnali sono pubblicati nel pannello e consegnati allo strumento che scegli. Decidi se agire su ciascuno. Nulla viene eseguito senza la tua configurazione.",
     step3Title: "Avviso di rischio",
@@ -6389,7 +6296,7 @@ const itTranslation = {
     activationNotStarted: "Non avviata",
     activationPendingTitle: "Attivazione in sospeso",
     activationPendingNotice: "Il tuo pagamento è confermato. Il tuo account non è ancora attivo — l'attivazione è in attesa di revisione.",
-    created: "Creato",
+    "created": "Creato",
     updated: "Ultimo aggiornamento",
     nextAction: "Prossima azione",
     expiresIn: "Scade tra {{time}}",
@@ -6406,19 +6313,19 @@ const itTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Creato",
-      pending: "In attesa",
-      processing: "In elaborazione",
-      manual_review: "Revisione manuale",
-      confirmed: "Confermato",
-      activation_pending: "Attivazione in attesa",
-      active: "Attivo",
-      failed: "Non riuscito",
-      expired: "Scaduto",
-      cancelled: "Annullato",
-      refunded: "Rimborsato",
-      disputed: "Contestato",
-      past_due: "Scaduto (insoluto)",
+      "created": "Creato",
+      "pending": "In attesa",
+      "processing": "In elaborazione",
+      "manual_review": "Revisione manuale",
+      "confirmed": "Confermato",
+      "activation_pending": "Attivazione in attesa",
+      "active": "Attivo",
+      "failed": "Non riuscito",
+      "expired": "Scaduto",
+      "cancelled": "Annullato",
+      "refunded": "Rimborsato",
+      "disputed": "Contestato",
+      "past_due": "Scaduto (insoluto)",
       suspended: "Sospeso",
       disconnected: "Disconnesso"
     },
@@ -6490,7 +6397,7 @@ const itTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Invio per revisione manuale",
+    "manualReviewSubmission": "Invio per revisione manuale",
     "title": "Pagamenti e attivazioni",
     "subtitle": "Esamina i pagamenti, conferma i bonifici manuali e gestisci le attivazioni.",
     refresh: "Aggiorna",
@@ -6528,7 +6435,7 @@ const itTranslation = {
   errorBoundary: {
     "title": "Qualcosa è andato storto",
     message: "Non è stato possibile caricare questa pagina. Riprova.",
-    retry: "Ricarica pagina",
+    "retry": "Ricarica pagina",
     home: "Torna alla home"
   },
   truth: {
@@ -6657,7 +6564,6 @@ const esTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -6710,7 +6616,7 @@ const esTranslation = {
     },
     summary: {
       total: "Cuentas totales",
-      active: "Cuentas activas",
+      "active": "Cuentas activas",
       review: "En revisión",
       integrations: "Integraciones conectadas"
     },
@@ -6736,7 +6642,7 @@ const esTranslation = {
       language: "Idioma",
       edit: "Editar perfil",
       kyc: {
-        pending: "Verificación no enviada",
+        "pending": "Verificación no enviada",
         submitted: "Verificación en revisión",
         approved: "Verificado",
         rejected: "Verificación rechazada"
@@ -6749,8 +6655,8 @@ const esTranslation = {
       "title": "Tus cuentas",
       "subtitle": "Una vista general de tus cuentas y de las secciones de tu portal.",
       total: "Total de cuentas",
-      active: "Activas",
-      pending: "En curso",
+      "active": "Activas",
+      "pending": "En curso",
       attention: "Requiere atención",
       totalPaid: "Total pagado",
       viewAccounts: "Ver todas las cuentas",
@@ -6765,7 +6671,7 @@ const esTranslation = {
       "emptyBody": "Elige un plan para crear tu primera cuenta Braxel. Tu cuenta aparecerá aquí cuando se registre el pago.",
       browsePlans: "Ver planes",
       loading: "Cargando tus cuentas",
-      retry: "Intentar de nuevo",
+      "retry": "Intentar de nuevo",
       refresh: "Actualizar estado",
       details: "Detalles",
       viewAccount: "Ver cuenta",
@@ -6779,7 +6685,7 @@ const esTranslation = {
       payment_submitted: "Pago enviado",
       payment_reviewed: "Pago revisado",
       payment_confirmed: "Pago confirmado",
-      activation_pending: "Activación pendiente",
+      "activation_pending": "Activación pendiente",
       activation_in_review: "Activación en revisión",
       account_activated: "Cuenta activada",
       integration_connected: "Integración conectada"
@@ -6789,7 +6695,7 @@ const esTranslation = {
     },
     activationStatus: {
       not_started: "No iniciada",
-      pending: "Activación pendiente",
+      "pending": "Activación pendiente",
       in_review: "En revisión",
       activated: "Activada",
       rejected: "Rechazada",
@@ -6798,7 +6704,7 @@ const esTranslation = {
     },
     integrationStatus: {
       not_connected: "No conectada",
-      pending: "Conexión pendiente",
+      "pending": "Conexión pendiente",
       connected: "Conectada",
       read_only: "Solo lectura",
       unavailable: "No disponible",
@@ -6938,10 +6844,10 @@ const esTranslation = {
     detailsSaved: "Datos guardados correctamente."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisión manual",
         notice: "Este método se gestiona mediante revisión manual. Después de enviar el pago, envía la referencia a continuación para que nuestro equipo pueda verificarlo. El envío no confirma el pago.",
-        noDestination: "El pago con criptomonedas se gestiona actualmente mediante revisión manual. Contacta con soporte para obtener las instrucciones de pago actuales.",
+        "noDestination": "El pago con criptomonedas se gestiona actualmente mediante revisión manual. Contacta con soporte para obtener las instrucciones de pago actuales.",
         referenceLabel: "ID de transacción o referencia (opcional)",
         referencePlaceholder: "p. ej. hash de la transacción o referencia de la transferencia",
         noteLabel: "Nota (opcional)",
@@ -6968,8 +6874,8 @@ const esTranslation = {
       methodsDesc: "Elige cómo pagar. La disponibilidad depende de tu país, la moneda y el proveedor de pagos.",
       copy: "Copiar",
       confirmedCta: "Continuar con la incorporación",
-      retry: "Intentar de nuevo",
-      contactSupport: "Contactar soporte",
+      "retry": "Intentar de nuevo",
+      "contactSupport": "Contactar soporte",
       configUnavailable: "No se pudo cargar la disponibilidad de los pagos. El proveedor confirmará la disponibilidad al continuar.",
       serverTruthNote: "El plan, el precio, la moneda y el estado del pago los confirma el servidor. Una redirección del navegador nunca concede acceso.",
       methods: {
@@ -6992,41 +6898,41 @@ const esTranslation = {
         pendingTitle: "Esperando tu transferencia",
         pendingDesc: "Envía el importe indicado a la dirección anterior. El acceso solo se concede tras verificar el pago en la red.",
         networkLabel: "Red",
-        destinationLabel: "Dirección de destino",
-        confirmationsLabel: "Confirmaciones",
+        "destinationLabel": "Dirección de destino",
+        "confirmationsLabel": "Confirmaciones",
         expiryLabel: "Caduca el",
-        amountToSendLabel: "Importe a enviar",
-        requiredConfirmationsLabel: "Confirmaciones requeridas",
-        memoLabel: "Memo / etiqueta",
-        verificationLabel: "Verificación del pago",
-        verificationDefault: "Nuestro equipo verifica la transferencia antes de activar tu plan."
+        "amountToSendLabel": "Importe a enviar",
+        "requiredConfirmationsLabel": "Confirmaciones requeridas",
+        "memoLabel": "Memo / etiqueta",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan."
       },
       bank: {
         settlementNote: "Las transferencias bancarias pueden tardar de uno a tres días hábiles en liquidarse. El acceso solo se concede tras verificar la transferencia.",
-        destinationMissing: "La transferencia bancaria se gestiona actualmente mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
-        paymentLinkLabel: "Enlace de pago Wise",
-        recipientLabel: "Destinatario",
-        referenceInstructionsLabel: "Instrucciones de referencia",
+        "destinationMissing": "La transferencia bancaria se gestiona actualmente mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
+        "paymentLinkLabel": "Enlace de pago Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Instrucciones de referencia",
         createInstruction: "Obtener instrucciones de transferencia",
         pendingTitle: "Esperando tu transferencia",
         pendingDesc: "Envía el importe indicado con la referencia anterior. Cada transferencia se verifica manualmente, por lo que el acceso puede tardar algo más.",
         notPaidNotice: "Generar estas instrucciones no marca el pago como pagado.",
         expiryLabel: "Caduca el",
-        amountToSendLabel: "Importe a enviar",
-        verificationLabel: "Verificación del pago",
-        verificationDefault: "Nuestro equipo verifica la transferencia antes de activar tu plan."
+        "amountToSendLabel": "Importe a enviar",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan."
       },
       notices: {
-        confirmed: "Pago confirmado por el servidor. Puedes continuar con la incorporación.",
-        pending: "Pago registrado. Estamos esperando la confirmación del proveedor.",
+        "confirmed": "Pago confirmado por el servidor. Puedes continuar con la incorporación.",
+        "pending": "Pago registrado. Estamos esperando la confirmación del proveedor.",
         webhookDelayed: "Pago recibido. Estamos esperando la confirmación del proveedor; esta página se actualiza automáticamente.",
-        failed: "El pago falló o fue rechazado. No se concedió acceso. Puedes intentarlo de nuevo.",
-        expired: "Esta sesión de pago ha caducado. Inicia un nuevo pago para continuar.",
-        manualReview: "Este pago requiere revisión manual. Nuestro equipo lo verificará antes de conceder acceso."
+        "failed": "El pago falló o fue rechazado. No se concedió acceso. Puedes intentarlo de nuevo.",
+        "expired": "Esta sesión de pago ha caducado. Inicia un nuevo pago para continuar.",
+        "manualReview": "Este pago requiere revisión manual. Nuestro equipo lo verificará antes de conceder acceso."
       },
       errors: {
         generic: "No pudimos iniciar el pago. Inténtalo de nuevo.",
-        manualReview: "Este pago se gestiona mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
+        "manualReview": "Este pago se gestiona mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
         providerUnavailable: "Este método de pago no está disponible en este momento. Elige otro o contacta con soporte.",
         rateLimited: "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
         "duplicateCheckout": "Ya hay un pago en curso para este plan. Revisa su estado antes de iniciar otro.",
@@ -7190,7 +7096,7 @@ const esTranslation = {
     pastPerformanceTitle: "El rendimiento pasado no es indicativo",
     pastPerformanceText: "Cualquier rendimiento histórico mostrado es solo a título ilustrativo y no garantiza resultados futuros.",
     notLicensedTitle: "Estado regulatorio",
-    notLicensedText: "Actualmente, Braxel Markets no está representada como una institución financiera autorizada o regulada en [PLACEHOLDER: jurisdicción]. Verifica el estado regulatorio aplicable a tu ubicación.",
+    notLicensedText: "Actualmente, Braxel Markets no está representada como una institución financiera autorizada o regulada. Verifica el estado regulatorio aplicable a tu ubicación.",
     noCapitalProtectionTitle: "Sin garantía de protección del capital",
     noCapitalProtectionText: "No ofrecemos ninguna protección del capital ni garantía contra pérdidas.",
     algorithmicRisksTitle: "Riesgos de la negociación algorítmica/automatizada",
@@ -7207,18 +7113,10 @@ const esTranslation = {
     useOfInfoText: "Utilizamos la información para gestionar tu cuenta, responder a solicitudes de soporte y enviar actualizaciones del servicio. No vendemos tus datos personales.",
     securityTitle: "Seguridad",
     securityText: "Implementamos rigurosas medidas de seguridad para proteger contra el acceso no autorizado, la alteración o la destrucción de tus datos personales.",
-    legalBasisTitle: "Base legal del tratamiento",
-    legalBasisText: "Nuestra base legal para el tratamiento de tus datos personales es [PLACEHOLDER: base legal, p. ej., consentimiento, interés legítimo, necesidad contractual].",
-    retentionTitle: "Periodo de conservación de datos",
-    retentionText: "Conservamos tus datos personales durante [PLACEHOLDER: periodo de conservación], salvo que la ley exija un periodo más largo.",
-    thirdPartiesTitle: "Terceros y encargados",
-    thirdPartiesText: "Podemos compartir tus datos con proveedores de servicios externos de confianza como [PLACEHOLDER: lista de encargados, p. ej., procesadores de pago, alojamiento en la nube, servicios de correo], exclusivamente para los fines descritos en esta política.",
     userRightsTitle: "Tus derechos",
-    userRightsText: "En virtud de las leyes de protección de datos aplicables, como la LGPD (Brasil) y el RGPD (UE), tienes derecho a acceder, rectificar, suprimir y portar tus datos personales, así como a oponerte o restringir el tratamiento. Para ejercer estos derechos, contáctanos en [PLACEHOLDER: contacto para solicitudes de derechos].",
+    userRightsText: "En virtud de las leyes de protección de datos aplicables, como la LGPD (Brasil) y el RGPD (UE), tienes derecho a acceder, rectificar, suprimir y portar tus datos personales, así como a oponerte o restringir el tratamiento.",
     cookiesTitle: "Cookies y tecnologías similares",
     cookiesText: "Este sitio utiliza almacenamiento del navegador (localStorage) para preferencias de idioma y sesión. No utiliza cookies publicitarias.",
-    contactTitle: "Contacto y Delegado de Protección de Datos",
-    contactText: "Para preguntas sobre esta Política de Privacidad o nuestras prácticas de datos, contacta con nuestro Delegado de Protección de Datos en [PLACEHOLDER: correo o contacto del DPO]."
   },
   contactEmail: {
     newSubmission: "Nuevo envío del formulario de contacto",
@@ -7872,18 +7770,6 @@ const esTranslation = {
     badgeLegal: "LEGAL",
     termsTitle: "TÉRMINOS DE SERVICIO"
   },
-  faq: {
-    "title": "PREGUNTAS FRECUENTES",
-    badge: "PREGUNTAS FRECUENTES",
-    q1: "¿Braxel opera por mí?",
-    a1: "No. Braxel ofrece señales, herramientas y apoyo de incorporación. Tú colocas tus propias operaciones en tu propia cuenta.",
-    q2: "¿Braxel guarda mi dinero?",
-    a2: "No. Braxel no posee, gestiona, custodia ni garantiza fondos de clientes. Las cuotas de acceso las procesan proveedores externos solo cuando los pagos están activados.",
-    q3: "¿Qué es el Capital Gestionado?",
-    a3: "El Capital Gestionado es un nivel de referencia del tamaño de la cuenta usado para describir un plan. No es dinero poseído ni gestionado por Braxel.",
-    q4: "¿Puedo cancelar?",
-    a4: "Contacta con soporte para hablar de la cancelación. Los términos de reembolso y cancelación están pendientes de confirmación legal y figuran en las páginas legales."
-  },
   application: {
     "title": "SOLICITUD",
     "subtitle": "TUS DATOS",
@@ -7942,8 +7828,8 @@ const esTranslation = {
     reference: "Referencia de la solicitud"
   },
   checkoutSuccess: {
-    checkAgain: "Comprobar el pago de nuevo",
-    checkAgainNote: "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
+    "checkAgain": "Comprobar el pago de nuevo",
+    "checkAgainNote": "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
     verifying: "Verificando el pago…",
     backToPricing: "Volver a los planes",
     couldNotVerify: "Aún no hemos podido verificar su pago",
@@ -7955,7 +7841,7 @@ const esTranslation = {
     applicationId: "ID de la Solicitud",
     securityNotice: "El acceso se activa automáticamente cuando el proveedor de pagos confirma el pago. Una transferencia bancaria la confirma manualmente nuestro equipo.",
     goToDashboard: "Ir al panel",
-    contactSupport: "Contactar con soporte",
+    "contactSupport": "Contactar con soporte",
     verifyingBadge: "Verificando",
     paymentReceived: "Pago recibido. Estamos verificando el pago.",
     beingVerified: "Su pago se está verificando. Esta página se actualizará automáticamente una vez se confirme el pago. No cierre esta ventana.",
@@ -7964,8 +7850,6 @@ const esTranslation = {
   },
   termsPage: {
     "title": "Términos de servicio",
-    entityTitle: "Entidad contratante",
-    entityText: "[Nombre de la Entidad Legal, Número de Registro, Jurisdicción]",
     descriptionTitle: "Descripción del servicio",
     descriptionText: "Braxel Markets ofrece señales de trading, herramientas de cuenta y apoyo de incorporación para traders autónomos.",
     feesTitle: "Tarifas y pagos",
@@ -7973,19 +7857,12 @@ const esTranslation = {
     eligibilityTitle: "Elegibilidad",
     eligibilityText: "Nuestros servicios están disponibles para personas y entidades mayores de 18 años que cumplan los requisitos aplicables de verificación de identidad, cuando se exijan.",
     accountTerminationTitle: "Cancelación de la cuenta",
-    accountTerminationText: "Cualquiera de las partes puede cancelar la cuenta con un preaviso por escrito de [PLACEHOLDER: periodo de preaviso, p. ej., 30 días]. Braxel Markets puede cancelarla de inmediato por incumplimiento de los términos, actividad ilegal o requisitos regulatorios.",
+    accountTerminationText: "Braxel Markets puede cancelarla de inmediato por incumplimiento de los términos, actividad ilegal o requisitos regulatorios.",
     limitationOfLiabilityTitle: "Limitación de responsabilidad",
     limitationOfLiabilityText: "En la máxima medida permitida por la ley, Braxel Markets no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de ninguna pérdida de datos, uso, fondo de comercio u otras pérdidas intangibles derivadas de tu acceso o uso de nuestros servicios.",
-    disputeResolutionTitle: "Resolución de conflictos y ley aplicable",
-    disputeResolutionText: "Estos Términos se regirán e interpretarán de conformidad con las leyes de [PLACEHOLDER: jurisdicción]. Cualquier controversia derivada de o relacionada con estos Términos se someterá a la jurisdicción exclusiva de los tribunales de [PLACEHOLDER: jurisdicción].",
     changesToTermsTitle: "Cambios en estos Términos",
-    changesToTermsText: "Nos reservamos el derecho de modificar o sustituir estos Términos en cualquier momento. Si una revisión es sustancial, avisaremos con al menos [PLACEHOLDER: periodo de preaviso, p. ej., 30 días] antes de que entren en vigor los nuevos términos. Lo que constituye un cambio sustancial se determinará a nuestra entera discreción.",
-    effectiveDateTitle: "Fecha de entrada en vigor",
-    effectiveDateText: "Fecha de entrada en vigor: [PLACEHOLDER: fecha]",
-    contactTitle: "Contacto",
-    contactText: "Para preguntas sobre estos Términos, contáctanos en [PLACEHOLDER: correo o dirección de contacto]."
+    changesToTermsText: "Nos reservamos el derecho de modificar o sustituir estos Términos en cualquier momento. Lo que constituye un cambio sustancial se determinará a nuestra entera discreción.",
   },
-  legalDraftBanner: "Esta página es un borrador en revisión legal y aún no es definitiva.",
   notFound: {
     "title": "404",
     message: "Lo sentimos, la página que buscas no existe.",
@@ -8012,19 +7889,16 @@ const esTranslation = {
     contactCta: "Solicitar acceso"
   },
   checkoutStatus: {
-    created: "Creado",
-    pending: "Esperando pago",
-    processing: "Verificando en cadena",
-    confirmed: "Confirmado",
-    failed: "Fallido",
+    "created": "Creado",
+    "pending": "Esperando pago",
+    "processing": "Verificando en cadena",
+    "confirmed": "Confirmado",
+    "failed": "Fallido",
     rejected: "Rechazado",
-    refunded: "Reembolsado",
-    disputed: "En disputa",
+    "refunded": "Reembolsado",
+    "disputed": "En disputa",
     canceled: "Cancelado",
     pending_manual: "Esperando revisión manual"
-  },
-  legalReview: {
-    "title": "Borrador en revisión legal"
   },
   operator: {
     "title": "Operador",
@@ -8049,10 +7923,10 @@ const esTranslation = {
       rejection_failed: "No se pudo rechazar la solicitud."
     },
     status: {
-      activation_pending: "Activación pendiente",
+      "activation_pending": "Activación pendiente",
       account_active: "Cuenta activa",
       rejected: "Rechazado",
-      manual_review: "Revisión manual"
+      "manual_review": "Revisión manual"
     }
   },
   profitCalculator: {
@@ -8069,6 +7943,26 @@ const esTranslation = {
     disclaimer: "* Aviso: El rendimiento pasado no garantiza resultados futuros. Las proyecciones son solo ilustrativas."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -8108,7 +8002,7 @@ const esTranslation = {
     },
     pricing: {
       "title": "Planes y Acceso | Braxel Markets",
-      description: "Compara planes de acceso mensuales. El Capital Gestionado es un nivel de referencia del tamaño de la cuenta, no dinero poseído por Braxel."
+      description: "Compara planes de acceso mensuales."
     },
     about: {
       "title": "Sobre Braxel Markets | Señales y Herramientas",
@@ -8355,7 +8249,7 @@ const esTranslation = {
     riskTitle: "Advertencia de riesgo",
     riskBody: "Operar en los mercados financieros implica un riesgo sustancial de pérdida y no es adecuado para todos los inversores. Las señales son informativas y no constituyen asesoramiento de inversión. Tú ejecutas cada operación, en tu cuenta y bajo tu propio riesgo. El rendimiento pasado no es indicativo de resultados futuros.",
     disabledTitle: "Solicitar acceso a cuenta",
-    disabledBody: "El flujo de activación de cuenta no está abierto ahora. Aun así puedes solicitar acceso y te explicamos el siguiente paso. Los enlaces de proveedores solo aparecen cuando hay un enlace de afiliado oficial configurado.",
+    disabledBody: "El flujo de activación de cuenta no está abierto ahora. Aun así puedes solicitar acceso y te explicamos el siguiente paso.",
     disabledProvider: "Las cuentas las proporcionan empresas de prop trading de terceros. Braxel es un proveedor de tecnología y señales, no el proveedor de la cuenta, y no custodia ni gestiona tus fondos.",
     disabledCta: "CONTÁCTANOS"
   },
@@ -8388,9 +8282,9 @@ const esTranslation = {
     pendingHint: "Tu solicitud está pendiente de revisión. Puedes enviar otra tras una decisión.",
     history: "Tus solicitudes",
     operatorNote: "Nota del operador",
-    riskDraft: "Texto provisional — pendiente de revisión legal. Braxel Markets solo proporciona señales. No operamos tu cuenta, no custodiamos tus fondos y no garantizamos ningún resultado. Operar implica riesgo de pérdida.",
+    riskDraft: "Braxel Markets solo proporciona señales. No operamos tu cuenta, no custodiamos tus fondos y no garantizamos ningún resultado. Operar implica riesgo de pérdida.",
     status: {
-      pending: "Pendiente",
+      "pending": "Pendiente",
       in_review: "En revisión",
       info_requested: "Falta información",
       approved: "Aprobada",
@@ -8439,7 +8333,7 @@ const esTranslation = {
     },
     statusTitle: "Tu vínculo de cuenta",
     status: {
-      pending: "Pendiente de revisión",
+      "pending": "Pendiente de revisión",
       in_review: "En revisión",
       info_requested: "Información necesaria",
       approved: "Aprobado",
@@ -8491,25 +8385,7 @@ const esTranslation = {
     summary: "Tu plan de señales está activo. Tú ejecutas las señales, en tu propia cuenta, con la herramienta que elijas. Braxel no opera tu cuenta.",
     checklistTitle: "Próximos pasos",
     step1Title: "Conecta tu herramienta de ejecución",
-    step1Body: "Conecta una herramienta de ejecución de terceros a la cuenta de tu firm. Sigue las instrucciones del proveedor; los pasos de abajo son un ejemplo.",
-    tools: [
-      {
-        name: "Herramienta de ejecución A (ejemplo)",
-        steps: [
-          "Instala la herramienta y conéctala a la cuenta de tu firm.",
-          "Sigue la guía del proveedor para enlazar señales o webhooks.",
-          "Define tus propios límites de riesgo antes de activar la automatización."
-        ]
-      },
-      {
-        name: "Herramienta de ejecución B (ejemplo)",
-        steps: [
-          "Crea una cuenta con el proveedor.",
-          "Enlaza la cuenta de tu firm siguiendo las instrucciones del proveedor.",
-          "Confirma cada señal antes de ejecutarla, si lo prefieres."
-        ]
-      }
-    ],
+    step1Body: "Conecta una herramienta de ejecución de terceros a la cuenta de tu firm. Sigue las instrucciones del proveedor.",
     step2Title: "Cómo llegan las señales",
     step2Body: "Las señales se publican en el panel y se entregan a la herramienta que elijas. Tú decides si actuar sobre cada una. Nada se ejecuta sin tu configuración.",
     step3Title: "Advertencia de riesgo",
@@ -8566,7 +8442,7 @@ const esTranslation = {
     activationNotStarted: "No iniciada",
     activationPendingTitle: "Activación pendiente",
     activationPendingNotice: "Tu pago está confirmado. Tu cuenta aún no está activa — la activación está pendiente de revisión.",
-    created: "Creado",
+    "created": "Creado",
     updated: "Última actualización",
     nextAction: "Siguiente acción",
     expiresIn: "Caduca en {{time}}",
@@ -8583,19 +8459,19 @@ const esTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Creado",
-      pending: "Pendiente",
-      processing: "En proceso",
-      manual_review: "Revisión manual",
-      confirmed: "Confirmado",
-      activation_pending: "Activación pendiente",
-      active: "Activo",
-      failed: "Fallido",
-      expired: "Caducado",
-      cancelled: "Cancelado",
-      refunded: "Reembolsado",
-      disputed: "En disputa",
-      past_due: "En mora",
+      "created": "Creado",
+      "pending": "Pendiente",
+      "processing": "En proceso",
+      "manual_review": "Revisión manual",
+      "confirmed": "Confirmado",
+      "activation_pending": "Activación pendiente",
+      "active": "Activo",
+      "failed": "Fallido",
+      "expired": "Caducado",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado",
+      "disputed": "En disputa",
+      "past_due": "En mora",
       suspended: "Suspendido",
       disconnected: "Desconectado"
     },
@@ -8667,7 +8543,7 @@ const esTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Envío para revisión manual",
+    "manualReviewSubmission": "Envío para revisión manual",
     "title": "Pagos y activaciones",
     "subtitle": "Revisa pagos, confirma transferencias manuales y gestiona activaciones.",
     refresh: "Actualizar",
@@ -8705,7 +8581,7 @@ const esTranslation = {
   errorBoundary: {
     "title": "Algo salió mal",
     message: "No se pudo cargar esta página. Inténtalo de nuevo.",
-    retry: "Recargar página",
+    "retry": "Recargar página",
     home: "Volver al inicio"
   },
   truth: {
@@ -8834,7 +8710,6 @@ const frTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -8887,7 +8762,7 @@ const frTranslation = {
     },
     summary: {
       total: "Comptes au total",
-      active: "Comptes actifs",
+      "active": "Comptes actifs",
       review: "En cours d'examen",
       integrations: "Intégrations connectées"
     },
@@ -8913,7 +8788,7 @@ const frTranslation = {
       language: "Langue",
       edit: "Modifier le profil",
       kyc: {
-        pending: "Vérification non envoyée",
+        "pending": "Vérification non envoyée",
         submitted: "Vérification en cours",
         approved: "Vérifié",
         rejected: "Vérification refusée"
@@ -8926,8 +8801,8 @@ const frTranslation = {
       "title": "Vos comptes",
       "subtitle": "Une vue d'ensemble de vos comptes et des sections de votre portail.",
       total: "Total des comptes",
-      active: "Actifs",
-      pending: "En cours",
+      "active": "Actifs",
+      "pending": "En cours",
       attention: "Nécessite une attention",
       totalPaid: "Total payé",
       viewAccounts: "Voir tous les comptes",
@@ -8942,7 +8817,7 @@ const frTranslation = {
       "emptyBody": "Choisissez un forfait pour créer votre premier compte Braxel. Votre compte apparaîtra ici dès que le paiement sera enregistré.",
       browsePlans: "Voir les forfaits",
       loading: "Chargement de vos comptes",
-      retry: "Réessayer",
+      "retry": "Réessayer",
       refresh: "Actualiser le statut",
       details: "Détails",
       viewAccount: "Voir le compte",
@@ -8956,7 +8831,7 @@ const frTranslation = {
       payment_submitted: "Paiement soumis",
       payment_reviewed: "Paiement examiné",
       payment_confirmed: "Paiement confirmé",
-      activation_pending: "Activation en attente",
+      "activation_pending": "Activation en attente",
       activation_in_review: "Activation en cours d'examen",
       account_activated: "Compte activé",
       integration_connected: "Intégration connectée"
@@ -8966,7 +8841,7 @@ const frTranslation = {
     },
     activationStatus: {
       not_started: "Non commencée",
-      pending: "Activation en attente",
+      "pending": "Activation en attente",
       in_review: "En cours d'examen",
       activated: "Activée",
       rejected: "Refusée",
@@ -8975,7 +8850,7 @@ const frTranslation = {
     },
     integrationStatus: {
       not_connected: "Non connectée",
-      pending: "Connexion en attente",
+      "pending": "Connexion en attente",
       connected: "Connectée",
       read_only: "Lecture seule",
       unavailable: "Indisponible",
@@ -9115,10 +8990,10 @@ const frTranslation = {
     detailsSaved: "Informations enregistrées avec succès."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Vérification manuelle",
         notice: "Ce moyen est traité par vérification manuelle. Après avoir envoyé le paiement, soumettez la référence ci-dessous afin que notre équipe puisse la vérifier. La soumission ne confirme pas le paiement.",
-        noDestination: "Le paiement en cryptomonnaie est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "noDestination": "Le paiement en cryptomonnaie est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
         referenceLabel: "ID de transaction ou référence (facultatif)",
         referencePlaceholder: "ex. hash de transaction ou référence du virement",
         noteLabel: "Remarque (facultatif)",
@@ -9145,8 +9020,8 @@ const frTranslation = {
       methodsDesc: "Choisissez comment payer. La disponibilité dépend de votre pays, de la devise et du prestataire de paiement.",
       copy: "Copier",
       confirmedCta: "Passer à l'intégration",
-      retry: "Réessayer",
-      contactSupport: "Contacter le support",
+      "retry": "Réessayer",
+      "contactSupport": "Contacter le support",
       configUnavailable: "La disponibilité des paiements n'a pas pu être chargée. Le prestataire confirmera la disponibilité lorsque vous continuerez.",
       serverTruthNote: "Le forfait, le prix, la devise et le statut du paiement sont confirmés par le serveur. Une redirection du navigateur n'accorde jamais l'accès.",
       methods: {
@@ -9169,41 +9044,41 @@ const frTranslation = {
         pendingTitle: "En attente de votre virement",
         pendingDesc: "Envoyez le montant indiqué à l'adresse ci-dessus. L'accès n'est accordé qu'après vérification du paiement sur le réseau.",
         networkLabel: "Réseau",
-        destinationLabel: "Adresse de destination",
-        confirmationsLabel: "Confirmations",
+        "destinationLabel": "Adresse de destination",
+        "confirmationsLabel": "Confirmations",
         expiryLabel: "Expire le",
-        amountToSendLabel: "Montant à envoyer",
-        requiredConfirmationsLabel: "Confirmations requises",
-        memoLabel: "Mémo / tag",
-        verificationLabel: "Vérification du paiement",
-        verificationDefault: "Notre équipe vérifie le transfert avant l’activation de votre plan."
+        "amountToSendLabel": "Montant à envoyer",
+        "requiredConfirmationsLabel": "Confirmations requises",
+        "memoLabel": "Mémo / tag",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan."
       },
       bank: {
         settlementNote: "Les virements bancaires peuvent prendre un à trois jours ouvrés. L'accès n'est accordé qu'après vérification du virement.",
-        destinationMissing: "Le virement bancaire est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
-        paymentLinkLabel: "Lien de paiement Wise",
-        recipientLabel: "Destinataire",
-        referenceInstructionsLabel: "Instructions de référence",
+        "destinationMissing": "Le virement bancaire est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "paymentLinkLabel": "Lien de paiement Wise",
+        "recipientLabel": "Destinataire",
+        "referenceInstructionsLabel": "Instructions de référence",
         createInstruction: "Obtenir les instructions de virement",
         pendingTitle: "En attente de votre virement",
         pendingDesc: "Envoyez le montant indiqué avec la référence ci-dessus. Chaque virement est vérifié manuellement, l'accès peut donc prendre un peu plus de temps.",
         notPaidNotice: "Générer ces instructions ne marque pas le paiement comme payé.",
         expiryLabel: "Expire le",
-        amountToSendLabel: "Montant à envoyer",
-        verificationLabel: "Vérification du paiement",
-        verificationDefault: "Notre équipe vérifie le transfert avant l’activation de votre plan."
+        "amountToSendLabel": "Montant à envoyer",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan."
       },
       notices: {
-        confirmed: "Paiement confirmé par le serveur. Vous pouvez passer à l'intégration.",
-        pending: "Paiement enregistré. Nous attendons la confirmation du prestataire.",
+        "confirmed": "Paiement confirmé par le serveur. Vous pouvez passer à l'intégration.",
+        "pending": "Paiement enregistré. Nous attendons la confirmation du prestataire.",
         webhookDelayed: "Paiement reçu. Nous attendons la confirmation du prestataire ; cette page se met à jour automatiquement.",
-        failed: "Le paiement a échoué ou a été refusé. Aucun accès n'a été accordé. Vous pouvez réessayer.",
-        expired: "Cette session de paiement a expiré. Lancez un nouveau paiement pour continuer.",
-        manualReview: "Ce paiement nécessite une vérification manuelle. Notre équipe le vérifiera avant d'accorder l'accès."
+        "failed": "Le paiement a échoué ou a été refusé. Aucun accès n'a été accordé. Vous pouvez réessayer.",
+        "expired": "Cette session de paiement a expiré. Lancez un nouveau paiement pour continuer.",
+        "manualReview": "Ce paiement nécessite une vérification manuelle. Notre équipe le vérifiera avant d'accorder l'accès."
       },
       errors: {
         generic: "Nous n'avons pas pu lancer le paiement. Veuillez réessayer.",
-        manualReview: "Ce paiement est traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "manualReview": "Ce paiement est traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
         providerUnavailable: "Ce moyen de paiement n'est pas disponible pour le moment. Choisissez-en un autre ou contactez le support.",
         rateLimited: "Trop de tentatives. Patientez un instant et réessayez.",
         "duplicateCheckout": "Un paiement est déjà en cours pour ce forfait. Vérifiez son statut avant d'en lancer un autre.",
@@ -9367,7 +9242,7 @@ const frTranslation = {
     pastPerformanceTitle: "Les performances passées ne sont pas indicatives",
     pastPerformanceText: "Toute performance historique présentée est fournie à titre indicatif uniquement et ne garantit pas les résultats futurs.",
     notLicensedTitle: "Statut réglementaire",
-    notLicensedText: "Braxel Markets n’est actuellement pas présentée comme un établissement financier agréé ou réglementé en [PLACEHOLDER: juridiction]. Veuillez vérifier le statut réglementaire applicable à votre localisation.",
+    notLicensedText: "Braxel Markets n’est actuellement pas présentée comme un établissement financier agréé ou réglementé. Veuillez vérifier le statut réglementaire applicable à votre localisation.",
     noCapitalProtectionTitle: "Aucune garantie de protection du capital",
     noCapitalProtectionText: "Nous n’offrons aucune protection du capital ni garantie contre les pertes.",
     algorithmicRisksTitle: "Risques du trading algorithmique/automatisé",
@@ -9384,18 +9259,10 @@ const frTranslation = {
     useOfInfoText: "Nous utilisons ces informations pour gérer votre compte, répondre aux demandes d’assistance et envoyer des mises à jour du service. Nous ne vendons pas vos données personnelles.",
     securityTitle: "Sécurité",
     securityText: "Nous mettons en œuvre des mesures de sécurité rigoureuses pour protéger vos données personnelles contre tout accès, modification ou destruction non autorisés.",
-    legalBasisTitle: "Base légale du traitement",
-    legalBasisText: "Notre base légale pour le traitement de vos données personnelles est [PLACEHOLDER: base légale, p. ex. consentement, intérêt légitime, nécessité contractuelle].",
-    retentionTitle: "Durée de conservation des données",
-    retentionText: "Nous conservons vos données personnelles pendant [PLACEHOLDER: durée de conservation], sauf si la loi exige une durée plus longue.",
-    thirdPartiesTitle: "Tiers et sous-traitants",
-    thirdPartiesText: "Nous pouvons partager vos données avec des prestataires de services tiers de confiance tels que [PLACEHOLDER: liste des sous-traitants, p. ex. prestataires de paiement, hébergement cloud, services e-mail], uniquement aux fins décrites dans la présente politique.",
     userRightsTitle: "Vos droits",
-    userRightsText: "En vertu des lois applicables sur la protection des données, telles que la LGPD (Brésil) et le RGPD (UE), vous avez le droit d’accéder à vos données personnelles, de les rectifier, de les supprimer et de les porter, ainsi que de vous opposer ou de restreindre leur traitement. Pour exercer ces droits, contactez-nous à [PLACEHOLDER: contact pour les demandes de droits].",
+    userRightsText: "En vertu des lois applicables sur la protection des données, telles que la LGPD (Brésil) et le RGPD (UE), vous avez le droit d’accéder à vos données personnelles, de les rectifier, de les supprimer et de les porter, ainsi que de vous opposer ou de restreindre leur traitement.",
     cookiesTitle: "Cookies et technologies similaires",
     cookiesText: "Ce site utilise le stockage du navigateur (localStorage) pour les préférences de langue et de session. Il n’utilise pas de cookies publicitaires.",
-    contactTitle: "Contact et délégué à la protection des données",
-    contactText: "Pour toute question concernant la présente Politique de confidentialité ou nos pratiques en matière de données, contactez notre Délégué à la protection des données à [PLACEHOLDER: e-mail ou contact du DPO]."
   },
   contactEmail: {
     newSubmission: "Nouvel envoi du formulaire de contact",
@@ -10049,18 +9916,6 @@ const frTranslation = {
     badgeLegal: "JURIDIQUE",
     termsTitle: "CONDITIONS D'UTILISATION"
   },
-  faq: {
-    "title": "QUESTIONS FRÉQUENTES",
-    badge: "QUESTIONS FRÉQUENTES",
-    q1: "Braxel trade-t-il pour moi ?",
-    a1: "Non. Braxel fournit des signaux, des outils et un accompagnement à l’intégration. Vous passez vos propres ordres sur votre propre compte.",
-    q2: "Braxel détient-il mon argent ?",
-    a2: "Non. Braxel ne détient, ne gère, ne conserve et ne garantit pas les fonds des clients. Les frais d’accès sont traités par des fournisseurs tiers uniquement lorsque les paiements sont activés.",
-    q3: "Qu’est-ce que le Capital Géré ?",
-    a3: "Le Capital Géré est un niveau de référence de la taille du compte utilisé pour décrire un plan. Ce n’est pas de l’argent détenu ou géré par Braxel.",
-    q4: "Puis-je annuler ?",
-    a4: "Contactez le support pour discuter de l’annulation. Les conditions de remboursement et d’annulation attendent une confirmation juridique et figurent sur les pages légales."
-  },
   application: {
     "title": "CANDIDATURE",
     "subtitle": "VOS COORDONNÉES",
@@ -10119,8 +9974,8 @@ const frTranslation = {
     reference: "Référence de la candidature"
   },
   checkoutSuccess: {
-    checkAgain: "Vérifier à nouveau le paiement",
-    checkAgainNote: "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
+    "checkAgain": "Vérifier à nouveau le paiement",
+    "checkAgainNote": "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
     verifying: "Vérification du paiement…",
     backToPricing: "Retour aux formules",
     couldNotVerify: "Nous n'avons pas encore pu vérifier votre paiement",
@@ -10132,7 +9987,7 @@ const frTranslation = {
     applicationId: "ID de candidature",
     securityNotice: "L'accès est activé automatiquement dès que le prestataire de paiement confirme le paiement. Un virement bancaire est confirmé manuellement par notre équipe.",
     goToDashboard: "Aller au tableau de bord",
-    contactSupport: "Contacter le support",
+    "contactSupport": "Contacter le support",
     verifyingBadge: "Vérification",
     paymentReceived: "Paiement reçu. Nous vérifions le paiement.",
     beingVerified: "Votre paiement est en cours de vérification. Cette page se mettra à jour automatiquement dès que votre paiement sera confirmé. Ne fermez pas cette fenêtre.",
@@ -10141,8 +9996,6 @@ const frTranslation = {
   },
   termsPage: {
     "title": "Conditions d’utilisation",
-    entityTitle: "Entité contractante",
-    entityText: "[Nom de l’entité juridique, numéro d’enregistrement, juridiction]",
     descriptionTitle: "Description du service",
     descriptionText: "Braxel Markets fournit des signaux de trading, des outils de compte et un accompagnement à l’intégration pour les traders autonomes.",
     feesTitle: "Frais et paiements",
@@ -10150,19 +10003,12 @@ const frTranslation = {
     eligibilityTitle: "Éligibilité",
     eligibilityText: "Nos services sont disponibles pour les personnes et entités âgées d’au moins 18 ans qui respectent les exigences applicables de vérification d’identité, lorsqu’elles sont requises.",
     accountTerminationTitle: "Résiliation du compte",
-    accountTerminationText: "Chaque partie peut résilier le compte moyennant un préavis écrit de [PLACEHOLDER: délai de préavis, p. ex. 30 jours]. Braxel Markets peut résilier immédiatement en cas de violation des conditions, d’activité illégale ou d’exigences réglementaires.",
+    accountTerminationText: "Braxel Markets peut résilier immédiatement en cas de violation des conditions, d’activité illégale ou d’exigences réglementaires.",
     limitationOfLiabilityTitle: "Limitation de responsabilité",
     limitationOfLiabilityText: "Dans toute la mesure permise par la loi, Braxel Markets ne saurait être tenue responsable des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, ni d’aucune perte de données, d’usage, de clientèle ou d’autres pertes immatérielles résultant de votre accès ou de votre utilisation de nos services.",
-    disputeResolutionTitle: "Résolution des litiges et droit applicable",
-    disputeResolutionText: "Les présentes Conditions sont régies par et interprétées conformément aux lois de [PLACEHOLDER: juridiction]. Tout litige découlant des présentes Conditions ou s’y rapportant sera soumis à la compétence exclusive des tribunaux de [PLACEHOLDER: juridiction].",
     changesToTermsTitle: "Modifications des présentes Conditions",
-    changesToTermsText: "Nous nous réservons le droit de modifier ou de remplacer les présentes Conditions à tout moment. Si une révision est substantielle, nous fournirons un préavis d’au moins [PLACEHOLDER: délai de préavis, p. ex. 30 jours] avant l’entrée en vigueur des nouvelles conditions. Ce qui constitue une modification substantielle sera déterminé à notre seule discrétion.",
-    effectiveDateTitle: "Date d’entrée en vigueur",
-    effectiveDateText: "Date d’entrée en vigueur : [PLACEHOLDER: date]",
-    contactTitle: "Contact",
-    contactText: "Pour toute question concernant les présentes Conditions, contactez-nous à [PLACEHOLDER: e-mail ou adresse de contact]."
+    changesToTermsText: "Nous nous réservons le droit de modifier ou de remplacer les présentes Conditions à tout moment. Ce qui constitue une modification substantielle sera déterminé à notre seule discrétion.",
   },
-  legalDraftBanner: "Cette page est un projet en cours de révision juridique et n’est pas encore définitive.",
   notFound: {
     "title": "404",
     message: "Désolé, la page que vous recherchez n’existe pas.",
@@ -10189,19 +10035,16 @@ const frTranslation = {
     contactCta: "Demander l’accès"
   },
   checkoutStatus: {
-    created: "Créé",
-    pending: "En attente de paiement",
-    processing: "Vérification on-chain",
-    confirmed: "Confirmé",
-    failed: "Échoué",
+    "created": "Créé",
+    "pending": "En attente de paiement",
+    "processing": "Vérification on-chain",
+    "confirmed": "Confirmé",
+    "failed": "Échoué",
     rejected: "Rejeté",
-    refunded: "Remboursé",
-    disputed: "Contesté",
+    "refunded": "Remboursé",
+    "disputed": "Contesté",
     canceled: "Annulé",
     pending_manual: "En attente de vérification manuelle"
-  },
-  legalReview: {
-    "title": "Projet en cours de révision juridique"
   },
   operator: {
     "title": "Opérateur",
@@ -10226,10 +10069,10 @@ const frTranslation = {
       rejection_failed: "Échec du rejet de la demande."
     },
     status: {
-      activation_pending: "Activation en attente",
+      "activation_pending": "Activation en attente",
       account_active: "Compte actif",
       rejected: "Rejeté",
-      manual_review: "Vérification manuelle"
+      "manual_review": "Vérification manuelle"
     }
   },
   profitCalculator: {
@@ -10246,6 +10089,26 @@ const frTranslation = {
     disclaimer: "* Avertissement : Les performances passées ne garantissent pas les résultats futurs. Les projections sont fournies à titre indicatif uniquement."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -10285,7 +10148,7 @@ const frTranslation = {
     },
     pricing: {
       "title": "Plans et Accès | Braxel Markets",
-      description: "Comparez les plans d’accès mensuels. Le Capital Géré est un niveau de référence de la taille du compte, pas de l’argent détenu par Braxel."
+      description: "Comparez les plans d’accès mensuels."
     },
     about: {
       "title": "À propos de Braxel Markets | Signaux et Outils",
@@ -10532,7 +10395,7 @@ const frTranslation = {
     riskTitle: "Avertissement sur les risques",
     riskBody: "Le trading sur les marchés financiers comporte un risque de perte substantiel et ne convient pas à tous les investisseurs. Les signaux sont informatifs et ne constituent pas un conseil en investissement. Vous exécutez chaque opération vous-même, sur votre compte et à vos propres risques. Les performances passées ne préjugent pas des résultats futurs.",
     disabledTitle: "Demander l’accès à un compte",
-    disabledBody: "Le flux d’activation de compte n’est pas ouvert pour le moment. Vous pouvez tout de même demander l’accès et nous vous expliquerons la prochaine étape. Les liens des fournisseurs n’apparaissent que lorsqu’un lien d’affiliation officiel est configuré.",
+    disabledBody: "Le flux d’activation de compte n’est pas ouvert pour le moment. Vous pouvez tout de même demander l’accès et nous vous expliquerons la prochaine étape.",
     disabledProvider: "Les comptes sont fournis par des sociétés de prop trading tierces. Braxel est un fournisseur de technologie et de signaux, pas le fournisseur du compte, et ne détient ni ne gère vos fonds.",
     disabledCta: "NOUS CONTACTER"
   },
@@ -10565,9 +10428,9 @@ const frTranslation = {
     pendingHint: "Votre demande est en attente d'examen. Vous pouvez en envoyer une nouvelle après une décision.",
     history: "Vos demandes",
     operatorNote: "Note de l'opérateur",
-    riskDraft: "Texte provisoire — en attente de validation juridique. Braxel Markets fournit uniquement des signaux. Nous n'exploitons pas votre compte, ne détenons pas vos fonds et ne garantissons aucun résultat. Le trading comporte un risque de perte.",
+    riskDraft: "Braxel Markets fournit uniquement des signaux. Nous n'exploitons pas votre compte, ne détenons pas vos fonds et ne garantissons aucun résultat. Le trading comporte un risque de perte.",
     status: {
-      pending: "En attente",
+      "pending": "En attente",
       in_review: "En cours d'examen",
       info_requested: "Informations requises",
       approved: "Approuvée",
@@ -10616,7 +10479,7 @@ const frTranslation = {
     },
     statusTitle: "Votre liaison de compte",
     status: {
-      pending: "En attente d'examen",
+      "pending": "En attente d'examen",
       in_review: "En cours d'examen",
       info_requested: "Informations requises",
       approved: "Approuvée",
@@ -10668,25 +10531,7 @@ const frTranslation = {
     summary: "Votre plan de signaux est actif. Vous exécutez les signaux vous-même, sur votre propre compte, avec l'outil de votre choix. Braxel n'exploite pas votre compte.",
     checklistTitle: "Prochaines étapes",
     step1Title: "Connectez votre outil d'exécution",
-    step1Body: "Connectez un outil d'exécution tiers au compte de votre firm. Suivez les instructions du fournisseur ; les étapes ci-dessous sont un exemple.",
-    tools: [
-      {
-        name: "Outil d'exécution A (exemple)",
-        steps: [
-          "Installez l'outil et connectez-le au compte de votre firm.",
-          "Suivez le guide du fournisseur pour relier des signaux ou des webhooks.",
-          "Fixez vos propres limites de risque avant d'activer l'automatisation."
-        ]
-      },
-      {
-        name: "Outil d'exécution B (exemple)",
-        steps: [
-          "Créez un compte chez le fournisseur.",
-          "Reliez le compte de votre firm en suivant les instructions du fournisseur.",
-          "Confirmez chaque signal avant son exécution, si vous préférez."
-        ]
-      }
-    ],
+    step1Body: "Connectez un outil d'exécution tiers au compte de votre firm. Suivez les instructions du fournisseur.",
     step2Title: "Comment arrivent les signaux",
     step2Body: "Les signaux sont publiés dans le panneau et transmis à l'outil que vous choisissez. Vous décidez d'agir ou non sur chacun. Rien n'est exécuté sans votre configuration.",
     step3Title: "Avertissement sur les risques",
@@ -10743,7 +10588,7 @@ const frTranslation = {
     activationNotStarted: "Non démarrée",
     activationPendingTitle: "Activation en attente",
     activationPendingNotice: "Votre paiement est confirmé. Votre compte n'est pas encore actif — l'activation est en attente de validation.",
-    created: "Créé",
+    "created": "Créé",
     updated: "Dernière mise à jour",
     nextAction: "Prochaine action",
     expiresIn: "Expire dans {{time}}",
@@ -10760,19 +10605,19 @@ const frTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Créé",
-      pending: "En attente",
-      processing: "En cours",
-      manual_review: "Vérification manuelle",
-      confirmed: "Confirmé",
-      activation_pending: "Activation en attente",
-      active: "Actif",
-      failed: "Échoué",
-      expired: "Expiré",
-      cancelled: "Annulé",
-      refunded: "Remboursé",
-      disputed: "Contesté",
-      past_due: "En retard",
+      "created": "Créé",
+      "pending": "En attente",
+      "processing": "En cours",
+      "manual_review": "Vérification manuelle",
+      "confirmed": "Confirmé",
+      "activation_pending": "Activation en attente",
+      "active": "Actif",
+      "failed": "Échoué",
+      "expired": "Expiré",
+      "cancelled": "Annulé",
+      "refunded": "Remboursé",
+      "disputed": "Contesté",
+      "past_due": "En retard",
       suspended: "Suspendu",
       disconnected: "Déconnecté"
     },
@@ -10844,7 +10689,7 @@ const frTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Soumission pour vérification manuelle",
+    "manualReviewSubmission": "Soumission pour vérification manuelle",
     "title": "Paiements et activations",
     "subtitle": "Examinez les paiements, confirmez les virements manuels et gérez les activations.",
     refresh: "Actualiser",
@@ -10882,7 +10727,7 @@ const frTranslation = {
   errorBoundary: {
     "title": "Une erreur est survenue",
     message: "Cette page n'a pas pu être chargée. Veuillez réessayer.",
-    retry: "Recharger la page",
+    "retry": "Recharger la page",
     home: "Retour à l'accueil"
   },
   truth: {
@@ -11011,7 +10856,6 @@ const deTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -11064,7 +10908,7 @@ const deTranslation = {
     },
     summary: {
       total: "Konten insgesamt",
-      active: "Aktive Konten",
+      "active": "Aktive Konten",
       review: "In Prüfung",
       integrations: "Verbundene Integrationen"
     },
@@ -11090,7 +10934,7 @@ const deTranslation = {
       language: "Sprache",
       edit: "Profil bearbeiten",
       kyc: {
-        pending: "Verifizierung nicht eingereicht",
+        "pending": "Verifizierung nicht eingereicht",
         submitted: "Verifizierung in Prüfung",
         approved: "Verifiziert",
         rejected: "Verifizierung abgelehnt"
@@ -11103,8 +10947,8 @@ const deTranslation = {
       "title": "Ihre Konten",
       "subtitle": "Eine Übersicht Ihrer Konten und der Bereiche Ihres Portals.",
       total: "Konten gesamt",
-      active: "Aktiv",
-      pending: "In Bearbeitung",
+      "active": "Aktiv",
+      "pending": "In Bearbeitung",
       attention: "Benötigt Aufmerksamkeit",
       totalPaid: "Gesamt bezahlt",
       viewAccounts: "Alle Konten ansehen",
@@ -11119,7 +10963,7 @@ const deTranslation = {
       "emptyBody": "Wählen Sie einen Tarif, um Ihr erstes Braxel-Konto zu erstellen. Ihr Konto erscheint hier, sobald die Zahlung erfasst ist.",
       browsePlans: "Tarife ansehen",
       loading: "Konten werden geladen",
-      retry: "Erneut versuchen",
+      "retry": "Erneut versuchen",
       refresh: "Status aktualisieren",
       details: "Details",
       viewAccount: "Konto ansehen",
@@ -11133,7 +10977,7 @@ const deTranslation = {
       payment_submitted: "Zahlung eingereicht",
       payment_reviewed: "Zahlung geprüft",
       payment_confirmed: "Zahlung bestätigt",
-      activation_pending: "Aktivierung ausstehend",
+      "activation_pending": "Aktivierung ausstehend",
       activation_in_review: "Aktivierung in Prüfung",
       account_activated: "Konto aktiviert",
       integration_connected: "Integration verbunden"
@@ -11143,7 +10987,7 @@ const deTranslation = {
     },
     activationStatus: {
       not_started: "Nicht begonnen",
-      pending: "Aktivierung ausstehend",
+      "pending": "Aktivierung ausstehend",
       in_review: "In Prüfung",
       activated: "Aktiviert",
       rejected: "Abgelehnt",
@@ -11152,7 +10996,7 @@ const deTranslation = {
     },
     integrationStatus: {
       not_connected: "Nicht verbunden",
-      pending: "Verbindung ausstehend",
+      "pending": "Verbindung ausstehend",
       connected: "Verbunden",
       read_only: "Nur lesen",
       unavailable: "Nicht verfügbar",
@@ -11292,10 +11136,10 @@ const deTranslation = {
     detailsSaved: "Daten erfolgreich gespeichert."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Manuelle Prüfung",
         notice: "Diese Methode wird manuell geprüft. Senden Sie nach der Zahlung die unten stehende Referenz, damit unser Team sie prüfen kann. Das Absenden bestätigt die Zahlung nicht.",
-        noDestination: "Krypto-Zahlungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "noDestination": "Krypto-Zahlungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
         referenceLabel: "Transaktions- oder Referenz-ID (optional)",
         referencePlaceholder: "z. B. Transaktions-Hash oder Überweisungsreferenz",
         noteLabel: "Hinweis (optional)",
@@ -11322,8 +11166,8 @@ const deTranslation = {
       methodsDesc: "Wählen Sie, wie Sie zahlen möchten. Die Verfügbarkeit hängt von Land, Währung und Zahlungsanbieter ab.",
       copy: "Kopieren",
       confirmedCta: "Weiter zum Onboarding",
-      retry: "Erneut versuchen",
-      contactSupport: "Support kontaktieren",
+      "retry": "Erneut versuchen",
+      "contactSupport": "Support kontaktieren",
       configUnavailable: "Die Zahlungsverfügbarkeit konnte nicht geladen werden. Der Anbieter bestätigt die Verfügbarkeit, wenn Sie fortfahren.",
       serverTruthNote: "Tarif, Preis, Währung und Zahlungsstatus werden vom Server bestätigt. Eine Browser-Weiterleitung gewährt niemals Zugang.",
       methods: {
@@ -11346,41 +11190,41 @@ const deTranslation = {
         pendingTitle: "Warten auf Ihre Überweisung",
         pendingDesc: "Senden Sie den angezeigten Betrag an die obige Adresse. Der Zugang wird erst nach der Verifizierung der Zahlung im Netzwerk gewährt.",
         networkLabel: "Netzwerk",
-        destinationLabel: "Zieladresse",
-        confirmationsLabel: "Bestätigungen",
+        "destinationLabel": "Zieladresse",
+        "confirmationsLabel": "Bestätigungen",
         expiryLabel: "Läuft ab am",
-        amountToSendLabel: "Zu sendender Betrag",
-        requiredConfirmationsLabel: "Erforderliche Bestätigungen",
-        memoLabel: "Memo / Tag",
-        verificationLabel: "Zahlungsprüfung",
-        verificationDefault: "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
+        "amountToSendLabel": "Zu sendender Betrag",
+        "requiredConfirmationsLabel": "Erforderliche Bestätigungen",
+        "memoLabel": "Memo / Tag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
       },
       bank: {
         settlementNote: "Banküberweisungen können ein bis drei Werktage dauern. Der Zugang wird erst nach Verifizierung der Überweisung gewährt.",
-        destinationMissing: "Banküberweisungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
-        paymentLinkLabel: "Wise-Zahlungslink",
-        recipientLabel: "Empfänger",
-        referenceInstructionsLabel: "Verwendungszweck-Hinweise",
+        "destinationMissing": "Banküberweisungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "paymentLinkLabel": "Wise-Zahlungslink",
+        "recipientLabel": "Empfänger",
+        "referenceInstructionsLabel": "Verwendungszweck-Hinweise",
         createInstruction: "Überweisungsanweisungen abrufen",
         pendingTitle: "Warten auf Ihre Überweisung",
         pendingDesc: "Senden Sie den angezeigten Betrag mit der obigen Referenz. Jede Überweisung wird manuell geprüft, daher kann der Zugang etwas länger dauern.",
         notPaidNotice: "Das Erzeugen dieser Anweisungen markiert die Zahlung nicht als bezahlt.",
         expiryLabel: "Läuft ab am",
-        amountToSendLabel: "Zu sendender Betrag",
-        verificationLabel: "Zahlungsprüfung",
-        verificationDefault: "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
+        "amountToSendLabel": "Zu sendender Betrag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
       },
       notices: {
-        confirmed: "Zahlung vom Server bestätigt. Sie können mit dem Onboarding fortfahren.",
-        pending: "Zahlung registriert. Wir warten auf die Bestätigung des Anbieters.",
+        "confirmed": "Zahlung vom Server bestätigt. Sie können mit dem Onboarding fortfahren.",
+        "pending": "Zahlung registriert. Wir warten auf die Bestätigung des Anbieters.",
         webhookDelayed: "Zahlung erhalten. Wir warten auf die Bestätigung des Anbieters; diese Seite aktualisiert sich automatisch.",
-        failed: "Die Zahlung ist fehlgeschlagen oder wurde abgelehnt. Es wurde kein Zugang gewährt. Sie können es erneut versuchen.",
-        expired: "Diese Checkout-Sitzung ist abgelaufen. Starten Sie einen neuen Checkout, um fortzufahren.",
-        manualReview: "Diese Zahlung erfordert eine manuelle Prüfung. Unser Team prüft sie vor der Freigabe."
+        "failed": "Die Zahlung ist fehlgeschlagen oder wurde abgelehnt. Es wurde kein Zugang gewährt. Sie können es erneut versuchen.",
+        "expired": "Diese Checkout-Sitzung ist abgelaufen. Starten Sie einen neuen Checkout, um fortzufahren.",
+        "manualReview": "Diese Zahlung erfordert eine manuelle Prüfung. Unser Team prüft sie vor der Freigabe."
       },
       errors: {
         generic: "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
-        manualReview: "Diese Zahlung wird manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "manualReview": "Diese Zahlung wird manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
         providerUnavailable: "Diese Zahlungsart ist derzeit nicht verfügbar. Wählen Sie eine andere oder kontaktieren Sie den Support.",
         rateLimited: "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
         "duplicateCheckout": "Für diesen Tarif läuft bereits ein Checkout. Prüfen Sie dessen Status, bevor Sie einen neuen starten.",
@@ -11544,7 +11388,7 @@ const deTranslation = {
     pastPerformanceTitle: "Frühere Ergebnisse nicht aussagekräftig",
     pastPerformanceText: "Jegliche dargestellte historische Performance dient nur zur Veranschaulichung und garantiert keine zukünftigen Ergebnisse.",
     notLicensedTitle: "Regulierungsstatus",
-    notLicensedText: "Braxel Markets wird derzeit nicht als zugelassenes oder reguliertes Finanzinstitut in [PLACEHOLDER: Gerichtsstand] dargestellt. Bitte prüfen Sie den für Ihren Standort geltenden Regulierungsstatus.",
+    notLicensedText: "Braxel Markets wird derzeit nicht als zugelassenes oder reguliertes Finanzinstitut dargestellt. Bitte prüfen Sie den für Ihren Standort geltenden Regulierungsstatus.",
     noCapitalProtectionTitle: "Keine Kapitalschutzgarantie",
     noCapitalProtectionText: "Wir bieten keinen Kapitalschutz und keine Garantie gegen Verluste.",
     algorithmicRisksTitle: "Risiken des algorithmischen/automatisierten Handels",
@@ -11561,18 +11405,10 @@ const deTranslation = {
     useOfInfoText: "Wir verwenden die Informationen, um Ihr Konto zu verwalten, Support-Anfragen zu beantworten und Service-Updates zu senden. Wir verkaufen Ihre personenbezogenen Daten nicht.",
     securityTitle: "Sicherheit",
     securityText: "Wir setzen strenge Sicherheitsmaßnahmen ein, um Ihre personenbezogenen Daten vor unbefugtem Zugriff, Veränderung oder Zerstörung zu schützen.",
-    legalBasisTitle: "Rechtsgrundlage der Verarbeitung",
-    legalBasisText: "Unsere Rechtsgrundlage für die Verarbeitung Ihrer personenbezogenen Daten ist [PLACEHOLDER: Rechtsgrundlage, z. B. Einwilligung, berechtigtes Interesse, Vertragserfüllung].",
-    retentionTitle: "Speicherdauer",
-    retentionText: "Wir speichern Ihre personenbezogenen Daten für [PLACEHOLDER: Speicherdauer], sofern nicht gesetzlich eine längere Frist vorgeschrieben ist.",
-    thirdPartiesTitle: "Dritte und Auftragsverarbeiter",
-    thirdPartiesText: "Wir können Ihre Daten mit vertrauenswürdigen Dienstleistern Dritter wie [PLACEHOLDER: Liste der Auftragsverarbeiter, z. B. Zahlungsdienstleister, Cloud-Hosting, E-Mail-Dienste] ausschließlich zu den in dieser Richtlinie genannten Zwecken teilen.",
     userRightsTitle: "Ihre Rechte",
-    userRightsText: "Nach den geltenden Datenschutzgesetzen wie der LGPD (Brasilien) und der DSGVO (EU) haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Übertragbarkeit Ihrer personenbezogenen Daten sowie auf Widerspruch gegen oder Einschränkung der Verarbeitung. Um diese Rechte auszuüben, kontaktieren Sie uns bitte unter [PLACEHOLDER: Kontakt für Rechteanfragen].",
+    userRightsText: "Nach den geltenden Datenschutzgesetzen wie der LGPD (Brasilien) und der DSGVO (EU) haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Übertragbarkeit Ihrer personenbezogenen Daten sowie auf Widerspruch gegen oder Einschränkung der Verarbeitung.",
     cookiesTitle: "Cookies und ähnliche Technologien",
     cookiesText: "Diese Website verwendet Browser-Speicher (localStorage) für Sprach- und Sitzungseinstellungen. Sie verwendet keine Werbe-Cookies.",
-    contactTitle: "Kontakt und Datenschutzbeauftragter",
-    contactText: "Bei Fragen zu dieser Datenschutzrichtlinie oder unseren Datenpraktiken wenden Sie sich bitte an unseren Datenschutzbeauftragten unter [PLACEHOLDER: E-Mail oder Kontakt des DSB]."
   },
   contactEmail: {
     newSubmission: "Neue Kontaktformular-Einsendung",
@@ -12225,18 +12061,6 @@ const deTranslation = {
     badgeLegal: "RECHTLICHES",
     termsTitle: "NUTZUNGSBEDINGUNGEN"
   },
-  faq: {
-    "title": "HÄUFIG GESTELLTE FRAGEN",
-    badge: "HÄUFIGE FRAGEN",
-    q1: "Handelt Braxel für mich?",
-    a1: "Nein. Braxel bietet Signale, Tools und Onboarding-Unterstützung. Sie platzieren Ihre eigenen Orders in Ihrem eigenen Konto.",
-    q2: "Verwahrt Braxel mein Geld?",
-    a2: "Nein. Braxel verwahrt, verwaltet, hält und garantiert keine Kundengelder. Zugangsgebühren werden nur dann von Drittanbietern verarbeitet, wenn Zahlungen aktiviert sind.",
-    q3: "Was ist Managed Capital?",
-    a3: "Managed Capital ist eine Referenzstufe für die Kontogröße zur Beschreibung eines Plans. Es ist kein Geld, das von Braxel gehalten oder verwaltet wird.",
-    q4: "Kann ich kündigen?",
-    a4: "Kontaktieren Sie den Support, um eine Kündigung zu besprechen. Rückerstattungs- und Kündigungsbedingungen warten auf die rechtliche Bestätigung und stehen auf den rechtlichen Seiten."
-  },
   application: {
     "title": "ANTRAG",
     "subtitle": "IHRE DATEN",
@@ -12294,8 +12118,8 @@ const deTranslation = {
     reference: "Antragsreferenz"
   },
   checkoutSuccess: {
-    checkAgain: "Zahlung erneut prüfen",
-    checkAgainNote: "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
+    "checkAgain": "Zahlung erneut prüfen",
+    "checkAgainNote": "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
     verifying: "Zahlung wird geprüft…",
     backToPricing: "Zurück zu den Plänen",
     couldNotVerify: "Ihre Zahlung konnte noch nicht verifiziert werden",
@@ -12307,7 +12131,7 @@ const deTranslation = {
     applicationId: "Antrags-ID",
     securityNotice: "Der Zugang wird automatisch aktiviert, sobald der Zahlungsanbieter die Zahlung bestätigt. Eine Banküberweisung wird von unserem Team manuell bestätigt.",
     goToDashboard: "Zum Dashboard",
-    contactSupport: "Support kontaktieren",
+    "contactSupport": "Support kontaktieren",
     verifyingBadge: "Wird geprüft",
     paymentReceived: "Zahlung eingegangen. Wir prüfen die Zahlung.",
     beingVerified: "Ihre Zahlung wird geprüft. Diese Seite wird automatisch aktualisiert, sobald Ihre Zahlung bestätigt ist. Schließen Sie dieses Fenster nicht.",
@@ -12316,8 +12140,6 @@ const deTranslation = {
   },
   termsPage: {
     "title": "Nutzungsbedingungen",
-    entityTitle: "Vertragspartei",
-    entityText: "[Name der juristischen Person, Registernummer, Gerichtsstand]",
     descriptionTitle: "Leistungsbeschreibung",
     descriptionText: "Braxel Markets bietet Trading-Signale, Konto-Tools und Onboarding-Unterstützung für selbstständige Trader.",
     feesTitle: "Gebühren und Zahlungen",
@@ -12325,19 +12147,12 @@ const deTranslation = {
     eligibilityTitle: "Berechtigung",
     eligibilityText: "Unsere Dienste stehen Personen und Organisationen zur Verfügung, die mindestens 18 Jahre alt sind und die geltenden Identitätsprüfungsanforderungen erfüllen, sofern erforderlich.",
     accountTerminationTitle: "Kontokündigung",
-    accountTerminationText: "Jede Partei kann das Konto mit einer schriftlichen Kündigungsfrist von [PLACEHOLDER: Kündigungsfrist, z. B. 30 Tage] kündigen. Braxel Markets kann bei Verstoß gegen die Bedingungen, illegaler Aktivität oder regulatorischen Anforderungen sofort kündigen.",
+    accountTerminationText: "Braxel Markets kann bei Verstoß gegen die Bedingungen, illegaler Aktivität oder regulatorischen Anforderungen sofort kündigen.",
     limitationOfLiabilityTitle: "Haftungsbeschränkung",
     limitationOfLiabilityText: "Soweit gesetzlich zulässig, haftet Braxel Markets nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden oder für Daten-, Nutzungs-, Geschäftswert- oder sonstige immaterielle Verluste, die aus Ihrem Zugriff auf oder Ihrer Nutzung unserer Dienste resultieren.",
-    disputeResolutionTitle: "Streitbeilegung und anwendbares Recht",
-    disputeResolutionText: "Diese Bedingungen unterliegen dem Recht von [PLACEHOLDER: Gerichtsstand] und werden nach diesem ausgelegt. Alle Streitigkeiten, die sich aus oder im Zusammenhang mit diesen Bedingungen ergeben, unterliegen der ausschließlichen Zuständigkeit der Gerichte von [PLACEHOLDER: Gerichtsstand].",
     changesToTermsTitle: "Änderungen dieser Bedingungen",
-    changesToTermsText: "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern oder zu ersetzen. Bei einer wesentlichen Änderung kündigen wir mindestens [PLACEHOLDER: Kündigungsfrist, z. B. 30 Tage] vor Inkrafttreten der neuen Bedingungen an. Was eine wesentliche Änderung darstellt, liegt in unserem alleinigen Ermessen.",
-    effectiveDateTitle: "Datum des Inkrafttretens",
-    effectiveDateText: "Datum des Inkrafttretens: [PLACEHOLDER: Datum]",
-    contactTitle: "Kontakt",
-    contactText: "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter [PLACEHOLDER: Kontakt-E-Mail oder Adresse]."
+    changesToTermsText: "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern oder zu ersetzen. Was eine wesentliche Änderung darstellt, liegt in unserem alleinigen Ermessen.",
   },
-  legalDraftBanner: "Diese Seite ist ein Entwurf in rechtlicher Prüfung und noch nicht endgültig.",
   notFound: {
     "title": "404",
     message: "Entschuldigung, die gesuchte Seite existiert nicht.",
@@ -12364,19 +12179,16 @@ const deTranslation = {
     contactCta: "Zugang anfragen"
   },
   checkoutStatus: {
-    created: "Erstellt",
-    pending: "Zahlung ausstehend",
-    processing: "On-Chain-Verifizierung",
-    confirmed: "Bestätigt",
-    failed: "Fehlgeschlagen",
+    "created": "Erstellt",
+    "pending": "Zahlung ausstehend",
+    "processing": "On-Chain-Verifizierung",
+    "confirmed": "Bestätigt",
+    "failed": "Fehlgeschlagen",
     rejected: "Abgelehnt",
-    refunded: "Erstattet",
-    disputed: "Angefochten",
+    "refunded": "Erstattet",
+    "disputed": "Angefochten",
     canceled: "Storniert",
     pending_manual: "Manuelle Prüfung ausstehend"
-  },
-  legalReview: {
-    "title": "Entwurf in rechtlicher Prüfung"
   },
   operator: {
     "title": "Betreiber",
@@ -12401,10 +12213,10 @@ const deTranslation = {
       rejection_failed: "Antrag konnte nicht abgelehnt werden."
     },
     status: {
-      activation_pending: "Aktivierung ausstehend",
+      "activation_pending": "Aktivierung ausstehend",
       account_active: "Konto aktiv",
       rejected: "Abgelehnt",
-      manual_review: "Manuelle Prüfung"
+      "manual_review": "Manuelle Prüfung"
     }
   },
   profitCalculator: {
@@ -12421,6 +12233,26 @@ const deTranslation = {
     disclaimer: "* Hinweis: Frühere Ergebnisse sind kein Garant für zukünftige Resultate. Projektionen dienen nur zur Veranschaulichung."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -12460,7 +12292,7 @@ const deTranslation = {
     },
     pricing: {
       "title": "Pläne und Zugang | Braxel Markets",
-      description: "Vergleichen Sie monatliche Zugangspläne. Managed Capital ist eine Referenzstufe für die Kontogröße, kein von Braxel gehaltenes Geld."
+      description: "Vergleichen Sie monatliche Zugangspläne."
     },
     about: {
       "title": "Über Braxel Markets | Signale und Tools",
@@ -12707,7 +12539,7 @@ const deTranslation = {
     riskTitle: "Risikohinweis",
     riskBody: "Der Handel an Finanzmärkten birgt ein erhebliches Verlustrisiko und ist nicht für alle Anleger geeignet. Signale sind informativ und keine Anlageberatung. Du führst jede Transaktion selbst in deinem Konto und auf eigenes Risiko aus. Die frühere Wertentwicklung ist kein Hinweis auf künftige Ergebnisse.",
     disabledTitle: "Kontozugang anfragen",
-    disabledBody: "Der Kontoaktivierungsprozess ist derzeit nicht geöffnet. Sie können dennoch Zugang anfragen und wir erklären den nächsten Schritt. Anbieterlinks erscheinen nur, wenn ein offizieller Affiliate-Link konfiguriert ist.",
+    disabledBody: "Der Kontoaktivierungsprozess ist derzeit nicht geöffnet. Sie können dennoch Zugang anfragen und wir erklären den nächsten Schritt.",
     disabledProvider: "Konten werden von Drittanbietern für Prop-Trading bereitgestellt. Braxel ist ein Technologie- und Signal-Anbieter, nicht der Kontenanbieter, und verwahrt oder verwaltet Ihre Gelder nicht.",
     disabledCta: "KONTAKT"
   },
@@ -12740,9 +12572,9 @@ const deTranslation = {
     pendingHint: "Deine Anfrage wird geprüft. Nach einer Entscheidung kannst du eine neue senden.",
     history: "Deine Anfragen",
     operatorNote: "Hinweis des Operators",
-    riskDraft: "Vorläufiger Text — juristische Prüfung ausstehend. Braxel Markets liefert nur Signale. Wir betreiben dein Konto nicht, halten deine Gelder nicht und garantieren kein Ergebnis. Der Handel birgt Verlustrisiko.",
+    riskDraft: "Braxel Markets liefert nur Signale. Wir betreiben dein Konto nicht, halten deine Gelder nicht und garantieren kein Ergebnis. Der Handel birgt Verlustrisiko.",
     status: {
-      pending: "Ausstehend",
+      "pending": "Ausstehend",
       in_review: "In Prüfung",
       info_requested: "Informationen benötigt",
       approved: "Freigegeben",
@@ -12791,7 +12623,7 @@ const deTranslation = {
     },
     statusTitle: "Deine Kontoverknüpfung",
     status: {
-      pending: "Prüfung ausstehend",
+      "pending": "Prüfung ausstehend",
       in_review: "In Prüfung",
       info_requested: "Informationen erforderlich",
       approved: "Genehmigt",
@@ -12843,25 +12675,7 @@ const deTranslation = {
     summary: "Dein Signalplan ist aktiv. Du führst die Signale selbst in deinem eigenen Konto mit einem Tool deiner Wahl aus. Braxel betreibt dein Konto nicht.",
     checklistTitle: "Nächste Schritte",
     step1Title: "Ausführungstool verbinden",
-    step1Body: "Verbinde ein Drittanbieter-Ausführungstool mit deinem Firm-Konto. Folge den Anweisungen des Anbieters; die Schritte unten sind ein Platzhalter.",
-    tools: [
-      {
-        name: "Ausführungstool A (Platzhalter)",
-        steps: [
-          "Installiere das Tool und verbinde es mit deinem Firm-Konto.",
-          "Folge der Anleitung des Anbieters, um Signale oder Webhooks zu verknüpfen.",
-          "Setze eigene Risikolimits, bevor du die Automatisierung aktivierst."
-        ]
-      },
-      {
-        name: "Ausführungstool B (Platzhalter)",
-        steps: [
-          "Erstelle ein Konto beim Anbieter.",
-          "Verknüpfe dein Firm-Konto nach den Anweisungen des Anbieters.",
-          "Bestätige jedes Signal vor der Ausführung, wenn du möchtest."
-        ]
-      }
-    ],
+    step1Body: "Verbinde ein Drittanbieter-Ausführungstool mit deinem Firm-Konto. Folge den Anweisungen des Anbieters.",
     step2Title: "Wie die Signale eintreffen",
     step2Body: "Signale werden im Panel veröffentlicht und an dein gewähltes Tool geliefert. Du entscheidest, ob du darauf reagierst. Ohne deine Einrichtung wird nichts ausgeführt.",
     step3Title: "Risikohinweis",
@@ -12918,7 +12732,7 @@ const deTranslation = {
     activationNotStarted: "Nicht gestartet",
     activationPendingTitle: "Aktivierung ausstehend",
     activationPendingNotice: "Ihre Zahlung ist bestätigt. Ihr Konto ist noch nicht aktiv — die Aktivierung wartet auf Prüfung.",
-    created: "Erstellt",
+    "created": "Erstellt",
     updated: "Zuletzt aktualisiert",
     nextAction: "Nächste Aktion",
     expiresIn: "Läuft ab in {{time}}",
@@ -12935,19 +12749,19 @@ const deTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Erstellt",
-      pending: "Ausstehend",
-      processing: "In Bearbeitung",
-      manual_review: "Manuelle Prüfung",
-      confirmed: "Bestätigt",
-      activation_pending: "Aktivierung ausstehend",
-      active: "Aktiv",
-      failed: "Fehlgeschlagen",
-      expired: "Abgelaufen",
-      cancelled: "Storniert",
-      refunded: "Erstattet",
-      disputed: "Bestritten",
-      past_due: "Überfällig",
+      "created": "Erstellt",
+      "pending": "Ausstehend",
+      "processing": "In Bearbeitung",
+      "manual_review": "Manuelle Prüfung",
+      "confirmed": "Bestätigt",
+      "activation_pending": "Aktivierung ausstehend",
+      "active": "Aktiv",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen",
+      "cancelled": "Storniert",
+      "refunded": "Erstattet",
+      "disputed": "Bestritten",
+      "past_due": "Überfällig",
       suspended: "Gesperrt",
       disconnected: "Getrennt"
     },
@@ -13019,7 +12833,7 @@ const deTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Übermittlung zur manuellen Prüfung",
+    "manualReviewSubmission": "Übermittlung zur manuellen Prüfung",
     "title": "Zahlungen & Aktivierungen",
     "subtitle": "Prüfen Sie Zahlungen, bestätigen Sie manuelle Überweisungen und verwalten Sie Aktivierungen.",
     refresh: "Aktualisieren",
@@ -13057,7 +12871,7 @@ const deTranslation = {
   errorBoundary: {
     "title": "Etwas ist schiefgelaufen",
     message: "Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
-    retry: "Seite neu laden",
+    "retry": "Seite neu laden",
     home: "Zurück zur Startseite"
   },
   truth: {
@@ -13186,7 +13000,6 @@ const ruTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -13239,7 +13052,7 @@ const ruTranslation = {
     },
     summary: {
       total: "Всего счетов",
-      active: "Активные счета",
+      "active": "Активные счета",
       review: "На проверке",
       integrations: "Подключённые интеграции"
     },
@@ -13265,7 +13078,7 @@ const ruTranslation = {
       language: "Язык",
       edit: "Редактировать профиль",
       kyc: {
-        pending: "Проверка не отправлена",
+        "pending": "Проверка не отправлена",
         submitted: "Проверка на рассмотрении",
         approved: "Подтверждён",
         rejected: "Проверка отклонена"
@@ -13278,8 +13091,8 @@ const ruTranslation = {
       "title": "Ваши счета",
       "subtitle": "Обзор ваших счетов и разделов портала.",
       total: "Всего счетов",
-      active: "Активные",
-      pending: "В процессе",
+      "active": "Активные",
+      "pending": "В процессе",
       attention: "Требует внимания",
       totalPaid: "Всего оплачено",
       viewAccounts: "Все счета",
@@ -13294,7 +13107,7 @@ const ruTranslation = {
       "emptyBody": "Выберите план, чтобы создать первый счёт Braxel. Счёт появится здесь после регистрации платежа.",
       browsePlans: "Смотреть планы",
       loading: "Загрузка счетов",
-      retry: "Повторить",
+      "retry": "Повторить",
       refresh: "Обновить статус",
       details: "Подробнее",
       viewAccount: "Открыть счёт",
@@ -13308,7 +13121,7 @@ const ruTranslation = {
       payment_submitted: "Платёж отправлен",
       payment_reviewed: "Платёж проверен",
       payment_confirmed: "Платёж подтверждён",
-      activation_pending: "Активация ожидается",
+      "activation_pending": "Активация ожидается",
       activation_in_review: "Активация на рассмотрении",
       account_activated: "Счёт активирован",
       integration_connected: "Интеграция подключена"
@@ -13318,7 +13131,7 @@ const ruTranslation = {
     },
     activationStatus: {
       not_started: "Не начата",
-      pending: "Активация ожидается",
+      "pending": "Активация ожидается",
       in_review: "На рассмотрении",
       activated: "Активирована",
       rejected: "Отклонена",
@@ -13327,7 +13140,7 @@ const ruTranslation = {
     },
     integrationStatus: {
       not_connected: "Не подключено",
-      pending: "Подключение ожидается",
+      "pending": "Подключение ожидается",
       connected: "Подключено",
       read_only: "Только чтение",
       unavailable: "Недоступно",
@@ -13467,10 +13280,10 @@ const ruTranslation = {
     detailsSaved: "Данные успешно сохранены."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Ручная проверка",
         notice: "Этот способ обрабатывается вручную. После отправки платежа укажите ссылку ниже, чтобы наша команда могла его проверить. Отправка не подтверждает платёж.",
-        noDestination: "Криптоплатежи в настоящее время обрабатываются вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "noDestination": "Криптоплатежи в настоящее время обрабатываются вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
         referenceLabel: "ID транзакции или референс (необязательно)",
         referencePlaceholder: "напр. хеш транзакции или референс перевода",
         noteLabel: "Примечание (необязательно)",
@@ -13497,8 +13310,8 @@ const ruTranslation = {
       methodsDesc: "Выберите способ оплаты. Доступность зависит от страны, валюты и платёжного провайдера.",
       copy: "Копировать",
       confirmedCta: "Перейти к онбордингу",
-      retry: "Повторить",
-      contactSupport: "Связаться с поддержкой",
+      "retry": "Повторить",
+      "contactSupport": "Связаться с поддержкой",
       configUnavailable: "Не удалось загрузить доступность платежей. Провайдер подтвердит доступность при продолжении.",
       serverTruthNote: "Тариф, цена, валюта и статус платежа подтверждаются сервером. Перенаправление в браузере никогда не предоставляет доступ.",
       methods: {
@@ -13521,41 +13334,41 @@ const ruTranslation = {
         pendingTitle: "Ожидание вашего перевода",
         pendingDesc: "Отправьте указанную сумму на адрес выше. Доступ предоставляется только после проверки платежа в сети.",
         networkLabel: "Сеть",
-        destinationLabel: "Адрес получателя",
-        confirmationsLabel: "Подтверждения",
+        "destinationLabel": "Адрес получателя",
+        "confirmationsLabel": "Подтверждения",
         expiryLabel: "Действует до",
-        amountToSendLabel: "Сумма к отправке",
-        requiredConfirmationsLabel: "Требуемые подтверждения",
-        memoLabel: "Мемо / тег",
-        verificationLabel: "Проверка платежа",
-        verificationDefault: "Наша команда проверяет перевод перед активацией вашего плана."
+        "amountToSendLabel": "Сумма к отправке",
+        "requiredConfirmationsLabel": "Требуемые подтверждения",
+        "memoLabel": "Мемо / тег",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана."
       },
       bank: {
         settlementNote: "Банковские переводы могут занимать от одного до трёх рабочих дней. Доступ предоставляется только после проверки перевода.",
-        destinationMissing: "Банковский перевод сейчас обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
-        paymentLinkLabel: "Ссылка на оплату Wise",
-        recipientLabel: "Получатель",
-        referenceInstructionsLabel: "Инструкции по назначению платежа",
+        "destinationMissing": "Банковский перевод сейчас обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "paymentLinkLabel": "Ссылка на оплату Wise",
+        "recipientLabel": "Получатель",
+        "referenceInstructionsLabel": "Инструкции по назначению платежа",
         createInstruction: "Получить инструкции по переводу",
         pendingTitle: "Ожидание вашего перевода",
         pendingDesc: "Отправьте указанную сумму с указанным назначением. Каждый перевод проверяется вручную, поэтому доступ может занять немного больше времени.",
         notPaidNotice: "Создание этих инструкций не отмечает платёж как оплаченный.",
         expiryLabel: "Действует до",
-        amountToSendLabel: "Сумма к отправке",
-        verificationLabel: "Проверка платежа",
-        verificationDefault: "Наша команда проверяет перевод перед активацией вашего плана."
+        "amountToSendLabel": "Сумма к отправке",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана."
       },
       notices: {
-        confirmed: "Платёж подтверждён сервером. Можно перейти к онбордингу.",
-        pending: "Платёж зарегистрирован. Ожидаем подтверждения от провайдера.",
+        "confirmed": "Платёж подтверждён сервером. Можно перейти к онбордингу.",
+        "pending": "Платёж зарегистрирован. Ожидаем подтверждения от провайдера.",
         webhookDelayed: "Платёж получен. Ожидаем подтверждения от провайдера; страница обновится автоматически.",
-        failed: "Платёж не прошёл или был отклонён. Доступ не предоставлен. Можно повторить попытку.",
-        expired: "Сеанс оформления истёк. Начните новое оформление, чтобы продолжить.",
-        manualReview: "Этот платёж требует ручной проверки. Наша команда проверит его перед предоставлением доступа."
+        "failed": "Платёж не прошёл или был отклонён. Доступ не предоставлен. Можно повторить попытку.",
+        "expired": "Сеанс оформления истёк. Начните новое оформление, чтобы продолжить.",
+        "manualReview": "Этот платёж требует ручной проверки. Наша команда проверит его перед предоставлением доступа."
       },
       errors: {
         generic: "Не удалось начать платёж. Попробуйте ещё раз.",
-        manualReview: "Этот платёж обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "manualReview": "Этот платёж обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
         providerUnavailable: "Этот способ оплаты сейчас недоступен. Выберите другой или обратитесь в поддержку.",
         rateLimited: "Слишком много попыток. Подождите немного и повторите.",
         "duplicateCheckout": "Для этого тарифа уже идёт оформление. Проверьте его статус, прежде чем начинать новое.",
@@ -13719,7 +13532,7 @@ const ruTranslation = {
     pastPerformanceTitle: "Прошлые результаты не показательны",
     pastPerformanceText: "Любые показанные исторические результаты приведены исключительно в иллюстративных целях и не гарантируют будущих результатов.",
     notLicensedTitle: "Регуляторный статус",
-    notLicensedText: "Braxel Markets в настоящее время не представлена как лицензированное или регулируемое финансовое учреждение в [PLACEHOLDER: юрисдикция]. Пожалуйста, проверьте регуляторный статус, применимый к вашему местоположению.",
+    notLicensedText: "Braxel Markets в настоящее время не представлена как лицензированное или регулируемое финансовое учреждение. Пожалуйста, проверьте регуляторный статус, применимый к вашему местоположению.",
     noCapitalProtectionTitle: "Без гарантии защиты капитала",
     noCapitalProtectionText: "Мы не предлагаем защиту капитала или гарантию от убытков.",
     algorithmicRisksTitle: "Риски алгоритмической/автоматизированной торговли",
@@ -13736,18 +13549,10 @@ const ruTranslation = {
     useOfInfoText: "Мы используем информацию для управления вашим аккаунтом, ответа на запросы в поддержку и отправки обновлений сервиса. Мы не продаём ваши персональные данные.",
     securityTitle: "Безопасность",
     securityText: "Мы применяем строгие меры безопасности для защиты ваших персональных данных от несанкционированного доступа, изменения или уничтожения.",
-    legalBasisTitle: "Правовое основание обработки",
-    legalBasisText: "Нашим правовым основанием для обработки ваших персональных данных является [PLACEHOLDER: правовое основание, например согласие, законный интерес, необходимость исполнения договора].",
-    retentionTitle: "Срок хранения данных",
-    retentionText: "Мы храним ваши персональные данные в течение [PLACEHOLDER: срок хранения], если законом не требуется более длительный срок.",
-    thirdPartiesTitle: "Третьи лица и обработчики",
-    thirdPartiesText: "Мы можем передавать ваши данные надёжным сторонним поставщикам услуг, таким как [PLACEHOLDER: список обработчиков, например платёжные системы, облачный хостинг, почтовые сервисы], исключительно для целей, указанных в настоящей политике.",
     userRightsTitle: "Ваши права",
-    userRightsText: "В соответствии с применимыми законами о защите данных, такими как LGPD (Бразилия) и GDPR (ЕС), вы имеете право на доступ, исправление, удаление и перенос ваших персональных данных, а также на возражение против обработки или её ограничение. Для реализации этих прав свяжитесь с нами по адресу [PLACEHOLDER: контакт для запросов о правах].",
+    userRightsText: "В соответствии с применимыми законами о защите данных, такими как LGPD (Бразилия) и GDPR (ЕС), вы имеете право на доступ, исправление, удаление и перенос ваших персональных данных, а также на возражение против обработки или её ограничение.",
     cookiesTitle: "Файлы cookie и аналогичные технологии",
     cookiesText: "Этот сайт использует хранилище браузера (localStorage) для языковых настроек и настроек сессии. Он не использует рекламные cookie.",
-    contactTitle: "Контакты и специалист по защите данных",
-    contactText: "По вопросам об этой Политике конфиденциальности или наших методах работы с данными обращайтесь к нашему специалисту по защите данных по адресу [PLACEHOLDER: электронная почта или контакт DPO]."
   },
   contactEmail: {
     newSubmission: "Новая заявка из контактной формы",
@@ -14402,18 +14207,6 @@ const ruTranslation = {
     badgeLegal: "ПРАВОВАЯ ИНФОРМАЦИЯ",
     termsTitle: "УСЛОВИЯ ОБСЛУЖИВАНИЯ"
   },
-  faq: {
-    "title": "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ",
-    badge: "ЧАСТЫЕ ВОПРОСЫ",
-    q1: "Braxel торгует за меня?",
-    a1: "Нет. Braxel предоставляет сигналы, инструменты и помощь с подключением. Вы сами размещаете сделки на своём счёте.",
-    q2: "Braxel хранит мои деньги?",
-    a2: "Нет. Braxel не хранит, не управляет, не держит и не гарантирует средства клиентов. Плата за доступ обрабатывается сторонними поставщиками только когда платежи включены.",
-    q3: "Что такое Managed Capital?",
-    a3: "Managed Capital — это ориентир размера счёта, используемый для описания плана. Это не деньги, которые хранит или которыми управляет Braxel.",
-    q4: "Можно ли отменить?",
-    a4: "Свяжитесь с поддержкой, чтобы обсудить отмену. Условия возврата и отмены ожидают юридического подтверждения и указаны на юридических страницах."
-  },
   application: {
     "title": "ЗАЯВКА",
     "subtitle": "ВАШИ ДАННЫЕ",
@@ -14473,8 +14266,8 @@ const ruTranslation = {
     reference: "Номер заявки"
   },
   checkoutSuccess: {
-    checkAgain: "Проверить платёж снова",
-    checkAgainNote: "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
+    "checkAgain": "Проверить платёж снова",
+    "checkAgainNote": "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
     verifying: "Проверка платежа…",
     backToPricing: "Вернуться к планам",
     couldNotVerify: "Нам пока не удалось подтвердить ваш платёж",
@@ -14486,7 +14279,7 @@ const ruTranslation = {
     applicationId: "ID заявки",
     securityNotice: "Доступ активируется автоматически, как только платёжный провайдер подтвердит оплату. Банковский перевод подтверждается нашей командой вручную.",
     goToDashboard: "Перейти в панель",
-    contactSupport: "Связаться с поддержкой",
+    "contactSupport": "Связаться с поддержкой",
     verifyingBadge: "Проводится проверка",
     paymentReceived: "Платёж получен. Мы проверяем платёж.",
     beingVerified: "Ваш платёж проверяется. Эта страница обновится автоматически, как только платёж будет подтверждён. Не закрывайте это окно.",
@@ -14495,8 +14288,6 @@ const ruTranslation = {
   },
   termsPage: {
     "title": "Условия использования",
-    entityTitle: "Договаривающаяся сторона",
-    entityText: "[Наименование юридического лица, регистрационный номер, юрисдикция]",
     descriptionTitle: "Описание услуги",
     descriptionText: "Braxel Markets предоставляет торговые сигналы, инструменты для аккаунта и помощь с подключением для самостоятельных трейдеров.",
     feesTitle: "Сборы и платежи",
@@ -14504,19 +14295,12 @@ const ruTranslation = {
     eligibilityTitle: "Право на использование",
     eligibilityText: "Наши услуги доступны лицам и организациям не моложе 18 лет, соблюдающим применимые требования к проверке личности, когда это необходимо.",
     accountTerminationTitle: "Закрытие аккаунта",
-    accountTerminationText: "Любая из сторон может закрыть аккаунт, уведомив письменно за [PLACEHOLDER: срок уведомления, например 30 дней]. Braxel Markets может закрыть аккаунт немедленно при нарушении условий, незаконной деятельности или требований регуляторов.",
+    accountTerminationText: "Braxel Markets может закрыть аккаунт немедленно при нарушении условий, незаконной деятельности или требований регуляторов.",
     limitationOfLiabilityTitle: "Ограничение ответственности",
     limitationOfLiabilityText: "В максимально допустимой законом степени Braxel Markets не несёт ответственности за косвенные, случайные, специальные, последующие или штрафные убытки, а также за потерю данных, использования, деловой репутации или иные нематериальные потери, возникшие в результате доступа к нашим услугам или их использования.",
-    disputeResolutionTitle: "Разрешение споров и применимое право",
-    disputeResolutionText: "Настоящие Условия регулируются и толкуются в соответствии с законодательством [PLACEHOLDER: юрисдикция]. Любой спор, возникающий из настоящих Условий или в связи с ними, подлежит исключительной юрисдикции судов [PLACEHOLDER: юрисдикция].",
     changesToTermsTitle: "Изменения настоящих Условий",
-    changesToTermsText: "Мы оставляем за собой право изменять или заменять настоящие Условия в любое время. При существенном изменении мы уведомим не менее чем за [PLACEHOLDER: срок уведомления, например 30 дней] до вступления новых условий в силу. Что считается существенным изменением, определяется нашим единоличным усмотрением.",
-    effectiveDateTitle: "Дата вступления в силу",
-    effectiveDateText: "Дата вступления в силу: [PLACEHOLDER: дата]",
-    contactTitle: "Контакты",
-    contactText: "По вопросам об этих Условиях обращайтесь к нам по адресу [PLACEHOLDER: контактная электронная почта или адрес]."
+    changesToTermsText: "Мы оставляем за собой право изменять или заменять настоящие Условия в любое время. Что считается существенным изменением, определяется нашим единоличным усмотрением.",
   },
-  legalDraftBanner: "Эта страница является черновиком на юридической проверке и ещё не является окончательной.",
   notFound: {
     "title": "404",
     message: "Извините, страница, которую вы ищете, не существует.",
@@ -14543,19 +14327,16 @@ const ruTranslation = {
     contactCta: "Запросить доступ"
   },
   checkoutStatus: {
-    created: "Создан",
-    pending: "Ожидание оплаты",
-    processing: "Проверка в блокчейне",
-    confirmed: "Подтверждён",
-    failed: "Ошибка",
+    "created": "Создан",
+    "pending": "Ожидание оплаты",
+    "processing": "Проверка в блокчейне",
+    "confirmed": "Подтверждён",
+    "failed": "Ошибка",
     rejected: "Отклонён",
-    refunded: "Возвращён",
-    disputed: "Оспорен",
+    "refunded": "Возвращён",
+    "disputed": "Оспорен",
     canceled: "Отменён",
     pending_manual: "Ожидание ручной проверки"
-  },
-  legalReview: {
-    "title": "Черновик на юридической проверке"
   },
   operator: {
     "title": "Оператор",
@@ -14580,10 +14361,10 @@ const ruTranslation = {
       rejection_failed: "Не удалось отклонить заявку."
     },
     status: {
-      activation_pending: "Ожидает активации",
+      "activation_pending": "Ожидает активации",
       account_active: "Аккаунт активен",
       rejected: "Отклонён",
-      manual_review: "Ручная проверка"
+      "manual_review": "Ручная проверка"
     }
   },
   profitCalculator: {
@@ -14600,6 +14381,26 @@ const ruTranslation = {
     disclaimer: "* Отказ от ответственности: прошлые результаты не гарантируют будущих. Прогнозы приведены исключительно в иллюстративных целях."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -14639,7 +14440,7 @@ const ruTranslation = {
     },
     pricing: {
       "title": "Планы и доступ | Braxel Markets",
-      description: "Сравните ежемесячные планы доступа. Managed Capital — это ориентир размера счёта, а не деньги, которые хранит Braxel."
+      description: "Сравните ежемесячные планы доступа."
     },
     about: {
       "title": "О Braxel Markets | Сигналы и инструменты",
@@ -14886,7 +14687,7 @@ const ruTranslation = {
     riskTitle: "Предупреждение о рисках",
     riskBody: "Торговля на финансовых рынках связана с существенным риском потерь и подходит не всем инвесторам. Сигналы носят информационный характер и не являются инвестиционным советом. Вы исполняете каждую операцию сами, в своём счёте и на свой риск. Прошлые результаты не гарантируют будущих.",
     disabledTitle: "Запросить доступ к счёту",
-    disabledBody: "Процесс активации счёта сейчас не открыт. Вы всё равно можете запросить доступ, и мы объясним следующий шаг. Ссылки поставщиков появляются только когда настроена официальная партнёрская ссылка.",
+    disabledBody: "Процесс активации счёта сейчас не открыт. Вы всё равно можете запросить доступ, и мы объясним следующий шаг.",
     disabledProvider: "Счета предоставляются сторонними prop-фирмами. Braxel — поставщик технологий и сигналов, а не поставщик счёта, и не хранит и не управляет вашими средствами.",
     disabledCta: "СВЯЗАТЬСЯ С НАМИ"
   },
@@ -14919,9 +14720,9 @@ const ruTranslation = {
     pendingHint: "Ваш запрос ожидает рассмотрения. Новый можно отправить после решения.",
     history: "Ваши запросы",
     operatorNote: "Примечание оператора",
-    riskDraft: "Черновой текст — ожидает юридической проверки. Braxel Markets предоставляет только сигналы. Мы не управляем вашим счётом, не держим ваши средства и не гарантируем результат. Торговля связана с риском потерь.",
+    riskDraft: "Braxel Markets предоставляет только сигналы. Мы не управляем вашим счётом, не держим ваши средства и не гарантируем результат. Торговля связана с риском потерь.",
     status: {
-      pending: "В ожидании",
+      "pending": "В ожидании",
       in_review: "На рассмотрении",
       info_requested: "Нужна информация",
       approved: "Одобрено",
@@ -14970,7 +14771,7 @@ const ruTranslation = {
     },
     statusTitle: "Ваша привязка счёта",
     status: {
-      pending: "Ожидает проверки",
+      "pending": "Ожидает проверки",
       in_review: "На проверке",
       info_requested: "Требуется информация",
       approved: "Одобрено",
@@ -15022,25 +14823,7 @@ const ruTranslation = {
     summary: "Ваш план сигналов активен. Вы исполняете сигналы сами в своём счёте с выбранным инструментом. Braxel не управляет вашим счётом.",
     checklistTitle: "Следующие шаги",
     step1Title: "Подключите инструмент исполнения",
-    step1Body: "Подключите сторонний инструмент исполнения к счёту вашей фирмы. Следуйте инструкциям провайдера; шаги ниже — пример.",
-    tools: [
-      {
-        name: "Инструмент исполнения A (пример)",
-        steps: [
-          "Установите инструмент и подключите его к счёту фирмы.",
-          "Следуйте руководству провайдера, чтобы связать сигналы или вебхуки.",
-          "Задайте свои лимиты риска перед включением автоматизации."
-        ]
-      },
-      {
-        name: "Инструмент исполнения B (пример)",
-        steps: [
-          "Создайте аккаунт у провайдера.",
-          "Свяжите счёт фирмы по инструкции провайдера.",
-          "Подтверждайте каждый сигнал перед исполнением, если хотите."
-        ]
-      }
-    ],
+    step1Body: "Подключите сторонний инструмент исполнения к счёту вашей фирмы. Следуйте инструкциям провайдера.",
     step2Title: "Как приходят сигналы",
     step2Body: "Сигналы публикуются в панели и доставляются в выбранный вами инструмент. Вы решаете, реагировать ли на каждый. Без вашей настройки ничего не исполняется.",
     step3Title: "Предупреждение о рисках",
@@ -15097,7 +14880,7 @@ const ruTranslation = {
     activationNotStarted: "Не начато",
     activationPendingTitle: "Активация ожидает",
     activationPendingNotice: "Ваш платёж подтверждён. Ваш аккаунт ещё не активен — активация ожидает проверки.",
-    created: "Создан",
+    "created": "Создан",
     updated: "Последнее обновление",
     nextAction: "Следующее действие",
     expiresIn: "Истекает через {{time}}",
@@ -15114,19 +14897,19 @@ const ruTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Создан",
-      pending: "Ожидает",
-      processing: "Обрабатывается",
-      manual_review: "Ручная проверка",
-      confirmed: "Подтверждён",
-      activation_pending: "Ожидает активации",
-      active: "Активен",
-      failed: "Ошибка",
-      expired: "Истёк",
-      cancelled: "Отменён",
-      refunded: "Возвращён",
-      disputed: "Оспорен",
-      past_due: "Просрочен",
+      "created": "Создан",
+      "pending": "Ожидает",
+      "processing": "Обрабатывается",
+      "manual_review": "Ручная проверка",
+      "confirmed": "Подтверждён",
+      "activation_pending": "Ожидает активации",
+      "active": "Активен",
+      "failed": "Ошибка",
+      "expired": "Истёк",
+      "cancelled": "Отменён",
+      "refunded": "Возвращён",
+      "disputed": "Оспорен",
+      "past_due": "Просрочен",
       suspended: "Приостановлен",
       disconnected: "Отключён"
     },
@@ -15198,7 +14981,7 @@ const ruTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Отправка на ручную проверку",
+    "manualReviewSubmission": "Отправка на ручную проверку",
     "title": "Платежи и активации",
     "subtitle": "Проверяйте платежи, подтверждайте ручные переводы и управляйте активациями.",
     refresh: "Обновить",
@@ -15236,7 +15019,7 @@ const ruTranslation = {
   errorBoundary: {
     "title": "Что-то пошло не так",
     message: "Не удалось загрузить эту страницу. Попробуйте ещё раз.",
-    retry: "Перезагрузить страницу",
+    "retry": "Перезагрузить страницу",
     home: "На главную"
   },
   truth: {
@@ -15365,7 +15148,6 @@ const zhTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -15418,7 +15200,7 @@ const zhTranslation = {
     },
     summary: {
       total: "账户总数",
-      active: "活跃账户",
+      "active": "活跃账户",
       review: "审核中",
       integrations: "已连接的集成"
     },
@@ -15444,7 +15226,7 @@ const zhTranslation = {
       language: "语言",
       edit: "编辑资料",
       kyc: {
-        pending: "未提交验证",
+        "pending": "未提交验证",
         submitted: "验证审核中",
         approved: "已验证",
         rejected: "验证被拒绝"
@@ -15457,8 +15239,8 @@ const zhTranslation = {
       "title": "您的账户",
       "subtitle": "您的账户和门户板块概览。",
       total: "账户总数",
-      active: "活跃",
-      pending: "进行中",
+      "active": "活跃",
+      "pending": "进行中",
       attention: "需要关注",
       totalPaid: "已付总额",
       viewAccounts: "查看所有账户",
@@ -15473,7 +15255,7 @@ const zhTranslation = {
       "emptyBody": "选择计划以创建您的第一个 Braxel 账户。付款记录后，账户将显示在此处。",
       browsePlans: "查看计划",
       loading: "正在加载账户",
-      retry: "重试",
+      "retry": "重试",
       refresh: "刷新状态",
       details: "详情",
       viewAccount: "查看账户",
@@ -15487,7 +15269,7 @@ const zhTranslation = {
       payment_submitted: "已提交付款",
       payment_reviewed: "付款已审核",
       payment_confirmed: "付款已确认",
-      activation_pending: "激活待处理",
+      "activation_pending": "激活待处理",
       activation_in_review: "激活审核中",
       account_activated: "账户已激活",
       integration_connected: "集成已连接"
@@ -15497,7 +15279,7 @@ const zhTranslation = {
     },
     activationStatus: {
       not_started: "未开始",
-      pending: "激活待处理",
+      "pending": "激活待处理",
       in_review: "审核中",
       activated: "已激活",
       rejected: "已拒绝",
@@ -15506,7 +15288,7 @@ const zhTranslation = {
     },
     integrationStatus: {
       not_connected: "未连接",
-      pending: "连接待处理",
+      "pending": "连接待处理",
       connected: "已连接",
       read_only: "只读",
       unavailable: "不可用",
@@ -15646,10 +15428,10 @@ const zhTranslation = {
     detailsSaved: "资料保存成功。"
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "人工审核",
         notice: "此方式通过人工审核处理。付款后，请提交下方参考信息，以便我们的团队核实。提交并不会确认付款。",
-        noDestination: "加密货币付款目前通过人工审核处理。请联系客服获取当前付款说明。",
+        "noDestination": "加密货币付款目前通过人工审核处理。请联系客服获取当前付款说明。",
         referenceLabel: "交易或参考 ID（可选）",
         referencePlaceholder: "例如交易哈希或转账参考号",
         noteLabel: "备注（可选）",
@@ -15676,8 +15458,8 @@ const zhTranslation = {
       methodsDesc: "选择支付方式。可用性取决于您的国家/地区、货币和支付服务商。",
       copy: "复制",
       confirmedCta: "继续完成入门流程",
-      retry: "重试",
-      contactSupport: "联系客服",
+      "retry": "重试",
+      "contactSupport": "联系客服",
       configUnavailable: "无法加载支付可用性。继续时服务商将确认可用性。",
       serverTruthNote: "方案、价格、货币和付款状态均由服务器确认。浏览器重定向绝不会授予访问权限。",
       methods: {
@@ -15700,41 +15482,41 @@ const zhTranslation = {
         pendingTitle: "等待您的转账",
         pendingDesc: "请将所示金额发送至上述地址。只有在链上验证付款后才会授予访问权限。",
         networkLabel: "网络",
-        destinationLabel: "收款地址",
-        confirmationsLabel: "确认数",
+        "destinationLabel": "收款地址",
+        "confirmationsLabel": "确认数",
         expiryLabel: "有效期至",
-        amountToSendLabel: "发送金额",
-        requiredConfirmationsLabel: "所需确认数",
-        memoLabel: "备注 / 标签",
-        verificationLabel: "付款验证",
-        verificationDefault: "我们的团队会在激活您的方案前验证转账。"
+        "amountToSendLabel": "发送金额",
+        "requiredConfirmationsLabel": "所需确认数",
+        "memoLabel": "备注 / 标签",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。"
       },
       bank: {
         settlementNote: "银行转账可能需要一至三个工作日结算。只有在验证转账后才会授予访问权限。",
-        destinationMissing: "银行转账目前需要人工审核。请联系客服获取当前的付款说明。",
-        paymentLinkLabel: "Wise 支付链接",
-        recipientLabel: "收款人",
-        referenceInstructionsLabel: "参考说明",
+        "destinationMissing": "银行转账目前需要人工审核。请联系客服获取当前的付款说明。",
+        "paymentLinkLabel": "Wise 支付链接",
+        "recipientLabel": "收款人",
+        "referenceInstructionsLabel": "参考说明",
         createInstruction: "获取转账说明",
         pendingTitle: "等待您的转账",
         pendingDesc: "请使用上述参考号发送所示金额。每笔转账均需人工核验，因此访问权限可能需要更长时间。",
         notPaidNotice: "生成这些说明不会将付款标记为已支付。",
         expiryLabel: "有效期至",
-        amountToSendLabel: "发送金额",
-        verificationLabel: "付款验证",
-        verificationDefault: "我们的团队会在激活您的方案前验证转账。"
+        "amountToSendLabel": "发送金额",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。"
       },
       notices: {
-        confirmed: "服务器已确认付款。您可以继续完成入门流程。",
-        pending: "付款已登记。我们正在等待服务商确认。",
+        "confirmed": "服务器已确认付款。您可以继续完成入门流程。",
+        "pending": "付款已登记。我们正在等待服务商确认。",
         webhookDelayed: "已收到付款。我们正在等待服务商确认；此页面会自动更新。",
-        failed: "付款失败或被拒绝。未授予访问权限。您可以重试。",
-        expired: "此结账会话已过期。请开始新的结账以继续。",
-        manualReview: "此付款需要人工审核。我们的团队将在授予访问权限前进行核验。"
+        "failed": "付款失败或被拒绝。未授予访问权限。您可以重试。",
+        "expired": "此结账会话已过期。请开始新的结账以继续。",
+        "manualReview": "此付款需要人工审核。我们的团队将在授予访问权限前进行核验。"
       },
       errors: {
         generic: "无法启动付款。请重试。",
-        manualReview: "此付款需要人工审核。请联系客服获取当前的付款说明。",
+        "manualReview": "此付款需要人工审核。请联系客服获取当前的付款说明。",
         providerUnavailable: "该支付方式目前不可用。请选择其他方式或联系客服。",
         rateLimited: "尝试次数过多。请稍候再试。",
         "duplicateCheckout": "此方案已有结账正在进行。请先查看其状态再开始新的结账。",
@@ -15898,7 +15680,7 @@ const zhTranslation = {
     pastPerformanceTitle: "过往表现不具指示性",
     pastPerformanceText: "所展示的任何历史表现仅供参考，并不保证未来结果。",
     notLicensedTitle: "监管状态",
-    notLicensedText: "Braxel Markets 目前在 [PLACEHOLDER: 司法管辖区] 并未以持牌或受监管金融机构的身份出现。请核实适用于您所在地区的监管状态。",
+    notLicensedText: "Braxel Markets 目前并未以持牌或受监管金融机构的身份出现。请核实适用于您所在地区的监管状态。",
     noCapitalProtectionTitle: "不提供本金保护担保",
     noCapitalProtectionText: "我们不提供任何本金保护或损失担保。",
     algorithmicRisksTitle: "算法/自动化交易风险",
@@ -15915,18 +15697,10 @@ const zhTranslation = {
     useOfInfoText: "我们使用这些信息来管理您的账户、回复支持请求并发送服务更新。我们不会出售您的个人数据。",
     securityTitle: "安全",
     securityText: "我们实施严格的安全措施，防止您的个人数据遭到未经授权的访问、篡改或销毁。",
-    legalBasisTitle: "处理的法律依据",
-    legalBasisText: "我们处理您个人数据的法律依据是 [PLACEHOLDER: 法律依据，例如同意、合法利益、合同必要性]。",
-    retentionTitle: "数据保留期限",
-    retentionText: "我们将您的个人数据保留 [PLACEHOLDER: 保留期限]，除非法律要求更长的期限。",
-    thirdPartiesTitle: "第三方与处理者",
-    thirdPartiesText: "我们可能将您的数据分享给值得信赖的第三方服务提供商，例如 [PLACEHOLDER: 处理者清单，例如支付处理商、云托管、电子邮件服务]，仅用于本政策所述的目的。",
     userRightsTitle: "您的权利",
-    userRightsText: "根据适用的数据保护法律（如巴西 LGPD 和欧盟 GDPR），您有权访问、更正、删除和转移您的个人数据，并有权反对或限制处理。如需行使这些权利，请通过 [PLACEHOLDER: 权利请求联系方式] 与我们联系。",
+    userRightsText: "根据适用的数据保护法律（如巴西 LGPD 和欧盟 GDPR），您有权访问、更正、删除和转移您的个人数据，并有权反对或限制处理。",
     cookiesTitle: "Cookie 及类似技术",
     cookiesText: "本网站使用浏览器存储（localStorage）保存语言和会话偏好。它不使用广告 Cookie。",
-    contactTitle: "联系方式与数据保护官",
-    contactText: "如对本隐私政策或我们的数据实践有任何疑问，请通过 [PLACEHOLDER: DPO 邮箱或联系方式] 联系我们的数据保护官。"
   },
   contactEmail: {
     newSubmission: "新的联系表单提交",
@@ -16511,18 +16285,6 @@ const zhTranslation = {
     badgeLegal: "法律",
     termsTitle: "服务条款"
   },
-  faq: {
-    "title": "常见问题",
-    badge: "常见问题",
-    q1: "Braxel 会替我交易吗？",
-    a1: "不会。Braxel 提供信号、工具和入门支持。您在自己的账户中自行下单。",
-    q2: "Braxel 会保管我的钱吗？",
-    a2: "不会。Braxel 不持有、管理、托管或担保客户资金。仅在支付功能启用时，访问费才由第三方提供商处理。",
-    q3: "什么是 Managed Capital？",
-    a3: "Managed Capital 是用于描述计划的账户规模参考层级，不是由 Braxel 持有或管理的资金。",
-    q4: "我可以取消吗？",
-    a4: "请联系支持团队讨论取消。退款和取消条款仍待法律确认，并显示在法律页面上。"
-  },
   chatbot: {
     "title": "Braxel 支持",
     "subtitle": "AI 支持助手",
@@ -16646,8 +16408,8 @@ const zhTranslation = {
     reference: "申请编号"
   },
   checkoutSuccess: {
-    checkAgain: "再次检查付款",
-    checkAgainNote: "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
+    "checkAgain": "再次检查付款",
+    "checkAgainNote": "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
     verifying: "正在验证付款…",
     backToPricing: "返回方案",
     couldNotVerify: "我们暂时无法验证您的付款",
@@ -16659,7 +16421,7 @@ const zhTranslation = {
     applicationId: "申请编号",
     securityNotice: "支付服务商确认付款后，访问权限会自动开通。银行转账由我们的团队人工确认。",
     goToDashboard: "前往控制台",
-    contactSupport: "联系支持",
+    "contactSupport": "联系支持",
     verifyingBadge: "正在验证",
     paymentReceived: "已收到付款。我们正在验证付款。",
     beingVerified: "您的付款正在验证中。付款确认后，此页面将自动更新。请勿关闭此窗口。",
@@ -16668,8 +16430,6 @@ const zhTranslation = {
   },
   termsPage: {
     "title": "服务条款",
-    entityTitle: "签约主体",
-    entityText: "[法人名称、注册号、司法管辖区]",
     descriptionTitle: "服务说明",
     descriptionText: "Braxel Markets 为自主交易者提供交易信号、账户工具和入门支持。",
     feesTitle: "费用与支付",
@@ -16677,19 +16437,12 @@ const zhTranslation = {
     eligibilityTitle: "资格",
     eligibilityText: "我们的服务面向年满 18 岁且遵守适用身份验证要求（如适用）的个人和实体。",
     accountTerminationTitle: "账户终止",
-    accountTerminationText: "任何一方均可提前 [PLACEHOLDER: 通知期限，例如 30 天] 书面通知后终止账户。若违反条款、从事非法活动或出于监管要求，Braxel Markets 可立即终止账户。",
+    accountTerminationText: "若违反条款、从事非法活动或出于监管要求，Braxel Markets 可立即终止账户。",
     limitationOfLiabilityTitle: "责任限制",
     limitationOfLiabilityText: "在法律允许的最大范围内，对于因您访问或使用我们的服务而产生的任何间接、附带、特殊、后果性或惩罚性损害，或任何数据、使用、商誉或其他无形损失，Braxel Markets 概不承担责任。",
-    disputeResolutionTitle: "争议解决与适用法律",
-    disputeResolutionText: "本条款受 [PLACEHOLDER: 司法管辖区] 法律管辖并据其解释。因本条款产生或与之相关的任何争议，均提交 [PLACEHOLDER: 司法管辖区] 法院专属管辖。",
     changesToTermsTitle: "本条款的变更",
-    changesToTermsText: "我们保留随时修改或替换本条款的权利。若修订为重大变更，我们将在新条款生效前至少提前 [PLACEHOLDER: 通知期限，例如 30 天] 通知。何为重大变更由我们全权决定。",
-    effectiveDateTitle: "生效日期",
-    effectiveDateText: "生效日期：[PLACEHOLDER: 日期]",
-    contactTitle: "联系方式",
-    contactText: "如对本条款有任何疑问，请通过 [PLACEHOLDER: 联系邮箱或地址] 与我们联系。"
+    changesToTermsText: "我们保留随时修改或替换本条款的权利。何为重大变更由我们全权决定。",
   },
-  legalDraftBanner: "本页面为法律审核中的草稿，尚未定稿。",
   notFound: {
     "title": "404",
     message: "抱歉，您要查找的页面不存在。",
@@ -16716,19 +16469,16 @@ const zhTranslation = {
     contactCta: "申请访问"
   },
   checkoutStatus: {
-    created: "已创建",
-    pending: "等待支付",
-    processing: "链上验证中",
-    confirmed: "已确认",
-    failed: "失败",
+    "created": "已创建",
+    "pending": "等待支付",
+    "processing": "链上验证中",
+    "confirmed": "已确认",
+    "failed": "失败",
     rejected: "已拒绝",
-    refunded: "已退款",
-    disputed: "有争议",
+    "refunded": "已退款",
+    "disputed": "有争议",
     canceled: "已取消",
     pending_manual: "等待人工审核"
-  },
-  legalReview: {
-    "title": "法律审核中的草案"
   },
   operator: {
     "title": "运营方",
@@ -16753,10 +16503,10 @@ const zhTranslation = {
       rejection_failed: "拒绝申请失败。"
     },
     status: {
-      activation_pending: "等待激活",
+      "activation_pending": "等待激活",
       account_active: "账户已激活",
       rejected: "已拒绝",
-      manual_review: "人工审核"
+      "manual_review": "人工审核"
     }
   },
   profitCalculator: {
@@ -16773,6 +16523,26 @@ const zhTranslation = {
     disclaimer: "* 免责声明：过往表现并不保证未来结果。预测仅供参考。"
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -16812,7 +16582,7 @@ const zhTranslation = {
     },
     pricing: {
       "title": "计划与访问 | Braxel Markets",
-      description: "比较月度访问计划。Managed Capital 是账户规模参考层级，不是由 Braxel 持有的资金。"
+      description: "比较月度访问计划。"
     },
     about: {
       "title": "关于 Braxel Markets | 信号与工具",
@@ -17059,7 +16829,7 @@ const zhTranslation = {
     riskTitle: "风险提示",
     riskBody: "金融市场交易存在重大亏损风险，并非适合所有投资者。信号仅供参考，不构成投资建议。每一笔操作均由您在您自己的账户中自行执行并自行承担风险。过往表现并不代表未来结果。",
     disabledTitle: "申请账户访问",
-    disabledBody: "账户激活流程目前未开放。您仍可申请访问，我们会说明下一步。只有在配置了官方联盟链接时才会显示提供商链接。",
+    disabledBody: "账户激活流程目前未开放。您仍可申请访问，我们会说明下一步。",
     disabledProvider: "账户由第三方自营交易公司提供。Braxel 是技术和信号提供商，不是账户提供商，也不持有或管理您的资金。",
     disabledCta: "联系我们"
   },
@@ -17092,9 +16862,9 @@ const zhTranslation = {
     pendingHint: "您的申请正在等待审核。作出决定后您可以提交新的申请。",
     history: "您的申请",
     operatorNote: "操作员备注",
-    riskDraft: "草案文本 — 待法律审核。Braxel Markets 仅提供信号。我们不操作您的账户，不持有您的资金，也不保证任何结果。交易存在亏损风险。",
+    riskDraft: "Braxel Markets 仅提供信号。我们不操作您的账户，不持有您的资金，也不保证任何结果。交易存在亏损风险。",
     status: {
-      pending: "待处理",
+      "pending": "待处理",
       in_review: "审核中",
       info_requested: "需要补充信息",
       approved: "已批准",
@@ -17143,7 +16913,7 @@ const zhTranslation = {
     },
     statusTitle: "您的账户关联",
     status: {
-      pending: "等待审核",
+      "pending": "等待审核",
       in_review: "审核中",
       info_requested: "需要信息",
       approved: "已批准",
@@ -17195,25 +16965,7 @@ const zhTranslation = {
     summary: "您的信号计划已激活。您使用自选工具在您自己的账户中自行执行信号。Braxel 不操作您的账户。",
     checklistTitle: "后续步骤",
     step1Title: "连接您的执行工具",
-    step1Body: "将第三方执行工具连接到您的公司账户。请遵循提供商的说明；以下步骤仅为占位示例。",
-    tools: [
-      {
-        name: "执行工具 A（占位）",
-        steps: [
-          "安装该工具并将其连接到您的公司账户。",
-          "按照提供商的指南关联信号或 webhook。",
-          "在启用自动化前设定您自己的风险限额。"
-        ]
-      },
-      {
-        name: "执行工具 B（占位）",
-        steps: [
-          "在提供商处创建账户。",
-          "按提供商的说明关联您的公司账户。",
-          "如您愿意，可在每次信号执行前进行确认。"
-        ]
-      }
-    ],
+    step1Body: "将第三方执行工具连接到您的公司账户。请遵循提供商的说明。",
     step2Title: "信号如何送达",
     step2Body: "信号会在面板中发布并送达您选择的工具。是否对每一条采取行动由您决定。没有您的设置，任何操作都不会被执行。",
     step3Title: "风险提示",
@@ -17270,7 +17022,7 @@ const zhTranslation = {
     activationNotStarted: "未开始",
     activationPendingTitle: "激活待处理",
     activationPendingNotice: "您的付款已确认。您的账户尚未激活——激活正在等待审核。",
-    created: "创建时间",
+    "created": "创建时间",
     updated: "最后更新",
     nextAction: "下一步操作",
     expiresIn: "{{time}} 后过期",
@@ -17287,19 +17039,19 @@ const zhTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "已创建",
-      pending: "待处理",
-      processing: "处理中",
-      manual_review: "人工审核",
-      confirmed: "已确认",
-      activation_pending: "等待激活",
-      active: "已激活",
-      failed: "失败",
-      expired: "已过期",
-      cancelled: "已取消",
-      refunded: "已退款",
-      disputed: "有争议",
-      past_due: "逾期",
+      "created": "已创建",
+      "pending": "待处理",
+      "processing": "处理中",
+      "manual_review": "人工审核",
+      "confirmed": "已确认",
+      "activation_pending": "等待激活",
+      "active": "已激活",
+      "failed": "失败",
+      "expired": "已过期",
+      "cancelled": "已取消",
+      "refunded": "已退款",
+      "disputed": "有争议",
+      "past_due": "逾期",
       suspended: "已暂停",
       disconnected: "已断开"
     },
@@ -17371,7 +17123,7 @@ const zhTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "人工审核提交",
+    "manualReviewSubmission": "人工审核提交",
     "title": "付款与激活",
     "subtitle": "审核付款、确认人工转账并管理激活。",
     refresh: "刷新",
@@ -17409,7 +17161,7 @@ const zhTranslation = {
   errorBoundary: {
     "title": "出了点问题",
     message: "无法加载此页面。请重试。",
-    retry: "重新加载页面",
+    "retry": "重新加载页面",
     home: "返回首页"
   },
   truth: {
@@ -17538,7 +17290,6 @@ const jaTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -17591,7 +17342,7 @@ const jaTranslation = {
     },
     summary: {
       total: "総アカウント数",
-      active: "アクティブなアカウント",
+      "active": "アクティブなアカウント",
       review: "審査中",
       integrations: "接続済みの連携"
     },
@@ -17617,7 +17368,7 @@ const jaTranslation = {
       language: "言語",
       edit: "プロフィール編集",
       kyc: {
-        pending: "本人確認未提出",
+        "pending": "本人確認未提出",
         submitted: "本人確認審査中",
         approved: "確認済み",
         rejected: "本人確認却下"
@@ -17630,8 +17381,8 @@ const jaTranslation = {
       "title": "あなたのアカウント",
       "subtitle": "アカウントとポータルのセクションの概要。",
       total: "アカウント数",
-      active: "有効",
-      pending: "進行中",
+      "active": "有効",
+      "pending": "進行中",
       attention: "対応が必要",
       totalPaid: "支払い合計",
       viewAccounts: "すべてのアカウント",
@@ -17646,7 +17397,7 @@ const jaTranslation = {
       "emptyBody": "プランを選択して最初の Braxel アカウントを作成してください。支払いが記録されるとここに表示されます。",
       browsePlans: "プランを見る",
       loading: "アカウントを読み込み中",
-      retry: "再試行",
+      "retry": "再試行",
       refresh: "ステータスを更新",
       details: "詳細",
       viewAccount: "アカウントを見る",
@@ -17660,7 +17411,7 @@ const jaTranslation = {
       payment_submitted: "支払い送信",
       payment_reviewed: "支払い確認",
       payment_confirmed: "支払い確定",
-      activation_pending: "有効化待ち",
+      "activation_pending": "有効化待ち",
       activation_in_review: "有効化審査中",
       account_activated: "アカウント有効化",
       integration_connected: "連携接続済み"
@@ -17670,7 +17421,7 @@ const jaTranslation = {
     },
     activationStatus: {
       not_started: "未開始",
-      pending: "有効化待ち",
+      "pending": "有効化待ち",
       in_review: "審査中",
       activated: "有効化済み",
       rejected: "却下",
@@ -17679,7 +17430,7 @@ const jaTranslation = {
     },
     integrationStatus: {
       not_connected: "未接続",
-      pending: "接続待ち",
+      "pending": "接続待ち",
       connected: "接続済み",
       read_only: "読み取り専用",
       unavailable: "利用不可",
@@ -17819,10 +17570,10 @@ const jaTranslation = {
     detailsSaved: "情報を保存しました。"
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "手動審査",
         notice: "この方法は手動審査で処理されます。お支払い後、下記の参照情報を送信してください。送信しても支払いは確定しません。",
-        noDestination: "暗号資産でのお支払いは現在、手動審査で処理されています。最新の支払い方法についてはサポートにお問い合わせください。",
+        "noDestination": "暗号資産でのお支払いは現在、手動審査で処理されています。最新の支払い方法についてはサポートにお問い合わせください。",
         referenceLabel: "取引IDまたは参照番号（任意）",
         referencePlaceholder: "例：取引ハッシュや振込参照番号",
         noteLabel: "メモ（任意）",
@@ -17849,8 +17600,8 @@ const jaTranslation = {
       methodsDesc: "支払い方法を選択してください。利用可否は国、通貨、決済プロバイダーによって異なります。",
       copy: "コピー",
       confirmedCta: "オンボーディングへ進む",
-      retry: "再試行",
-      contactSupport: "サポートに連絡",
+      "retry": "再試行",
+      "contactSupport": "サポートに連絡",
       configUnavailable: "支払いの利用可否を読み込めませんでした。続行時にプロバイダーが確認します。",
       serverTruthNote: "プラン、価格、通貨、支払い状況はサーバーが確認します。ブラウザのリダイレクトだけでアクセスが付与されることはありません。",
       methods: {
@@ -17873,41 +17624,41 @@ const jaTranslation = {
         pendingTitle: "送金をお待ちしています",
         pendingDesc: "上記のアドレスへ表示された金額を送金してください。アクセスはオンチェーンでの支払い確認後にのみ付与されます。",
         networkLabel: "ネットワーク",
-        destinationLabel: "送金先アドレス",
-        confirmationsLabel: "承認数",
+        "destinationLabel": "送金先アドレス",
+        "confirmationsLabel": "承認数",
         expiryLabel: "有効期限",
-        amountToSendLabel: "送金額",
-        requiredConfirmationsLabel: "必要な確認数",
-        memoLabel: "メモ / タグ",
-        verificationLabel: "支払いの確認",
-        verificationDefault: "プランが有効になる前に、チームが送金を確認します。"
+        "amountToSendLabel": "送金額",
+        "requiredConfirmationsLabel": "必要な確認数",
+        "memoLabel": "メモ / タグ",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。"
       },
       bank: {
         settlementNote: "銀行振込の決済には1〜3営業日かかる場合があります。アクセスは振込確認後にのみ付与されます。",
-        destinationMissing: "銀行振込は現在手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
-        paymentLinkLabel: "Wise 支払いリンク",
-        recipientLabel: "受取人",
-        referenceInstructionsLabel: "参照情報の手順",
+        "destinationMissing": "銀行振込は現在手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
+        "paymentLinkLabel": "Wise 支払いリンク",
+        "recipientLabel": "受取人",
+        "referenceInstructionsLabel": "参照情報の手順",
         createInstruction: "振込手順を取得",
         pendingTitle: "振込をお待ちしています",
         pendingDesc: "上記の参照番号を付けて表示された金額を送金してください。各振込は手動で確認されるため、アクセス付与に少し時間がかかる場合があります。",
         notPaidNotice: "この手順を生成しても支払い済みにはなりません。",
         expiryLabel: "有効期限",
-        amountToSendLabel: "送金額",
-        verificationLabel: "支払いの確認",
-        verificationDefault: "プランが有効になる前に、チームが送金を確認します。"
+        "amountToSendLabel": "送金額",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。"
       },
       notices: {
-        confirmed: "サーバーが支払いを確認しました。オンボーディングへ進めます。",
-        pending: "支払いを登録しました。プロバイダーの確認を待っています。",
+        "confirmed": "サーバーが支払いを確認しました。オンボーディングへ進めます。",
+        "pending": "支払いを登録しました。プロバイダーの確認を待っています。",
         webhookDelayed: "支払いを受け付けました。プロバイダーの確認を待っています。このページは自動的に更新されます。",
-        failed: "支払いに失敗したか拒否されました。アクセスは付与されていません。もう一度お試しください。",
-        expired: "このチェックアウトセッションは期限切れです。新しいチェックアウトを開始してください。",
-        manualReview: "この支払いは手動審査が必要です。アクセス付与前に当社チームが確認します。"
+        "failed": "支払いに失敗したか拒否されました。アクセスは付与されていません。もう一度お試しください。",
+        "expired": "このチェックアウトセッションは期限切れです。新しいチェックアウトを開始してください。",
+        "manualReview": "この支払いは手動審査が必要です。アクセス付与前に当社チームが確認します。"
       },
       errors: {
         generic: "支払いを開始できませんでした。もう一度お試しください。",
-        manualReview: "この支払いは手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
+        "manualReview": "この支払いは手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
         providerUnavailable: "この支払い方法は現在ご利用いただけません。別の方法を選択するか、サポートにお問い合わせください。",
         rateLimited: "試行回数が多すぎます。少し待ってから再度お試しください。",
         "duplicateCheckout": "このプランのチェックアウトがすでに進行中です。新しく開始する前にステータスを確認してください。",
@@ -18071,7 +17822,7 @@ const jaTranslation = {
     pastPerformanceTitle: "過去の実績は指標となりません",
     pastPerformanceText: "表示される過去の実績はあくまで例示目的であり、将来の結果を保証するものではありません。",
     notLicensedTitle: "規制上の地位",
-    notLicensedText: "Braxel Markets は現在、[PLACEHOLDER: 管轄区域] において免許を有するまたは規制された金融機関として表明されていません。お住まいの地域に適用される規制上の地位をご確認ください。",
+    notLicensedText: "Braxel Markets は現在、免許を有するまたは規制された金融機関として表明されていません。お住まいの地域に適用される規制上の地位をご確認ください。",
     noCapitalProtectionTitle: "元本保護の保証なし",
     noCapitalProtectionText: "当社は、元本保護や損失に対する保証を一切提供しません。",
     algorithmicRisksTitle: "アルゴリズム/自動取引のリスク",
@@ -18088,18 +17839,10 @@ const jaTranslation = {
     useOfInfoText: "当社は、アカウントの管理、サポート依頼への対応、サービス更新の送信に情報を使用します。個人データを販売することはありません。",
     securityTitle: "セキュリティ",
     securityText: "当社は、お客様の個人データへの不正アクセス、改ざん、または破壊を防ぐため、厳格なセキュリティ対策を実施しています。",
-    legalBasisTitle: "処理の法的根拠",
-    legalBasisText: "お客様の個人データを処理する法的根拠は [PLACEHOLDER: 法的根拠、例：同意、正当な利益、契約上の必要性] です。",
-    retentionTitle: "データ保持期間",
-    retentionText: "当社は、法律により長期間が求められる場合を除き、お客様の個人データを [PLACEHOLDER: 保存期間] 保持します。",
-    thirdPartiesTitle: "第三者および処理者",
-    thirdPartiesText: "当社は、お客様のデータを、[PLACEHOLDER: 委託先の一覧、例：決済処理業者、クラウドホスティング、メールサービス] などの信頼できる第三者サービス提供者と、本ポリシーに記載された目的にのみ共有することがあります。",
     userRightsTitle: "お客様の権利",
-    userRightsText: "ブラジルの LGPD や EU の GDPR など適用されるデータ保護法の下で、お客様は自身の個人データにアクセスし、訂正し、削除し、移行する権利、ならびに処理に異議を述べるまたは制限する権利を有します。これらの権利を行使するには、[PLACEHOLDER: 権利行使の連絡先] までお問い合わせください。",
+    userRightsText: "ブラジルの LGPD や EU の GDPR など適用されるデータ保護法の下で、お客様は自身の個人データにアクセスし、訂正し、削除し、移行する権利、ならびに処理に異議を述べるまたは制限する権利を有します。",
     cookiesTitle: "Cookie および類似技術",
     cookiesText: "このサイトは、言語とセッションの設定にブラウザストレージ（localStorage）を使用します。広告 Cookie は使用しません。",
-    contactTitle: "お問い合わせとデータ保護責任者",
-    contactText: "本プライバシーポリシーまたは当社のデータ取扱いに関するご質問は、[PLACEHOLDER: DPO のメールアドレスまたは連絡先] までお問い合わせください。"
   },
   contactEmail: {
     newSubmission: "新しいお問い合わせフォームの送信",
@@ -18684,18 +18427,6 @@ const jaTranslation = {
     badgeLegal: "法的情報",
     termsTitle: "利用規約"
   },
-  faq: {
-    "title": "よくある質問",
-    badge: "よくある質問",
-    q1: "Braxel が私の代わりに取引しますか？",
-    a1: "いいえ。Braxel はシグナル、ツール、オンボーディング支援を提供します。お客様ご自身のアカウントで注文します。",
-    q2: "Braxel は私のお金を保管しますか？",
-    a2: "いいえ。Braxel は顧客資金を保有、管理、保管、保証しません。アクセス料は、支払いが有効な場合にのみ第三者提供者によって処理されます。",
-    q3: "Managed Capital とは何ですか？",
-    a3: "Managed Capital はプランを説明するための口座サイズの参考階層です。Braxel が保有または管理する資金ではありません。",
-    q4: "キャンセルできますか？",
-    a4: "キャンセルについてはサポートにお問い合わせください。返金およびキャンセル条件は法的確認待ちであり、法的ページに記載されています。"
-  },
   chatbot: {
     "title": "Braxel サポート",
     "subtitle": "AI サポートアシスタント",
@@ -18819,8 +18550,8 @@ const jaTranslation = {
     reference: "申請番号"
   },
   checkoutSuccess: {
-    checkAgain: "支払いを再確認",
-    checkAgainNote: "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
+    "checkAgain": "支払いを再確認",
+    "checkAgainNote": "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
     verifying: "お支払いを確認中…",
     backToPricing: "プランに戻る",
     couldNotVerify: "お支払いをまだ確認できません",
@@ -18832,7 +18563,7 @@ const jaTranslation = {
     applicationId: "申込ID",
     securityNotice: "決済プロバイダーが支払いを確認すると、アクセスは自動的に有効になります。銀行振込は当社チームが手動で確認します。",
     goToDashboard: "ダッシュボードへ",
-    contactSupport: "サポートに連絡",
+    "contactSupport": "サポートに連絡",
     verifyingBadge: "確認中",
     paymentReceived: "支払いを受け取りました。確認しています。",
     beingVerified: "お支払いを確認中です。支払いが確認されると、このページは自動的に更新されます。このウィンドウを閉じないでください。",
@@ -18841,8 +18572,6 @@ const jaTranslation = {
   },
   termsPage: {
     "title": "利用規約",
-    entityTitle: "契約主体",
-    entityText: "[法人名、登録番号、管轄区域]",
     descriptionTitle: "サービスの説明",
     descriptionText: "Braxel Markets は、自主的なトレーダー向けにトレードシグナル、アカウントツール、オンボーディング支援を提供します。",
     feesTitle: "手数料と支払い",
@@ -18850,19 +18579,12 @@ const jaTranslation = {
     eligibilityTitle: "利用資格",
     eligibilityText: "当社のサービスは、18歳以上で、必要に応じて適用される本人確認要件を満たす個人および法人が利用できます。",
     accountTerminationTitle: "アカウントの解約",
-    accountTerminationText: "いずれの当事者も、[PLACEHOLDER: 通知期間、例：30 日] の書面による通知をもってアカウントを解約できます。Braxel Markets は、規約違反、違法行為、または規制上の要件がある場合、直ちに解約することがあります。",
+    accountTerminationText: "Braxel Markets は、規約違反、違法行為、または規制上の要件がある場合、直ちに解約することがあります。",
     limitationOfLiabilityTitle: "責任の制限",
     limitationOfLiabilityText: "法律で認められる最大限の範囲において、Braxel Markets は、当社サービスへのアクセスまたは利用に起因する間接的、偶発的、特別、結果的、または懲罰的損害、ならびにデータ、使用、のれん、その他の無形の損失について一切責任を負いません。",
-    disputeResolutionTitle: "紛争解決および準拠法",
-    disputeResolutionText: "本規約は [PLACEHOLDER: 管轄区域] の法律に準拠し、これに従って解釈されます。本規約に起因または関連して生じる紛争は、[PLACEHOLDER: 管轄区域] の裁判所の専属管轄に服します。",
     changesToTermsTitle: "本規約の変更",
-    changesToTermsText: "当社は、いつでも本規約を変更または代替する権利を留保します。重要な改定の場合、新しい規約の発効前に少なくとも [PLACEHOLDER: 通知期間、例：30 日] の通知を行います。重要な変更に該当するか否かは、当社の単独の裁量により判断されます。",
-    effectiveDateTitle: "発効日",
-    effectiveDateText: "発効日：[PLACEHOLDER: 日付]",
-    contactTitle: "お問い合わせ",
-    contactText: "本規約に関するご質問は、[PLACEHOLDER: 連絡先メールアドレスまたは住所] までお問い合わせください。"
+    changesToTermsText: "当社は、いつでも本規約を変更または代替する権利を留保します。重要な変更に該当するか否かは、当社の単独の裁量により判断されます。",
   },
-  legalDraftBanner: "このページは法的審査中の草案であり、まだ最終版ではありません。",
   notFound: {
     "title": "404",
     message: "申し訳ありません。お探しのページは存在しません。",
@@ -18889,19 +18611,16 @@ const jaTranslation = {
     contactCta: "アクセスを申請"
   },
   checkoutStatus: {
-    created: "作成済み",
-    pending: "支払い待ち",
-    processing: "オンチェーン確認中",
-    confirmed: "確認済み",
-    failed: "失敗",
+    "created": "作成済み",
+    "pending": "支払い待ち",
+    "processing": "オンチェーン確認中",
+    "confirmed": "確認済み",
+    "failed": "失敗",
     rejected: "拒否",
-    refunded: "返金済み",
-    disputed: "係争中",
+    "refunded": "返金済み",
+    "disputed": "係争中",
     canceled: "キャンセル済み",
     pending_manual: "手動レビュー待ち"
-  },
-  legalReview: {
-    "title": "法務レビュー中のドラフト"
   },
   operator: {
     "title": "オペレーター",
@@ -18926,10 +18645,10 @@ const jaTranslation = {
       rejection_failed: "申請の拒否に失敗しました。"
     },
     status: {
-      activation_pending: "有効化待ち",
+      "activation_pending": "有効化待ち",
       account_active: "アカウント有効",
       rejected: "拒否",
-      manual_review: "手動レビュー"
+      "manual_review": "手動レビュー"
     }
   },
   profitCalculator: {
@@ -18946,6 +18665,26 @@ const jaTranslation = {
     disclaimer: "* 免責事項：過去の実績は将来の結果を保証するものではありません。予測はあくまで例示目的です。"
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -18985,7 +18724,7 @@ const jaTranslation = {
     },
     pricing: {
       "title": "プランとアクセス | Braxel Markets",
-      description: "月額アクセスプランを比較。Managed Capital は口座サイズの参考階層であり、Braxel が保有する資金ではありません。"
+      description: "月額アクセスプランを比較。"
     },
     about: {
       "title": "Braxel Markets について | シグナルとツール",
@@ -19232,7 +18971,7 @@ const jaTranslation = {
     riskTitle: "リスク警告",
     riskBody: "金融市場での取引には大きな損失リスクがあり、すべての投資家に適しているわけではありません。シグナルは情報提供のみを目的とし、投資助言ではありません。すべての取引はご自身の口座で、自己責任で実行されます。過去の実績は将来の結果を示すものではありません。",
     disabledTitle: "アカウントアクセスを申請",
-    disabledBody: "アカウント有効化フローは現在開いていません。それでもアクセスを申請でき、次のステップを説明します。提供者リンクは、公式アフィリエイトリンクが設定されている場合にのみ表示されます。",
+    disabledBody: "アカウント有効化フローは現在開いていません。それでもアクセスを申請でき、次のステップを説明します。",
     disabledProvider: "口座は第三者のプロップファームが提供します。Braxel はテクノロジーとシグナルの提供者であり、口座の提供者ではなく、お客様の資金を保有・管理しません。",
     disabledCta: "お問い合わせ"
   },
@@ -19265,9 +19004,9 @@ const jaTranslation = {
     pendingHint: "申請は確認待ちです。決定後に新しい申請を送信できます。",
     history: "あなたの申請",
     operatorNote: "オペレーターのメモ",
-    riskDraft: "草案テキスト — 法務レビュー待ち。Braxel Markets はシグナルのみを提供します。あなたの口座を運用せず、資金を保持せず、いかなる結果も保証しません。取引には損失リスクがあります。",
+    riskDraft: "Braxel Markets はシグナルのみを提供します。あなたの口座を運用せず、資金を保持せず、いかなる結果も保証しません。取引には損失リスクがあります。",
     status: {
-      pending: "保留中",
+      "pending": "保留中",
       in_review: "確認中",
       info_requested: "情報が必要",
       approved: "承認済み",
@@ -19316,7 +19055,7 @@ const jaTranslation = {
     },
     statusTitle: "口座リンク",
     status: {
-      pending: "審査待ち",
+      "pending": "審査待ち",
       in_review: "審査中",
       info_requested: "情報が必要です",
       approved: "承認済み",
@@ -19368,25 +19107,7 @@ const jaTranslation = {
     summary: "シグナルプランが有効です。シグナルの実行は、お好みのツールを使ってご自身の口座でご自身で行います。Braxel はあなたの口座を運用しません。",
     checklistTitle: "次のステップ",
     step1Title: "実行ツールを接続",
-    step1Body: "サードパーティ製の実行ツールをファーム口座に接続します。提供元の指示に従ってください。以下の手順はプレースホルダーです。",
-    tools: [
-      {
-        name: "実行ツール A（プレースホルダー）",
-        steps: [
-          "ツールをインストールし、ファーム口座に接続します。",
-          "提供元のガイドに従ってシグナルまたはwebhookを連携します。",
-          "自動化を有効にする前に、ご自身のリスク上限を設定します。"
-        ]
-      },
-      {
-        name: "実行ツール B（プレースホルダー）",
-        steps: [
-          "提供元でアカウントを作成します。",
-          "提供元の指示に従ってファーム口座を連携します。",
-          "必要に応じて、実行前に各シグナルを確認します。"
-        ]
-      }
-    ],
+    step1Body: "サードパーティ製の実行ツールをファーム口座に接続します。提供元の指示に従ってください。",
     step2Title: "シグナルの受け取り方",
     step2Body: "シグナルはパネルに公開され、選択したツールに配信されます。それぞれに従うかはご自身で判断します。あなたの設定なしに何も実行されません。",
     step3Title: "リスク警告",
@@ -19443,7 +19164,7 @@ const jaTranslation = {
     activationNotStarted: "未開始",
     activationPendingTitle: "有効化保留中",
     activationPendingNotice: "お支払いは確認済みです。アカウントはまだ有効になっていません。有効化は審査待ちです。",
-    created: "作成日時",
+    "created": "作成日時",
     updated: "最終更新",
     nextAction: "次の操作",
     expiresIn: "残り {{time}}",
@@ -19460,19 +19181,19 @@ const jaTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "作成済み",
-      pending: "保留中",
-      processing: "処理中",
-      manual_review: "手動レビュー",
-      confirmed: "確認済み",
-      activation_pending: "アクティベーション待ち",
-      active: "有効",
-      failed: "失敗",
-      expired: "期限切れ",
-      cancelled: "キャンセル済み",
-      refunded: "返金済み",
-      disputed: "異議あり",
-      past_due: "支払い遅延",
+      "created": "作成済み",
+      "pending": "保留中",
+      "processing": "処理中",
+      "manual_review": "手動レビュー",
+      "confirmed": "確認済み",
+      "activation_pending": "アクティベーション待ち",
+      "active": "有効",
+      "failed": "失敗",
+      "expired": "期限切れ",
+      "cancelled": "キャンセル済み",
+      "refunded": "返金済み",
+      "disputed": "異議あり",
+      "past_due": "支払い遅延",
       suspended: "停止中",
       disconnected: "切断済み"
     },
@@ -19544,7 +19265,7 @@ const jaTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "手動審査の提出",
+    "manualReviewSubmission": "手動審査の提出",
     "title": "支払いとアクティベーション",
     "subtitle": "支払いを確認し、手動振込を承認し、アクティベーションを管理します。",
     refresh: "更新",
@@ -19582,7 +19303,7 @@ const jaTranslation = {
   errorBoundary: {
     "title": "問題が発生しました",
     message: "このページを読み込めませんでした。もう一度お試しください。",
-    retry: "ページを再読み込み",
+    "retry": "ページを再読み込み",
     home: "ホームに戻る"
   },
   truth: {
@@ -19711,7 +19432,6 @@ const arTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -19764,7 +19484,7 @@ const arTranslation = {
     },
     summary: {
       total: "إجمالي الحسابات",
-      active: "الحسابات النشطة",
+      "active": "الحسابات النشطة",
       review: "قيد المراجعة",
       integrations: "التكاملات المتصلة"
     },
@@ -19790,7 +19510,7 @@ const arTranslation = {
       language: "اللغة",
       edit: "تعديل الملف",
       kyc: {
-        pending: "لم يتم إرسال التحقق",
+        "pending": "لم يتم إرسال التحقق",
         submitted: "التحقق قيد المراجعة",
         approved: "تم التحقق",
         rejected: "تم رفض التحقق"
@@ -19803,8 +19523,8 @@ const arTranslation = {
       "title": "حساباتك",
       "subtitle": "نظرة عامة على حساباتك وأقسام بوابتك.",
       total: "إجمالي الحسابات",
-      active: "نشط",
-      pending: "قيد التنفيذ",
+      "active": "نشط",
+      "pending": "قيد التنفيذ",
       attention: "يحتاج إلى انتباه",
       totalPaid: "إجمالي المدفوع",
       viewAccounts: "عرض كل الحسابات",
@@ -19819,7 +19539,7 @@ const arTranslation = {
       "emptyBody": "اختر خطة لإنشاء أول حساب Braxel. سيظهر حسابك هنا بمجرد تسجيل الدفع.",
       browsePlans: "عرض الخطط",
       loading: "جارٍ تحميل حساباتك",
-      retry: "إعادة المحاولة",
+      "retry": "إعادة المحاولة",
       refresh: "تحديث الحالة",
       details: "التفاصيل",
       viewAccount: "عرض الحساب",
@@ -19833,7 +19553,7 @@ const arTranslation = {
       payment_submitted: "تم إرسال الدفع",
       payment_reviewed: "تمت مراجعة الدفع",
       payment_confirmed: "تم تأكيد الدفع",
-      activation_pending: "التفعيل معلّق",
+      "activation_pending": "التفعيل معلّق",
       activation_in_review: "التفعيل قيد المراجعة",
       account_activated: "تم تفعيل الحساب",
       integration_connected: "تم توصيل التكامل"
@@ -19843,7 +19563,7 @@ const arTranslation = {
     },
     activationStatus: {
       not_started: "لم تبدأ",
-      pending: "التفعيل معلّق",
+      "pending": "التفعيل معلّق",
       in_review: "قيد المراجعة",
       activated: "مفعّل",
       rejected: "مرفوض",
@@ -19852,7 +19572,7 @@ const arTranslation = {
     },
     integrationStatus: {
       not_connected: "غير متصل",
-      pending: "الاتصال معلّق",
+      "pending": "الاتصال معلّق",
       connected: "متصل",
       read_only: "للقراءة فقط",
       unavailable: "غير متاح",
@@ -19992,10 +19712,10 @@ const arTranslation = {
     detailsSaved: "تم حفظ البيانات بنجاح."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "مراجعة يدوية",
         notice: "تتم معالجة هذه الطريقة عبر مراجعة يدوية. بعد إرسال الدفعة، قدّم المرجع أدناه ليتمكن فريقنا من التحقق منه. الإرسال لا يؤكد الدفع.",
-        noDestination: "تُعالج مدفوعات العملات المشفرة حاليًا عبر مراجعة يدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "noDestination": "تُعالج مدفوعات العملات المشفرة حاليًا عبر مراجعة يدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
         referenceLabel: "معرّف المعاملة أو المرجع (اختياري)",
         referencePlaceholder: "مثال: تجزئة المعاملة أو مرجع التحويل",
         noteLabel: "ملاحظة (اختياري)",
@@ -20022,8 +19742,8 @@ const arTranslation = {
       methodsDesc: "اختر كيفية الدفع. يعتمد التوفر على بلدك وعملتك ومزود الدفع.",
       copy: "نسخ",
       confirmedCta: "المتابعة إلى الإعداد",
-      retry: "إعادة المحاولة",
-      contactSupport: "تواصل مع الدعم",
+      "retry": "إعادة المحاولة",
+      "contactSupport": "تواصل مع الدعم",
       configUnavailable: "تعذر تحميل توفر الدفع. سيؤكد المزود التوفر عند المتابعة.",
       serverTruthNote: "يتم تأكيد الخطة والسعر والعملة وحالة الدفع من الخادم. إعادة التوجيه في المتصفح لا تمنح الوصول أبدًا.",
       methods: {
@@ -20046,41 +19766,41 @@ const arTranslation = {
         pendingTitle: "بانتظار تحويلك",
         pendingDesc: "أرسل المبلغ الموضح إلى العنوان أعلاه. لا يُمنح الوصول إلا بعد التحقق من الدفع على الشبكة.",
         networkLabel: "الشبكة",
-        destinationLabel: "عنوان الوجهة",
-        confirmationsLabel: "التأكيدات",
+        "destinationLabel": "عنوان الوجهة",
+        "confirmationsLabel": "التأكيدات",
         expiryLabel: "تنتهي في",
-        amountToSendLabel: "المبلغ المطلوب إرساله",
-        requiredConfirmationsLabel: "التأكيدات المطلوبة",
-        memoLabel: "ملاحظة / وسم",
-        verificationLabel: "التحقق من الدفع",
-        verificationDefault: "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "requiredConfirmationsLabel": "التأكيدات المطلوبة",
+        "memoLabel": "ملاحظة / وسم",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
       },
       bank: {
         settlementNote: "قد يستغرق التحويل البنكي من يوم إلى ثلاثة أيام عمل للتسوية. لا يُمنح الوصول إلا بعد التحقق من التحويل.",
-        destinationMissing: "تتم معالجة التحويل البنكي حاليًا عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
-        paymentLinkLabel: "رابط الدفع عبر Wise",
-        recipientLabel: "المستلم",
-        referenceInstructionsLabel: "تعليمات المرجع",
+        "destinationMissing": "تتم معالجة التحويل البنكي حاليًا عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "paymentLinkLabel": "رابط الدفع عبر Wise",
+        "recipientLabel": "المستلم",
+        "referenceInstructionsLabel": "تعليمات المرجع",
         createInstruction: "الحصول على تعليمات التحويل",
         pendingTitle: "بانتظار تحويلك",
         pendingDesc: "أرسل المبلغ الموضح مع المرجع أعلاه. يتم التحقق من كل تحويل يدويًا، لذا قد يستغرق الوصول وقتًا أطول قليلًا.",
         notPaidNotice: "إنشاء هذه التعليمات لا يعني أن الدفع قد تم.",
         expiryLabel: "تنتهي في",
-        amountToSendLabel: "المبلغ المطلوب إرساله",
-        verificationLabel: "التحقق من الدفع",
-        verificationDefault: "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
       },
       notices: {
-        confirmed: "تم تأكيد الدفع من الخادم. يمكنك المتابعة إلى الإعداد.",
-        pending: "تم تسجيل الدفع. ننتظر تأكيد المزود.",
+        "confirmed": "تم تأكيد الدفع من الخادم. يمكنك المتابعة إلى الإعداد.",
+        "pending": "تم تسجيل الدفع. ننتظر تأكيد المزود.",
         webhookDelayed: "تم استلام الدفع. ننتظر تأكيد المزود؛ يتم تحديث هذه الصفحة تلقائيًا.",
-        failed: "فشل الدفع أو تم رفضه. لم يُمنح الوصول. يمكنك المحاولة مرة أخرى.",
-        expired: "انتهت صلاحية جلسة الدفع هذه. ابدأ عملية دفع جديدة للمتابعة.",
-        manualReview: "يتطلب هذا الدفع مراجعة يدوية. سيتحقق فريقنا منه قبل منح الوصول."
+        "failed": "فشل الدفع أو تم رفضه. لم يُمنح الوصول. يمكنك المحاولة مرة أخرى.",
+        "expired": "انتهت صلاحية جلسة الدفع هذه. ابدأ عملية دفع جديدة للمتابعة.",
+        "manualReview": "يتطلب هذا الدفع مراجعة يدوية. سيتحقق فريقنا منه قبل منح الوصول."
       },
       errors: {
         generic: "تعذر بدء الدفع. يرجى المحاولة مرة أخرى.",
-        manualReview: "تتم معالجة هذا الدفع عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "manualReview": "تتم معالجة هذا الدفع عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
         providerUnavailable: "طريقة الدفع هذه غير متاحة الآن. اختر طريقة أخرى أو تواصل مع الدعم.",
         rateLimited: "محاولات كثيرة جدًا. يرجى الانتظار قليلًا والمحاولة مرة أخرى.",
         "duplicateCheckout": "توجد عملية دفع قيد التنفيذ لهذه الخطة بالفعل. تحقق من حالتها قبل بدء أخرى.",
@@ -20244,7 +19964,7 @@ const arTranslation = {
     pastPerformanceTitle: "الأداء السابق غير مؤشر",
     pastPerformanceText: "أي أداء تاريخي معروض هو لأغراض توضيحية فقط ولا يضمن النتائج المستقبلية.",
     notLicensedTitle: "الوضع التنظيمي",
-    notLicensedText: "لا تُمثَّل Braxel Markets حاليًا كمؤسسة مالية مرخّصة أو خاضعة للتنظيم في [PLACEHOLDER: الاختصاص القضائي]. يرجى التحقق من الوضع التنظيمي المطبّق على موقعك.",
+    notLicensedText: "لا تُمثَّل Braxel Markets حاليًا كمؤسسة مالية مرخّصة أو خاضعة للتنظيم. يرجى التحقق من الوضع التنظيمي المطبّق على موقعك.",
     noCapitalProtectionTitle: "لا ضمان لحماية رأس المال",
     noCapitalProtectionText: "نحن لا نقدّم أي حماية لرأس المال أو ضمان ضد الخسائر.",
     algorithmicRisksTitle: "مخاطر التداول الخوارزمي/الآلي",
@@ -20261,18 +19981,10 @@ const arTranslation = {
     useOfInfoText: "نستخدم المعلومات لإدارة حسابك والرد على طلبات الدعم وإرسال تحديثات الخدمة. نحن لا نبيع بياناتك الشخصية.",
     securityTitle: "الأمان",
     securityText: "نطبّق إجراءات أمنية صارمة للحماية من الوصول غير المصرّح به إلى بياناتك الشخصية أو تغييرها أو إتلافها.",
-    legalBasisTitle: "الأساس القانوني للمعالجة",
-    legalBasisText: "الأساس القانوني لدينا لمعالجة بياناتك الشخصية هو [PLACEHOLDER: الأساس القانوني، مثل الموافقة أو المصلحة المشروعة أو الضرورة التعاقدية].",
-    retentionTitle: "فترة الاحتفاظ بالبيانات",
-    retentionText: "نحتفظ ببياناتك الشخصية لمدة [PLACEHOLDER: فترة الاحتفاظ]، ما لم يتطلب القانون فترة أطول.",
-    thirdPartiesTitle: "الأطراف الثالثة والمعالجون",
-    thirdPartiesText: "قد نشارك بياناتك مع مزوّدي خدمات خارجيين موثوقين مثل [PLACEHOLDER: قائمة المعالجين، مثل معالجات الدفع والاستضافة السحابية وخدمات البريد الإلكتروني] حصريًا للأغراض الموضّحة في هذه السياسة.",
     userRightsTitle: "حقوقك",
-    userRightsText: "بموجب قوانين حماية البيانات المعمول بها مثل LGPD (البرازيل) وGDPR (الاتحاد الأوروبي)، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها وحذفها ونقلها، فضلاً عن الاعتراض على المعالجة أو تقييدها. لممارسة هذه الحقوق، يرجى التواصل معنا على [PLACEHOLDER: جهة الاتصال لطلبات الحقوق].",
+    userRightsText: "بموجب قوانين حماية البيانات المعمول بها مثل LGPD (البرازيل) وGDPR (الاتحاد الأوروبي)، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها وحذفها ونقلها، فضلاً عن الاعتراض على المعالجة أو تقييدها.",
     cookiesTitle: "ملفات تعريف الارتباط والتقنيات المشابهة",
     cookiesText: "يستخدم هذا الموقع تخزين المتصفح (localStorage) لتفضيلات اللغة والجلسة. ولا يستخدم ملفات تعريف ارتباط إعلانية.",
-    contactTitle: "جهة الاتصال ومسؤول حماية البيانات",
-    contactText: "لأي أسئلة حول سياسة الخصوصية هذه أو ممارساتنا المتعلقة بالبيانات، يرجى التواصل مع مسؤول حماية البيانات لدينا على [PLACEHOLDER: بريد أو جهة اتصال مسؤول حماية البيانات]."
   },
   contactEmail: {
     newSubmission: "إرسال جديد لنموذج الاتصال",
@@ -20929,18 +20641,6 @@ const arTranslation = {
     badgeLegal: "قانوني",
     termsTitle: "شروط الخدمة"
   },
-  faq: {
-    "title": "الأسئلة الشائعة",
-    badge: "الأسئلة الشائعة",
-    q1: "هل تتداول Braxel نيابة عني؟",
-    a1: "لا. تقدم Braxel إشارات وأدوات ودعمًا للتسجيل. أنت تضع أوامرك بنفسك في حسابك الخاص.",
-    q2: "هل تحتفظ Braxel بأموالي؟",
-    a2: "لا. لا تحتفظ Braxel بأموال العملاء ولا تديرها ولا تحفظها ولا تضمنها. تُعالج رسوم الوصول من قبل مزودين خارجيين فقط عند تفعيل المدفوعات.",
-    q3: "ما هو Managed Capital؟",
-    a3: "Managed Capital هو مستوى مرجعي لحجم الحساب يُستخدم لوصف الخطة. وهو ليس أموالًا تحتفظ بها Braxel أو تديرها.",
-    q4: "هل يمكنني الإلغاء؟",
-    a4: "اتصل بالدعم لمناقشة الإلغاء. شروط الاسترداد والإلغاء قيد التأكيد القانوني وتظهر في الصفحات القانونية."
-  },
   application: {
     "title": "الطلب",
     "subtitle": "بياناتك",
@@ -21002,8 +20702,8 @@ const arTranslation = {
     reference: "مرجع الطلب"
   },
   checkoutSuccess: {
-    checkAgain: "تحقق من الدفع مرة أخرى",
-    checkAgainNote: "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
+    "checkAgain": "تحقق من الدفع مرة أخرى",
+    "checkAgainNote": "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
     verifying: "جارٍ التحقق من الدفع…",
     backToPricing: "العودة إلى الخطط",
     couldNotVerify: "لم نتمكن بعد من التحقق من دفعتك",
@@ -21015,7 +20715,7 @@ const arTranslation = {
     applicationId: "معرّف الطلب",
     securityNotice: "يتم تفعيل الوصول تلقائياً بمجرد أن يؤكد مزوّد الدفع عملية الدفع. أما التحويل البنكي فيؤكده فريقنا يدوياً.",
     goToDashboard: "الانتقال إلى لوحة التحكم",
-    contactSupport: "الاتصال بالدعم",
+    "contactSupport": "الاتصال بالدعم",
     verifyingBadge: "جارٍ التحقق",
     paymentReceived: "تم استلام الدفع. نحن نتحقق من الدفع.",
     beingVerified: "جاري التحقق من دفعتك. سيتم تحديث هذه الصفحة تلقائياً بمجرد تأكيد دفعتك. لا تغلق هذه النافذة.",
@@ -21024,8 +20724,6 @@ const arTranslation = {
   },
   termsPage: {
     "title": "شروط الخدمة",
-    entityTitle: "الكيان المتعاقد",
-    entityText: "[اسم الكيان القانوني، رقم التسجيل، الاختصاص القضائي]",
     descriptionTitle: "وصف الخدمة",
     descriptionText: "تقدم Braxel Markets إشارات تداول وأدوات للحساب ودعمًا للتسجيل للمتداولين المستقلين.",
     feesTitle: "الرسوم والمدفوعات",
@@ -21033,19 +20731,12 @@ const arTranslation = {
     eligibilityTitle: "الأهلية",
     eligibilityText: "خدماتنا متاحة للأفراد والكيانات الذين لا يقل عمرهم عن 18 عامًا والذين يلتزمون بمتطلبات التحقق من الهوية المعمول بها عند الاقتضاء.",
     accountTerminationTitle: "إنهاء الحساب",
-    accountTerminationText: "يجوز لأي من الطرفين إنهاء الحساب بإشعار كتابي مدته [PLACEHOLDER: فترة الإشعار، مثل 30 يومًا]. ويجوز لـ Braxel Markets الإنهاء الفوري في حالة خرق الشروط أو النشاط غير القانوني أو المتطلبات التنظيمية.",
+    accountTerminationText: "ويجوز لـ Braxel Markets الإنهاء الفوري في حالة خرق الشروط أو النشاط غير القانوني أو المتطلبات التنظيمية.",
     limitationOfLiabilityTitle: "تحديد المسؤولية",
     limitationOfLiabilityText: "إلى أقصى حدّ يسمح به القانون، لا تتحمّل Braxel Markets المسؤولية عن أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية أو تأديبية، أو أي خسارة في البيانات أو الاستخدام أو السمعة أو غيرها من الخسائر غير المادية الناتجة عن وصولك إلى خدماتنا أو استخدامك لها.",
-    disputeResolutionTitle: "تسوية النزاعات والقانون الحاكم",
-    disputeResolutionText: "تخضع هذه الشروط وتُفسَّر وفقًا لقوانين [PLACEHOLDER: الاختصاص القضائي]. ويُحال أي نزاع ينشأ عن هذه الشروط أو يتعلق بها إلى الاختصاص القضائي الحصري لمحاكم [PLACEHOLDER: الاختصاص القضائي].",
     changesToTermsTitle: "التغييرات على هذه الشروط",
-    changesToTermsText: "نحتفظ بالحق في تعديل هذه الشروط أو استبدالها في أي وقت. وإذا كان التعديل جوهريًا، فسنقدّم إشعارًا لا يقل عن [PLACEHOLDER: فترة الإشعار، مثل 30 يومًا] قبل سريان الشروط الجديدة. ويُحدَّد ما يُعدّ تعديلًا جوهريًا وفقًا لتقديرنا المنفرد.",
-    effectiveDateTitle: "تاريخ النفاذ",
-    effectiveDateText: "تاريخ النفاذ: [PLACEHOLDER: التاريخ]",
-    contactTitle: "اتصل بنا",
-    contactText: "لأي أسئلة حول هذه الشروط، يرجى التواصل معنا على [PLACEHOLDER: البريد الإلكتروني أو العنوان]."
+    changesToTermsText: "نحتفظ بالحق في تعديل هذه الشروط أو استبدالها في أي وقت. ويُحدَّد ما يُعدّ تعديلًا جوهريًا وفقًا لتقديرنا المنفرد.",
   },
-  legalDraftBanner: "هذه الصفحة مسودة قيد المراجعة القانونية وليست نهائية بعد.",
   notFound: {
     "title": "404",
     message: "عذرًا، الصفحة التي تبحث عنها غير موجودة.",
@@ -21072,19 +20763,16 @@ const arTranslation = {
     contactCta: "اطلب الوصول"
   },
   checkoutStatus: {
-    created: "تم الإنشاء",
-    pending: "في انتظار الدفع",
-    processing: "التحقق على السلسلة",
-    confirmed: "مؤكَّد",
-    failed: "فشل",
+    "created": "تم الإنشاء",
+    "pending": "في انتظار الدفع",
+    "processing": "التحقق على السلسلة",
+    "confirmed": "مؤكَّد",
+    "failed": "فشل",
     rejected: "مرفوض",
-    refunded: "مُسترد",
-    disputed: "متنازع عليه",
+    "refunded": "مُسترد",
+    "disputed": "متنازع عليه",
     canceled: "ملغى",
     pending_manual: "في انتظار المراجعة اليدوية"
-  },
-  legalReview: {
-    "title": "مسودة قيد المراجعة القانونية"
   },
   operator: {
     "title": "المشغّل",
@@ -21109,10 +20797,10 @@ const arTranslation = {
       rejection_failed: "فشل رفض الطلب."
     },
     status: {
-      activation_pending: "التفعيل معلّق",
+      "activation_pending": "التفعيل معلّق",
       account_active: "الحساب نشط",
       rejected: "مرفوض",
-      manual_review: "مراجعة يدوية"
+      "manual_review": "مراجعة يدوية"
     }
   },
   profitCalculator: {
@@ -21129,6 +20817,26 @@ const arTranslation = {
     disclaimer: "* إخلاء المسؤولية: الأداء السابق لا يضمن النتائج المستقبلية. التوقعات لأغراض توضيحية فقط."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -21168,7 +20876,7 @@ const arTranslation = {
     },
     pricing: {
       "title": "الخطط والوصول | Braxel Markets",
-      description: "قارن خطط الوصول الشهرية. Managed Capital هو مستوى مرجعي لحجم الحساب، وليس أموالًا تحتفظ بها Braxel."
+      description: "قارن خطط الوصول الشهرية."
     },
     about: {
       "title": "حول Braxel Markets | الإشارات والأدوات",
@@ -21415,7 +21123,7 @@ const arTranslation = {
     riskTitle: "تحذير المخاطر",
     riskBody: "ينطوي التداول في الأسواق المالية على مخاطر خسارة كبيرة ولا يناسب جميع المستثمرين. الإشارات لأغراض معلوماتية وليست نصيحة استثمارية. أنت تنفّذ كل عملية بنفسك في حسابك وعلى مسؤوليتك. الأداء السابق ليس مؤشرًا على النتائج المستقبلية.",
     disabledTitle: "اطلب الوصول إلى الحساب",
-    disabledBody: "مسار تفعيل الحساب غير مفتوح حاليًا. يمكنك مع ذلك طلب الوصول وسنوضح الخطوة التالية. تظهر روابط المزودين فقط عند تكوين رابط تابع رسمي.",
+    disabledBody: "مسار تفعيل الحساب غير مفتوح حاليًا. يمكنك مع ذلك طلب الوصول وسنوضح الخطوة التالية.",
     disabledProvider: "يتم توفير الحسابات من قبل شركات تداول خاصة تابعة لجهات خارجية. Braxel هي مزود للتكنولوجيا والإشارات، وليست مزود الحساب، ولا تحتفظ بأموالك أو تديرها.",
     disabledCta: "اتصل بنا"
   },
@@ -21448,9 +21156,9 @@ const arTranslation = {
     pendingHint: "طلبك في انتظار المراجعة. يمكنك إرسال طلب جديد بعد صدور قرار.",
     history: "طلباتك",
     operatorNote: "ملاحظة المشغّل",
-    riskDraft: "نص مسودة — في انتظار المراجعة القانونية. تقدّم Braxel Markets الإشارات فقط. نحن لا ندير حسابك ولا نحتفظ بأموالك ولا نضمن أي نتيجة. ينطوي التداول على مخاطر خسارة.",
+    riskDraft: "تقدّم Braxel Markets الإشارات فقط. نحن لا ندير حسابك ولا نحتفظ بأموالك ولا نضمن أي نتيجة. ينطوي التداول على مخاطر خسارة.",
     status: {
-      pending: "قيد الانتظار",
+      "pending": "قيد الانتظار",
       in_review: "قيد المراجعة",
       info_requested: "مطلوب معلومات",
       approved: "مقبول",
@@ -21499,7 +21207,7 @@ const arTranslation = {
     },
     statusTitle: "ربط حسابك",
     status: {
-      pending: "بانتظار المراجعة",
+      "pending": "بانتظار المراجعة",
       in_review: "قيد المراجعة",
       info_requested: "معلومات مطلوبة",
       approved: "تمت الموافقة",
@@ -21551,25 +21259,7 @@ const arTranslation = {
     summary: "خطة الإشارات الخاصة بك نشطة. تنفّذ الإشارات بنفسك في حسابك الخاص بأداة تختارها. لا تدير Braxel حسابك.",
     checklistTitle: "الخطوات التالية",
     step1Title: "اربط أداة التنفيذ",
-    step1Body: "اربط أداة تنفيذ من طرف ثالث بحساب شركتك. اتبع تعليمات المزوّد؛ الخطوات أدناه مجرد مثال.",
-    tools: [
-      {
-        name: "أداة التنفيذ أ (مثال)",
-        steps: [
-          "ثبّت الأداة واربطها بحساب شركتك.",
-          "اتبع دليل المزوّد لربط الإشارات أو webhooks.",
-          "حدّد حدود المخاطر الخاصة بك قبل تفعيل الأتمتة."
-        ]
-      },
-      {
-        name: "أداة التنفيذ ب (مثال)",
-        steps: [
-          "أنشئ حسابًا لدى المزوّد.",
-          "اربط حساب شركتك باتباع تعليمات المزوّد.",
-          "أكّد كل إشارة قبل تنفيذها إن أردت."
-        ]
-      }
-    ],
+    step1Body: "اربط أداة تنفيذ من طرف ثالث بحساب شركتك. اتبع تعليمات المزوّد.",
     step2Title: "كيف تصل الإشارات",
     step2Body: "تُنشر الإشارات في اللوحة وتُسلّم إلى الأداة التي تختارها. أنت تقرر التصرف تجاه كل منها. لا شيء يُنفّذ دون إعدادك.",
     step3Title: "تحذير المخاطر",
@@ -21626,7 +21316,7 @@ const arTranslation = {
     activationNotStarted: "لم تبدأ",
     activationPendingTitle: "التفعيل قيد الانتظار",
     activationPendingNotice: "تم تأكيد دفعتك. حسابك ليس نشطًا بعد — التفعيل قيد المراجعة.",
-    created: "أُنشئ",
+    "created": "أُنشئ",
     updated: "آخر تحديث",
     nextAction: "الإجراء التالي",
     expiresIn: "ينتهي خلال {{time}}",
@@ -21643,19 +21333,19 @@ const arTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "أُنشئ",
-      pending: "قيد الانتظار",
-      processing: "قيد المعالجة",
-      manual_review: "مراجعة يدوية",
-      confirmed: "مؤكد",
-      activation_pending: "بانتظار التنشيط",
-      active: "نشط",
-      failed: "فشل",
-      expired: "منتهي",
-      cancelled: "ملغى",
-      refunded: "مُسترد",
-      disputed: "متنازع عليه",
-      past_due: "متأخر",
+      "created": "أُنشئ",
+      "pending": "قيد الانتظار",
+      "processing": "قيد المعالجة",
+      "manual_review": "مراجعة يدوية",
+      "confirmed": "مؤكد",
+      "activation_pending": "بانتظار التنشيط",
+      "active": "نشط",
+      "failed": "فشل",
+      "expired": "منتهي",
+      "cancelled": "ملغى",
+      "refunded": "مُسترد",
+      "disputed": "متنازع عليه",
+      "past_due": "متأخر",
       suspended: "موقوف",
       disconnected: "منفصل"
     },
@@ -21727,7 +21417,7 @@ const arTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "إرسال للمراجعة اليدوية",
+    "manualReviewSubmission": "إرسال للمراجعة اليدوية",
     "title": "المدفوعات والتنشيط",
     "subtitle": "راجع المدفوعات، وأكّد التحويلات اليدوية، وأدر عمليات التنشيط.",
     refresh: "تحديث",
@@ -21765,7 +21455,7 @@ const arTranslation = {
   errorBoundary: {
     "title": "حدث خطأ ما",
     message: "تعذّر تحميل هذه الصفحة. يرجى المحاولة مرة أخرى.",
-    retry: "إعادة تحميل الصفحة",
+    "retry": "إعادة تحميل الصفحة",
     home: "العودة إلى الرئيسية"
   },
   truth: {
@@ -21894,7 +21584,6 @@ const heTranslation = {
     connectedReadOnly: "Connected read-only",
     connectionError: "Connection error",
     disconnected: "Disconnected",
-    ownerPlaceholder: "Owner confirmation required",
     providerTitle: "Provider",
     providerValue: "Lucid · external account provider",
     tradingModeTitle: "Trading mode",
@@ -21947,7 +21636,7 @@ const heTranslation = {
     },
     summary: {
       total: "סך החשבונות",
-      active: "חשבונות פעילים",
+      "active": "חשבונות פעילים",
       review: "בבדיקה",
       integrations: "אינטגרציות מחוברות"
     },
@@ -21973,7 +21662,7 @@ const heTranslation = {
       language: "שפה",
       edit: "עריכת פרופיל",
       kyc: {
-        pending: "אימות לא נשלח",
+        "pending": "אימות לא נשלח",
         submitted: "אימות בבדיקה",
         approved: "מאומת",
         rejected: "האימות נדחה"
@@ -21986,8 +21675,8 @@ const heTranslation = {
       "title": "החשבונות שלך",
       "subtitle": "סקירה כללית של החשבונות והאזורים בפורטל שלך.",
       total: "סך החשבונות",
-      active: "פעיל",
-      pending: "בתהליך",
+      "active": "פעיל",
+      "pending": "בתהליך",
       attention: "דורש תשומת לב",
       totalPaid: "סך ששולם",
       viewAccounts: "הצג את כל החשבונות",
@@ -22002,7 +21691,7 @@ const heTranslation = {
       "emptyBody": "בחר תוכנית כדי ליצור את חשבון Braxel הראשון שלך. החשבון יופיע כאן לאחר רישום התשלום.",
       browsePlans: "הצג תוכניות",
       loading: "טוען את החשבונות",
-      retry: "נסה שוב",
+      "retry": "נסה שוב",
       refresh: "רענן מצב",
       details: "פרטים",
       viewAccount: "הצג חשבון",
@@ -22016,7 +21705,7 @@ const heTranslation = {
       payment_submitted: "תשלום נשלח",
       payment_reviewed: "תשלום נבדק",
       payment_confirmed: "תשלום אושר",
-      activation_pending: "הפעלה ממתינה",
+      "activation_pending": "הפעלה ממתינה",
       activation_in_review: "הפעלה בבדיקה",
       account_activated: "החשבון הופעל",
       integration_connected: "אינטגרציה מחוברת"
@@ -22026,7 +21715,7 @@ const heTranslation = {
     },
     activationStatus: {
       not_started: "לא התחילה",
-      pending: "הפעלה ממתינה",
+      "pending": "הפעלה ממתינה",
       in_review: "בבדיקה",
       activated: "מופעל",
       rejected: "נדחה",
@@ -22035,7 +21724,7 @@ const heTranslation = {
     },
     integrationStatus: {
       not_connected: "לא מחובר",
-      pending: "חיבור ממתין",
+      "pending": "חיבור ממתין",
       connected: "מחובר",
       read_only: "קריאה בלבד",
       unavailable: "לא זמין",
@@ -22175,10 +21864,10 @@ const heTranslation = {
     detailsSaved: "הפרטים נשמרו בהצלחה."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "סקירה ידנית",
         notice: "שיטה זו מטופלת בסקירה ידנית. לאחר שליחת התשלום, שלח את האסמכתה למטה כדי שהצוות שלנו יוכל לאמת אותה. השליחה אינה מאשרת את התשלום.",
-        noDestination: "תשלומי קריפטו מטופלים כיום בסקירה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום העדכניות.",
+        "noDestination": "תשלומי קריפטו מטופלים כיום בסקירה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום העדכניות.",
         referenceLabel: "מזהה עסקה או אסמכתה (אופציונלי)",
         referencePlaceholder: "למשל hash של העסקה או אסמכתת העברה",
         noteLabel: "הערה (אופציונלי)",
@@ -22205,8 +21894,8 @@ const heTranslation = {
       methodsDesc: "בחרו כיצד לשלם. הזמינות תלויה במדינה, במטבע ובספק התשלומים.",
       copy: "העתקה",
       confirmedCta: "המשך לתהליך ההצטרפות",
-      retry: "נסה שוב",
-      contactSupport: "צור קשר עם התמיכה",
+      "retry": "נסה שוב",
+      "contactSupport": "צור קשר עם התמיכה",
       configUnavailable: "לא ניתן היה לטעון את זמינות התשלומים. הספק יאשר את הזמינות בהמשך.",
       serverTruthNote: "התוכנית, המחיר, המטבע ומצב התשלום מאושרים על ידי השרת. הפניה בדפדפן לעולם אינה מעניקה גישה.",
       methods: {
@@ -22229,41 +21918,41 @@ const heTranslation = {
         pendingTitle: "ממתין להעברה שלכם",
         pendingDesc: "שלחו את הסכום המוצג לכתובת שלמעלה. הגישה ניתנת רק לאחר אימות התשלום ברשת.",
         networkLabel: "רשת",
-        destinationLabel: "כתובת היעד",
-        confirmationsLabel: "אישורים",
+        "destinationLabel": "כתובת היעד",
+        "confirmationsLabel": "אישורים",
         expiryLabel: "בתוקף עד",
-        amountToSendLabel: "סכום לשליחה",
-        requiredConfirmationsLabel: "אישורים נדרשים",
-        memoLabel: "הערה / תג",
-        verificationLabel: "אימות התשלום",
-        verificationDefault: "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
+        "amountToSendLabel": "סכום לשליחה",
+        "requiredConfirmationsLabel": "אישורים נדרשים",
+        "memoLabel": "הערה / תג",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
       },
       bank: {
         settlementNote: "העברות בנקאיות עשויות להימשך בין יום לשלושה ימי עסקים. הגישה ניתנת רק לאחר אימות ההעברה.",
-        destinationMissing: "העברה בנקאית מטופלת כרגע בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
-        paymentLinkLabel: "קישור תשלום Wise",
-        recipientLabel: "נמען",
-        referenceInstructionsLabel: "הוראות אסמכתא",
+        "destinationMissing": "העברה בנקאית מטופלת כרגע בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
+        "paymentLinkLabel": "קישור תשלום Wise",
+        "recipientLabel": "נמען",
+        "referenceInstructionsLabel": "הוראות אסמכתא",
         createInstruction: "קבלת הוראות העברה",
         pendingTitle: "ממתין להעברה שלכם",
         pendingDesc: "שלחו את הסכום המוצג עם האסמכתה שלמעלה. כל העברה נבדקת ידנית, ולכן הגישה עשויה להימשך זמן רב יותר.",
         notPaidNotice: "יצירת ההוראות הללו אינה מסמנת את התשלום כשולם.",
         expiryLabel: "בתוקף עד",
-        amountToSendLabel: "סכום לשליחה",
-        verificationLabel: "אימות התשלום",
-        verificationDefault: "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
+        "amountToSendLabel": "סכום לשליחה",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
       },
       notices: {
-        confirmed: "התשלום אושר על ידי השרת. ניתן להמשיך לתהליך ההצטרפות.",
-        pending: "התשלום נרשם. אנו ממתינים לאישור הספק.",
+        "confirmed": "התשלום אושר על ידי השרת. ניתן להמשיך לתהליך ההצטרפות.",
+        "pending": "התשלום נרשם. אנו ממתינים לאישור הספק.",
         webhookDelayed: "התשלום התקבל. אנו ממתינים לאישור הספק; הדף מתעדכן אוטומטית.",
-        failed: "התשלום נכשל או נדחה. לא ניתנה גישה. ניתן לנסות שוב.",
-        expired: "פג תוקף הפעולה. התחילו תשלום חדש כדי להמשיך.",
-        manualReview: "תשלום זה דורש בדיקה ידנית. הצוות שלנו יאמת אותו לפני מתן גישה."
+        "failed": "התשלום נכשל או נדחה. לא ניתנה גישה. ניתן לנסות שוב.",
+        "expired": "פג תוקף הפעולה. התחילו תשלום חדש כדי להמשיך.",
+        "manualReview": "תשלום זה דורש בדיקה ידנית. הצוות שלנו יאמת אותו לפני מתן גישה."
       },
       errors: {
         generic: "לא הצלחנו להתחיל את התשלום. נסו שוב.",
-        manualReview: "התשלום הזה מטופל בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
+        "manualReview": "התשלום הזה מטופל בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
         providerUnavailable: "אמצעי תשלום זה אינו זמין כעת. בחרו אמצעי אחר או פנו לתמיכה.",
         rateLimited: "יותר מדי ניסיונות. המתינו רגע ונסו שוב.",
         "duplicateCheckout": "כבר מתבצע תשלום עבור תוכנית זו. בדקו את מצבו לפני התחלת תשלום נוסף.",
@@ -22427,7 +22116,7 @@ const heTranslation = {
     pastPerformanceTitle: "ביצועי עבר אינם מעידים",
     pastPerformanceText: "כל ביצועי עבר המוצגים הם להמחשה בלבד ואינם מבטיחים תוצאות עתידיות.",
     notLicensedTitle: "סטטוס רגולטורי",
-    notLicensedText: "Braxel Markets אינה מיוצגת כיום כמוסד פיננסי מורשה או מפוקח ב-[PLACEHOLDER: סמכות שיפוט]. אנא בדוק את הסטטוס הרגולטורי החל על מיקומך.",
+    notLicensedText: "Braxel Markets אינה מיוצגת כיום כמוסד פיננסי מורשה או מפוקח. אנא בדוק את הסטטוס הרגולטורי החל על מיקומך.",
     noCapitalProtectionTitle: "אין ערובת הגנת הון",
     noCapitalProtectionText: "איננו מציעים הגנת הון או ערובה מפני הפסדים.",
     algorithmicRisksTitle: "סיכוני מסחר אלגוריתמי/אוטומטי",
@@ -22444,18 +22133,10 @@ const heTranslation = {
     useOfInfoText: "אנו משתמשים במידע לניהול החשבון, למענה לבקשות תמיכה ולשליחת עדכוני שירות. איננו מוכרים את הנתונים האישיים שלך.",
     securityTitle: "אבטחה",
     securityText: "אנו מיישמים אמצעי אבטחה קפדניים כדי להגן מפני גישה בלתי מורשית, שינוי או השמדה של הנתונים האישיים שלך.",
-    legalBasisTitle: "בסיס משפטי לעיבוד",
-    legalBasisText: "הבסיס המשפטי שלנו לעיבוד הנתונים האישיים שלך הוא [PLACEHOLDER: בסיס משפטי, למשל הסכמה, אינטרס לגיטימי, נחיצות חוזית].",
-    retentionTitle: "תקופת שמירת נתונים",
-    retentionText: "אנו שומרים את הנתונים האישיים שלך במשך [PLACEHOLDER: תקופת שמירה], אלא אם החוק מחייב תקופה ארוכה יותר.",
-    thirdPartiesTitle: "צדדים שלישיים ומעבדים",
-    thirdPartiesText: "אנו עשויים לשתף את הנתונים שלך עם ספקי שירות חיצוניים מהימנים כגון [PLACEHOLDER: רשימת מעבדים, למשל ספקי סליקה, אחסון בענן, שירותי דואר אלקטרוני] אך ורק למטרות המפורטות במדיניות זו.",
     userRightsTitle: "הזכויות שלך",
-    userRightsText: "בהתאם לחוקי הגנת הנתונים החלים, כגון LGPD (ברזיל) ו-GDPR (האיחוד האירופי), יש לך הזכות לגשת לנתונים האישיים שלך, לתקנם, למחקם ולהעבירם, כמו גם להתנגד לעיבוד או להגבילו. למימוש זכויות אלה, אנא צור קשר בכתובת [PLACEHOLDER: איש קשר לבקשות זכויות].",
+    userRightsText: "בהתאם לחוקי הגנת הנתונים החלים, כגון LGPD (ברזיל) ו-GDPR (האיחוד האירופי), יש לך הזכות לגשת לנתונים האישיים שלך, לתקנם, למחקם ולהעבירם, כמו גם להתנגד לעיבוד או להגבילו.",
     cookiesTitle: "קובצי Cookie וטכנולוגיות דומות",
     cookiesText: "אתר זה משתמש באחסון הדפדפן (localStorage) להעדפות שפה וסשן. הוא אינו משתמש בקובצי Cookie פרסומיים.",
-    contactTitle: "יצירת קשר וממונה הגנת הנתונים",
-    contactText: "לשאלות בנוגע למדיניות פרטיות זו או לנוהלי הנתונים שלנו, אנא צור קשר עם ממונה הגנת הנתונים בכתובת [PLACEHOLDER: אימייל או איש קשר של ה-DPO]."
   },
   contactEmail: {
     newSubmission: "שליחת טופס יצירת קשר חדשה",
@@ -23109,18 +22790,6 @@ const heTranslation = {
     badgeLegal: "משפטי",
     termsTitle: "תנאי שירות"
   },
-  faq: {
-    "title": "שאלות נפוצות",
-    badge: "שאלות נפוצות",
-    q1: "האם Braxel סוחרת עבורי?",
-    a1: "לא. Braxel מספקת איתותים, כלים ותמיכה בהצטרפות. אתה מבצע את ההזמנות בחשבון שלך.",
-    q2: "האם Braxel מחזיקה את הכסף שלי?",
-    a2: "לא. Braxel אינה מחזיקה, מנהלת, שומרת או מבטיחה כספי לקוחות. דמי גישה מעובדים על ידי ספקי צד שלישי רק כאשר התשלומים מופעלים.",
-    q3: "מהו Managed Capital?",
-    a3: "Managed Capital הוא רמת ייחוס לגודל החשבון המשמשת לתיאור תוכנית. זה אינו כסף המוחזק או מנוהל על ידי Braxel.",
-    q4: "האם אני יכול לבטל?",
-    a4: "צור קשר עם התמיכה כדי לדון בביטול. תנאי ההחזר והביטול ממתינים לאישור משפטי ומופיעים בדפים המשפטיים."
-  },
   application: {
     "title": "בקשה",
     "subtitle": "הפרטים שלך",
@@ -23179,8 +22848,8 @@ const heTranslation = {
     reference: "מספר בקשה"
   },
   checkoutSuccess: {
-    checkAgain: "בדוק את התשלום שוב",
-    checkAgainNote: "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
+    "checkAgain": "בדוק את התשלום שוב",
+    "checkAgainNote": "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
     verifying: "מאמת תשלום…",
     backToPricing: "חזרה לתוכניות",
     couldNotVerify: "טרם ניתן היה לאמת את התשלום שלך",
@@ -23192,7 +22861,7 @@ const heTranslation = {
     applicationId: "מזהה בקשה",
     securityNotice: "הגישה מופעלת אוטומטית ברגע שספק התשלומים מאשר את התשלום. העברה בנקאית מאושרת ידנית על ידי הצוות שלנו.",
     goToDashboard: "מעבר ללוח הבקרה",
-    contactSupport: "פנה לתמיכה",
+    "contactSupport": "פנה לתמיכה",
     verifyingBadge: "מאמת",
     paymentReceived: "התשלום התקבל. אנו מאמתים את התשלום.",
     beingVerified: "התשלום שלך מאומת. דף זה יתעדכן אוטומטית לאחר אישור התשלום. אל תסגור חלון זה.",
@@ -23201,8 +22870,6 @@ const heTranslation = {
   },
   termsPage: {
     "title": "תנאי שירות",
-    entityTitle: "הישות המתקשרת",
-    entityText: "[שם הישות המשפטית, מספר רישום, סמכות שיפוט]",
     descriptionTitle: "תיאור השירות",
     descriptionText: "Braxel Markets מספקת איתותי מסחר, כלי חשבון ותמיכה בהצטרפות לסוחרים עצמאיים.",
     feesTitle: "עמלות ותשלומים",
@@ -23210,19 +22877,12 @@ const heTranslation = {
     eligibilityTitle: "זכאות",
     eligibilityText: "השירותים שלנו זמינים ליחידים ולתאגידים בני 18 ומעלה העומדים בדרישות אימות הזהות החלות, כאשר נדרש.",
     accountTerminationTitle: "סגירת חשבון",
-    accountTerminationText: "כל צד רשאי לסגור את החשבון בהודעה מראש בכתב של [PLACEHOLDER: תקופת הודעה, למשל 30 יום]. Braxel Markets רשאית לסגור את החשבון באופן מיידי במקרה של הפרת התנאים, פעילות בלתי חוקית או דרישות רגולטוריות.",
+    accountTerminationText: "Braxel Markets רשאית לסגור את החשבון באופן מיידי במקרה של הפרת התנאים, פעילות בלתי חוקית או דרישות רגולטוריות.",
     limitationOfLiabilityTitle: "הגבלת אחריות",
     limitationOfLiabilityText: "במידה המרבית המותרת בחוק, Braxel Markets לא תישא באחריות לכל נזק עקיף, מקרי, מיוחד, תוצאתי או עונשי, או לכל אובדן של נתונים, שימוש, מוניטין או הפסדים בלתי מוחשיים אחרים, הנובעים מגישתך לשירותים שלנו או משימושך בהם.",
-    disputeResolutionTitle: "יישוב סכסוכים ודין חל",
-    disputeResolutionText: "תנאים אלה ייקבעו ויפורשו בהתאם לחוקי [PLACEHOLDER: סמכות שיפוט]. כל מחלוקת הנובעת מתנאים אלה או הקשורה להם תוגש לסמכות השיפוט הבלעדית של בתי המשפט של [PLACEHOLDER: סמכות שיפוט].",
     changesToTermsTitle: "שינויים בתנאים אלה",
-    changesToTermsText: "אנו שומרים לעצמנו את הזכות לשנות או להחליף תנאים אלה בכל עת. אם השינוי מהותי, נודיע לפחות [PLACEHOLDER: תקופת הודעה, למשל 30 יום] לפני כניסת התנאים החדשים לתוקף. מה נחשב שינוי מהותי ייקבע לפי שיקול דעתנו הבלעדי.",
-    effectiveDateTitle: "תאריך תחילה",
-    effectiveDateText: "תאריך תחילה: [PLACEHOLDER: תאריך]",
-    contactTitle: "צור קשר",
-    contactText: "לשאלות בנוגע לתנאים אלה, אנא צור קשר בכתובת [PLACEHOLDER: אימייל או כתובת ליצירת קשר]."
+    changesToTermsText: "אנו שומרים לעצמנו את הזכות לשנות או להחליף תנאים אלה בכל עת. מה נחשב שינוי מהותי ייקבע לפי שיקול דעתנו הבלעדי.",
   },
-  legalDraftBanner: "עמוד זה הוא טיוטה בבדיקה משפטית ואינו סופי עדיין.",
   notFound: {
     "title": "404",
     message: "מצטערים, הדף שחיפשת אינו קיים.",
@@ -23249,19 +22909,16 @@ const heTranslation = {
     contactCta: "בקש גישה"
   },
   checkoutStatus: {
-    created: "נוצר",
-    pending: "ממתין לתשלום",
-    processing: "אימות ברשת",
-    confirmed: "מאושר",
-    failed: "נכשל",
+    "created": "נוצר",
+    "pending": "ממתין לתשלום",
+    "processing": "אימות ברשת",
+    "confirmed": "מאושר",
+    "failed": "נכשל",
     rejected: "נדחה",
-    refunded: "הוחזר",
-    disputed: "במחלוקת",
+    "refunded": "הוחזר",
+    "disputed": "במחלוקת",
     canceled: "בוטל",
     pending_manual: "ממתין לבדיקה ידנית"
-  },
-  legalReview: {
-    "title": "טיוטה בבדיקה משפטית"
   },
   operator: {
     "title": "מפעיל",
@@ -23286,10 +22943,10 @@ const heTranslation = {
       rejection_failed: "דחיית הבקשה נכשלה."
     },
     status: {
-      activation_pending: "ממתין להפעלה",
+      "activation_pending": "ממתין להפעלה",
       account_active: "חשבון פעיל",
       rejected: "נדחה",
-      manual_review: "בדיקה ידנית"
+      "manual_review": "בדיקה ידנית"
     }
   },
   profitCalculator: {
@@ -23306,6 +22963,26 @@ const heTranslation = {
     disclaimer: "* כתב ויתור: ביצועי עבר אינם מבטיחים תוצאות עתידיות. התחזיות להמחשה בלבד."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPaymentsReview: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -23345,7 +23022,7 @@ const heTranslation = {
     },
     pricing: {
       "title": "תוכניות וגישה | Braxel Markets",
-      description: "השווה תוכניות גישה חודשיות. Managed Capital הוא רמת ייחוס לגודל החשבון, לא כסף המוחזק על ידי Braxel."
+      description: "השווה תוכניות גישה חודשיות."
     },
     about: {
       "title": "אודות Braxel Markets | איתותים וכלים",
@@ -23592,7 +23269,7 @@ const heTranslation = {
     riskTitle: "אזהרת סיכון",
     riskBody: "מסחר בשווקים פיננסיים כרוך בסיכון משמעותי להפסד ואינו מתאים לכל המשקיעים. האיתותים הם למטרות מידע ואינם ייעוץ השקעות. אתה מבצע כל פעולה בעצמך, בחשבונך ועל אחריותך. ביצועי העבר אינם מעידים על תוצאות עתידיות.",
     disabledTitle: "בקש גישה לחשבון",
-    disabledBody: "תהליך הפעלת החשבון אינו פתוח כעת. עדיין ניתן לבקש גישה ונסביר את הצעד הבא. קישורי ספקים מופיעים רק כאשר מוגדר קישור שותפים רשמי.",
+    disabledBody: "תהליך הפעלת החשבון אינו פתוח כעת. עדיין ניתן לבקש גישה ונסביר את הצעד הבא.",
     disabledProvider: "החשבונות מסופקים על ידי חברות פרופ טריידינג צד שלישי. Braxel היא ספקית טכנולוגיה ואיתותים, לא ספקית החשבון, ואינה מחזיקה או מנהלת את כספיך.",
     disabledCta: "צור קשר"
   },
@@ -23625,9 +23302,9 @@ const heTranslation = {
     pendingHint: "בקשתך ממתינה לבדיקה. תוכל לשלוח בקשה חדשה לאחר החלטה.",
     history: "הבקשות שלך",
     operatorNote: "הערת המפעיל",
-    riskDraft: "טקסט טיוטה — ממתין לבדיקה משפטית. Braxel Markets מספקת איתותים בלבד. אנו אינם מנהלים את חשבונך, אינם מחזיקים בכספיך ואינם מבטיחים תוצאה כלשהי. מסחר כרוך בסיכון להפסד.",
+    riskDraft: "Braxel Markets מספקת איתותים בלבד. אנו אינם מנהלים את חשבונך, אינם מחזיקים בכספיך ואינם מבטיחים תוצאה כלשהי. מסחר כרוך בסיכון להפסד.",
     status: {
-      pending: "ממתין",
+      "pending": "ממתין",
       in_review: "בבדיקה",
       info_requested: "נדרש מידע",
       approved: "מאושר",
@@ -23676,7 +23353,7 @@ const heTranslation = {
     },
     statusTitle: "קישור החשבון שלך",
     status: {
-      pending: "ממתין לבדיקה",
+      "pending": "ממתין לבדיקה",
       in_review: "בבדיקה",
       info_requested: "נדרש מידע",
       approved: "מאושר",
@@ -23728,25 +23405,7 @@ const heTranslation = {
     summary: "תוכנית האיתותים שלך פעילה. אתה מבצע את האיתותים בעצמך בחשבונך שלך, בכלי שתבחר. Braxel אינה מנהלת את חשבונך.",
     checklistTitle: "השלבים הבאים",
     step1Title: "חבר את כלי הביצוע שלך",
-    step1Body: "חבר כלי ביצוע של צד שלישי לחשבון החברה שלך. פעל לפי הוראות הספק; השלבים שלהלן הם דוגמה בלבד.",
-    tools: [
-      {
-        name: "כלי ביצוע א (דוגמה)",
-        steps: [
-          "התקן את הכלי וחבר אותו לחשבון החברה שלך.",
-          "פעל לפי מדריך הספק לחיבור איתותים או webhooks.",
-          "קבע מגבלות סיכון משלך לפני הפעלת האוטומציה."
-        ]
-      },
-      {
-        name: "כלי ביצוע ב (דוגמה)",
-        steps: [
-          "צור חשבון אצל הספק.",
-          "חבר את חשבון החברה לפי הוראות הספק.",
-          "אשר כל איתות לפני ביצועו, אם תרצה."
-        ]
-      }
-    ],
+    step1Body: "חבר כלי ביצוע של צד שלישי לחשבון החברה שלך. פעל לפי הוראות הספק.",
     step2Title: "איך מגיעים האיתותים",
     step2Body: "האיתותים מפורסמים בפאנל ונשלחים לכלי שבחרת. אתה מחליט אם לפעול לפי כל אחד. שום דבר אינו מבוצע ללא ההגדרה שלך.",
     step3Title: "אזהרת סיכון",
@@ -23803,7 +23462,7 @@ const heTranslation = {
     activationNotStarted: "לא התחיל",
     activationPendingTitle: "הפעלה ממתינה",
     activationPendingNotice: "התשלום שלך אושר. החשבון שלך עדיין לא פעיל — ההפעלה ממתינה לבדיקה.",
-    created: "נוצר",
+    "created": "נוצר",
     updated: "עדכון אחרון",
     nextAction: "הפעולה הבאה",
     expiresIn: "פג בעוד {{time}}",
@@ -23820,19 +23479,19 @@ const heTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "נוצר",
-      pending: "ממתין",
-      processing: "בעיבוד",
-      manual_review: "סקירה ידנית",
-      confirmed: "מאושר",
-      activation_pending: "ממתין להפעלה",
-      active: "פעיל",
-      failed: "נכשל",
-      expired: "פג תוקף",
-      cancelled: "בוטל",
-      refunded: "הוחזר",
-      disputed: "במחלוקת",
-      past_due: "באיחור",
+      "created": "נוצר",
+      "pending": "ממתין",
+      "processing": "בעיבוד",
+      "manual_review": "סקירה ידנית",
+      "confirmed": "מאושר",
+      "activation_pending": "ממתין להפעלה",
+      "active": "פעיל",
+      "failed": "נכשל",
+      "expired": "פג תוקף",
+      "cancelled": "בוטל",
+      "refunded": "הוחזר",
+      "disputed": "במחלוקת",
+      "past_due": "באיחור",
       suspended: "מושהה",
       disconnected: "מנותק"
     },
@@ -23904,7 +23563,7 @@ const heTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "הגשה לסקירה ידנית",
+    "manualReviewSubmission": "הגשה לסקירה ידנית",
     "title": "תשלומים והפעלות",
     "subtitle": "סקור תשלומים, אשר העברות ידניות ונהל הפעלות.",
     refresh: "רענן",
@@ -23942,7 +23601,7 @@ const heTranslation = {
   errorBoundary: {
     "title": "משהו השתבש",
     message: "לא ניתן לטעון את הדף הזה. נסה שוב.",
-    retry: "טען מחדש את הדף",
+    "retry": "טען מחדש את הדף",
     home: "חזרה לדף הבית"
   },
   truth: {
@@ -24015,3 +23674,6 @@ function applyDirection(lng: string) {
 
 i18n.on('languageChanged', applyDirection);
 
+
+
+export default i18n;

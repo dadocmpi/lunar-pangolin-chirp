@@ -89,7 +89,7 @@ export default function PaymentMethodSelector({ config, value, onChange }: Props
               </span>
               {desc && <span className="t-small leading-relaxed text-slate-400">{desc}</span>}
               {!availability.available && reasonKey && (
-                <span className="t-label font-bold uppercase tracking-widest text-[#E4C88B]">
+                <span className="t-label font-bold uppercase tracking-widest text-[#E4C980]">
                   {t(reasonKey)}
                 </span>
               )}

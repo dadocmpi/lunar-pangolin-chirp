@@ -51,7 +51,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXT = [".jpg", ".jpeg", ".png", ".webp", ".heic", ".pdf"];
 
 const toneClass: Record<ReturnType<typeof statusTone>, string> = {
-  pending: "bg-[#D4AF37]/10 border-[#D4AF37]/30 text-[#D4AF37]",
+  pending: "bg-[#C5A059]/10 border-[#C5A059]/30 text-[#C5A059]",
   progress: "bg-yellow-500/10 border-yellow-500/30 text-yellow-500",
   needs_info: "bg-orange-500/10 border-orange-500/30 text-orange-400",
   approved: "bg-emerald-500/10 border-emerald-500/30 text-emerald-500",
@@ -304,7 +304,7 @@ const ActivateAccountView = () => {
 
   if (loadError || !data) {
     return (
-      <div className="p-10 border border-dashed border-white/10 bg-[#1A1A1A] text-center space-y-4">
+      <div className="p-10 border border-dashed border-white/10 bg-[#0A0E15] text-center space-y-4">
         <AlertTriangle size={28} className="mx-auto text-yellow-500" />
         <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t("onboarding.errors.loadFailed")}</p>
         <Button onClick={load} className="t-label bg-white/10 hover:bg-white/20 text-white rounded-none h-11 px-5 font-black uppercase tracking-widest">
@@ -338,18 +338,18 @@ const ActivateAccountView = () => {
   return (
     <div className="space-y-8">
       <div>
-        <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">{t("onboarding.eyebrow")}</span>
+        <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">{t("onboarding.eyebrow")}</span>
         <h2 className="t-section font-black uppercase tracking-tighter">{t("onboarding.title")}</h2>
         <p className="t-body text-slate-400 mt-2 max-w-2xl leading-relaxed">{t("onboarding.intro")}</p>
       </div>
 
       {/* Disclosures — always visible in the onboarding flow. */}
-      <div className="p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/5">
-        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-[#D4AF37] mb-4">{t("onboarding.disclosuresTitle")}</h3>
+      <div className="p-6 border border-[#C5A059]/30 bg-[#C5A059]/5">
+        <h3 className="t-card font-bold uppercase tracking-[0.3em] text-[#C5A059] mb-4">{t("onboarding.disclosuresTitle")}</h3>
         <ul className="space-y-2">
           {DISCLOSURE_KEYS.map((key) => (
             <li key={key} className="t-body flex items-start gap-2 text-slate-300 leading-relaxed">
-              <span className="text-[#D4AF37] mt-0.5" aria-hidden="true">·</span>
+              <span className="text-[#C5A059] mt-0.5" aria-hidden="true">·</span>
               <span>{t(key)}</span>
             </li>
           ))}
@@ -357,13 +357,13 @@ const ActivateAccountView = () => {
       </div>
 
       {/* Package + payment status, both server-derived. */}
-      <div className="p-6 bg-[#1A1A1A] border border-white/10 space-y-4">
+      <div className="p-6 bg-[#0A0E15] border border-white/10 space-y-4">
         <div>
           <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.packageTitle")}</h3>
           <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("onboarding.packageBody")}</p>
         </div>
         {entitlement?.planName && (
-          <p className="t-body font-bold text-[#D4AF37]">{entitlement.planName}</p>
+          <p className="t-body font-bold text-[#C5A059]">{entitlement.planName}</p>
         )}
         <div className="flex flex-wrap items-center gap-3">
           <span className="t-label font-bold uppercase tracking-widest text-slate-400">{t("onboarding.paymentTitle")}</span>
@@ -379,7 +379,7 @@ const ActivateAccountView = () => {
         )}
         {!entitled && (
           <Link to="/pricing">
-            <Button className="t-label bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-12 px-6 font-black uppercase tracking-widest">
+            <Button className="t-label bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-12 px-6 font-black uppercase tracking-widest">
               {t("onboarding.choosePlan")}
             </Button>
           </Link>
@@ -436,7 +436,7 @@ const ActivateAccountView = () => {
           )}
 
           {step === "awaiting_review" && (
-            <div className="p-10 border border-dashed border-white/10 bg-[#1A1A1A] text-center">
+            <div className="p-10 border border-dashed border-white/10 bg-[#0A0E15] text-center">
               <FileText size={32} className="mx-auto text-slate-700 mb-4" />
               <p className="t-label text-slate-400 font-bold uppercase tracking-widest">{t("activation.pendingHint")}</p>
             </div>
@@ -457,14 +457,14 @@ const ActivateAccountView = () => {
           )}
 
           {(step === "form" || step === "info_needed") && (
-            <form onSubmit={submit} className="bg-[#1A1A1A] border border-white/10 p-8 space-y-6">
+            <form onSubmit={submit} className="bg-[#0A0E15] border border-white/10 p-8 space-y-6">
               <div>
                 <h3 className="t-card font-bold uppercase tracking-[0.2em] text-white">{t("onboarding.linkTitle")}</h3>
                 <p className="t-body text-slate-400 mt-2 leading-relaxed">{t("onboarding.linkBody")}</p>
               </div>
 
-              <div className="p-5 border border-[#D4AF37]/30 bg-[#D4AF37]/5 flex items-start gap-3">
-                <AlertTriangle className="text-[#D4AF37] shrink-0 mt-0.5" size={18} aria-hidden="true" />
+              <div className="p-5 border border-[#C5A059]/30 bg-[#C5A059]/5 flex items-start gap-3">
+                <AlertTriangle className="text-[#C5A059] shrink-0 mt-0.5" size={18} aria-hidden="true" />
                 <p className="t-body text-slate-300 leading-relaxed">{t("activation.noPasswordNotice")}</p>
               </div>
 
@@ -476,7 +476,7 @@ const ActivateAccountView = () => {
                   className="t-small w-full bg-white/5 border border-white/10 h-14 px-4 font-bold uppercase tracking-widest text-white outline-none appearance-none"
                 >
                   {config.firms.map((f) => (
-                    <option key={f.id} value={f.id} className="bg-[#1A1A1A]">{f.name}</option>
+                    <option key={f.id} value={f.id} className="bg-[#0A0E15]">{f.name}</option>
                   ))}
                 </select>
               </div>
@@ -515,8 +515,8 @@ const ActivateAccountView = () => {
 
               <div className="space-y-2">
                 <label className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.receiptLabel")}</label>
-                <label className="flex items-center gap-3 h-14 px-4 bg-white/5 border border-white/10 cursor-pointer hover:border-[#D4AF37]/40 transition-colors">
-                  <Upload size={16} className="text-[#D4AF37]" />
+                <label className="flex items-center gap-3 h-14 px-4 bg-white/5 border border-white/10 cursor-pointer hover:border-[#C5A059]/40 transition-colors">
+                  <Upload size={16} className="text-[#C5A059]" />
                   <span className="t-small text-slate-300 truncate">
                     {receipt ? receipt.name : t("activation.receiptPlaceholder")}
                   </span>
@@ -551,7 +551,7 @@ const ActivateAccountView = () => {
                     <Checkbox
                       checked={item.checked}
                       onCheckedChange={(v) => item.set(v === true)}
-                      className="mt-0.5 border-white/30 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:text-black"
+                      className="mt-0.5 border-white/30 data-[state=checked]:bg-[#C5A059] data-[state=checked]:text-black"
                     />
                     <span className="t-small text-slate-300 leading-relaxed">{item.label}</span>
                   </label>
@@ -561,7 +561,7 @@ const ActivateAccountView = () => {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="t-label w-full bg-[#D4AF37] hover:bg-[#B08D48] text-black rounded-none h-14 font-black uppercase tracking-[0.2em]"
+                className="t-label w-full bg-[#C5A059] hover:bg-[#D6B874] text-black rounded-none h-14 font-black uppercase tracking-[0.2em]"
               >
                 {submitting ? <Loader2 size={16} className="me-2 animate-spin" /> : <Send size={16} className="me-2" />}
                 {t("activation.submit")}

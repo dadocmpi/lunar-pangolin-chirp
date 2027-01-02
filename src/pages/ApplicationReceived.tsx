@@ -21,7 +21,7 @@ import { resolveCheckoutPlanKey } from "@/lib/checkout";
  * screen offers the payment step.
  */
 const ApplicationReceived = () => {
-  useDocumentMeta("checkout", { noIndex: true });
+  useDocumentMeta("applicationReceived", { noIndex: true });
   const { t } = useTranslation();
   const location = useLocation();
   const phase1 = usePhase1Config();
@@ -43,7 +43,7 @@ const ApplicationReceived = () => {
     : "";
 
   return (
-    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
       <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">

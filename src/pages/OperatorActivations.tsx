@@ -13,6 +13,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { functionsUrl, isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -59,6 +60,7 @@ type ReviewAction =
   | "reinstate";
 
 const OperatorActivations = () => {
+  useDocumentMeta("operatorActivations", { noIndex: true });
   const { t } = useTranslation();
   const { config } = useActivationConfig();
   const [loading, setLoading] = useState(true);
@@ -222,7 +224,7 @@ const OperatorActivations = () => {
                 <div>
                   <p className="t-label font-bold uppercase tracking-widest">{row.firm} · {row.plan_name}</p>
                   {row.braxel_plan_name && (
-                    <p className="t-label text-[#D4AF37] mt-1 uppercase tracking-widest">{row.braxel_plan_name}</p>
+                    <p className="t-label text-[#C5A059] mt-1 uppercase tracking-widest">{row.braxel_plan_name}</p>
                   )}
                   <p className="t-body text-slate-400 mt-1">{row.account_login} · {row.purchase_email}</p>
                   <p className="t-body text-slate-400 mt-1">{row.submitted_at ?? row.created_at}</p>
@@ -252,7 +254,7 @@ const OperatorActivations = () => {
       {/* Detail modal */}
       {detail && (
         <div className="fixed inset-0 z-[1200] bg-black/80 flex items-start justify-center overflow-y-auto p-4">
-          <div className="w-full max-w-2xl bg-[#0B0E14] border border-white/10 mt-16">
+          <div className="w-full max-w-2xl bg-[#0A0E15] border border-white/10 mt-16">
             <div className="flex items-center justify-between p-5 border-b border-white/10">
               <h2 className="t-section font-bold uppercase tracking-widest">{t("operatorActivations.detailTitle")}</h2>
               <button onClick={() => setDetail(null)} aria-label={t("operatorActivations.close")}><X size={18} /></button>
@@ -277,7 +279,7 @@ const OperatorActivations = () => {
                 <p className="t-label font-bold text-slate-400 uppercase tracking-widest">{t("activation.receiptLabel")}</p>
                 {detail.receiptUrl ? (
                   detail.receiptUrl.toLowerCase().includes(".pdf") ? (
-                    <a href={detail.receiptUrl} target="_blank" rel="noopener noreferrer" className="t-small inline-flex items-center gap-2 text-[#D4AF37] underline">
+                    <a href={detail.receiptUrl} target="_blank" rel="noopener noreferrer" className="t-small inline-flex items-center gap-2 text-[#C5A059] underline">
                       <FileText size={14} /> {t("operatorActivations.openReceipt")}
                     </a>
                   ) : (

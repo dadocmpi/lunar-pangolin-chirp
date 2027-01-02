@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-type MetaKey = 'home' | 'pricing' | 'about' | 'howItWorks' | 'contact' | 'terms' | 'privacy' | 'disclaimer' | 'riskDisclosure' | 'earlyAccess' | 'faq' | 'tradovate' | 'providerDisclosure' | 'providers' | 'onboarding' | 'accounts' | 'login' | 'register' | 'checkout' | 'dashboard' | 'completeProfile' | 'resetPassword' | 'authCallback' | 'notFound';
+type MetaKey = 'home' | 'pricing' | 'about' | 'howItWorks' | 'contact' | 'terms' | 'privacy' | 'disclaimer' | 'riskDisclosure' | 'earlyAccess' | 'faq' | 'tradovate' | 'providerDisclosure' | 'providers' | 'onboarding' | 'accounts' | 'login' | 'register' | 'checkout' | 'checkoutSuccess' | 'applicationReceived' | 'dashboard' | 'completeProfile' | 'resetPassword' | 'authCallback' | 'notFound' | 'operatorPaymentsReview' | 'operatorActivations' | 'operatorArchive';
 
 const OG_LOCALE: Record<string, string> = {
   en: 'en_US', pt: 'pt_BR', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', de: 'de_DE',

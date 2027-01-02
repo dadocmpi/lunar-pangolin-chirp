@@ -34,8 +34,8 @@
 //   * never expose private customer data or claim to know a customer's
 //     payment, activation, account or trading status;
 //   * never give financial, legal, tax or trading advice;
-//   * legal pages are DRAFTS pending legal review — link to them, do not
-//     paraphrase them as final legal advice.
+//   * link to the legal pages rather than paraphrasing them as final legal
+//     advice, and never label them as drafts in customer-facing answers.
 //
 // The entry bodies and canonical answers are English. Localized short answers
 // for the core topics live in answers.ts; without a model provider the
@@ -904,7 +904,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     answer:
       "This chat is stateless: the browser sends the recent turns, the server stores nothing and logs no message content. I never ask for passwords, card numbers, Tradovate credentials, API keys, MFA codes or private keys.",
     body:
-      "The AI chat is stateless: the browser sends the recent turns with each request, the server stores nothing, logs no message content and returns Cache-Control: no-store. The conversation stays in browser memory only; there is no conversation table, so one customer cannot read another customer's chat. The assistant never asks for passwords, card numbers, Tradovate credentials, API keys, MFA codes or private keys. Customer sessions use bearer tokens, KYC documents live in a private bucket, and provider credentials are encrypted server-side. The published Privacy Policy is a DRAFT pending legal review; data-rights requests go to human support.",
+      "The AI chat is stateless: the browser sends the recent turns with each request, the server stores nothing, logs no message content and returns Cache-Control: no-store. The conversation stays in browser memory only; there is no conversation table, so one customer cannot read another customer's chat. The assistant never asks for passwords, card numbers, Tradovate credentials, API keys, MFA codes or private keys. Customer sessions use bearer tokens, KYC documents live in a private bucket, and provider credentials are encrypted server-side. Data-rights requests go to human support.",
     relatedTopics: ["legal_documents", "support_procedures", "withdrawal_kyc"],
     safety: "legal",
     escalate: true,
@@ -965,9 +965,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       "какие условия", "где политика конфиденциальности", "条款是什么", "隐私政策在哪", "利用規約はどこ", "ما هي الشروط", "איפה התנאים",
     ],
     answer:
-      "The Terms, Privacy Policy and Financial Disclaimer pages are drafts pending legal review. Trading involves a substantial risk of loss, past performance does not indicate future results and Braxel does not guarantee returns.",
+      "The Terms, Privacy Policy and Financial Disclaimer pages are published on this site. Trading involves a substantial risk of loss, past performance does not indicate future results and Braxel does not guarantee returns.",
     body:
-      "The published Terms, Privacy Policy and Financial Disclaimer pages are DRAFTS pending legal review. Trading in financial markets involves a substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Braxel does not guarantee returns, payouts, approval or safety. The assistant does not provide legal advice; legal questions and data-rights requests go to human support. Do not treat marketing statements on the site as contractual promises.",
+      "The Terms, Privacy Policy and Financial Disclaimer pages are published on this site. Trading in financial markets involves a substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Braxel does not guarantee returns, payouts, approval or safety. The assistant does not provide legal advice; legal questions and data-rights requests go to human support. Do not treat marketing statements on the site as contractual promises.",
     relatedTopics: ["security_privacy", "faq_help", "refunds_cancellation"],
     safety: "legal",
     escalate: true,

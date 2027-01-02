@@ -125,7 +125,7 @@ export default function ProfileDetailsFields({
                 <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-72 p-0 bg-[#0B0E14] border-white/10">
+            <PopoverContent className="w-72 p-0 bg-[#0A0E15] border-white/10">
               <Command className="bg-transparent text-white">
                 <CommandInput placeholder={t(`profileFields.searchCountry`)} />
                 <CommandList>
@@ -203,7 +203,7 @@ export default function ProfileDetailsFields({
               <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-full min-w-[280px] p-0 bg-[#0B0E14] border-white/10">
+          <PopoverContent className="w-full min-w-[280px] p-0 bg-[#0A0E15] border-white/10">
             <Command className="bg-transparent text-white">
               <CommandInput placeholder={t(`profileFields.searchCountry`)} />
               <CommandList>

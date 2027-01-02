@@ -65,15 +65,6 @@ const Pricing = () => {
         <div className="container mx-auto px-6 md:px-8">
           {!paidCheckoutEnabled && <div className="mb-10 max-w-3xl"><PaymentsDisabledNotice compact /></div>}
 
-          <div className="mb-10 max-w-3xl border border-white/10 bg-[#080B12] p-5" dir="auto">
-            <p dir="auto" className="t-body leading-relaxed text-slate-300">{PHASE1.providers.notEveryBroker}</p>
-            <p className="t-body mt-2 leading-relaxed text-slate-400">{t('pricing.providerNote')}</p>
-            <Link to="/providers" className="t-label mt-3 inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              {PHASE1.providers.cta}
-              <ArrowRight size={13} aria-hidden="true" className="rtl:-scale-x-100" />
-            </Link>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
             {PLAN_IDS.map((id, index) => {
               const plan = PLAN_PRICING[id];
@@ -134,22 +125,24 @@ const Pricing = () => {
             ))}
           </div>
 
+          <div className="mt-12 max-w-3xl border border-white/10 bg-[#080B12] p-5" dir="auto">
+            <p dir="auto" className="t-body leading-relaxed text-slate-300">{PHASE1.providers.notEveryBroker}</p>
+            <p className="t-body mt-2 leading-relaxed text-slate-400">{t('pricing.providerNote')}</p>
+            <Link to="/providers" className="t-label mt-3 inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
+              {PHASE1.providers.cta}
+              <ArrowRight size={13} aria-hidden="true" className="rtl:-scale-x-100" />
+            </Link>
+          </div>
+
           <div className="mt-12 flex items-start gap-4 border border-yellow-900/30 bg-yellow-950/10 p-6">
             <ShieldAlert className="shrink-0 text-yellow-600" size={20} aria-hidden="true" />
             <div>
               <h3 className="t-card font-bold uppercase tracking-[0.3em] text-yellow-600">{t('footer.riskDisclosure')}</h3>
-              <p dir="auto" className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.riskShort}</p>
               <p dir="auto" className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.phase1Statement}</p>
               <p dir="auto" className="t-body mt-2 leading-relaxed text-slate-400">{PHASE1.responsibility}</p>
             </div>
           </div>
 
-          <div className="t-label mt-10 flex flex-wrap gap-4 font-bold uppercase tracking-[0.2em]">
-            <Link to="/early-access" className="text-[#C5A059] hover:text-white transition-colors">{t('nav.earlyAccess')}</Link>
-            <Link to="/faq" className="text-[#C5A059] hover:text-white transition-colors">{t('footer.faq')}</Link>
-            <Link to="/risk-disclosure" className="text-[#C5A059] hover:text-white transition-colors">{t('footer.riskDisclosure')}</Link>
-            <Link to="/tradovate" className="text-[#C5A059] hover:text-white transition-colors">{t('footer.tradovate')}</Link>
-          </div>
         </div>
       </section>
 

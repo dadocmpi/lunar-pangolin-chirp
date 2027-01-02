@@ -37,6 +37,13 @@ import {
 } from "../_shared/activation/activationService.ts";
 import { notifyOwnerInBackground } from "../_shared/email.ts";
 import { sendUserEmailInBackground } from "../_shared/userEmail.ts";
+import {
+  ACTIVATION_STATUS_EMAILS,
+  EMAIL_UI,
+  resolveEmailLocale,
+  type EmailLocale,
+} from "../_shared/emailLocale.ts";
+import { resolveAppUrl } from "../_shared/activation/lifecycle.ts";
 import { readJsonBody } from "../_shared/http.ts";
 import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
 import { corsHeadersFor } from "../_shared/cors.ts";
@@ -287,7 +294,11 @@ serve(async (req) => {
   if (!activationEmailHandled) {
     const { data: userData } = await ctx.admin.auth.admin.getUserById(row.user_id);
     const email = userData?.user?.email ?? null;
-    sendUserEmailInBackground(customerEmail(to, row, note, email));
+    const locale = (userData?.user?.user_metadata as Record<string, unknown> | undefined)
+      ?.language as string | undefined;
+    sendUserEmailInBackground(
+      customerEmail(to, row, note, email, resolveEmailLocale(locale)),
+    );
   }
 
   return json({ ok: true, status: to, reviewedAt: now });
@@ -298,58 +309,27 @@ function customerEmail(
   row: { firm: string; plan_name: string; braxel_plan_name?: string | null },
   note: string,
   email: string | null,
+  locale: EmailLocale = "en",
 ) {
+  const ui = EMAIL_UI[locale];
+  const copy = ACTIVATION_STATUS_EMAILS[locale][to];
   const details: Array<[string, string]> = [
-    ["Mesa", row.firm],
-    ["Plano", row.plan_name],
+    [ui.firm, row.firm],
+    [ui.plan, row.plan_name],
   ];
-  if (row.braxel_plan_name) details.push(["Pacote Braxel", row.braxel_plan_name]);
-  if (note) details.push(["Observação", note]);
+  if (row.braxel_plan_name) details.push([ui.braxelPackage, row.braxel_plan_name]);
+  if (note) details.push([ui.noteFromTeam, note]);
 
-  const copy: Record<ActivationStatus, { subject: string; heading: string; body: string }> = {
-    pending: {
-      subject: "Ativação recebida — Braxel Markets",
-      heading: "Ativação recebida",
-      body: "Recebemos a sua solicitação de ativação. Vamos analisar em breve.",
-    },
-    in_review: {
-      subject: "Ativação em análise — Braxel Markets",
-      heading: "Ativação em análise",
-      body: "A sua solicitação de ativação está em análise pela nossa equipe.",
-    },
-    info_requested: {
-      subject: "Precisamos de mais informação — Braxel Markets",
-      heading: "Precisamos de mais informação",
-      body: "Para concluir a sua ativação precisamos de informação adicional. Veja a observação abaixo e atualize a sua solicitação no painel.",
-    },
-    approved: {
-      subject: "Ativação aprovada — Braxel Markets",
-      heading: "Ativação aprovada",
-      body: "A sua ativação foi aprovada e o seu plano de sinais está ativo. No painel encontrará os próximos passos para conectar a sua ferramenta de execução.",
-    },
-    rejected: {
-      subject: "Ativação recusada — Braxel Markets",
-      heading: "Ativação recusada",
-      body: "A sua solicitação de ativação foi recusada. Veja a observação abaixo e, se aplicável, envie uma nova solicitação.",
-    },
-    suspended: {
-      subject: "Vínculo de conta suspenso — Braxel Markets",
-      heading: "Vínculo de conta suspenso",
-      body: "O vínculo da sua conta foi suspenso. Veja a observação abaixo e contacte o suporte para mais detalhes.",
-    },
-    disconnected: {
-      subject: "Vínculo de conta desligado — Braxel Markets",
-      heading: "Vínculo de conta desligado",
-      body: "O vínculo da sua conta foi desligado. Se ainda tiver um pagamento confirmado, pode enviar um novo pedido no painel.",
-    },
-  };
-
-  const c = copy[to];
   return {
     to: email,
-    subject: c.subject,
-    heading: c.heading,
-    body: c.body,
+    subject: copy.subject,
+    heading: copy.heading,
+    body: copy.body,
     details,
+    cta: {
+      label: ui.openDashboard,
+      url: `${resolveAppUrl(Deno.env.get("APP_URL"))}/dashboard`,
+    },
+    locale,
   };
 }

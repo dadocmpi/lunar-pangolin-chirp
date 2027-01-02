@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { usePaymentStatus } from "@/hooks/usePaymentStatus";
 import { PaymentsDisabledNotice } from "@/components/PaymentsDisabledNotice";
 import { isPaymentsEnabled } from "@/lib/paymentsFlag";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 /**
  * Post-Stripe-checkout success page.
@@ -24,6 +25,7 @@ import { isPaymentsEnabled } from "@/lib/paymentsFlag";
  * We use session_id to look up the pending payment.
  */
 const CheckoutSuccess = () => {
+  useDocumentMeta("checkoutSuccess", { noIndex: true });
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -228,7 +230,7 @@ const CheckoutSuccess = () => {
 
   if (isServerConfirmed) {
     return (
-      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
         <Navbar />
         <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
           <div className="max-w-2xl mx-auto bg-[#080B12] border border-white/10 p-10 space-y-8">
@@ -250,7 +252,7 @@ const CheckoutSuccess = () => {
             {t("checkoutSuccess.activationNotice")}
           </p>
 
-            <div className="p-4 bg-[#D4AF37]/5 border border-[#D4AF37]/30">
+            <div className="p-4 bg-[#C5A059]/5 border border-[#C5A059]/30">
               <p className="t-body text-slate-300 leading-relaxed">{t("onboarding.afterCheckout")}</p>
             </div>
 
@@ -291,7 +293,7 @@ const CheckoutSuccess = () => {
 
   // Not yet confirmed by the server. We MUST NOT call this "completed".
   return (
-    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
       <div className="container mx-auto px-4 md:px-8 pt-[140px] pb-20">
         <div className="max-w-2xl mx-auto bg-[#080B12] border border-white/10 p-10 space-y-8">

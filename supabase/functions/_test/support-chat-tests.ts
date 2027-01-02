@@ -835,7 +835,7 @@ check("every article has at least one official link", KNOWLEDGE_ARTICLES.every((
 check("officialUrl joins safely", officialUrl(APP_URL, "/pricing") === `${APP_URL}/pricing`);
 check("officialUrl tolerates a trailing slash", officialUrl(`${APP_URL}/`, "/terms") === `${APP_URL}/terms`);
 check("sourcesFor returns https URLs", sourcesFor([KNOWLEDGE_ARTICLES[0]], APP_URL)[0].url.startsWith("https://"));
-check("legal article marks the drafts as drafts", /DRAFT/i.test(KNOWLEDGE_ARTICLES.find((a) => a.id === "legal_documents")?.body ?? ""));
+check("legal article has no internal draft notes", !/DRAFT|pending legal review/i.test(KNOWLEDGE_ARTICLES.find((a) => a.id === "legal_documents")?.body ?? ""));
 check("risk warning is present", /substantial risk of loss/i.test(KNOWLEDGE_ARTICLES.find((a) => a.id === "legal_documents")?.body ?? ""));
 check("support article links to /contact", KNOWLEDGE_ARTICLES.find((a) => a.id === "support_procedures")?.links.includes("/contact") === true);
 

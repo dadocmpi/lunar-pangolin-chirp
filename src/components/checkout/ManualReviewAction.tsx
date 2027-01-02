@@ -48,7 +48,7 @@ export default function ManualReviewAction({
     >
       <h4
         id={titleId}
-        className="t-label font-bold uppercase tracking-[0.2em] text-[#E4C88B]"
+        className="t-label font-bold uppercase tracking-[0.2em] text-[#E4C980]"
       >
         {t("checkoutPage.manualReviewAction.title")}
       </h4>
@@ -78,7 +78,7 @@ export default function ManualReviewAction({
               maxLength={120}
               autoComplete="off"
               placeholder={t("checkoutPage.manualReviewAction.referencePlaceholder")}
-              className="t-small h-11 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+              className="t-small h-11 w-full rounded-none border border-white/10 bg-[#0A0E15] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function ManualReviewAction({
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               maxLength={500}
-              className="t-small w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 py-2 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+              className="t-small w-full rounded-none border border-white/10 bg-[#0A0E15] px-3 py-2 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
             />
           </div>
 

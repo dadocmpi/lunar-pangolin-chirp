@@ -9,7 +9,7 @@ export const Skeleton = ({ className }: { className?: string }) => (
 
 /** A card-shaped skeleton used while a panel loads. */
 export const PanelSkeleton = ({ rows = 3 }: { rows?: number }) => (
-  <div className="bg-[#1A1A1A] border border-white/10 p-6 space-y-3" role="status" aria-busy="true">
+  <div className="bg-[#0A0E15] border border-white/10 p-6 space-y-3" role="status" aria-busy="true">
     <Skeleton className="h-3 w-24" />
     {Array.from({ length: rows }).map((_, i) => (
       <Skeleton key={i} className="h-8 w-full" />
@@ -34,7 +34,7 @@ export const SectionHeader = ({ eyebrow, title, hint, level = 2 }: SectionHeader
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div>
-      <span className="t-label text-[#D4AF37] font-bold uppercase tracking-[0.4em] mb-2 block">
+      <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-2 block">
         {eyebrow}
       </span>
       <Heading className={`${level === 1 ? "t-hero" : "t-section"} font-black uppercase tracking-tighter`}>
@@ -57,7 +57,7 @@ export const Panel = ({
   actions?: React.ReactNode;
   className?: string;
 }) => (
-  <section className={cn("bg-[#1A1A1A] border border-white/10", className)}>
+  <section className={cn("bg-[#0A0E15] border border-white/10", className)}>
     {title && (
       <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10">
         <h3 className="t-card font-bold uppercase tracking-[0.3em] text-slate-400">
@@ -121,7 +121,7 @@ export const MetricCard = ({
   tone?: "neutral" | "positive" | "negative" | "muted";
   hint?: string;
 }) => (
-  <div className="bg-[#1A1A1A] border border-white/10 p-5 md:p-6">
+  <div className="bg-[#0A0E15] border border-white/10 p-5 md:p-6">
     <p className="t-label text-slate-400 font-bold uppercase tracking-widest mb-2">{label}</p>
     <p
       className={cn(

@@ -29,6 +29,8 @@ interface SendUserEmailInput {
   idempotencyKey?: string;
   /** Template name for structured logging only. */
   templateKey?: string;
+  /** Customer locale ("pt", "he", ...). Controls <html lang/dir>. */
+  locale?: string | null;
 }
 
 export interface SendUserEmailResult {
@@ -122,15 +124,17 @@ export async function sendUserEmail(
 
   const details = input.details ?? [];
   const rows = renderDetails(details);
+  const locale = (input.locale ?? "en").toLowerCase().split(/[-_]/)[0];
+  const dir = locale === "ar" || locale === "he" ? "rtl" : "ltr";
 
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/></head>
+<html lang="${escapeHtml(locale || "en")}" dir="${dir}"><head><meta charset="utf-8"/></head>
 <body style="font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px">
 <div style="max-width:600px;margin:0 auto;background:#fff;border-radius:4px;overflow:hidden">
   <div style="background:#0a0e27;padding:40px;text-align:center">
-    <h1 style="color:#D4AF37;font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:3px;margin:0">Braxel Markets</h1>
+    <h1 style="color:#C5A059;font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:3px;margin:0">Braxel Markets</h1>
   </div>
-  <div style="padding:40px">
+  <div style="padding:40px" dir="${dir}">
     <div style="font-size:20px;font-weight:bold;color:#222;margin-bottom:20px">${
     escapeHtml(input.heading)
   }</div>

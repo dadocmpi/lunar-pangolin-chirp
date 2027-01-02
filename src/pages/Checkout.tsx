@@ -580,7 +580,7 @@ const Checkout = () => {
   if (!paymentsEnabled) {
     const disabledPlan = planKey ? PLAN_PRICING[planKey] : null;
     return (
-      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
         <Navbar />
         <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <Link
@@ -616,11 +616,11 @@ const Checkout = () => {
 
   if (!planIsKnown || !enhancedPlan) {
     return (
-      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+      <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
         <Navbar />
         <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
           <div className="max-w-xl border border-white/10 bg-[#080B12] p-8">
-            <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C88B]">
+            <h1 className="t-hero mb-4 font-bold uppercase tracking-widest text-[#E4C980]">
               {t("checkout.invalidPlanTitle")}
             </h1>
             <p className="t-body mb-8 leading-relaxed text-slate-400">
@@ -639,7 +639,7 @@ const Checkout = () => {
   const activeError = method ? methodErrors[method] : null;
 
   return (
-    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
 
       <div className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">

@@ -116,7 +116,7 @@ export default function CryptoPaymentPanel({
             value={selectedNetwork ?? ""}
             onChange={(e) => onSelectNetwork(e.target.value)}
             disabled={Boolean(payment)}
-            className="t-small h-12 w-full rounded-none border border-white/10 bg-[#0B0E14] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60 disabled:opacity-60"
+            className="t-small h-12 w-full rounded-none border border-white/10 bg-[#0A0E15] px-3 font-medium text-white focus-visible:border-[#C5A059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60 disabled:opacity-60"
           >
             {networks.map((n) => (
               <option key={n.id} value={n.id}>

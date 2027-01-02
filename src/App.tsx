@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import RequireSession from "./components/RequireSession";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -120,7 +120,7 @@ const App = () => (
             <Route path="/accounts" element={<RouteView><Accounts /></RouteView>} />
             <Route path="/terms" element={<RouteView><Terms /></RouteView>} />
             <Route path="/privacy" element={<RouteView><Privacy /></RouteView>} />
-            <Route path="/disclaimer" element={<RouteView><Disclaimer /></RouteView>} />
+            <Route path="/disclaimer" element={<Navigate to="/risk-disclosure" replace />} />
             <Route path="/risk-disclosure" element={<RouteView><Disclaimer /></RouteView>} />
             <Route path="/dashboard/*" element={<RouteView ownMain><Dashboard /></RouteView>} />
             <Route path="/operator/activations" element={<RouteView><OperatorActivations /></RouteView>} />

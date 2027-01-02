@@ -42,7 +42,7 @@ const ProviderDisclosure = () => {
               ? <BadgeCheck className="shrink-0 text-[#C5A059]" size={20} aria-hidden="true" />
               : <ShieldAlert className="shrink-0 text-yellow-600" size={20} aria-hidden="true" />}
             <div>
-              <h2 className="t-section font-bold uppercase tracking-[0.3em] text-[#C5A059]">{copy.relationshipStatusTitle}</h2>
+              <h2 className="t-section break-words font-bold uppercase tracking-[0.3em] text-[#C5A059]">{copy.relationshipStatusTitle}</h2>
               <p className="t-body mt-2 leading-relaxed text-slate-300">
                 {relationshipConfirmed ? copy.relationshipStatusConfirmed : copy.relationshipStatusUnconfirmed}
               </p>
@@ -54,7 +54,7 @@ const ProviderDisclosure = () => {
             <div className="border border-white/5 bg-[#080B12] p-7">
               <h2 className="t-section flex items-center gap-2 font-bold uppercase tracking-[0.3em] text-[#C5A059]">
                 <Building2 size={15} aria-hidden="true" />
-                {copy.separationTitle}
+                <span className="break-words">{copy.separationTitle}</span>
               </h2>
               <ul className="mt-4 space-y-3">
                 {copy.separation.map((item) => (
@@ -68,7 +68,7 @@ const ProviderDisclosure = () => {
             <div className="border border-white/5 bg-[#080B12] p-7">
               <h2 className="t-section flex items-center gap-2 font-bold uppercase tracking-[0.3em] text-[#C5A059]">
                 <Lock size={15} aria-hidden="true" />
-                {copy.rulesTitle}
+                <span className="break-words">{copy.rulesTitle}</span>
               </h2>
               <ul className="mt-4 space-y-3">
                 {copy.rules.map((item) => (
@@ -82,7 +82,7 @@ const ProviderDisclosure = () => {
           </div>
 
           <div className="mt-16">
-            <span className="t-label text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-3 block">{modes.eyebrow}</span>
+            <span className="t-label block break-words text-[#C5A059] font-bold uppercase tracking-[0.4em] mb-3">{modes.eyebrow}</span>
             <h2 className="t-section font-serif font-bold uppercase tracking-tight">{modes.title}</h2>
             <p className="t-body mt-3 max-w-3xl leading-relaxed text-slate-400">{modes.intro}</p>
             <div className="mt-6 grid grid-cols-1 gap-px border border-white/5 bg-white/5 md:grid-cols-2 lg:grid-cols-3">
@@ -102,7 +102,7 @@ const ProviderDisclosure = () => {
           </div>
 
           <div className="mt-16 border border-white/5 bg-[#080B12] p-7">
-            <h2 className="t-section font-bold uppercase tracking-[0.3em] text-[#C5A059]">{PHASE1.authorization.title}</h2>
+            <h2 className="t-section break-words font-bold uppercase tracking-[0.3em] text-[#C5A059]">{PHASE1.authorization.title}</h2>
             <p className="t-body mt-3 max-w-3xl leading-relaxed text-slate-400">{PHASE1.authorization.intro}</p>
             <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
               {PHASE1.authorization.items.map((item) => (
@@ -117,7 +117,7 @@ const ProviderDisclosure = () => {
           <div className="mt-10 flex items-start gap-4 border border-yellow-900/30 bg-yellow-950/10 p-6">
             <ShieldAlert className="shrink-0 text-yellow-600" size={20} aria-hidden="true" />
             <div>
-              <h2 className="t-section font-bold uppercase tracking-[0.3em] text-yellow-600">Risk disclosure</h2>
+              <h2 className="t-section break-words font-bold uppercase tracking-[0.3em] text-yellow-600">Risk disclosure</h2>
               {PHASE1.riskDisclosures.map((line) => (
                 <p key={line} className="t-body mt-2 leading-relaxed text-slate-400">{line}</p>
               ))}
@@ -131,14 +131,6 @@ const ProviderDisclosure = () => {
             >
               {copy.cta}
               <ArrowRight className="rtl:-scale-x-100" size={15} aria-hidden="true" />
-            </Link>
-            <Link to="/tradovate" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <CheckCircle2 size={14} aria-hidden="true" />
-              Provider integration
-            </Link>
-            <Link to="/risk-disclosure" className="t-label inline-flex items-center gap-2 font-black uppercase tracking-[0.18em] text-[#C5A059] hover:text-white">
-              <ShieldAlert size={14} aria-hidden="true" />
-              Risk disclosure
             </Link>
           </div>
         </div>
