@@ -21,7 +21,7 @@ import { resolveCheckoutPlanKey } from "@/lib/checkout";
  * screen offers the payment step.
  */
 const ApplicationReceived = () => {
-  useDocumentMeta("checkout", { noIndex: true });
+  useDocumentMeta("applicationReceived", { noIndex: true });
   const { t } = useTranslation();
   const location = useLocation();
   const phase1 = usePhase1Config();

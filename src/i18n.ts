@@ -1067,18 +1067,6 @@ const enTranslation = {
     badgeLegal: "LEGAL",
     termsTitle: "TERMS OF SERVICE"
   },
-  faq: {
-    "title": "FREQUENTLY ASKED QUESTIONS",
-    badge: "FAQ",
-    q1: "Does Braxel trade on my behalf?",
-    a1: "No. Braxel provides signals, tools and onboarding support. You place your own trades in your own account.",
-    q2: "Does Braxel hold my money?",
-    a2: "No. Braxel does not hold, manage, custody or guarantee customer funds. Access fees are processed by third-party providers only when payments are enabled.",
-    q3: "What is Managed Capital?",
-    a3: "Managed Capital is an account-size reference tier used to describe a plan. It is not money held or managed by Braxel.",
-    q4: "Can I cancel?",
-    a4: "Contact support to discuss cancellation. Refund and cancellation terms are still pending legal confirmation and are shown on the legal pages."
-  },
   dashboard: {
     loading: "Loading…",
     dismissBanner: "Dismiss reminder",
@@ -1538,6 +1526,26 @@ const enTranslation = {
     disclaimer: "* Disclaimer: Past performance does not guarantee future results. Projections are for illustrative purposes only."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -3518,18 +3526,6 @@ const ptTranslation = {
     badgeLegal: "JURÍDICO",
     termsTitle: "TERMOS DE SERVIÇO"
   },
-  faq: {
-    "title": "PERGUNTAS FREQUENTES",
-    badge: "PERGUNTAS FREQUENTES",
-    q1: "A Braxel negoceia por mim?",
-    a1: "Não. A Braxel fornece sinais, ferramentas e apoio de integração. É você que coloca as suas ordens na sua própria conta.",
-    q2: "A Braxel guarda o meu dinheiro?",
-    a2: "Não. A Braxel não detém, gere, custodia nem garante fundos de clientes. As taxas de acesso são processadas por fornecedores terceiros apenas quando os pagamentos estão ativados.",
-    q3: "O que é Capital Gerido?",
-    a3: "Capital Gerido é um nível de referência de tamanho de conta usado para descrever um plano. Não é dinheiro detido ou gerido pela Braxel.",
-    q4: "Posso cancelar?",
-    a4: "Contacte o apoio para discutir o cancelamento. Os termos de reembolso e cancelamento aguardam confirmação jurídica e estão nas páginas legais."
-  },
   application: {
     "title": "INSCRIÇÃO",
     "subtitle": "OS SEUS DADOS",
@@ -3715,6 +3711,26 @@ const ptTranslation = {
     disclaimer: "* Aviso: O desempenho passado não garante resultados futuros. As projeções são apenas ilustrativas."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -5695,18 +5711,6 @@ const itTranslation = {
     badgeLegal: "LEGALE",
     termsTitle: "TERMINI DI SERVIZIO"
   },
-  faq: {
-    "title": "DOMANDE FREQUENTI",
-    badge: "DOMANDE FREQUENTI",
-    q1: "Braxel fa trading per me?",
-    a1: "No. Braxel fornisce segnali, strumenti e supporto all’onboarding. Sei tu a inserire gli ordini nel tuo account.",
-    q2: "Braxel custodisce il mio denaro?",
-    a2: "No. Braxel non detiene, gestisce, custodisce né garantisce fondi dei clienti. Le quote di accesso sono elaborate da fornitori terzi solo quando i pagamenti sono attivi.",
-    q3: "Cos’è il Capitale Gestito?",
-    a3: "Il Capitale Gestito è un livello di riferimento della dimensione dell’account usato per descrivere un piano. Non è denaro detenuto o gestito da Braxel.",
-    q4: "Posso annullare?",
-    a4: "Contatta il supporto per discutere l’annullamento. I termini di rimborso e annullamento attendono conferma legale e sono nelle pagine legali."
-  },
   application: {
     "title": "DOMANDA",
     "subtitle": "I TUOI DATI",
@@ -5892,6 +5896,26 @@ const itTranslation = {
     disclaimer: "* Avvertenza: I risultati passati non garantiscono quelli futuri. Le proiezioni sono solo a scopo illustrativo."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -7872,18 +7896,6 @@ const esTranslation = {
     badgeLegal: "LEGAL",
     termsTitle: "TÉRMINOS DE SERVICIO"
   },
-  faq: {
-    "title": "PREGUNTAS FRECUENTES",
-    badge: "PREGUNTAS FRECUENTES",
-    q1: "¿Braxel opera por mí?",
-    a1: "No. Braxel ofrece señales, herramientas y apoyo de incorporación. Tú colocas tus propias operaciones en tu propia cuenta.",
-    q2: "¿Braxel guarda mi dinero?",
-    a2: "No. Braxel no posee, gestiona, custodia ni garantiza fondos de clientes. Las cuotas de acceso las procesan proveedores externos solo cuando los pagos están activados.",
-    q3: "¿Qué es el Capital Gestionado?",
-    a3: "El Capital Gestionado es un nivel de referencia del tamaño de la cuenta usado para describir un plan. No es dinero poseído ni gestionado por Braxel.",
-    q4: "¿Puedo cancelar?",
-    a4: "Contacta con soporte para hablar de la cancelación. Los términos de reembolso y cancelación están pendientes de confirmación legal y figuran en las páginas legales."
-  },
   application: {
     "title": "SOLICITUD",
     "subtitle": "TUS DATOS",
@@ -8069,6 +8081,26 @@ const esTranslation = {
     disclaimer: "* Aviso: El rendimiento pasado no garantiza resultados futuros. Las proyecciones son solo ilustrativas."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -10049,18 +10081,6 @@ const frTranslation = {
     badgeLegal: "JURIDIQUE",
     termsTitle: "CONDITIONS D'UTILISATION"
   },
-  faq: {
-    "title": "QUESTIONS FRÉQUENTES",
-    badge: "QUESTIONS FRÉQUENTES",
-    q1: "Braxel trade-t-il pour moi ?",
-    a1: "Non. Braxel fournit des signaux, des outils et un accompagnement à l’intégration. Vous passez vos propres ordres sur votre propre compte.",
-    q2: "Braxel détient-il mon argent ?",
-    a2: "Non. Braxel ne détient, ne gère, ne conserve et ne garantit pas les fonds des clients. Les frais d’accès sont traités par des fournisseurs tiers uniquement lorsque les paiements sont activés.",
-    q3: "Qu’est-ce que le Capital Géré ?",
-    a3: "Le Capital Géré est un niveau de référence de la taille du compte utilisé pour décrire un plan. Ce n’est pas de l’argent détenu ou géré par Braxel.",
-    q4: "Puis-je annuler ?",
-    a4: "Contactez le support pour discuter de l’annulation. Les conditions de remboursement et d’annulation attendent une confirmation juridique et figurent sur les pages légales."
-  },
   application: {
     "title": "CANDIDATURE",
     "subtitle": "VOS COORDONNÉES",
@@ -10246,6 +10266,26 @@ const frTranslation = {
     disclaimer: "* Avertissement : Les performances passées ne garantissent pas les résultats futurs. Les projections sont fournies à titre indicatif uniquement."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -12225,18 +12265,6 @@ const deTranslation = {
     badgeLegal: "RECHTLICHES",
     termsTitle: "NUTZUNGSBEDINGUNGEN"
   },
-  faq: {
-    "title": "HÄUFIG GESTELLTE FRAGEN",
-    badge: "HÄUFIGE FRAGEN",
-    q1: "Handelt Braxel für mich?",
-    a1: "Nein. Braxel bietet Signale, Tools und Onboarding-Unterstützung. Sie platzieren Ihre eigenen Orders in Ihrem eigenen Konto.",
-    q2: "Verwahrt Braxel mein Geld?",
-    a2: "Nein. Braxel verwahrt, verwaltet, hält und garantiert keine Kundengelder. Zugangsgebühren werden nur dann von Drittanbietern verarbeitet, wenn Zahlungen aktiviert sind.",
-    q3: "Was ist Managed Capital?",
-    a3: "Managed Capital ist eine Referenzstufe für die Kontogröße zur Beschreibung eines Plans. Es ist kein Geld, das von Braxel gehalten oder verwaltet wird.",
-    q4: "Kann ich kündigen?",
-    a4: "Kontaktieren Sie den Support, um eine Kündigung zu besprechen. Rückerstattungs- und Kündigungsbedingungen warten auf die rechtliche Bestätigung und stehen auf den rechtlichen Seiten."
-  },
   application: {
     "title": "ANTRAG",
     "subtitle": "IHRE DATEN",
@@ -12421,6 +12449,26 @@ const deTranslation = {
     disclaimer: "* Hinweis: Frühere Ergebnisse sind kein Garant für zukünftige Resultate. Projektionen dienen nur zur Veranschaulichung."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -14402,18 +14450,6 @@ const ruTranslation = {
     badgeLegal: "ПРАВОВАЯ ИНФОРМАЦИЯ",
     termsTitle: "УСЛОВИЯ ОБСЛУЖИВАНИЯ"
   },
-  faq: {
-    "title": "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ",
-    badge: "ЧАСТЫЕ ВОПРОСЫ",
-    q1: "Braxel торгует за меня?",
-    a1: "Нет. Braxel предоставляет сигналы, инструменты и помощь с подключением. Вы сами размещаете сделки на своём счёте.",
-    q2: "Braxel хранит мои деньги?",
-    a2: "Нет. Braxel не хранит, не управляет, не держит и не гарантирует средства клиентов. Плата за доступ обрабатывается сторонними поставщиками только когда платежи включены.",
-    q3: "Что такое Managed Capital?",
-    a3: "Managed Capital — это ориентир размера счёта, используемый для описания плана. Это не деньги, которые хранит или которыми управляет Braxel.",
-    q4: "Можно ли отменить?",
-    a4: "Свяжитесь с поддержкой, чтобы обсудить отмену. Условия возврата и отмены ожидают юридического подтверждения и указаны на юридических страницах."
-  },
   application: {
     "title": "ЗАЯВКА",
     "subtitle": "ВАШИ ДАННЫЕ",
@@ -14600,6 +14636,26 @@ const ruTranslation = {
     disclaimer: "* Отказ от ответственности: прошлые результаты не гарантируют будущих. Прогнозы приведены исключительно в иллюстративных целях."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -16511,18 +16567,6 @@ const zhTranslation = {
     badgeLegal: "法律",
     termsTitle: "服务条款"
   },
-  faq: {
-    "title": "常见问题",
-    badge: "常见问题",
-    q1: "Braxel 会替我交易吗？",
-    a1: "不会。Braxel 提供信号、工具和入门支持。您在自己的账户中自行下单。",
-    q2: "Braxel 会保管我的钱吗？",
-    a2: "不会。Braxel 不持有、管理、托管或担保客户资金。仅在支付功能启用时，访问费才由第三方提供商处理。",
-    q3: "什么是 Managed Capital？",
-    a3: "Managed Capital 是用于描述计划的账户规模参考层级，不是由 Braxel 持有或管理的资金。",
-    q4: "我可以取消吗？",
-    a4: "请联系支持团队讨论取消。退款和取消条款仍待法律确认，并显示在法律页面上。"
-  },
   chatbot: {
     "title": "Braxel 支持",
     "subtitle": "AI 支持助手",
@@ -16773,6 +16817,26 @@ const zhTranslation = {
     disclaimer: "* 免责声明：过往表现并不保证未来结果。预测仅供参考。"
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -18684,18 +18748,6 @@ const jaTranslation = {
     badgeLegal: "法的情報",
     termsTitle: "利用規約"
   },
-  faq: {
-    "title": "よくある質問",
-    badge: "よくある質問",
-    q1: "Braxel が私の代わりに取引しますか？",
-    a1: "いいえ。Braxel はシグナル、ツール、オンボーディング支援を提供します。お客様ご自身のアカウントで注文します。",
-    q2: "Braxel は私のお金を保管しますか？",
-    a2: "いいえ。Braxel は顧客資金を保有、管理、保管、保証しません。アクセス料は、支払いが有効な場合にのみ第三者提供者によって処理されます。",
-    q3: "Managed Capital とは何ですか？",
-    a3: "Managed Capital はプランを説明するための口座サイズの参考階層です。Braxel が保有または管理する資金ではありません。",
-    q4: "キャンセルできますか？",
-    a4: "キャンセルについてはサポートにお問い合わせください。返金およびキャンセル条件は法的確認待ちであり、法的ページに記載されています。"
-  },
   chatbot: {
     "title": "Braxel サポート",
     "subtitle": "AI サポートアシスタント",
@@ -18946,6 +18998,26 @@ const jaTranslation = {
     disclaimer: "* 免責事項：過去の実績は将来の結果を保証するものではありません。予測はあくまで例示目的です。"
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -20929,18 +21001,6 @@ const arTranslation = {
     badgeLegal: "قانوني",
     termsTitle: "شروط الخدمة"
   },
-  faq: {
-    "title": "الأسئلة الشائعة",
-    badge: "الأسئلة الشائعة",
-    q1: "هل تتداول Braxel نيابة عني؟",
-    a1: "لا. تقدم Braxel إشارات وأدوات ودعمًا للتسجيل. أنت تضع أوامرك بنفسك في حسابك الخاص.",
-    q2: "هل تحتفظ Braxel بأموالي؟",
-    a2: "لا. لا تحتفظ Braxel بأموال العملاء ولا تديرها ولا تحفظها ولا تضمنها. تُعالج رسوم الوصول من قبل مزودين خارجيين فقط عند تفعيل المدفوعات.",
-    q3: "ما هو Managed Capital؟",
-    a3: "Managed Capital هو مستوى مرجعي لحجم الحساب يُستخدم لوصف الخطة. وهو ليس أموالًا تحتفظ بها Braxel أو تديرها.",
-    q4: "هل يمكنني الإلغاء؟",
-    a4: "اتصل بالدعم لمناقشة الإلغاء. شروط الاسترداد والإلغاء قيد التأكيد القانوني وتظهر في الصفحات القانونية."
-  },
   application: {
     "title": "الطلب",
     "subtitle": "بياناتك",
@@ -21129,6 +21189,26 @@ const arTranslation = {
     disclaimer: "* إخلاء المسؤولية: الأداء السابق لا يضمن النتائج المستقبلية. التوقعات لأغراض توضيحية فقط."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."
@@ -23109,18 +23189,6 @@ const heTranslation = {
     badgeLegal: "משפטי",
     termsTitle: "תנאי שירות"
   },
-  faq: {
-    "title": "שאלות נפוצות",
-    badge: "שאלות נפוצות",
-    q1: "האם Braxel סוחרת עבורי?",
-    a1: "לא. Braxel מספקת איתותים, כלים ותמיכה בהצטרפות. אתה מבצע את ההזמנות בחשבון שלך.",
-    q2: "האם Braxel מחזיקה את הכסף שלי?",
-    a2: "לא. Braxel אינה מחזיקה, מנהלת, שומרת או מבטיחה כספי לקוחות. דמי גישה מעובדים על ידי ספקי צד שלישי רק כאשר התשלומים מופעלים.",
-    q3: "מהו Managed Capital?",
-    a3: "Managed Capital הוא רמת ייחוס לגודל החשבון המשמשת לתיאור תוכנית. זה אינו כסף המוחזק או מנוהל על ידי Braxel.",
-    q4: "האם אני יכול לבטל?",
-    a4: "צור קשר עם התמיכה כדי לדון בביטול. תנאי ההחזר והביטול ממתינים לאישור משפטי ומופיעים בדפים המשפטיים."
-  },
   application: {
     "title": "בקשה",
     "subtitle": "הפרטים שלך",
@@ -23306,6 +23374,26 @@ const heTranslation = {
     disclaimer: "* כתב ויתור: ביצועי עבר אינם מבטיחים תוצאות עתידיות. התחזיות להמחשה בלבד."
   },
   meta: {
+    applicationReceived: {
+      title: "Application received | Braxel Markets",
+      description: "Your access application has been saved. We will contact you by email with the next steps."
+    },
+    checkoutSuccess: {
+      title: "Payment status | Braxel Markets",
+      description: "Check the status of your payment. Access is confirmed only after server-side verification."
+    },
+    operatorPayments: {
+      title: "Operator - Payments | Braxel Markets",
+      description: "Internal operator view for reviewing payments and activations."
+    },
+    operatorActivations: {
+      title: "Operator - Activations | Braxel Markets",
+      description: "Internal operator view for reviewing account activations."
+    },
+    operatorArchive: {
+      title: "Operator - Archive | Braxel Markets",
+      description: "Internal operator view for archiving test accounts."
+    },
     earlyAccess: {
       title: "Braxel Early Access | Non-custodial trading tools",
       description: "Request early access to non-custodial trading tools, market insights and onboarding support for your own brokerage account."

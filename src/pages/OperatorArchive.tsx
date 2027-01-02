@@ -9,6 +9,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import {
   Archive,
   CheckCircle2,
@@ -82,6 +83,7 @@ function formatAmount(cents: number | null, currency: string | null): string {
 }
 
 const OperatorArchive = () => {
+  useDocumentMeta("operatorArchive", { noIndex: true });
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);

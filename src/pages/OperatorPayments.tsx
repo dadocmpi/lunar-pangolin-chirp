@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { functionsUrl, isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -146,6 +147,7 @@ function formatDateTime(iso: string | null | undefined): string {
 }
 
 const OperatorPayments = () => {
+  useDocumentMeta("operatorPayments", { noIndex: true });
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<PaymentItem[]>([]);

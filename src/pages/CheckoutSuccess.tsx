@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { usePaymentStatus } from "@/hooks/usePaymentStatus";
 import { PaymentsDisabledNotice } from "@/components/PaymentsDisabledNotice";
 import { isPaymentsEnabled } from "@/lib/paymentsFlag";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 /**
  * Post-Stripe-checkout success page.
@@ -24,6 +25,7 @@ import { isPaymentsEnabled } from "@/lib/paymentsFlag";
  * We use session_id to look up the pending payment.
  */
 const CheckoutSuccess = () => {
+  useDocumentMeta("checkoutSuccess", { noIndex: true });
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
