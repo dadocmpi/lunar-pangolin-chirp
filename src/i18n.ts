@@ -181,7 +181,7 @@ const enTranslation = {
     },
     summary: {
       total: "Total accounts",
-      active: "Active accounts",
+      "active": "Active accounts",
       review: "Under review",
       integrations: "Connected integrations"
     },
@@ -207,7 +207,7 @@ const enTranslation = {
       language: "Language",
       edit: "Edit profile",
       kyc: {
-        pending: "Verification not submitted",
+        "pending": "Verification not submitted",
         submitted: "Verification in review",
         approved: "Verified",
         rejected: "Verification rejected"
@@ -220,8 +220,8 @@ const enTranslation = {
       "title": "Your accounts",
       "subtitle": "A high-level view of your accounts and the sections of your portal.",
       total: "Total accounts",
-      active: "Active",
-      pending: "In progress",
+      "active": "Active",
+      "pending": "In progress",
       attention: "Needs attention",
       totalPaid: "Total paid",
       viewAccounts: "View all accounts",
@@ -236,7 +236,7 @@ const enTranslation = {
       "emptyBody": "Choose a plan to begin your Braxel onboarding.",
       browsePlans: "View plans",
       loading: "Loading your accounts",
-      retry: "Try again",
+      "retry": "Try again",
       refresh: "Refresh status",
       details: "Details",
       viewAccount: "Open account",
@@ -250,7 +250,7 @@ const enTranslation = {
       payment_submitted: "Payment submitted",
       payment_reviewed: "Payment reviewed",
       payment_confirmed: "Payment confirmed",
-      activation_pending: "Activation pending",
+      "activation_pending": "Activation pending",
       activation_in_review: "Activation in review",
       account_activated: "Account activated",
       integration_connected: "Integration connected"
@@ -260,7 +260,7 @@ const enTranslation = {
     },
     activationStatus: {
       not_started: "Not started",
-      pending: "Pending activation",
+      "pending": "Pending activation",
       in_review: "In review",
       activated: "Activated",
       rejected: "Rejected",
@@ -269,7 +269,7 @@ const enTranslation = {
     },
     integrationStatus: {
       not_connected: "Not connected",
-      pending: "Connection pending",
+      "pending": "Connection pending",
       connected: "Connected",
       read_only: "Read-only",
       unavailable: "Unavailable",
@@ -409,10 +409,10 @@ const enTranslation = {
     detailsSaved: "Details saved successfully."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Manual review",
         notice: "This method is handled by manual review. After you send the payment, submit the reference below so our team can verify it. Submitting does not confirm the payment.",
-        noDestination: "Crypto payment is currently handled by manual review. Contact support for the current payment instructions.",
+        "noDestination": "Crypto payment is currently handled by manual review. Contact support for the current payment instructions.",
         referenceLabel: "Transaction or reference ID (optional)",
         referencePlaceholder: "e.g. transaction hash or transfer reference",
         noteLabel: "Note (optional)",
@@ -439,8 +439,8 @@ const enTranslation = {
       methodsDesc: "Choose how you want to pay. Availability depends on your country, currency and payment provider.",
       copy: "Copy",
       confirmedCta: "Continue to onboarding",
-      retry: "Try again",
-      contactSupport: "Contact support",
+      "retry": "Try again",
+      "contactSupport": "Contact support",
       configUnavailable: "Payment availability could not be loaded. The provider will confirm availability when you continue.",
       serverTruthNote: "Plan, price, currency and payment status are confirmed by the server. A browser redirect never grants access.",
       methods: {
@@ -463,41 +463,41 @@ const enTranslation = {
         pendingTitle: "Awaiting your transfer",
         pendingDesc: "Send the amount shown to the address above. Access is granted only after the payment is verified on-chain.",
         networkLabel: "Network",
-        destinationLabel: "Destination address",
-        confirmationsLabel: "Confirmations",
+        "destinationLabel": "Destination address",
+        "confirmationsLabel": "Confirmations",
         expiryLabel: "Expires at",
-        amountToSendLabel: "Amount to send",
-        requiredConfirmationsLabel: "Required confirmations",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Payment verification",
-        verificationDefault: "Our team verifies the transfer before your plan is activated."
+        "amountToSendLabel": "Amount to send",
+        "requiredConfirmationsLabel": "Required confirmations",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated."
       },
       bank: {
         settlementNote: "Bank transfers can take one to three business days to settle. Access is granted only after the transfer is verified.",
-        destinationMissing: "Bank transfer is currently handled by manual review. Contact support for the current payment instructions.",
-        paymentLinkLabel: "Wise payment link",
-        recipientLabel: "Recipient",
-        referenceInstructionsLabel: "Reference instructions",
+        "destinationMissing": "Bank transfer is currently handled by manual review. Contact support for the current payment instructions.",
+        "paymentLinkLabel": "Wise payment link",
+        "recipientLabel": "Recipient",
+        "referenceInstructionsLabel": "Reference instructions",
         createInstruction: "Get transfer instructions",
         pendingTitle: "Awaiting your transfer",
         pendingDesc: "Send the amount shown with the reference above. Each transfer is verified manually, so access may take a little longer.",
         notPaidNotice: "Generating these instructions does not mark the payment as paid.",
         expiryLabel: "Expires at",
-        amountToSendLabel: "Amount to send",
-        verificationLabel: "Payment verification",
-        verificationDefault: "Our team verifies the transfer before your plan is activated."
+        "amountToSendLabel": "Amount to send",
+        "verificationLabel": "Payment verification",
+        "verificationDefault": "Our team verifies the transfer before your plan is activated."
       },
       notices: {
-        confirmed: "Payment confirmed by the server. You can continue to onboarding.",
-        pending: "Payment registered. We are waiting for the provider to confirm it.",
+        "confirmed": "Payment confirmed by the server. You can continue to onboarding.",
+        "pending": "Payment registered. We are waiting for the provider to confirm it.",
         webhookDelayed: "Payment received. We are waiting for the provider confirmation; this page updates automatically.",
-        failed: "The payment failed or was rejected. No access was granted. You can try again.",
-        expired: "This checkout session expired. Start a new checkout to continue.",
-        manualReview: "This payment requires manual review. Our team will verify it before granting access."
+        "failed": "The payment failed or was rejected. No access was granted. You can try again.",
+        "expired": "This checkout session expired. Start a new checkout to continue.",
+        "manualReview": "This payment requires manual review. Our team will verify it before granting access."
       },
       errors: {
         generic: "We could not start the payment. Please try again.",
-        manualReview: "This payment is handled by manual review. Contact support for the current payment instructions.",
+        "manualReview": "This payment is handled by manual review. Contact support for the current payment instructions.",
         providerUnavailable: "This payment method is not available right now. Choose another method or contact support.",
         rateLimited: "Too many attempts. Please wait a moment and try again.",
         "duplicateCheckout": "A checkout for this plan is already in progress. Check its status before starting another.",
@@ -1365,8 +1365,8 @@ const enTranslation = {
     reference: "Application reference"
   },
   checkoutSuccess: {
-    checkAgain: "Check payment again",
-    checkAgainNote: "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
+    "checkAgain": "Check payment again",
+    "checkAgainNote": "This asks the server to re-verify the payment with the provider. It does not guarantee confirmation if the payment has not been verified yet.",
     verifying: "Verifying payment…",
     backToPricing: "Back to pricing",
     couldNotVerify: "We could not verify your payment yet",
@@ -1378,7 +1378,7 @@ const enTranslation = {
     applicationId: "Application ID",
     securityNotice: "Access is activated automatically once the payment provider confirms your payment. A bank transfer is confirmed manually by our team.",
     goToDashboard: "Go to dashboard",
-    contactSupport: "Contact support",
+    "contactSupport": "Contact support",
     verifyingBadge: "Verifying",
     paymentReceived: "Payment received. We are verifying the payment.",
     beingVerified: "Your payment is being verified. This page will update automatically once your payment is confirmed. Do not close this window.",
@@ -1481,14 +1481,14 @@ const enTranslation = {
     contactCta: "Request access"
   },
   checkoutStatus: {
-    created: "Created",
-    pending: "Awaiting Payment",
-    processing: "Verifying On-Chain",
-    confirmed: "Confirmed",
-    failed: "Failed",
+    "created": "Created",
+    "pending": "Awaiting Payment",
+    "processing": "Verifying On-Chain",
+    "confirmed": "Confirmed",
+    "failed": "Failed",
     rejected: "Rejected",
-    refunded: "Refunded",
-    disputed: "Disputed",
+    "refunded": "Refunded",
+    "disputed": "Disputed",
     canceled: "Canceled",
     pending_manual: "Awaiting Manual Review"
   },
@@ -1518,10 +1518,10 @@ const enTranslation = {
       rejection_failed: "Failed to reject the application."
     },
     status: {
-      activation_pending: "Activation pending",
+      "activation_pending": "Activation pending",
       account_active: "Account active",
       rejected: "Rejected",
-      manual_review: "Manual review"
+      "manual_review": "Manual review"
     }
   },
   profitCalculator: {
@@ -1859,7 +1859,7 @@ const enTranslation = {
     operatorNote: "Operator note",
     riskDraft: "Draft text — pending legal review. Braxel Markets provides signals only. We do not operate your account, do not hold your funds and do not guarantee any result. Trading involves risk of loss.",
     status: {
-      pending: "Pending",
+      "pending": "Pending",
       in_review: "In review",
       info_requested: "Information needed",
       approved: "Approved",
@@ -1908,7 +1908,7 @@ const enTranslation = {
     },
     statusTitle: "Your account link",
     status: {
-      pending: "Pending review",
+      "pending": "Pending review",
       in_review: "In review",
       info_requested: "Information needed",
       approved: "Approved",
@@ -2035,7 +2035,7 @@ const enTranslation = {
     activationNotStarted: "Not started",
     activationPendingTitle: "Activation pending",
     activationPendingNotice: "Your payment is confirmed. Your account is not active yet — activation is pending review.",
-    created: "Created",
+    "created": "Created",
     updated: "Last updated",
     nextAction: "Next action",
     expiresIn: "Expires in {{time}}",
@@ -2052,19 +2052,19 @@ const enTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Created",
-      pending: "Pending",
-      processing: "Processing",
-      manual_review: "Manual review",
-      confirmed: "Confirmed",
-      activation_pending: "Activation pending",
-      active: "Active",
-      failed: "Failed",
-      expired: "Expired",
-      cancelled: "Cancelled",
-      refunded: "Refunded",
-      disputed: "Disputed",
-      past_due: "Past due",
+      "created": "Created",
+      "pending": "Pending",
+      "processing": "Processing",
+      "manual_review": "Manual review",
+      "confirmed": "Confirmed",
+      "activation_pending": "Activation pending",
+      "active": "Active",
+      "failed": "Failed",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "disputed": "Disputed",
+      "past_due": "Past due",
       suspended: "Suspended",
       disconnected: "Disconnected"
     },
@@ -2136,7 +2136,7 @@ const enTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Manual review submission",
+    "manualReviewSubmission": "Manual review submission",
     "title": "Payments & activations",
     "subtitle": "Review payments, confirm manual transfers and manage activations.",
     refresh: "Refresh",
@@ -2174,7 +2174,7 @@ const enTranslation = {
   errorBoundary: {
     "title": "Something went wrong",
     message: "This page could not be loaded. Please try again.",
-    retry: "Reload page",
+    "retry": "Reload page",
     home: "Back to home"
   },
   truth: {
@@ -2356,7 +2356,7 @@ const ptTranslation = {
     },
     summary: {
       total: "Total de contas",
-      active: "Contas ativas",
+      "active": "Contas ativas",
       review: "Em análise",
       integrations: "Integrações conectadas"
     },
@@ -2382,7 +2382,7 @@ const ptTranslation = {
       language: "Idioma",
       edit: "Editar perfil",
       kyc: {
-        pending: "Verificação não enviada",
+        "pending": "Verificação não enviada",
         submitted: "Verificação em análise",
         approved: "Verificado",
         rejected: "Verificação rejeitada"
@@ -2395,8 +2395,8 @@ const ptTranslation = {
       "title": "Suas contas",
       "subtitle": "Uma visão geral das suas contas e das seções do seu portal.",
       total: "Total de contas",
-      active: "Ativas",
-      pending: "Em andamento",
+      "active": "Ativas",
+      "pending": "Em andamento",
       attention: "Precisa de atenção",
       totalPaid: "Total pago",
       viewAccounts: "Ver todas as contas",
@@ -2411,7 +2411,7 @@ const ptTranslation = {
       "emptyBody": "Escolha um plano para criar sua primeira conta Braxel. Sua conta aparecerá aqui assim que o pagamento for registrado.",
       browsePlans: "Ver planos",
       loading: "Carregando suas contas",
-      retry: "Tentar novamente",
+      "retry": "Tentar novamente",
       refresh: "Atualizar status",
       details: "Detalhes",
       viewAccount: "Ver conta",
@@ -2425,7 +2425,7 @@ const ptTranslation = {
       payment_submitted: "Pagamento enviado",
       payment_reviewed: "Pagamento revisado",
       payment_confirmed: "Pagamento confirmado",
-      activation_pending: "Ativação pendente",
+      "activation_pending": "Ativação pendente",
       activation_in_review: "Ativação em análise",
       account_activated: "Conta ativada",
       integration_connected: "Integração conectada"
@@ -2435,7 +2435,7 @@ const ptTranslation = {
     },
     activationStatus: {
       not_started: "Não iniciada",
-      pending: "Ativação pendente",
+      "pending": "Ativação pendente",
       in_review: "Em análise",
       activated: "Ativada",
       rejected: "Rejeitada",
@@ -2444,7 +2444,7 @@ const ptTranslation = {
     },
     integrationStatus: {
       not_connected: "Não conectada",
-      pending: "Conexão pendente",
+      "pending": "Conexão pendente",
       connected: "Conectada",
       read_only: "Somente leitura",
       unavailable: "Indisponível",
@@ -2584,10 +2584,10 @@ const ptTranslation = {
     detailsSaved: "Dados guardados com sucesso."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisão manual",
         notice: "Este método é tratado por revisão manual. Depois de enviar o pagamento, submeta a referência abaixo para a nossa equipa verificar. A submissão não confirma o pagamento.",
-        noDestination: "O pagamento em criptomoedas é atualmente tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "noDestination": "O pagamento em criptomoedas é atualmente tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
         referenceLabel: "ID da transação ou referência (opcional)",
         referencePlaceholder: "ex.: hash da transação ou referência da transferência",
         noteLabel: "Nota (opcional)",
@@ -2614,8 +2614,8 @@ const ptTranslation = {
       methodsDesc: "Escolha como quer pagar. A disponibilidade depende do seu país, da moeda e do prestador de pagamentos.",
       copy: "Copiar",
       confirmedCta: "Continuar para a integração",
-      retry: "Tentar novamente",
-      contactSupport: "Contactar o suporte",
+      "retry": "Tentar novamente",
+      "contactSupport": "Contactar o suporte",
       configUnavailable: "Não foi possível carregar a disponibilidade dos pagamentos. O prestador confirmará a disponibilidade quando continuar.",
       serverTruthNote: "Plano, preço, moeda e estado do pagamento são confirmados pelo servidor. Um redirecionamento no navegador nunca concede acesso.",
       methods: {
@@ -2638,41 +2638,41 @@ const ptTranslation = {
         pendingTitle: "A aguardar a sua transferência",
         pendingDesc: "Envie o valor indicado para o endereço acima. O acesso só é concedido após a verificação do pagamento na rede.",
         networkLabel: "Rede",
-        destinationLabel: "Endereço de destino",
-        confirmationsLabel: "Confirmações",
+        "destinationLabel": "Endereço de destino",
+        "confirmationsLabel": "Confirmações",
         expiryLabel: "Expira em",
-        amountToSendLabel: "Valor a enviar",
-        requiredConfirmationsLabel: "Confirmações necessárias",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Verificação do pagamento",
-        verificationDefault: "A nossa equipa verifica a transferência antes de ativar o seu plano."
+        "amountToSendLabel": "Valor a enviar",
+        "requiredConfirmationsLabel": "Confirmações necessárias",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano."
       },
       bank: {
         settlementNote: "As transferências bancárias podem demorar um a três dias úteis a compensar. O acesso só é concedido após a verificação da transferência.",
-        destinationMissing: "A transferência bancária é atualmente tratada por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
-        paymentLinkLabel: "Link de pagamento Wise",
-        recipientLabel: "Destinatário",
-        referenceInstructionsLabel: "Instruções de referência",
+        "destinationMissing": "A transferência bancária é atualmente tratada por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "paymentLinkLabel": "Link de pagamento Wise",
+        "recipientLabel": "Destinatário",
+        "referenceInstructionsLabel": "Instruções de referência",
         createInstruction: "Obter instruções de transferência",
         pendingTitle: "A aguardar a sua transferência",
         pendingDesc: "Envie o valor indicado com a referência acima. Cada transferência é verificada manualmente, pelo que o acesso pode demorar um pouco mais.",
         notPaidNotice: "Gerar estas instruções não marca o pagamento como pago.",
         expiryLabel: "Expira em",
-        amountToSendLabel: "Valor a enviar",
-        verificationLabel: "Verificação do pagamento",
-        verificationDefault: "A nossa equipa verifica a transferência antes de ativar o seu plano."
+        "amountToSendLabel": "Valor a enviar",
+        "verificationLabel": "Verificação do pagamento",
+        "verificationDefault": "A nossa equipa verifica a transferência antes de ativar o seu plano."
       },
       notices: {
-        confirmed: "Pagamento confirmado pelo servidor. Pode continuar para a integração.",
-        pending: "Pagamento registado. Aguardamos a confirmação do prestador.",
+        "confirmed": "Pagamento confirmado pelo servidor. Pode continuar para a integração.",
+        "pending": "Pagamento registado. Aguardamos a confirmação do prestador.",
         webhookDelayed: "Pagamento recebido. Aguardamos a confirmação do prestador; esta página atualiza automaticamente.",
-        failed: "O pagamento falhou ou foi rejeitado. Nenhum acesso foi concedido. Pode tentar novamente.",
-        expired: "Esta sessão de checkout expirou. Inicie um novo checkout para continuar.",
-        manualReview: "Este pagamento requer revisão manual. A nossa equipa irá verificá-lo antes de conceder acesso."
+        "failed": "O pagamento falhou ou foi rejeitado. Nenhum acesso foi concedido. Pode tentar novamente.",
+        "expired": "Esta sessão de checkout expirou. Inicie um novo checkout para continuar.",
+        "manualReview": "Este pagamento requer revisão manual. A nossa equipa irá verificá-lo antes de conceder acesso."
       },
       errors: {
         generic: "Não foi possível iniciar o pagamento. Tente novamente.",
-        manualReview: "Este pagamento é tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
+        "manualReview": "Este pagamento é tratado por revisão manual. Contacte o suporte para obter as instruções de pagamento atuais.",
         providerUnavailable: "Esta forma de pagamento não está disponível neste momento. Escolha outra ou contacte o suporte.",
         rateLimited: "Demasiadas tentativas. Aguarde um momento e tente novamente.",
         "duplicateCheckout": "Já existe um checkout em curso para este plano. Verifique o estado antes de iniciar outro.",
@@ -3588,8 +3588,8 @@ const ptTranslation = {
     reference: "Referência da candidatura"
   },
   checkoutSuccess: {
-    checkAgain: "Verificar pagamento novamente",
-    checkAgainNote: "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
+    "checkAgain": "Verificar pagamento novamente",
+    "checkAgainNote": "Isto pede ao servidor que verifique novamente o pagamento junto do fornecedor. Não garante a confirmação se o pagamento ainda não foi verificado.",
     verifying: "Verificando pagamento…",
     backToPricing: "Voltar para os planos",
     couldNotVerify: "Ainda não foi possível verificar o seu pagamento",
@@ -3601,7 +3601,7 @@ const ptTranslation = {
     applicationId: "ID da Inscrição",
     securityNotice: "O acesso é ativado automaticamente assim que o fornecedor de pagamento confirmar o pagamento. Uma transferência bancária é confirmada manualmente pela nossa equipa.",
     goToDashboard: "Ir para o painel",
-    contactSupport: "Falar com o suporte",
+    "contactSupport": "Falar com o suporte",
     verifyingBadge: "Verificando",
     paymentReceived: "Pagamento recebido. Estamos verificando o pagamento.",
     beingVerified: "O seu pagamento está sendo verificado. Esta página será atualizada automaticamente assim que o pagamento for confirmado. Não feche esta janela.",
@@ -3658,14 +3658,14 @@ const ptTranslation = {
     contactCta: "Pedir acesso"
   },
   checkoutStatus: {
-    created: "Criado",
-    pending: "Aguardando Pagamento",
-    processing: "Verificando On-Chain",
-    confirmed: "Confirmado",
-    failed: "Falhou",
+    "created": "Criado",
+    "pending": "Aguardando Pagamento",
+    "processing": "Verificando On-Chain",
+    "confirmed": "Confirmado",
+    "failed": "Falhou",
     rejected: "Rejeitado",
-    refunded: "Reembolsado",
-    disputed: "Contestado",
+    "refunded": "Reembolsado",
+    "disputed": "Contestado",
     canceled: "Cancelado",
     pending_manual: "Aguardando Revisão Manual"
   },
@@ -3695,10 +3695,10 @@ const ptTranslation = {
       rejection_failed: "Falha ao rejeitar a solicitação."
     },
     status: {
-      activation_pending: "Ativação pendente",
+      "activation_pending": "Ativação pendente",
       account_active: "Conta ativa",
       rejected: "Rejeitado",
-      manual_review: "Revisão manual"
+      "manual_review": "Revisão manual"
     }
   },
   profitCalculator: {
@@ -4036,7 +4036,7 @@ const ptTranslation = {
     operatorNote: "Nota do operador",
     riskDraft: "Texto provisório — aguarda revisão jurídica. A Braxel Markets fornece apenas sinais. Não operamos a sua conta, não detemos os seus fundos e não garantimos qualquer resultado. Negociar envolve risco de perda.",
     status: {
-      pending: "Pendente",
+      "pending": "Pendente",
       in_review: "Em análise",
       info_requested: "Precisa de informação",
       approved: "Aprovada",
@@ -4085,7 +4085,7 @@ const ptTranslation = {
     },
     statusTitle: "O seu vínculo de conta",
     status: {
-      pending: "Aguarda revisão",
+      "pending": "Aguarda revisão",
       in_review: "Em análise",
       info_requested: "Informação necessária",
       approved: "Aprovado",
@@ -4212,7 +4212,7 @@ const ptTranslation = {
     activationNotStarted: "Não iniciada",
     activationPendingTitle: "Ativação pendente",
     activationPendingNotice: "Seu pagamento está confirmado. Sua conta ainda não está ativa — a ativação está aguardando revisão.",
-    created: "Criado",
+    "created": "Criado",
     updated: "Última atualização",
     nextAction: "Próxima ação",
     expiresIn: "Expira em {{time}}",
@@ -4229,19 +4229,19 @@ const ptTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Criado",
-      pending: "Pendente",
-      processing: "Em processamento",
-      manual_review: "Revisão manual",
-      confirmed: "Confirmado",
-      activation_pending: "Ativação pendente",
-      active: "Ativo",
-      failed: "Falhou",
-      expired: "Expirado",
-      cancelled: "Cancelado",
-      refunded: "Reembolsado",
-      disputed: "Em disputa",
-      past_due: "Em atraso",
+      "created": "Criado",
+      "pending": "Pendente",
+      "processing": "Em processamento",
+      "manual_review": "Revisão manual",
+      "confirmed": "Confirmado",
+      "activation_pending": "Ativação pendente",
+      "active": "Ativo",
+      "failed": "Falhou",
+      "expired": "Expirado",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado",
+      "disputed": "Em disputa",
+      "past_due": "Em atraso",
       suspended: "Suspenso",
       disconnected: "Desligado"
     },
@@ -4313,7 +4313,7 @@ const ptTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Submissão para revisão manual",
+    "manualReviewSubmission": "Submissão para revisão manual",
     "title": "Pagamentos e ativações",
     "subtitle": "Reveja pagamentos, confirme transferências manuais e gerencie ativações.",
     refresh: "Atualizar",
@@ -4351,7 +4351,7 @@ const ptTranslation = {
   errorBoundary: {
     "title": "Algo deu errado",
     message: "Não foi possível carregar esta página. Tente novamente.",
-    retry: "Recarregar página",
+    "retry": "Recarregar página",
     home: "Voltar ao início"
   },
   truth: {
@@ -4533,7 +4533,7 @@ const itTranslation = {
     },
     summary: {
       total: "Conti totali",
-      active: "Conti attivi",
+      "active": "Conti attivi",
       review: "In revisione",
       integrations: "Integrazioni connesse"
     },
@@ -4559,7 +4559,7 @@ const itTranslation = {
       language: "Lingua",
       edit: "Modifica profilo",
       kyc: {
-        pending: "Verifica non inviata",
+        "pending": "Verifica non inviata",
         submitted: "Verifica in revisione",
         approved: "Verificato",
         rejected: "Verifica rifiutata"
@@ -4572,8 +4572,8 @@ const itTranslation = {
       "title": "I tuoi conti",
       "subtitle": "Una panoramica dei tuoi conti e delle sezioni del portale.",
       total: "Conti totali",
-      active: "Attivi",
-      pending: "In corso",
+      "active": "Attivi",
+      "pending": "In corso",
       attention: "Richiede attenzione",
       totalPaid: "Totale pagato",
       viewAccounts: "Vedi tutti i conti",
@@ -4588,7 +4588,7 @@ const itTranslation = {
       "emptyBody": "Scegli un piano per creare il tuo primo conto Braxel. Il conto apparirà qui quando il pagamento sarà registrato.",
       browsePlans: "Vedi i piani",
       loading: "Caricamento dei conti",
-      retry: "Riprova",
+      "retry": "Riprova",
       refresh: "Aggiorna stato",
       details: "Dettagli",
       viewAccount: "Visualizza conto",
@@ -4602,7 +4602,7 @@ const itTranslation = {
       payment_submitted: "Pagamento inviato",
       payment_reviewed: "Pagamento revisionato",
       payment_confirmed: "Pagamento confermato",
-      activation_pending: "Attivazione in attesa",
+      "activation_pending": "Attivazione in attesa",
       activation_in_review: "Attivazione in revisione",
       account_activated: "Conto attivato",
       integration_connected: "Integrazione connessa"
@@ -4612,7 +4612,7 @@ const itTranslation = {
     },
     activationStatus: {
       not_started: "Non avviata",
-      pending: "Attivazione in attesa",
+      "pending": "Attivazione in attesa",
       in_review: "In revisione",
       activated: "Attivata",
       rejected: "Rifiutata",
@@ -4621,7 +4621,7 @@ const itTranslation = {
     },
     integrationStatus: {
       not_connected: "Non connessa",
-      pending: "Connessione in attesa",
+      "pending": "Connessione in attesa",
       connected: "Connessa",
       read_only: "Sola lettura",
       unavailable: "Non disponibile",
@@ -4761,10 +4761,10 @@ const itTranslation = {
     detailsSaved: "Dati salvati correttamente."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisione manuale",
         notice: "Questo metodo è gestito tramite revisione manuale. Dopo aver inviato il pagamento, invia il riferimento qui sotto così che il nostro team possa verificarlo. L'invio non conferma il pagamento.",
-        noDestination: "Il pagamento in criptovaluta è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "noDestination": "Il pagamento in criptovaluta è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
         referenceLabel: "ID transazione o riferimento (facoltativo)",
         referencePlaceholder: "es. hash della transazione o riferimento del bonifico",
         noteLabel: "Nota (facoltativa)",
@@ -4791,8 +4791,8 @@ const itTranslation = {
       methodsDesc: "Scegli come pagare. La disponibilità dipende dal Paese, dalla valuta e dal fornitore di pagamento.",
       copy: "Copia",
       confirmedCta: "Prosegui all'onboarding",
-      retry: "Riprova",
-      contactSupport: "Contatta il supporto",
+      "retry": "Riprova",
+      "contactSupport": "Contatta il supporto",
       configUnavailable: "Impossibile caricare la disponibilità dei pagamenti. Il fornitore confermerà la disponibilità quando continui.",
       serverTruthNote: "Piano, prezzo, valuta e stato del pagamento sono confermati dal server. Un reindirizzamento del browser non concede mai l'accesso.",
       methods: {
@@ -4815,41 +4815,41 @@ const itTranslation = {
         pendingTitle: "In attesa del tuo trasferimento",
         pendingDesc: "Invia l'importo indicato all'indirizzo sopra. L'accesso viene concesso solo dopo la verifica del pagamento sulla rete.",
         networkLabel: "Rete",
-        destinationLabel: "Indirizzo di destinazione",
-        confirmationsLabel: "Conferme",
+        "destinationLabel": "Indirizzo di destinazione",
+        "confirmationsLabel": "Conferme",
         expiryLabel: "Scade il",
-        amountToSendLabel: "Importo da inviare",
-        requiredConfirmationsLabel: "Conferme richieste",
-        memoLabel: "Memo / tag",
-        verificationLabel: "Verifica del pagamento",
-        verificationDefault: "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
+        "amountToSendLabel": "Importo da inviare",
+        "requiredConfirmationsLabel": "Conferme richieste",
+        "memoLabel": "Memo / tag",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
       },
       bank: {
         settlementNote: "I bonifici bancari possono richiedere da uno a tre giorni lavorativi. L'accesso viene concesso solo dopo la verifica del bonifico.",
-        destinationMissing: "Il bonifico bancario è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
-        paymentLinkLabel: "Link di pagamento Wise",
-        recipientLabel: "Destinatario",
-        referenceInstructionsLabel: "Istruzioni per la causale",
+        "destinationMissing": "Il bonifico bancario è attualmente gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "paymentLinkLabel": "Link di pagamento Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Istruzioni per la causale",
         createInstruction: "Ottieni istruzioni di bonifico",
         pendingTitle: "In attesa del tuo bonifico",
         pendingDesc: "Invia l'importo indicato con il riferimento sopra. Ogni bonifico viene verificato manualmente, quindi l'accesso può richiedere più tempo.",
         notPaidNotice: "Generare queste istruzioni non segna il pagamento come pagato.",
         expiryLabel: "Scade il",
-        amountToSendLabel: "Importo da inviare",
-        verificationLabel: "Verifica del pagamento",
-        verificationDefault: "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
+        "amountToSendLabel": "Importo da inviare",
+        "verificationLabel": "Verifica del pagamento",
+        "verificationDefault": "Il nostro team verifica il trasferimento prima di attivare il tuo piano."
       },
       notices: {
-        confirmed: "Pagamento confermato dal server. Puoi procedere all'onboarding.",
-        pending: "Pagamento registrato. Attendiamo la conferma del fornitore.",
+        "confirmed": "Pagamento confermato dal server. Puoi procedere all'onboarding.",
+        "pending": "Pagamento registrato. Attendiamo la conferma del fornitore.",
         webhookDelayed: "Pagamento ricevuto. Attendiamo la conferma del fornitore; questa pagina si aggiorna automaticamente.",
-        failed: "Il pagamento non è riuscito o è stato rifiutato. Nessun accesso è stato concesso. Puoi riprovare.",
-        expired: "Questa sessione di checkout è scaduta. Avvia un nuovo checkout per continuare.",
-        manualReview: "Questo pagamento richiede una revisione manuale. Il nostro team lo verificherà prima di concedere l'accesso."
+        "failed": "Il pagamento non è riuscito o è stato rifiutato. Nessun accesso è stato concesso. Puoi riprovare.",
+        "expired": "Questa sessione di checkout è scaduta. Avvia un nuovo checkout per continuare.",
+        "manualReview": "Questo pagamento richiede una revisione manuale. Il nostro team lo verificherà prima di concedere l'accesso."
       },
       errors: {
         generic: "Impossibile avviare il pagamento. Riprova.",
-        manualReview: "Questo pagamento è gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
+        "manualReview": "Questo pagamento è gestito tramite revisione manuale. Contatta l'assistenza per le istruzioni di pagamento attuali.",
         providerUnavailable: "Questo metodo di pagamento non è disponibile al momento. Scegline un altro o contatta l'assistenza.",
         rateLimited: "Troppi tentativi. Attendi un momento e riprova.",
         "duplicateCheckout": "È già in corso un checkout per questo piano. Controlla lo stato prima di avviarne un altro.",
@@ -5765,8 +5765,8 @@ const itTranslation = {
     reference: "Riferimento della domanda"
   },
   checkoutSuccess: {
-    checkAgain: "Controlla di nuovo il pagamento",
-    checkAgainNote: "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
+    "checkAgain": "Controlla di nuovo il pagamento",
+    "checkAgainNote": "Questo chiede al server di verificare nuovamente il pagamento con il provider. Non garantisce la conferma se il pagamento non è ancora stato verificato.",
     verifying: "Verifica del pagamento…",
     backToPricing: "Torna ai piani",
     couldNotVerify: "Non è ancora stato possibile verificare il tuo pagamento",
@@ -5778,7 +5778,7 @@ const itTranslation = {
     applicationId: "ID Domanda",
     securityNotice: "L'accesso viene attivato automaticamente quando il fornitore di pagamento conferma il pagamento. Un bonifico bancario viene confermato manualmente dal nostro team.",
     goToDashboard: "Vai al pannello",
-    contactSupport: "Contatta il supporto",
+    "contactSupport": "Contatta il supporto",
     verifyingBadge: "Verifica in corso",
     paymentReceived: "Pagamento ricevuto. Stiamo verificando il pagamento.",
     beingVerified: "Il tuo pagamento è in fase di verifica. Questa pagina si aggiornerà automaticamente una volta confermato il pagamento. Non chiudere questa finestra.",
@@ -5835,14 +5835,14 @@ const itTranslation = {
     contactCta: "Richiedi accesso"
   },
   checkoutStatus: {
-    created: "Creato",
-    pending: "In attesa di pagamento",
-    processing: "Verifica on-chain",
-    confirmed: "Confermato",
-    failed: "Non riuscito",
+    "created": "Creato",
+    "pending": "In attesa di pagamento",
+    "processing": "Verifica on-chain",
+    "confirmed": "Confermato",
+    "failed": "Non riuscito",
     rejected: "Rifiutato",
-    refunded: "Rimborsato",
-    disputed: "Contestato",
+    "refunded": "Rimborsato",
+    "disputed": "Contestato",
     canceled: "Annullato",
     pending_manual: "In attesa di revisione manuale"
   },
@@ -5872,10 +5872,10 @@ const itTranslation = {
       rejection_failed: "Rifiuto della richiesta non riuscito."
     },
     status: {
-      activation_pending: "Attivazione in sospeso",
+      "activation_pending": "Attivazione in sospeso",
       account_active: "Account attivo",
       rejected: "Rifiutato",
-      manual_review: "Revisione manuale"
+      "manual_review": "Revisione manuale"
     }
   },
   profitCalculator: {
@@ -6213,7 +6213,7 @@ const itTranslation = {
     operatorNote: "Nota dell'operatore",
     riskDraft: "Testo provvisorio — in attesa di revisione legale. Braxel Markets fornisce solo segnali. Non gestiamo il tuo account, non deteniamo i tuoi fondi e non garantiamo alcun risultato. Il trading comporta rischio di perdita.",
     status: {
-      pending: "In attesa",
+      "pending": "In attesa",
       in_review: "In esame",
       info_requested: "Informazioni necessarie",
       approved: "Approvata",
@@ -6262,7 +6262,7 @@ const itTranslation = {
     },
     statusTitle: "Il tuo collegamento del conto",
     status: {
-      pending: "In attesa di verifica",
+      "pending": "In attesa di verifica",
       in_review: "In verifica",
       info_requested: "Informazioni necessarie",
       approved: "Approvato",
@@ -6389,7 +6389,7 @@ const itTranslation = {
     activationNotStarted: "Non avviata",
     activationPendingTitle: "Attivazione in sospeso",
     activationPendingNotice: "Il tuo pagamento è confermato. Il tuo account non è ancora attivo — l'attivazione è in attesa di revisione.",
-    created: "Creato",
+    "created": "Creato",
     updated: "Ultimo aggiornamento",
     nextAction: "Prossima azione",
     expiresIn: "Scade tra {{time}}",
@@ -6406,19 +6406,19 @@ const itTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Creato",
-      pending: "In attesa",
-      processing: "In elaborazione",
-      manual_review: "Revisione manuale",
-      confirmed: "Confermato",
-      activation_pending: "Attivazione in attesa",
-      active: "Attivo",
-      failed: "Non riuscito",
-      expired: "Scaduto",
-      cancelled: "Annullato",
-      refunded: "Rimborsato",
-      disputed: "Contestato",
-      past_due: "Scaduto (insoluto)",
+      "created": "Creato",
+      "pending": "In attesa",
+      "processing": "In elaborazione",
+      "manual_review": "Revisione manuale",
+      "confirmed": "Confermato",
+      "activation_pending": "Attivazione in attesa",
+      "active": "Attivo",
+      "failed": "Non riuscito",
+      "expired": "Scaduto",
+      "cancelled": "Annullato",
+      "refunded": "Rimborsato",
+      "disputed": "Contestato",
+      "past_due": "Scaduto (insoluto)",
       suspended: "Sospeso",
       disconnected: "Disconnesso"
     },
@@ -6490,7 +6490,7 @@ const itTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Invio per revisione manuale",
+    "manualReviewSubmission": "Invio per revisione manuale",
     "title": "Pagamenti e attivazioni",
     "subtitle": "Esamina i pagamenti, conferma i bonifici manuali e gestisci le attivazioni.",
     refresh: "Aggiorna",
@@ -6528,7 +6528,7 @@ const itTranslation = {
   errorBoundary: {
     "title": "Qualcosa è andato storto",
     message: "Non è stato possibile caricare questa pagina. Riprova.",
-    retry: "Ricarica pagina",
+    "retry": "Ricarica pagina",
     home: "Torna alla home"
   },
   truth: {
@@ -6710,7 +6710,7 @@ const esTranslation = {
     },
     summary: {
       total: "Cuentas totales",
-      active: "Cuentas activas",
+      "active": "Cuentas activas",
       review: "En revisión",
       integrations: "Integraciones conectadas"
     },
@@ -6736,7 +6736,7 @@ const esTranslation = {
       language: "Idioma",
       edit: "Editar perfil",
       kyc: {
-        pending: "Verificación no enviada",
+        "pending": "Verificación no enviada",
         submitted: "Verificación en revisión",
         approved: "Verificado",
         rejected: "Verificación rechazada"
@@ -6749,8 +6749,8 @@ const esTranslation = {
       "title": "Tus cuentas",
       "subtitle": "Una vista general de tus cuentas y de las secciones de tu portal.",
       total: "Total de cuentas",
-      active: "Activas",
-      pending: "En curso",
+      "active": "Activas",
+      "pending": "En curso",
       attention: "Requiere atención",
       totalPaid: "Total pagado",
       viewAccounts: "Ver todas las cuentas",
@@ -6765,7 +6765,7 @@ const esTranslation = {
       "emptyBody": "Elige un plan para crear tu primera cuenta Braxel. Tu cuenta aparecerá aquí cuando se registre el pago.",
       browsePlans: "Ver planes",
       loading: "Cargando tus cuentas",
-      retry: "Intentar de nuevo",
+      "retry": "Intentar de nuevo",
       refresh: "Actualizar estado",
       details: "Detalles",
       viewAccount: "Ver cuenta",
@@ -6779,7 +6779,7 @@ const esTranslation = {
       payment_submitted: "Pago enviado",
       payment_reviewed: "Pago revisado",
       payment_confirmed: "Pago confirmado",
-      activation_pending: "Activación pendiente",
+      "activation_pending": "Activación pendiente",
       activation_in_review: "Activación en revisión",
       account_activated: "Cuenta activada",
       integration_connected: "Integración conectada"
@@ -6789,7 +6789,7 @@ const esTranslation = {
     },
     activationStatus: {
       not_started: "No iniciada",
-      pending: "Activación pendiente",
+      "pending": "Activación pendiente",
       in_review: "En revisión",
       activated: "Activada",
       rejected: "Rechazada",
@@ -6798,7 +6798,7 @@ const esTranslation = {
     },
     integrationStatus: {
       not_connected: "No conectada",
-      pending: "Conexión pendiente",
+      "pending": "Conexión pendiente",
       connected: "Conectada",
       read_only: "Solo lectura",
       unavailable: "No disponible",
@@ -6938,10 +6938,10 @@ const esTranslation = {
     detailsSaved: "Datos guardados correctamente."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Revisión manual",
         notice: "Este método se gestiona mediante revisión manual. Después de enviar el pago, envía la referencia a continuación para que nuestro equipo pueda verificarlo. El envío no confirma el pago.",
-        noDestination: "El pago con criptomonedas se gestiona actualmente mediante revisión manual. Contacta con soporte para obtener las instrucciones de pago actuales.",
+        "noDestination": "El pago con criptomonedas se gestiona actualmente mediante revisión manual. Contacta con soporte para obtener las instrucciones de pago actuales.",
         referenceLabel: "ID de transacción o referencia (opcional)",
         referencePlaceholder: "p. ej. hash de la transacción o referencia de la transferencia",
         noteLabel: "Nota (opcional)",
@@ -6968,8 +6968,8 @@ const esTranslation = {
       methodsDesc: "Elige cómo pagar. La disponibilidad depende de tu país, la moneda y el proveedor de pagos.",
       copy: "Copiar",
       confirmedCta: "Continuar con la incorporación",
-      retry: "Intentar de nuevo",
-      contactSupport: "Contactar soporte",
+      "retry": "Intentar de nuevo",
+      "contactSupport": "Contactar soporte",
       configUnavailable: "No se pudo cargar la disponibilidad de los pagos. El proveedor confirmará la disponibilidad al continuar.",
       serverTruthNote: "El plan, el precio, la moneda y el estado del pago los confirma el servidor. Una redirección del navegador nunca concede acceso.",
       methods: {
@@ -6992,41 +6992,41 @@ const esTranslation = {
         pendingTitle: "Esperando tu transferencia",
         pendingDesc: "Envía el importe indicado a la dirección anterior. El acceso solo se concede tras verificar el pago en la red.",
         networkLabel: "Red",
-        destinationLabel: "Dirección de destino",
-        confirmationsLabel: "Confirmaciones",
+        "destinationLabel": "Dirección de destino",
+        "confirmationsLabel": "Confirmaciones",
         expiryLabel: "Caduca el",
-        amountToSendLabel: "Importe a enviar",
-        requiredConfirmationsLabel: "Confirmaciones requeridas",
-        memoLabel: "Memo / etiqueta",
-        verificationLabel: "Verificación del pago",
-        verificationDefault: "Nuestro equipo verifica la transferencia antes de activar tu plan."
+        "amountToSendLabel": "Importe a enviar",
+        "requiredConfirmationsLabel": "Confirmaciones requeridas",
+        "memoLabel": "Memo / etiqueta",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan."
       },
       bank: {
         settlementNote: "Las transferencias bancarias pueden tardar de uno a tres días hábiles en liquidarse. El acceso solo se concede tras verificar la transferencia.",
-        destinationMissing: "La transferencia bancaria se gestiona actualmente mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
-        paymentLinkLabel: "Enlace de pago Wise",
-        recipientLabel: "Destinatario",
-        referenceInstructionsLabel: "Instrucciones de referencia",
+        "destinationMissing": "La transferencia bancaria se gestiona actualmente mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
+        "paymentLinkLabel": "Enlace de pago Wise",
+        "recipientLabel": "Destinatario",
+        "referenceInstructionsLabel": "Instrucciones de referencia",
         createInstruction: "Obtener instrucciones de transferencia",
         pendingTitle: "Esperando tu transferencia",
         pendingDesc: "Envía el importe indicado con la referencia anterior. Cada transferencia se verifica manualmente, por lo que el acceso puede tardar algo más.",
         notPaidNotice: "Generar estas instrucciones no marca el pago como pagado.",
         expiryLabel: "Caduca el",
-        amountToSendLabel: "Importe a enviar",
-        verificationLabel: "Verificación del pago",
-        verificationDefault: "Nuestro equipo verifica la transferencia antes de activar tu plan."
+        "amountToSendLabel": "Importe a enviar",
+        "verificationLabel": "Verificación del pago",
+        "verificationDefault": "Nuestro equipo verifica la transferencia antes de activar tu plan."
       },
       notices: {
-        confirmed: "Pago confirmado por el servidor. Puedes continuar con la incorporación.",
-        pending: "Pago registrado. Estamos esperando la confirmación del proveedor.",
+        "confirmed": "Pago confirmado por el servidor. Puedes continuar con la incorporación.",
+        "pending": "Pago registrado. Estamos esperando la confirmación del proveedor.",
         webhookDelayed: "Pago recibido. Estamos esperando la confirmación del proveedor; esta página se actualiza automáticamente.",
-        failed: "El pago falló o fue rechazado. No se concedió acceso. Puedes intentarlo de nuevo.",
-        expired: "Esta sesión de pago ha caducado. Inicia un nuevo pago para continuar.",
-        manualReview: "Este pago requiere revisión manual. Nuestro equipo lo verificará antes de conceder acceso."
+        "failed": "El pago falló o fue rechazado. No se concedió acceso. Puedes intentarlo de nuevo.",
+        "expired": "Esta sesión de pago ha caducado. Inicia un nuevo pago para continuar.",
+        "manualReview": "Este pago requiere revisión manual. Nuestro equipo lo verificará antes de conceder acceso."
       },
       errors: {
         generic: "No pudimos iniciar el pago. Inténtalo de nuevo.",
-        manualReview: "Este pago se gestiona mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
+        "manualReview": "Este pago se gestiona mediante revisión manual. Contacta con el soporte para obtener las instrucciones de pago actuales.",
         providerUnavailable: "Este método de pago no está disponible en este momento. Elige otro o contacta con soporte.",
         rateLimited: "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
         "duplicateCheckout": "Ya hay un pago en curso para este plan. Revisa su estado antes de iniciar otro.",
@@ -7942,8 +7942,8 @@ const esTranslation = {
     reference: "Referencia de la solicitud"
   },
   checkoutSuccess: {
-    checkAgain: "Comprobar el pago de nuevo",
-    checkAgainNote: "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
+    "checkAgain": "Comprobar el pago de nuevo",
+    "checkAgainNote": "Esto pide al servidor que vuelva a verificar el pago con el proveedor. No garantiza la confirmación si el pago aún no se ha verificado.",
     verifying: "Verificando el pago…",
     backToPricing: "Volver a los planes",
     couldNotVerify: "Aún no hemos podido verificar su pago",
@@ -7955,7 +7955,7 @@ const esTranslation = {
     applicationId: "ID de la Solicitud",
     securityNotice: "El acceso se activa automáticamente cuando el proveedor de pagos confirma el pago. Una transferencia bancaria la confirma manualmente nuestro equipo.",
     goToDashboard: "Ir al panel",
-    contactSupport: "Contactar con soporte",
+    "contactSupport": "Contactar con soporte",
     verifyingBadge: "Verificando",
     paymentReceived: "Pago recibido. Estamos verificando el pago.",
     beingVerified: "Su pago se está verificando. Esta página se actualizará automáticamente una vez se confirme el pago. No cierre esta ventana.",
@@ -8012,14 +8012,14 @@ const esTranslation = {
     contactCta: "Solicitar acceso"
   },
   checkoutStatus: {
-    created: "Creado",
-    pending: "Esperando pago",
-    processing: "Verificando en cadena",
-    confirmed: "Confirmado",
-    failed: "Fallido",
+    "created": "Creado",
+    "pending": "Esperando pago",
+    "processing": "Verificando en cadena",
+    "confirmed": "Confirmado",
+    "failed": "Fallido",
     rejected: "Rechazado",
-    refunded: "Reembolsado",
-    disputed: "En disputa",
+    "refunded": "Reembolsado",
+    "disputed": "En disputa",
     canceled: "Cancelado",
     pending_manual: "Esperando revisión manual"
   },
@@ -8049,10 +8049,10 @@ const esTranslation = {
       rejection_failed: "No se pudo rechazar la solicitud."
     },
     status: {
-      activation_pending: "Activación pendiente",
+      "activation_pending": "Activación pendiente",
       account_active: "Cuenta activa",
       rejected: "Rechazado",
-      manual_review: "Revisión manual"
+      "manual_review": "Revisión manual"
     }
   },
   profitCalculator: {
@@ -8390,7 +8390,7 @@ const esTranslation = {
     operatorNote: "Nota del operador",
     riskDraft: "Texto provisional — pendiente de revisión legal. Braxel Markets solo proporciona señales. No operamos tu cuenta, no custodiamos tus fondos y no garantizamos ningún resultado. Operar implica riesgo de pérdida.",
     status: {
-      pending: "Pendiente",
+      "pending": "Pendiente",
       in_review: "En revisión",
       info_requested: "Falta información",
       approved: "Aprobada",
@@ -8439,7 +8439,7 @@ const esTranslation = {
     },
     statusTitle: "Tu vínculo de cuenta",
     status: {
-      pending: "Pendiente de revisión",
+      "pending": "Pendiente de revisión",
       in_review: "En revisión",
       info_requested: "Información necesaria",
       approved: "Aprobado",
@@ -8566,7 +8566,7 @@ const esTranslation = {
     activationNotStarted: "No iniciada",
     activationPendingTitle: "Activación pendiente",
     activationPendingNotice: "Tu pago está confirmado. Tu cuenta aún no está activa — la activación está pendiente de revisión.",
-    created: "Creado",
+    "created": "Creado",
     updated: "Última actualización",
     nextAction: "Siguiente acción",
     expiresIn: "Caduca en {{time}}",
@@ -8583,19 +8583,19 @@ const esTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Creado",
-      pending: "Pendiente",
-      processing: "En proceso",
-      manual_review: "Revisión manual",
-      confirmed: "Confirmado",
-      activation_pending: "Activación pendiente",
-      active: "Activo",
-      failed: "Fallido",
-      expired: "Caducado",
-      cancelled: "Cancelado",
-      refunded: "Reembolsado",
-      disputed: "En disputa",
-      past_due: "En mora",
+      "created": "Creado",
+      "pending": "Pendiente",
+      "processing": "En proceso",
+      "manual_review": "Revisión manual",
+      "confirmed": "Confirmado",
+      "activation_pending": "Activación pendiente",
+      "active": "Activo",
+      "failed": "Fallido",
+      "expired": "Caducado",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado",
+      "disputed": "En disputa",
+      "past_due": "En mora",
       suspended: "Suspendido",
       disconnected: "Desconectado"
     },
@@ -8667,7 +8667,7 @@ const esTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Envío para revisión manual",
+    "manualReviewSubmission": "Envío para revisión manual",
     "title": "Pagos y activaciones",
     "subtitle": "Revisa pagos, confirma transferencias manuales y gestiona activaciones.",
     refresh: "Actualizar",
@@ -8705,7 +8705,7 @@ const esTranslation = {
   errorBoundary: {
     "title": "Algo salió mal",
     message: "No se pudo cargar esta página. Inténtalo de nuevo.",
-    retry: "Recargar página",
+    "retry": "Recargar página",
     home: "Volver al inicio"
   },
   truth: {
@@ -8887,7 +8887,7 @@ const frTranslation = {
     },
     summary: {
       total: "Comptes au total",
-      active: "Comptes actifs",
+      "active": "Comptes actifs",
       review: "En cours d'examen",
       integrations: "Intégrations connectées"
     },
@@ -8913,7 +8913,7 @@ const frTranslation = {
       language: "Langue",
       edit: "Modifier le profil",
       kyc: {
-        pending: "Vérification non envoyée",
+        "pending": "Vérification non envoyée",
         submitted: "Vérification en cours",
         approved: "Vérifié",
         rejected: "Vérification refusée"
@@ -8926,8 +8926,8 @@ const frTranslation = {
       "title": "Vos comptes",
       "subtitle": "Une vue d'ensemble de vos comptes et des sections de votre portail.",
       total: "Total des comptes",
-      active: "Actifs",
-      pending: "En cours",
+      "active": "Actifs",
+      "pending": "En cours",
       attention: "Nécessite une attention",
       totalPaid: "Total payé",
       viewAccounts: "Voir tous les comptes",
@@ -8942,7 +8942,7 @@ const frTranslation = {
       "emptyBody": "Choisissez un forfait pour créer votre premier compte Braxel. Votre compte apparaîtra ici dès que le paiement sera enregistré.",
       browsePlans: "Voir les forfaits",
       loading: "Chargement de vos comptes",
-      retry: "Réessayer",
+      "retry": "Réessayer",
       refresh: "Actualiser le statut",
       details: "Détails",
       viewAccount: "Voir le compte",
@@ -8956,7 +8956,7 @@ const frTranslation = {
       payment_submitted: "Paiement soumis",
       payment_reviewed: "Paiement examiné",
       payment_confirmed: "Paiement confirmé",
-      activation_pending: "Activation en attente",
+      "activation_pending": "Activation en attente",
       activation_in_review: "Activation en cours d'examen",
       account_activated: "Compte activé",
       integration_connected: "Intégration connectée"
@@ -8966,7 +8966,7 @@ const frTranslation = {
     },
     activationStatus: {
       not_started: "Non commencée",
-      pending: "Activation en attente",
+      "pending": "Activation en attente",
       in_review: "En cours d'examen",
       activated: "Activée",
       rejected: "Refusée",
@@ -8975,7 +8975,7 @@ const frTranslation = {
     },
     integrationStatus: {
       not_connected: "Non connectée",
-      pending: "Connexion en attente",
+      "pending": "Connexion en attente",
       connected: "Connectée",
       read_only: "Lecture seule",
       unavailable: "Indisponible",
@@ -9115,10 +9115,10 @@ const frTranslation = {
     detailsSaved: "Informations enregistrées avec succès."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Vérification manuelle",
         notice: "Ce moyen est traité par vérification manuelle. Après avoir envoyé le paiement, soumettez la référence ci-dessous afin que notre équipe puisse la vérifier. La soumission ne confirme pas le paiement.",
-        noDestination: "Le paiement en cryptomonnaie est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "noDestination": "Le paiement en cryptomonnaie est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
         referenceLabel: "ID de transaction ou référence (facultatif)",
         referencePlaceholder: "ex. hash de transaction ou référence du virement",
         noteLabel: "Remarque (facultatif)",
@@ -9145,8 +9145,8 @@ const frTranslation = {
       methodsDesc: "Choisissez comment payer. La disponibilité dépend de votre pays, de la devise et du prestataire de paiement.",
       copy: "Copier",
       confirmedCta: "Passer à l'intégration",
-      retry: "Réessayer",
-      contactSupport: "Contacter le support",
+      "retry": "Réessayer",
+      "contactSupport": "Contacter le support",
       configUnavailable: "La disponibilité des paiements n'a pas pu être chargée. Le prestataire confirmera la disponibilité lorsque vous continuerez.",
       serverTruthNote: "Le forfait, le prix, la devise et le statut du paiement sont confirmés par le serveur. Une redirection du navigateur n'accorde jamais l'accès.",
       methods: {
@@ -9169,41 +9169,41 @@ const frTranslation = {
         pendingTitle: "En attente de votre virement",
         pendingDesc: "Envoyez le montant indiqué à l'adresse ci-dessus. L'accès n'est accordé qu'après vérification du paiement sur le réseau.",
         networkLabel: "Réseau",
-        destinationLabel: "Adresse de destination",
-        confirmationsLabel: "Confirmations",
+        "destinationLabel": "Adresse de destination",
+        "confirmationsLabel": "Confirmations",
         expiryLabel: "Expire le",
-        amountToSendLabel: "Montant à envoyer",
-        requiredConfirmationsLabel: "Confirmations requises",
-        memoLabel: "Mémo / tag",
-        verificationLabel: "Vérification du paiement",
-        verificationDefault: "Notre équipe vérifie le transfert avant l’activation de votre plan."
+        "amountToSendLabel": "Montant à envoyer",
+        "requiredConfirmationsLabel": "Confirmations requises",
+        "memoLabel": "Mémo / tag",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan."
       },
       bank: {
         settlementNote: "Les virements bancaires peuvent prendre un à trois jours ouvrés. L'accès n'est accordé qu'après vérification du virement.",
-        destinationMissing: "Le virement bancaire est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
-        paymentLinkLabel: "Lien de paiement Wise",
-        recipientLabel: "Destinataire",
-        referenceInstructionsLabel: "Instructions de référence",
+        "destinationMissing": "Le virement bancaire est actuellement traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "paymentLinkLabel": "Lien de paiement Wise",
+        "recipientLabel": "Destinataire",
+        "referenceInstructionsLabel": "Instructions de référence",
         createInstruction: "Obtenir les instructions de virement",
         pendingTitle: "En attente de votre virement",
         pendingDesc: "Envoyez le montant indiqué avec la référence ci-dessus. Chaque virement est vérifié manuellement, l'accès peut donc prendre un peu plus de temps.",
         notPaidNotice: "Générer ces instructions ne marque pas le paiement comme payé.",
         expiryLabel: "Expire le",
-        amountToSendLabel: "Montant à envoyer",
-        verificationLabel: "Vérification du paiement",
-        verificationDefault: "Notre équipe vérifie le transfert avant l’activation de votre plan."
+        "amountToSendLabel": "Montant à envoyer",
+        "verificationLabel": "Vérification du paiement",
+        "verificationDefault": "Notre équipe vérifie le transfert avant l’activation de votre plan."
       },
       notices: {
-        confirmed: "Paiement confirmé par le serveur. Vous pouvez passer à l'intégration.",
-        pending: "Paiement enregistré. Nous attendons la confirmation du prestataire.",
+        "confirmed": "Paiement confirmé par le serveur. Vous pouvez passer à l'intégration.",
+        "pending": "Paiement enregistré. Nous attendons la confirmation du prestataire.",
         webhookDelayed: "Paiement reçu. Nous attendons la confirmation du prestataire ; cette page se met à jour automatiquement.",
-        failed: "Le paiement a échoué ou a été refusé. Aucun accès n'a été accordé. Vous pouvez réessayer.",
-        expired: "Cette session de paiement a expiré. Lancez un nouveau paiement pour continuer.",
-        manualReview: "Ce paiement nécessite une vérification manuelle. Notre équipe le vérifiera avant d'accorder l'accès."
+        "failed": "Le paiement a échoué ou a été refusé. Aucun accès n'a été accordé. Vous pouvez réessayer.",
+        "expired": "Cette session de paiement a expiré. Lancez un nouveau paiement pour continuer.",
+        "manualReview": "Ce paiement nécessite une vérification manuelle. Notre équipe le vérifiera avant d'accorder l'accès."
       },
       errors: {
         generic: "Nous n'avons pas pu lancer le paiement. Veuillez réessayer.",
-        manualReview: "Ce paiement est traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
+        "manualReview": "Ce paiement est traité par vérification manuelle. Contactez le support pour obtenir les instructions de paiement actuelles.",
         providerUnavailable: "Ce moyen de paiement n'est pas disponible pour le moment. Choisissez-en un autre ou contactez le support.",
         rateLimited: "Trop de tentatives. Patientez un instant et réessayez.",
         "duplicateCheckout": "Un paiement est déjà en cours pour ce forfait. Vérifiez son statut avant d'en lancer un autre.",
@@ -10119,8 +10119,8 @@ const frTranslation = {
     reference: "Référence de la candidature"
   },
   checkoutSuccess: {
-    checkAgain: "Vérifier à nouveau le paiement",
-    checkAgainNote: "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
+    "checkAgain": "Vérifier à nouveau le paiement",
+    "checkAgainNote": "Cela demande au serveur de revérifier le paiement auprès du fournisseur. Cela ne garantit pas la confirmation si le paiement n'a pas encore été vérifié.",
     verifying: "Vérification du paiement…",
     backToPricing: "Retour aux formules",
     couldNotVerify: "Nous n'avons pas encore pu vérifier votre paiement",
@@ -10132,7 +10132,7 @@ const frTranslation = {
     applicationId: "ID de candidature",
     securityNotice: "L'accès est activé automatiquement dès que le prestataire de paiement confirme le paiement. Un virement bancaire est confirmé manuellement par notre équipe.",
     goToDashboard: "Aller au tableau de bord",
-    contactSupport: "Contacter le support",
+    "contactSupport": "Contacter le support",
     verifyingBadge: "Vérification",
     paymentReceived: "Paiement reçu. Nous vérifions le paiement.",
     beingVerified: "Votre paiement est en cours de vérification. Cette page se mettra à jour automatiquement dès que votre paiement sera confirmé. Ne fermez pas cette fenêtre.",
@@ -10189,14 +10189,14 @@ const frTranslation = {
     contactCta: "Demander l’accès"
   },
   checkoutStatus: {
-    created: "Créé",
-    pending: "En attente de paiement",
-    processing: "Vérification on-chain",
-    confirmed: "Confirmé",
-    failed: "Échoué",
+    "created": "Créé",
+    "pending": "En attente de paiement",
+    "processing": "Vérification on-chain",
+    "confirmed": "Confirmé",
+    "failed": "Échoué",
     rejected: "Rejeté",
-    refunded: "Remboursé",
-    disputed: "Contesté",
+    "refunded": "Remboursé",
+    "disputed": "Contesté",
     canceled: "Annulé",
     pending_manual: "En attente de vérification manuelle"
   },
@@ -10226,10 +10226,10 @@ const frTranslation = {
       rejection_failed: "Échec du rejet de la demande."
     },
     status: {
-      activation_pending: "Activation en attente",
+      "activation_pending": "Activation en attente",
       account_active: "Compte actif",
       rejected: "Rejeté",
-      manual_review: "Vérification manuelle"
+      "manual_review": "Vérification manuelle"
     }
   },
   profitCalculator: {
@@ -10567,7 +10567,7 @@ const frTranslation = {
     operatorNote: "Note de l'opérateur",
     riskDraft: "Texte provisoire — en attente de validation juridique. Braxel Markets fournit uniquement des signaux. Nous n'exploitons pas votre compte, ne détenons pas vos fonds et ne garantissons aucun résultat. Le trading comporte un risque de perte.",
     status: {
-      pending: "En attente",
+      "pending": "En attente",
       in_review: "En cours d'examen",
       info_requested: "Informations requises",
       approved: "Approuvée",
@@ -10616,7 +10616,7 @@ const frTranslation = {
     },
     statusTitle: "Votre liaison de compte",
     status: {
-      pending: "En attente d'examen",
+      "pending": "En attente d'examen",
       in_review: "En cours d'examen",
       info_requested: "Informations requises",
       approved: "Approuvée",
@@ -10743,7 +10743,7 @@ const frTranslation = {
     activationNotStarted: "Non démarrée",
     activationPendingTitle: "Activation en attente",
     activationPendingNotice: "Votre paiement est confirmé. Votre compte n'est pas encore actif — l'activation est en attente de validation.",
-    created: "Créé",
+    "created": "Créé",
     updated: "Dernière mise à jour",
     nextAction: "Prochaine action",
     expiresIn: "Expire dans {{time}}",
@@ -10760,19 +10760,19 @@ const frTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Créé",
-      pending: "En attente",
-      processing: "En cours",
-      manual_review: "Vérification manuelle",
-      confirmed: "Confirmé",
-      activation_pending: "Activation en attente",
-      active: "Actif",
-      failed: "Échoué",
-      expired: "Expiré",
-      cancelled: "Annulé",
-      refunded: "Remboursé",
-      disputed: "Contesté",
-      past_due: "En retard",
+      "created": "Créé",
+      "pending": "En attente",
+      "processing": "En cours",
+      "manual_review": "Vérification manuelle",
+      "confirmed": "Confirmé",
+      "activation_pending": "Activation en attente",
+      "active": "Actif",
+      "failed": "Échoué",
+      "expired": "Expiré",
+      "cancelled": "Annulé",
+      "refunded": "Remboursé",
+      "disputed": "Contesté",
+      "past_due": "En retard",
       suspended: "Suspendu",
       disconnected: "Déconnecté"
     },
@@ -10844,7 +10844,7 @@ const frTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Soumission pour vérification manuelle",
+    "manualReviewSubmission": "Soumission pour vérification manuelle",
     "title": "Paiements et activations",
     "subtitle": "Examinez les paiements, confirmez les virements manuels et gérez les activations.",
     refresh: "Actualiser",
@@ -10882,7 +10882,7 @@ const frTranslation = {
   errorBoundary: {
     "title": "Une erreur est survenue",
     message: "Cette page n'a pas pu être chargée. Veuillez réessayer.",
-    retry: "Recharger la page",
+    "retry": "Recharger la page",
     home: "Retour à l'accueil"
   },
   truth: {
@@ -11064,7 +11064,7 @@ const deTranslation = {
     },
     summary: {
       total: "Konten insgesamt",
-      active: "Aktive Konten",
+      "active": "Aktive Konten",
       review: "In Prüfung",
       integrations: "Verbundene Integrationen"
     },
@@ -11090,7 +11090,7 @@ const deTranslation = {
       language: "Sprache",
       edit: "Profil bearbeiten",
       kyc: {
-        pending: "Verifizierung nicht eingereicht",
+        "pending": "Verifizierung nicht eingereicht",
         submitted: "Verifizierung in Prüfung",
         approved: "Verifiziert",
         rejected: "Verifizierung abgelehnt"
@@ -11103,8 +11103,8 @@ const deTranslation = {
       "title": "Ihre Konten",
       "subtitle": "Eine Übersicht Ihrer Konten und der Bereiche Ihres Portals.",
       total: "Konten gesamt",
-      active: "Aktiv",
-      pending: "In Bearbeitung",
+      "active": "Aktiv",
+      "pending": "In Bearbeitung",
       attention: "Benötigt Aufmerksamkeit",
       totalPaid: "Gesamt bezahlt",
       viewAccounts: "Alle Konten ansehen",
@@ -11119,7 +11119,7 @@ const deTranslation = {
       "emptyBody": "Wählen Sie einen Tarif, um Ihr erstes Braxel-Konto zu erstellen. Ihr Konto erscheint hier, sobald die Zahlung erfasst ist.",
       browsePlans: "Tarife ansehen",
       loading: "Konten werden geladen",
-      retry: "Erneut versuchen",
+      "retry": "Erneut versuchen",
       refresh: "Status aktualisieren",
       details: "Details",
       viewAccount: "Konto ansehen",
@@ -11133,7 +11133,7 @@ const deTranslation = {
       payment_submitted: "Zahlung eingereicht",
       payment_reviewed: "Zahlung geprüft",
       payment_confirmed: "Zahlung bestätigt",
-      activation_pending: "Aktivierung ausstehend",
+      "activation_pending": "Aktivierung ausstehend",
       activation_in_review: "Aktivierung in Prüfung",
       account_activated: "Konto aktiviert",
       integration_connected: "Integration verbunden"
@@ -11143,7 +11143,7 @@ const deTranslation = {
     },
     activationStatus: {
       not_started: "Nicht begonnen",
-      pending: "Aktivierung ausstehend",
+      "pending": "Aktivierung ausstehend",
       in_review: "In Prüfung",
       activated: "Aktiviert",
       rejected: "Abgelehnt",
@@ -11152,7 +11152,7 @@ const deTranslation = {
     },
     integrationStatus: {
       not_connected: "Nicht verbunden",
-      pending: "Verbindung ausstehend",
+      "pending": "Verbindung ausstehend",
       connected: "Verbunden",
       read_only: "Nur lesen",
       unavailable: "Nicht verfügbar",
@@ -11292,10 +11292,10 @@ const deTranslation = {
     detailsSaved: "Daten erfolgreich gespeichert."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Manuelle Prüfung",
         notice: "Diese Methode wird manuell geprüft. Senden Sie nach der Zahlung die unten stehende Referenz, damit unser Team sie prüfen kann. Das Absenden bestätigt die Zahlung nicht.",
-        noDestination: "Krypto-Zahlungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "noDestination": "Krypto-Zahlungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
         referenceLabel: "Transaktions- oder Referenz-ID (optional)",
         referencePlaceholder: "z. B. Transaktions-Hash oder Überweisungsreferenz",
         noteLabel: "Hinweis (optional)",
@@ -11322,8 +11322,8 @@ const deTranslation = {
       methodsDesc: "Wählen Sie, wie Sie zahlen möchten. Die Verfügbarkeit hängt von Land, Währung und Zahlungsanbieter ab.",
       copy: "Kopieren",
       confirmedCta: "Weiter zum Onboarding",
-      retry: "Erneut versuchen",
-      contactSupport: "Support kontaktieren",
+      "retry": "Erneut versuchen",
+      "contactSupport": "Support kontaktieren",
       configUnavailable: "Die Zahlungsverfügbarkeit konnte nicht geladen werden. Der Anbieter bestätigt die Verfügbarkeit, wenn Sie fortfahren.",
       serverTruthNote: "Tarif, Preis, Währung und Zahlungsstatus werden vom Server bestätigt. Eine Browser-Weiterleitung gewährt niemals Zugang.",
       methods: {
@@ -11346,41 +11346,41 @@ const deTranslation = {
         pendingTitle: "Warten auf Ihre Überweisung",
         pendingDesc: "Senden Sie den angezeigten Betrag an die obige Adresse. Der Zugang wird erst nach der Verifizierung der Zahlung im Netzwerk gewährt.",
         networkLabel: "Netzwerk",
-        destinationLabel: "Zieladresse",
-        confirmationsLabel: "Bestätigungen",
+        "destinationLabel": "Zieladresse",
+        "confirmationsLabel": "Bestätigungen",
         expiryLabel: "Läuft ab am",
-        amountToSendLabel: "Zu sendender Betrag",
-        requiredConfirmationsLabel: "Erforderliche Bestätigungen",
-        memoLabel: "Memo / Tag",
-        verificationLabel: "Zahlungsprüfung",
-        verificationDefault: "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
+        "amountToSendLabel": "Zu sendender Betrag",
+        "requiredConfirmationsLabel": "Erforderliche Bestätigungen",
+        "memoLabel": "Memo / Tag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
       },
       bank: {
         settlementNote: "Banküberweisungen können ein bis drei Werktage dauern. Der Zugang wird erst nach Verifizierung der Überweisung gewährt.",
-        destinationMissing: "Banküberweisungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
-        paymentLinkLabel: "Wise-Zahlungslink",
-        recipientLabel: "Empfänger",
-        referenceInstructionsLabel: "Verwendungszweck-Hinweise",
+        "destinationMissing": "Banküberweisungen werden derzeit manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "paymentLinkLabel": "Wise-Zahlungslink",
+        "recipientLabel": "Empfänger",
+        "referenceInstructionsLabel": "Verwendungszweck-Hinweise",
         createInstruction: "Überweisungsanweisungen abrufen",
         pendingTitle: "Warten auf Ihre Überweisung",
         pendingDesc: "Senden Sie den angezeigten Betrag mit der obigen Referenz. Jede Überweisung wird manuell geprüft, daher kann der Zugang etwas länger dauern.",
         notPaidNotice: "Das Erzeugen dieser Anweisungen markiert die Zahlung nicht als bezahlt.",
         expiryLabel: "Läuft ab am",
-        amountToSendLabel: "Zu sendender Betrag",
-        verificationLabel: "Zahlungsprüfung",
-        verificationDefault: "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
+        "amountToSendLabel": "Zu sendender Betrag",
+        "verificationLabel": "Zahlungsprüfung",
+        "verificationDefault": "Unser Team prüft die Überweisung, bevor Ihr Plan aktiviert wird."
       },
       notices: {
-        confirmed: "Zahlung vom Server bestätigt. Sie können mit dem Onboarding fortfahren.",
-        pending: "Zahlung registriert. Wir warten auf die Bestätigung des Anbieters.",
+        "confirmed": "Zahlung vom Server bestätigt. Sie können mit dem Onboarding fortfahren.",
+        "pending": "Zahlung registriert. Wir warten auf die Bestätigung des Anbieters.",
         webhookDelayed: "Zahlung erhalten. Wir warten auf die Bestätigung des Anbieters; diese Seite aktualisiert sich automatisch.",
-        failed: "Die Zahlung ist fehlgeschlagen oder wurde abgelehnt. Es wurde kein Zugang gewährt. Sie können es erneut versuchen.",
-        expired: "Diese Checkout-Sitzung ist abgelaufen. Starten Sie einen neuen Checkout, um fortzufahren.",
-        manualReview: "Diese Zahlung erfordert eine manuelle Prüfung. Unser Team prüft sie vor der Freigabe."
+        "failed": "Die Zahlung ist fehlgeschlagen oder wurde abgelehnt. Es wurde kein Zugang gewährt. Sie können es erneut versuchen.",
+        "expired": "Diese Checkout-Sitzung ist abgelaufen. Starten Sie einen neuen Checkout, um fortzufahren.",
+        "manualReview": "Diese Zahlung erfordert eine manuelle Prüfung. Unser Team prüft sie vor der Freigabe."
       },
       errors: {
         generic: "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
-        manualReview: "Diese Zahlung wird manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
+        "manualReview": "Diese Zahlung wird manuell geprüft. Kontaktieren Sie den Support für die aktuellen Zahlungsanweisungen.",
         providerUnavailable: "Diese Zahlungsart ist derzeit nicht verfügbar. Wählen Sie eine andere oder kontaktieren Sie den Support.",
         rateLimited: "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
         "duplicateCheckout": "Für diesen Tarif läuft bereits ein Checkout. Prüfen Sie dessen Status, bevor Sie einen neuen starten.",
@@ -12294,8 +12294,8 @@ const deTranslation = {
     reference: "Antragsreferenz"
   },
   checkoutSuccess: {
-    checkAgain: "Zahlung erneut prüfen",
-    checkAgainNote: "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
+    "checkAgain": "Zahlung erneut prüfen",
+    "checkAgainNote": "Dadurch wird der Server gebeten, die Zahlung beim Anbieter erneut zu prüfen. Dies garantiert keine Bestätigung, wenn die Zahlung noch nicht verifiziert wurde.",
     verifying: "Zahlung wird geprüft…",
     backToPricing: "Zurück zu den Plänen",
     couldNotVerify: "Ihre Zahlung konnte noch nicht verifiziert werden",
@@ -12307,7 +12307,7 @@ const deTranslation = {
     applicationId: "Antrags-ID",
     securityNotice: "Der Zugang wird automatisch aktiviert, sobald der Zahlungsanbieter die Zahlung bestätigt. Eine Banküberweisung wird von unserem Team manuell bestätigt.",
     goToDashboard: "Zum Dashboard",
-    contactSupport: "Support kontaktieren",
+    "contactSupport": "Support kontaktieren",
     verifyingBadge: "Wird geprüft",
     paymentReceived: "Zahlung eingegangen. Wir prüfen die Zahlung.",
     beingVerified: "Ihre Zahlung wird geprüft. Diese Seite wird automatisch aktualisiert, sobald Ihre Zahlung bestätigt ist. Schließen Sie dieses Fenster nicht.",
@@ -12364,14 +12364,14 @@ const deTranslation = {
     contactCta: "Zugang anfragen"
   },
   checkoutStatus: {
-    created: "Erstellt",
-    pending: "Zahlung ausstehend",
-    processing: "On-Chain-Verifizierung",
-    confirmed: "Bestätigt",
-    failed: "Fehlgeschlagen",
+    "created": "Erstellt",
+    "pending": "Zahlung ausstehend",
+    "processing": "On-Chain-Verifizierung",
+    "confirmed": "Bestätigt",
+    "failed": "Fehlgeschlagen",
     rejected: "Abgelehnt",
-    refunded: "Erstattet",
-    disputed: "Angefochten",
+    "refunded": "Erstattet",
+    "disputed": "Angefochten",
     canceled: "Storniert",
     pending_manual: "Manuelle Prüfung ausstehend"
   },
@@ -12401,10 +12401,10 @@ const deTranslation = {
       rejection_failed: "Antrag konnte nicht abgelehnt werden."
     },
     status: {
-      activation_pending: "Aktivierung ausstehend",
+      "activation_pending": "Aktivierung ausstehend",
       account_active: "Konto aktiv",
       rejected: "Abgelehnt",
-      manual_review: "Manuelle Prüfung"
+      "manual_review": "Manuelle Prüfung"
     }
   },
   profitCalculator: {
@@ -12742,7 +12742,7 @@ const deTranslation = {
     operatorNote: "Hinweis des Operators",
     riskDraft: "Vorläufiger Text — juristische Prüfung ausstehend. Braxel Markets liefert nur Signale. Wir betreiben dein Konto nicht, halten deine Gelder nicht und garantieren kein Ergebnis. Der Handel birgt Verlustrisiko.",
     status: {
-      pending: "Ausstehend",
+      "pending": "Ausstehend",
       in_review: "In Prüfung",
       info_requested: "Informationen benötigt",
       approved: "Freigegeben",
@@ -12791,7 +12791,7 @@ const deTranslation = {
     },
     statusTitle: "Deine Kontoverknüpfung",
     status: {
-      pending: "Prüfung ausstehend",
+      "pending": "Prüfung ausstehend",
       in_review: "In Prüfung",
       info_requested: "Informationen erforderlich",
       approved: "Genehmigt",
@@ -12918,7 +12918,7 @@ const deTranslation = {
     activationNotStarted: "Nicht gestartet",
     activationPendingTitle: "Aktivierung ausstehend",
     activationPendingNotice: "Ihre Zahlung ist bestätigt. Ihr Konto ist noch nicht aktiv — die Aktivierung wartet auf Prüfung.",
-    created: "Erstellt",
+    "created": "Erstellt",
     updated: "Zuletzt aktualisiert",
     nextAction: "Nächste Aktion",
     expiresIn: "Läuft ab in {{time}}",
@@ -12935,19 +12935,19 @@ const deTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Erstellt",
-      pending: "Ausstehend",
-      processing: "In Bearbeitung",
-      manual_review: "Manuelle Prüfung",
-      confirmed: "Bestätigt",
-      activation_pending: "Aktivierung ausstehend",
-      active: "Aktiv",
-      failed: "Fehlgeschlagen",
-      expired: "Abgelaufen",
-      cancelled: "Storniert",
-      refunded: "Erstattet",
-      disputed: "Bestritten",
-      past_due: "Überfällig",
+      "created": "Erstellt",
+      "pending": "Ausstehend",
+      "processing": "In Bearbeitung",
+      "manual_review": "Manuelle Prüfung",
+      "confirmed": "Bestätigt",
+      "activation_pending": "Aktivierung ausstehend",
+      "active": "Aktiv",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen",
+      "cancelled": "Storniert",
+      "refunded": "Erstattet",
+      "disputed": "Bestritten",
+      "past_due": "Überfällig",
       suspended: "Gesperrt",
       disconnected: "Getrennt"
     },
@@ -13019,7 +13019,7 @@ const deTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Übermittlung zur manuellen Prüfung",
+    "manualReviewSubmission": "Übermittlung zur manuellen Prüfung",
     "title": "Zahlungen & Aktivierungen",
     "subtitle": "Prüfen Sie Zahlungen, bestätigen Sie manuelle Überweisungen und verwalten Sie Aktivierungen.",
     refresh: "Aktualisieren",
@@ -13057,7 +13057,7 @@ const deTranslation = {
   errorBoundary: {
     "title": "Etwas ist schiefgelaufen",
     message: "Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
-    retry: "Seite neu laden",
+    "retry": "Seite neu laden",
     home: "Zurück zur Startseite"
   },
   truth: {
@@ -13239,7 +13239,7 @@ const ruTranslation = {
     },
     summary: {
       total: "Всего счетов",
-      active: "Активные счета",
+      "active": "Активные счета",
       review: "На проверке",
       integrations: "Подключённые интеграции"
     },
@@ -13265,7 +13265,7 @@ const ruTranslation = {
       language: "Язык",
       edit: "Редактировать профиль",
       kyc: {
-        pending: "Проверка не отправлена",
+        "pending": "Проверка не отправлена",
         submitted: "Проверка на рассмотрении",
         approved: "Подтверждён",
         rejected: "Проверка отклонена"
@@ -13278,8 +13278,8 @@ const ruTranslation = {
       "title": "Ваши счета",
       "subtitle": "Обзор ваших счетов и разделов портала.",
       total: "Всего счетов",
-      active: "Активные",
-      pending: "В процессе",
+      "active": "Активные",
+      "pending": "В процессе",
       attention: "Требует внимания",
       totalPaid: "Всего оплачено",
       viewAccounts: "Все счета",
@@ -13294,7 +13294,7 @@ const ruTranslation = {
       "emptyBody": "Выберите план, чтобы создать первый счёт Braxel. Счёт появится здесь после регистрации платежа.",
       browsePlans: "Смотреть планы",
       loading: "Загрузка счетов",
-      retry: "Повторить",
+      "retry": "Повторить",
       refresh: "Обновить статус",
       details: "Подробнее",
       viewAccount: "Открыть счёт",
@@ -13308,7 +13308,7 @@ const ruTranslation = {
       payment_submitted: "Платёж отправлен",
       payment_reviewed: "Платёж проверен",
       payment_confirmed: "Платёж подтверждён",
-      activation_pending: "Активация ожидается",
+      "activation_pending": "Активация ожидается",
       activation_in_review: "Активация на рассмотрении",
       account_activated: "Счёт активирован",
       integration_connected: "Интеграция подключена"
@@ -13318,7 +13318,7 @@ const ruTranslation = {
     },
     activationStatus: {
       not_started: "Не начата",
-      pending: "Активация ожидается",
+      "pending": "Активация ожидается",
       in_review: "На рассмотрении",
       activated: "Активирована",
       rejected: "Отклонена",
@@ -13327,7 +13327,7 @@ const ruTranslation = {
     },
     integrationStatus: {
       not_connected: "Не подключено",
-      pending: "Подключение ожидается",
+      "pending": "Подключение ожидается",
       connected: "Подключено",
       read_only: "Только чтение",
       unavailable: "Недоступно",
@@ -13467,10 +13467,10 @@ const ruTranslation = {
     detailsSaved: "Данные успешно сохранены."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "Ручная проверка",
         notice: "Этот способ обрабатывается вручную. После отправки платежа укажите ссылку ниже, чтобы наша команда могла его проверить. Отправка не подтверждает платёж.",
-        noDestination: "Криптоплатежи в настоящее время обрабатываются вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "noDestination": "Криптоплатежи в настоящее время обрабатываются вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
         referenceLabel: "ID транзакции или референс (необязательно)",
         referencePlaceholder: "напр. хеш транзакции или референс перевода",
         noteLabel: "Примечание (необязательно)",
@@ -13497,8 +13497,8 @@ const ruTranslation = {
       methodsDesc: "Выберите способ оплаты. Доступность зависит от страны, валюты и платёжного провайдера.",
       copy: "Копировать",
       confirmedCta: "Перейти к онбордингу",
-      retry: "Повторить",
-      contactSupport: "Связаться с поддержкой",
+      "retry": "Повторить",
+      "contactSupport": "Связаться с поддержкой",
       configUnavailable: "Не удалось загрузить доступность платежей. Провайдер подтвердит доступность при продолжении.",
       serverTruthNote: "Тариф, цена, валюта и статус платежа подтверждаются сервером. Перенаправление в браузере никогда не предоставляет доступ.",
       methods: {
@@ -13521,41 +13521,41 @@ const ruTranslation = {
         pendingTitle: "Ожидание вашего перевода",
         pendingDesc: "Отправьте указанную сумму на адрес выше. Доступ предоставляется только после проверки платежа в сети.",
         networkLabel: "Сеть",
-        destinationLabel: "Адрес получателя",
-        confirmationsLabel: "Подтверждения",
+        "destinationLabel": "Адрес получателя",
+        "confirmationsLabel": "Подтверждения",
         expiryLabel: "Действует до",
-        amountToSendLabel: "Сумма к отправке",
-        requiredConfirmationsLabel: "Требуемые подтверждения",
-        memoLabel: "Мемо / тег",
-        verificationLabel: "Проверка платежа",
-        verificationDefault: "Наша команда проверяет перевод перед активацией вашего плана."
+        "amountToSendLabel": "Сумма к отправке",
+        "requiredConfirmationsLabel": "Требуемые подтверждения",
+        "memoLabel": "Мемо / тег",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана."
       },
       bank: {
         settlementNote: "Банковские переводы могут занимать от одного до трёх рабочих дней. Доступ предоставляется только после проверки перевода.",
-        destinationMissing: "Банковский перевод сейчас обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
-        paymentLinkLabel: "Ссылка на оплату Wise",
-        recipientLabel: "Получатель",
-        referenceInstructionsLabel: "Инструкции по назначению платежа",
+        "destinationMissing": "Банковский перевод сейчас обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "paymentLinkLabel": "Ссылка на оплату Wise",
+        "recipientLabel": "Получатель",
+        "referenceInstructionsLabel": "Инструкции по назначению платежа",
         createInstruction: "Получить инструкции по переводу",
         pendingTitle: "Ожидание вашего перевода",
         pendingDesc: "Отправьте указанную сумму с указанным назначением. Каждый перевод проверяется вручную, поэтому доступ может занять немного больше времени.",
         notPaidNotice: "Создание этих инструкций не отмечает платёж как оплаченный.",
         expiryLabel: "Действует до",
-        amountToSendLabel: "Сумма к отправке",
-        verificationLabel: "Проверка платежа",
-        verificationDefault: "Наша команда проверяет перевод перед активацией вашего плана."
+        "amountToSendLabel": "Сумма к отправке",
+        "verificationLabel": "Проверка платежа",
+        "verificationDefault": "Наша команда проверяет перевод перед активацией вашего плана."
       },
       notices: {
-        confirmed: "Платёж подтверждён сервером. Можно перейти к онбордингу.",
-        pending: "Платёж зарегистрирован. Ожидаем подтверждения от провайдера.",
+        "confirmed": "Платёж подтверждён сервером. Можно перейти к онбордингу.",
+        "pending": "Платёж зарегистрирован. Ожидаем подтверждения от провайдера.",
         webhookDelayed: "Платёж получен. Ожидаем подтверждения от провайдера; страница обновится автоматически.",
-        failed: "Платёж не прошёл или был отклонён. Доступ не предоставлен. Можно повторить попытку.",
-        expired: "Сеанс оформления истёк. Начните новое оформление, чтобы продолжить.",
-        manualReview: "Этот платёж требует ручной проверки. Наша команда проверит его перед предоставлением доступа."
+        "failed": "Платёж не прошёл или был отклонён. Доступ не предоставлен. Можно повторить попытку.",
+        "expired": "Сеанс оформления истёк. Начните новое оформление, чтобы продолжить.",
+        "manualReview": "Этот платёж требует ручной проверки. Наша команда проверит его перед предоставлением доступа."
       },
       errors: {
         generic: "Не удалось начать платёж. Попробуйте ещё раз.",
-        manualReview: "Этот платёж обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
+        "manualReview": "Этот платёж обрабатывается вручную. Обратитесь в поддержку, чтобы получить актуальные инструкции по оплате.",
         providerUnavailable: "Этот способ оплаты сейчас недоступен. Выберите другой или обратитесь в поддержку.",
         rateLimited: "Слишком много попыток. Подождите немного и повторите.",
         "duplicateCheckout": "Для этого тарифа уже идёт оформление. Проверьте его статус, прежде чем начинать новое.",
@@ -14473,8 +14473,8 @@ const ruTranslation = {
     reference: "Номер заявки"
   },
   checkoutSuccess: {
-    checkAgain: "Проверить платёж снова",
-    checkAgainNote: "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
+    "checkAgain": "Проверить платёж снова",
+    "checkAgainNote": "Это запрашивает у сервера повторную проверку платежа у провайдера. Это не гарантирует подтверждение, если платёж ещё не проверен.",
     verifying: "Проверка платежа…",
     backToPricing: "Вернуться к планам",
     couldNotVerify: "Нам пока не удалось подтвердить ваш платёж",
@@ -14486,7 +14486,7 @@ const ruTranslation = {
     applicationId: "ID заявки",
     securityNotice: "Доступ активируется автоматически, как только платёжный провайдер подтвердит оплату. Банковский перевод подтверждается нашей командой вручную.",
     goToDashboard: "Перейти в панель",
-    contactSupport: "Связаться с поддержкой",
+    "contactSupport": "Связаться с поддержкой",
     verifyingBadge: "Проводится проверка",
     paymentReceived: "Платёж получен. Мы проверяем платёж.",
     beingVerified: "Ваш платёж проверяется. Эта страница обновится автоматически, как только платёж будет подтверждён. Не закрывайте это окно.",
@@ -14543,14 +14543,14 @@ const ruTranslation = {
     contactCta: "Запросить доступ"
   },
   checkoutStatus: {
-    created: "Создан",
-    pending: "Ожидание оплаты",
-    processing: "Проверка в блокчейне",
-    confirmed: "Подтверждён",
-    failed: "Ошибка",
+    "created": "Создан",
+    "pending": "Ожидание оплаты",
+    "processing": "Проверка в блокчейне",
+    "confirmed": "Подтверждён",
+    "failed": "Ошибка",
     rejected: "Отклонён",
-    refunded: "Возвращён",
-    disputed: "Оспорен",
+    "refunded": "Возвращён",
+    "disputed": "Оспорен",
     canceled: "Отменён",
     pending_manual: "Ожидание ручной проверки"
   },
@@ -14580,10 +14580,10 @@ const ruTranslation = {
       rejection_failed: "Не удалось отклонить заявку."
     },
     status: {
-      activation_pending: "Ожидает активации",
+      "activation_pending": "Ожидает активации",
       account_active: "Аккаунт активен",
       rejected: "Отклонён",
-      manual_review: "Ручная проверка"
+      "manual_review": "Ручная проверка"
     }
   },
   profitCalculator: {
@@ -14921,7 +14921,7 @@ const ruTranslation = {
     operatorNote: "Примечание оператора",
     riskDraft: "Черновой текст — ожидает юридической проверки. Braxel Markets предоставляет только сигналы. Мы не управляем вашим счётом, не держим ваши средства и не гарантируем результат. Торговля связана с риском потерь.",
     status: {
-      pending: "В ожидании",
+      "pending": "В ожидании",
       in_review: "На рассмотрении",
       info_requested: "Нужна информация",
       approved: "Одобрено",
@@ -14970,7 +14970,7 @@ const ruTranslation = {
     },
     statusTitle: "Ваша привязка счёта",
     status: {
-      pending: "Ожидает проверки",
+      "pending": "Ожидает проверки",
       in_review: "На проверке",
       info_requested: "Требуется информация",
       approved: "Одобрено",
@@ -15097,7 +15097,7 @@ const ruTranslation = {
     activationNotStarted: "Не начато",
     activationPendingTitle: "Активация ожидает",
     activationPendingNotice: "Ваш платёж подтверждён. Ваш аккаунт ещё не активен — активация ожидает проверки.",
-    created: "Создан",
+    "created": "Создан",
     updated: "Последнее обновление",
     nextAction: "Следующее действие",
     expiresIn: "Истекает через {{time}}",
@@ -15114,19 +15114,19 @@ const ruTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "Создан",
-      pending: "Ожидает",
-      processing: "Обрабатывается",
-      manual_review: "Ручная проверка",
-      confirmed: "Подтверждён",
-      activation_pending: "Ожидает активации",
-      active: "Активен",
-      failed: "Ошибка",
-      expired: "Истёк",
-      cancelled: "Отменён",
-      refunded: "Возвращён",
-      disputed: "Оспорен",
-      past_due: "Просрочен",
+      "created": "Создан",
+      "pending": "Ожидает",
+      "processing": "Обрабатывается",
+      "manual_review": "Ручная проверка",
+      "confirmed": "Подтверждён",
+      "activation_pending": "Ожидает активации",
+      "active": "Активен",
+      "failed": "Ошибка",
+      "expired": "Истёк",
+      "cancelled": "Отменён",
+      "refunded": "Возвращён",
+      "disputed": "Оспорен",
+      "past_due": "Просрочен",
       suspended: "Приостановлен",
       disconnected: "Отключён"
     },
@@ -15198,7 +15198,7 @@ const ruTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "Отправка на ручную проверку",
+    "manualReviewSubmission": "Отправка на ручную проверку",
     "title": "Платежи и активации",
     "subtitle": "Проверяйте платежи, подтверждайте ручные переводы и управляйте активациями.",
     refresh: "Обновить",
@@ -15236,7 +15236,7 @@ const ruTranslation = {
   errorBoundary: {
     "title": "Что-то пошло не так",
     message: "Не удалось загрузить эту страницу. Попробуйте ещё раз.",
-    retry: "Перезагрузить страницу",
+    "retry": "Перезагрузить страницу",
     home: "На главную"
   },
   truth: {
@@ -15418,7 +15418,7 @@ const zhTranslation = {
     },
     summary: {
       total: "账户总数",
-      active: "活跃账户",
+      "active": "活跃账户",
       review: "审核中",
       integrations: "已连接的集成"
     },
@@ -15444,7 +15444,7 @@ const zhTranslation = {
       language: "语言",
       edit: "编辑资料",
       kyc: {
-        pending: "未提交验证",
+        "pending": "未提交验证",
         submitted: "验证审核中",
         approved: "已验证",
         rejected: "验证被拒绝"
@@ -15457,8 +15457,8 @@ const zhTranslation = {
       "title": "您的账户",
       "subtitle": "您的账户和门户板块概览。",
       total: "账户总数",
-      active: "活跃",
-      pending: "进行中",
+      "active": "活跃",
+      "pending": "进行中",
       attention: "需要关注",
       totalPaid: "已付总额",
       viewAccounts: "查看所有账户",
@@ -15473,7 +15473,7 @@ const zhTranslation = {
       "emptyBody": "选择计划以创建您的第一个 Braxel 账户。付款记录后，账户将显示在此处。",
       browsePlans: "查看计划",
       loading: "正在加载账户",
-      retry: "重试",
+      "retry": "重试",
       refresh: "刷新状态",
       details: "详情",
       viewAccount: "查看账户",
@@ -15487,7 +15487,7 @@ const zhTranslation = {
       payment_submitted: "已提交付款",
       payment_reviewed: "付款已审核",
       payment_confirmed: "付款已确认",
-      activation_pending: "激活待处理",
+      "activation_pending": "激活待处理",
       activation_in_review: "激活审核中",
       account_activated: "账户已激活",
       integration_connected: "集成已连接"
@@ -15497,7 +15497,7 @@ const zhTranslation = {
     },
     activationStatus: {
       not_started: "未开始",
-      pending: "激活待处理",
+      "pending": "激活待处理",
       in_review: "审核中",
       activated: "已激活",
       rejected: "已拒绝",
@@ -15506,7 +15506,7 @@ const zhTranslation = {
     },
     integrationStatus: {
       not_connected: "未连接",
-      pending: "连接待处理",
+      "pending": "连接待处理",
       connected: "已连接",
       read_only: "只读",
       unavailable: "不可用",
@@ -15646,10 +15646,10 @@ const zhTranslation = {
     detailsSaved: "资料保存成功。"
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "人工审核",
         notice: "此方式通过人工审核处理。付款后，请提交下方参考信息，以便我们的团队核实。提交并不会确认付款。",
-        noDestination: "加密货币付款目前通过人工审核处理。请联系客服获取当前付款说明。",
+        "noDestination": "加密货币付款目前通过人工审核处理。请联系客服获取当前付款说明。",
         referenceLabel: "交易或参考 ID（可选）",
         referencePlaceholder: "例如交易哈希或转账参考号",
         noteLabel: "备注（可选）",
@@ -15676,8 +15676,8 @@ const zhTranslation = {
       methodsDesc: "选择支付方式。可用性取决于您的国家/地区、货币和支付服务商。",
       copy: "复制",
       confirmedCta: "继续完成入门流程",
-      retry: "重试",
-      contactSupport: "联系客服",
+      "retry": "重试",
+      "contactSupport": "联系客服",
       configUnavailable: "无法加载支付可用性。继续时服务商将确认可用性。",
       serverTruthNote: "方案、价格、货币和付款状态均由服务器确认。浏览器重定向绝不会授予访问权限。",
       methods: {
@@ -15700,41 +15700,41 @@ const zhTranslation = {
         pendingTitle: "等待您的转账",
         pendingDesc: "请将所示金额发送至上述地址。只有在链上验证付款后才会授予访问权限。",
         networkLabel: "网络",
-        destinationLabel: "收款地址",
-        confirmationsLabel: "确认数",
+        "destinationLabel": "收款地址",
+        "confirmationsLabel": "确认数",
         expiryLabel: "有效期至",
-        amountToSendLabel: "发送金额",
-        requiredConfirmationsLabel: "所需确认数",
-        memoLabel: "备注 / 标签",
-        verificationLabel: "付款验证",
-        verificationDefault: "我们的团队会在激活您的方案前验证转账。"
+        "amountToSendLabel": "发送金额",
+        "requiredConfirmationsLabel": "所需确认数",
+        "memoLabel": "备注 / 标签",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。"
       },
       bank: {
         settlementNote: "银行转账可能需要一至三个工作日结算。只有在验证转账后才会授予访问权限。",
-        destinationMissing: "银行转账目前需要人工审核。请联系客服获取当前的付款说明。",
-        paymentLinkLabel: "Wise 支付链接",
-        recipientLabel: "收款人",
-        referenceInstructionsLabel: "参考说明",
+        "destinationMissing": "银行转账目前需要人工审核。请联系客服获取当前的付款说明。",
+        "paymentLinkLabel": "Wise 支付链接",
+        "recipientLabel": "收款人",
+        "referenceInstructionsLabel": "参考说明",
         createInstruction: "获取转账说明",
         pendingTitle: "等待您的转账",
         pendingDesc: "请使用上述参考号发送所示金额。每笔转账均需人工核验，因此访问权限可能需要更长时间。",
         notPaidNotice: "生成这些说明不会将付款标记为已支付。",
         expiryLabel: "有效期至",
-        amountToSendLabel: "发送金额",
-        verificationLabel: "付款验证",
-        verificationDefault: "我们的团队会在激活您的方案前验证转账。"
+        "amountToSendLabel": "发送金额",
+        "verificationLabel": "付款验证",
+        "verificationDefault": "我们的团队会在激活您的方案前验证转账。"
       },
       notices: {
-        confirmed: "服务器已确认付款。您可以继续完成入门流程。",
-        pending: "付款已登记。我们正在等待服务商确认。",
+        "confirmed": "服务器已确认付款。您可以继续完成入门流程。",
+        "pending": "付款已登记。我们正在等待服务商确认。",
         webhookDelayed: "已收到付款。我们正在等待服务商确认；此页面会自动更新。",
-        failed: "付款失败或被拒绝。未授予访问权限。您可以重试。",
-        expired: "此结账会话已过期。请开始新的结账以继续。",
-        manualReview: "此付款需要人工审核。我们的团队将在授予访问权限前进行核验。"
+        "failed": "付款失败或被拒绝。未授予访问权限。您可以重试。",
+        "expired": "此结账会话已过期。请开始新的结账以继续。",
+        "manualReview": "此付款需要人工审核。我们的团队将在授予访问权限前进行核验。"
       },
       errors: {
         generic: "无法启动付款。请重试。",
-        manualReview: "此付款需要人工审核。请联系客服获取当前的付款说明。",
+        "manualReview": "此付款需要人工审核。请联系客服获取当前的付款说明。",
         providerUnavailable: "该支付方式目前不可用。请选择其他方式或联系客服。",
         rateLimited: "尝试次数过多。请稍候再试。",
         "duplicateCheckout": "此方案已有结账正在进行。请先查看其状态再开始新的结账。",
@@ -16646,8 +16646,8 @@ const zhTranslation = {
     reference: "申请编号"
   },
   checkoutSuccess: {
-    checkAgain: "再次检查付款",
-    checkAgainNote: "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
+    "checkAgain": "再次检查付款",
+    "checkAgainNote": "这将请求服务器向支付提供商重新核实付款。如果付款尚未核实，这并不保证会得到确认。",
     verifying: "正在验证付款…",
     backToPricing: "返回方案",
     couldNotVerify: "我们暂时无法验证您的付款",
@@ -16659,7 +16659,7 @@ const zhTranslation = {
     applicationId: "申请编号",
     securityNotice: "支付服务商确认付款后，访问权限会自动开通。银行转账由我们的团队人工确认。",
     goToDashboard: "前往控制台",
-    contactSupport: "联系支持",
+    "contactSupport": "联系支持",
     verifyingBadge: "正在验证",
     paymentReceived: "已收到付款。我们正在验证付款。",
     beingVerified: "您的付款正在验证中。付款确认后，此页面将自动更新。请勿关闭此窗口。",
@@ -16716,14 +16716,14 @@ const zhTranslation = {
     contactCta: "申请访问"
   },
   checkoutStatus: {
-    created: "已创建",
-    pending: "等待支付",
-    processing: "链上验证中",
-    confirmed: "已确认",
-    failed: "失败",
+    "created": "已创建",
+    "pending": "等待支付",
+    "processing": "链上验证中",
+    "confirmed": "已确认",
+    "failed": "失败",
     rejected: "已拒绝",
-    refunded: "已退款",
-    disputed: "有争议",
+    "refunded": "已退款",
+    "disputed": "有争议",
     canceled: "已取消",
     pending_manual: "等待人工审核"
   },
@@ -16753,10 +16753,10 @@ const zhTranslation = {
       rejection_failed: "拒绝申请失败。"
     },
     status: {
-      activation_pending: "等待激活",
+      "activation_pending": "等待激活",
       account_active: "账户已激活",
       rejected: "已拒绝",
-      manual_review: "人工审核"
+      "manual_review": "人工审核"
     }
   },
   profitCalculator: {
@@ -17094,7 +17094,7 @@ const zhTranslation = {
     operatorNote: "操作员备注",
     riskDraft: "草案文本 — 待法律审核。Braxel Markets 仅提供信号。我们不操作您的账户，不持有您的资金，也不保证任何结果。交易存在亏损风险。",
     status: {
-      pending: "待处理",
+      "pending": "待处理",
       in_review: "审核中",
       info_requested: "需要补充信息",
       approved: "已批准",
@@ -17143,7 +17143,7 @@ const zhTranslation = {
     },
     statusTitle: "您的账户关联",
     status: {
-      pending: "等待审核",
+      "pending": "等待审核",
       in_review: "审核中",
       info_requested: "需要信息",
       approved: "已批准",
@@ -17270,7 +17270,7 @@ const zhTranslation = {
     activationNotStarted: "未开始",
     activationPendingTitle: "激活待处理",
     activationPendingNotice: "您的付款已确认。您的账户尚未激活——激活正在等待审核。",
-    created: "创建时间",
+    "created": "创建时间",
     updated: "最后更新",
     nextAction: "下一步操作",
     expiresIn: "{{time}} 后过期",
@@ -17287,19 +17287,19 @@ const zhTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "已创建",
-      pending: "待处理",
-      processing: "处理中",
-      manual_review: "人工审核",
-      confirmed: "已确认",
-      activation_pending: "等待激活",
-      active: "已激活",
-      failed: "失败",
-      expired: "已过期",
-      cancelled: "已取消",
-      refunded: "已退款",
-      disputed: "有争议",
-      past_due: "逾期",
+      "created": "已创建",
+      "pending": "待处理",
+      "processing": "处理中",
+      "manual_review": "人工审核",
+      "confirmed": "已确认",
+      "activation_pending": "等待激活",
+      "active": "已激活",
+      "failed": "失败",
+      "expired": "已过期",
+      "cancelled": "已取消",
+      "refunded": "已退款",
+      "disputed": "有争议",
+      "past_due": "逾期",
       suspended: "已暂停",
       disconnected: "已断开"
     },
@@ -17371,7 +17371,7 @@ const zhTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "人工审核提交",
+    "manualReviewSubmission": "人工审核提交",
     "title": "付款与激活",
     "subtitle": "审核付款、确认人工转账并管理激活。",
     refresh: "刷新",
@@ -17409,7 +17409,7 @@ const zhTranslation = {
   errorBoundary: {
     "title": "出了点问题",
     message: "无法加载此页面。请重试。",
-    retry: "重新加载页面",
+    "retry": "重新加载页面",
     home: "返回首页"
   },
   truth: {
@@ -17591,7 +17591,7 @@ const jaTranslation = {
     },
     summary: {
       total: "総アカウント数",
-      active: "アクティブなアカウント",
+      "active": "アクティブなアカウント",
       review: "審査中",
       integrations: "接続済みの連携"
     },
@@ -17617,7 +17617,7 @@ const jaTranslation = {
       language: "言語",
       edit: "プロフィール編集",
       kyc: {
-        pending: "本人確認未提出",
+        "pending": "本人確認未提出",
         submitted: "本人確認審査中",
         approved: "確認済み",
         rejected: "本人確認却下"
@@ -17630,8 +17630,8 @@ const jaTranslation = {
       "title": "あなたのアカウント",
       "subtitle": "アカウントとポータルのセクションの概要。",
       total: "アカウント数",
-      active: "有効",
-      pending: "進行中",
+      "active": "有効",
+      "pending": "進行中",
       attention: "対応が必要",
       totalPaid: "支払い合計",
       viewAccounts: "すべてのアカウント",
@@ -17646,7 +17646,7 @@ const jaTranslation = {
       "emptyBody": "プランを選択して最初の Braxel アカウントを作成してください。支払いが記録されるとここに表示されます。",
       browsePlans: "プランを見る",
       loading: "アカウントを読み込み中",
-      retry: "再試行",
+      "retry": "再試行",
       refresh: "ステータスを更新",
       details: "詳細",
       viewAccount: "アカウントを見る",
@@ -17660,7 +17660,7 @@ const jaTranslation = {
       payment_submitted: "支払い送信",
       payment_reviewed: "支払い確認",
       payment_confirmed: "支払い確定",
-      activation_pending: "有効化待ち",
+      "activation_pending": "有効化待ち",
       activation_in_review: "有効化審査中",
       account_activated: "アカウント有効化",
       integration_connected: "連携接続済み"
@@ -17670,7 +17670,7 @@ const jaTranslation = {
     },
     activationStatus: {
       not_started: "未開始",
-      pending: "有効化待ち",
+      "pending": "有効化待ち",
       in_review: "審査中",
       activated: "有効化済み",
       rejected: "却下",
@@ -17679,7 +17679,7 @@ const jaTranslation = {
     },
     integrationStatus: {
       not_connected: "未接続",
-      pending: "接続待ち",
+      "pending": "接続待ち",
       connected: "接続済み",
       read_only: "読み取り専用",
       unavailable: "利用不可",
@@ -17819,10 +17819,10 @@ const jaTranslation = {
     detailsSaved: "情報を保存しました。"
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "手動審査",
         notice: "この方法は手動審査で処理されます。お支払い後、下記の参照情報を送信してください。送信しても支払いは確定しません。",
-        noDestination: "暗号資産でのお支払いは現在、手動審査で処理されています。最新の支払い方法についてはサポートにお問い合わせください。",
+        "noDestination": "暗号資産でのお支払いは現在、手動審査で処理されています。最新の支払い方法についてはサポートにお問い合わせください。",
         referenceLabel: "取引IDまたは参照番号（任意）",
         referencePlaceholder: "例：取引ハッシュや振込参照番号",
         noteLabel: "メモ（任意）",
@@ -17849,8 +17849,8 @@ const jaTranslation = {
       methodsDesc: "支払い方法を選択してください。利用可否は国、通貨、決済プロバイダーによって異なります。",
       copy: "コピー",
       confirmedCta: "オンボーディングへ進む",
-      retry: "再試行",
-      contactSupport: "サポートに連絡",
+      "retry": "再試行",
+      "contactSupport": "サポートに連絡",
       configUnavailable: "支払いの利用可否を読み込めませんでした。続行時にプロバイダーが確認します。",
       serverTruthNote: "プラン、価格、通貨、支払い状況はサーバーが確認します。ブラウザのリダイレクトだけでアクセスが付与されることはありません。",
       methods: {
@@ -17873,41 +17873,41 @@ const jaTranslation = {
         pendingTitle: "送金をお待ちしています",
         pendingDesc: "上記のアドレスへ表示された金額を送金してください。アクセスはオンチェーンでの支払い確認後にのみ付与されます。",
         networkLabel: "ネットワーク",
-        destinationLabel: "送金先アドレス",
-        confirmationsLabel: "承認数",
+        "destinationLabel": "送金先アドレス",
+        "confirmationsLabel": "承認数",
         expiryLabel: "有効期限",
-        amountToSendLabel: "送金額",
-        requiredConfirmationsLabel: "必要な確認数",
-        memoLabel: "メモ / タグ",
-        verificationLabel: "支払いの確認",
-        verificationDefault: "プランが有効になる前に、チームが送金を確認します。"
+        "amountToSendLabel": "送金額",
+        "requiredConfirmationsLabel": "必要な確認数",
+        "memoLabel": "メモ / タグ",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。"
       },
       bank: {
         settlementNote: "銀行振込の決済には1〜3営業日かかる場合があります。アクセスは振込確認後にのみ付与されます。",
-        destinationMissing: "銀行振込は現在手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
-        paymentLinkLabel: "Wise 支払いリンク",
-        recipientLabel: "受取人",
-        referenceInstructionsLabel: "参照情報の手順",
+        "destinationMissing": "銀行振込は現在手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
+        "paymentLinkLabel": "Wise 支払いリンク",
+        "recipientLabel": "受取人",
+        "referenceInstructionsLabel": "参照情報の手順",
         createInstruction: "振込手順を取得",
         pendingTitle: "振込をお待ちしています",
         pendingDesc: "上記の参照番号を付けて表示された金額を送金してください。各振込は手動で確認されるため、アクセス付与に少し時間がかかる場合があります。",
         notPaidNotice: "この手順を生成しても支払い済みにはなりません。",
         expiryLabel: "有効期限",
-        amountToSendLabel: "送金額",
-        verificationLabel: "支払いの確認",
-        verificationDefault: "プランが有効になる前に、チームが送金を確認します。"
+        "amountToSendLabel": "送金額",
+        "verificationLabel": "支払いの確認",
+        "verificationDefault": "プランが有効になる前に、チームが送金を確認します。"
       },
       notices: {
-        confirmed: "サーバーが支払いを確認しました。オンボーディングへ進めます。",
-        pending: "支払いを登録しました。プロバイダーの確認を待っています。",
+        "confirmed": "サーバーが支払いを確認しました。オンボーディングへ進めます。",
+        "pending": "支払いを登録しました。プロバイダーの確認を待っています。",
         webhookDelayed: "支払いを受け付けました。プロバイダーの確認を待っています。このページは自動的に更新されます。",
-        failed: "支払いに失敗したか拒否されました。アクセスは付与されていません。もう一度お試しください。",
-        expired: "このチェックアウトセッションは期限切れです。新しいチェックアウトを開始してください。",
-        manualReview: "この支払いは手動審査が必要です。アクセス付与前に当社チームが確認します。"
+        "failed": "支払いに失敗したか拒否されました。アクセスは付与されていません。もう一度お試しください。",
+        "expired": "このチェックアウトセッションは期限切れです。新しいチェックアウトを開始してください。",
+        "manualReview": "この支払いは手動審査が必要です。アクセス付与前に当社チームが確認します。"
       },
       errors: {
         generic: "支払いを開始できませんでした。もう一度お試しください。",
-        manualReview: "この支払いは手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
+        "manualReview": "この支払いは手動レビューで処理されます。現在の支払い手順についてはサポートにお問い合わせください。",
         providerUnavailable: "この支払い方法は現在ご利用いただけません。別の方法を選択するか、サポートにお問い合わせください。",
         rateLimited: "試行回数が多すぎます。少し待ってから再度お試しください。",
         "duplicateCheckout": "このプランのチェックアウトがすでに進行中です。新しく開始する前にステータスを確認してください。",
@@ -18819,8 +18819,8 @@ const jaTranslation = {
     reference: "申請番号"
   },
   checkoutSuccess: {
-    checkAgain: "支払いを再確認",
-    checkAgainNote: "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
+    "checkAgain": "支払いを再確認",
+    "checkAgainNote": "サーバーに支払いを決済プロバイダーで再確認するよう要求します。支払いがまだ確認されていない場合、確認を保証するものではありません。",
     verifying: "お支払いを確認中…",
     backToPricing: "プランに戻る",
     couldNotVerify: "お支払いをまだ確認できません",
@@ -18832,7 +18832,7 @@ const jaTranslation = {
     applicationId: "申込ID",
     securityNotice: "決済プロバイダーが支払いを確認すると、アクセスは自動的に有効になります。銀行振込は当社チームが手動で確認します。",
     goToDashboard: "ダッシュボードへ",
-    contactSupport: "サポートに連絡",
+    "contactSupport": "サポートに連絡",
     verifyingBadge: "確認中",
     paymentReceived: "支払いを受け取りました。確認しています。",
     beingVerified: "お支払いを確認中です。支払いが確認されると、このページは自動的に更新されます。このウィンドウを閉じないでください。",
@@ -18889,14 +18889,14 @@ const jaTranslation = {
     contactCta: "アクセスを申請"
   },
   checkoutStatus: {
-    created: "作成済み",
-    pending: "支払い待ち",
-    processing: "オンチェーン確認中",
-    confirmed: "確認済み",
-    failed: "失敗",
+    "created": "作成済み",
+    "pending": "支払い待ち",
+    "processing": "オンチェーン確認中",
+    "confirmed": "確認済み",
+    "failed": "失敗",
     rejected: "拒否",
-    refunded: "返金済み",
-    disputed: "係争中",
+    "refunded": "返金済み",
+    "disputed": "係争中",
     canceled: "キャンセル済み",
     pending_manual: "手動レビュー待ち"
   },
@@ -18926,10 +18926,10 @@ const jaTranslation = {
       rejection_failed: "申請の拒否に失敗しました。"
     },
     status: {
-      activation_pending: "有効化待ち",
+      "activation_pending": "有効化待ち",
       account_active: "アカウント有効",
       rejected: "拒否",
-      manual_review: "手動レビュー"
+      "manual_review": "手動レビュー"
     }
   },
   profitCalculator: {
@@ -19267,7 +19267,7 @@ const jaTranslation = {
     operatorNote: "オペレーターのメモ",
     riskDraft: "草案テキスト — 法務レビュー待ち。Braxel Markets はシグナルのみを提供します。あなたの口座を運用せず、資金を保持せず、いかなる結果も保証しません。取引には損失リスクがあります。",
     status: {
-      pending: "保留中",
+      "pending": "保留中",
       in_review: "確認中",
       info_requested: "情報が必要",
       approved: "承認済み",
@@ -19316,7 +19316,7 @@ const jaTranslation = {
     },
     statusTitle: "口座リンク",
     status: {
-      pending: "審査待ち",
+      "pending": "審査待ち",
       in_review: "審査中",
       info_requested: "情報が必要です",
       approved: "承認済み",
@@ -19443,7 +19443,7 @@ const jaTranslation = {
     activationNotStarted: "未開始",
     activationPendingTitle: "有効化保留中",
     activationPendingNotice: "お支払いは確認済みです。アカウントはまだ有効になっていません。有効化は審査待ちです。",
-    created: "作成日時",
+    "created": "作成日時",
     updated: "最終更新",
     nextAction: "次の操作",
     expiresIn: "残り {{time}}",
@@ -19460,19 +19460,19 @@ const jaTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "作成済み",
-      pending: "保留中",
-      processing: "処理中",
-      manual_review: "手動レビュー",
-      confirmed: "確認済み",
-      activation_pending: "アクティベーション待ち",
-      active: "有効",
-      failed: "失敗",
-      expired: "期限切れ",
-      cancelled: "キャンセル済み",
-      refunded: "返金済み",
-      disputed: "異議あり",
-      past_due: "支払い遅延",
+      "created": "作成済み",
+      "pending": "保留中",
+      "processing": "処理中",
+      "manual_review": "手動レビュー",
+      "confirmed": "確認済み",
+      "activation_pending": "アクティベーション待ち",
+      "active": "有効",
+      "failed": "失敗",
+      "expired": "期限切れ",
+      "cancelled": "キャンセル済み",
+      "refunded": "返金済み",
+      "disputed": "異議あり",
+      "past_due": "支払い遅延",
       suspended: "停止中",
       disconnected: "切断済み"
     },
@@ -19544,7 +19544,7 @@ const jaTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "手動審査の提出",
+    "manualReviewSubmission": "手動審査の提出",
     "title": "支払いとアクティベーション",
     "subtitle": "支払いを確認し、手動振込を承認し、アクティベーションを管理します。",
     refresh: "更新",
@@ -19582,7 +19582,7 @@ const jaTranslation = {
   errorBoundary: {
     "title": "問題が発生しました",
     message: "このページを読み込めませんでした。もう一度お試しください。",
-    retry: "ページを再読み込み",
+    "retry": "ページを再読み込み",
     home: "ホームに戻る"
   },
   truth: {
@@ -19764,7 +19764,7 @@ const arTranslation = {
     },
     summary: {
       total: "إجمالي الحسابات",
-      active: "الحسابات النشطة",
+      "active": "الحسابات النشطة",
       review: "قيد المراجعة",
       integrations: "التكاملات المتصلة"
     },
@@ -19790,7 +19790,7 @@ const arTranslation = {
       language: "اللغة",
       edit: "تعديل الملف",
       kyc: {
-        pending: "لم يتم إرسال التحقق",
+        "pending": "لم يتم إرسال التحقق",
         submitted: "التحقق قيد المراجعة",
         approved: "تم التحقق",
         rejected: "تم رفض التحقق"
@@ -19803,8 +19803,8 @@ const arTranslation = {
       "title": "حساباتك",
       "subtitle": "نظرة عامة على حساباتك وأقسام بوابتك.",
       total: "إجمالي الحسابات",
-      active: "نشط",
-      pending: "قيد التنفيذ",
+      "active": "نشط",
+      "pending": "قيد التنفيذ",
       attention: "يحتاج إلى انتباه",
       totalPaid: "إجمالي المدفوع",
       viewAccounts: "عرض كل الحسابات",
@@ -19819,7 +19819,7 @@ const arTranslation = {
       "emptyBody": "اختر خطة لإنشاء أول حساب Braxel. سيظهر حسابك هنا بمجرد تسجيل الدفع.",
       browsePlans: "عرض الخطط",
       loading: "جارٍ تحميل حساباتك",
-      retry: "إعادة المحاولة",
+      "retry": "إعادة المحاولة",
       refresh: "تحديث الحالة",
       details: "التفاصيل",
       viewAccount: "عرض الحساب",
@@ -19833,7 +19833,7 @@ const arTranslation = {
       payment_submitted: "تم إرسال الدفع",
       payment_reviewed: "تمت مراجعة الدفع",
       payment_confirmed: "تم تأكيد الدفع",
-      activation_pending: "التفعيل معلّق",
+      "activation_pending": "التفعيل معلّق",
       activation_in_review: "التفعيل قيد المراجعة",
       account_activated: "تم تفعيل الحساب",
       integration_connected: "تم توصيل التكامل"
@@ -19843,7 +19843,7 @@ const arTranslation = {
     },
     activationStatus: {
       not_started: "لم تبدأ",
-      pending: "التفعيل معلّق",
+      "pending": "التفعيل معلّق",
       in_review: "قيد المراجعة",
       activated: "مفعّل",
       rejected: "مرفوض",
@@ -19852,7 +19852,7 @@ const arTranslation = {
     },
     integrationStatus: {
       not_connected: "غير متصل",
-      pending: "الاتصال معلّق",
+      "pending": "الاتصال معلّق",
       connected: "متصل",
       read_only: "للقراءة فقط",
       unavailable: "غير متاح",
@@ -19992,10 +19992,10 @@ const arTranslation = {
     detailsSaved: "تم حفظ البيانات بنجاح."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "مراجعة يدوية",
         notice: "تتم معالجة هذه الطريقة عبر مراجعة يدوية. بعد إرسال الدفعة، قدّم المرجع أدناه ليتمكن فريقنا من التحقق منه. الإرسال لا يؤكد الدفع.",
-        noDestination: "تُعالج مدفوعات العملات المشفرة حاليًا عبر مراجعة يدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "noDestination": "تُعالج مدفوعات العملات المشفرة حاليًا عبر مراجعة يدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
         referenceLabel: "معرّف المعاملة أو المرجع (اختياري)",
         referencePlaceholder: "مثال: تجزئة المعاملة أو مرجع التحويل",
         noteLabel: "ملاحظة (اختياري)",
@@ -20022,8 +20022,8 @@ const arTranslation = {
       methodsDesc: "اختر كيفية الدفع. يعتمد التوفر على بلدك وعملتك ومزود الدفع.",
       copy: "نسخ",
       confirmedCta: "المتابعة إلى الإعداد",
-      retry: "إعادة المحاولة",
-      contactSupport: "تواصل مع الدعم",
+      "retry": "إعادة المحاولة",
+      "contactSupport": "تواصل مع الدعم",
       configUnavailable: "تعذر تحميل توفر الدفع. سيؤكد المزود التوفر عند المتابعة.",
       serverTruthNote: "يتم تأكيد الخطة والسعر والعملة وحالة الدفع من الخادم. إعادة التوجيه في المتصفح لا تمنح الوصول أبدًا.",
       methods: {
@@ -20046,41 +20046,41 @@ const arTranslation = {
         pendingTitle: "بانتظار تحويلك",
         pendingDesc: "أرسل المبلغ الموضح إلى العنوان أعلاه. لا يُمنح الوصول إلا بعد التحقق من الدفع على الشبكة.",
         networkLabel: "الشبكة",
-        destinationLabel: "عنوان الوجهة",
-        confirmationsLabel: "التأكيدات",
+        "destinationLabel": "عنوان الوجهة",
+        "confirmationsLabel": "التأكيدات",
         expiryLabel: "تنتهي في",
-        amountToSendLabel: "المبلغ المطلوب إرساله",
-        requiredConfirmationsLabel: "التأكيدات المطلوبة",
-        memoLabel: "ملاحظة / وسم",
-        verificationLabel: "التحقق من الدفع",
-        verificationDefault: "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "requiredConfirmationsLabel": "التأكيدات المطلوبة",
+        "memoLabel": "ملاحظة / وسم",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
       },
       bank: {
         settlementNote: "قد يستغرق التحويل البنكي من يوم إلى ثلاثة أيام عمل للتسوية. لا يُمنح الوصول إلا بعد التحقق من التحويل.",
-        destinationMissing: "تتم معالجة التحويل البنكي حاليًا عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
-        paymentLinkLabel: "رابط الدفع عبر Wise",
-        recipientLabel: "المستلم",
-        referenceInstructionsLabel: "تعليمات المرجع",
+        "destinationMissing": "تتم معالجة التحويل البنكي حاليًا عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "paymentLinkLabel": "رابط الدفع عبر Wise",
+        "recipientLabel": "المستلم",
+        "referenceInstructionsLabel": "تعليمات المرجع",
         createInstruction: "الحصول على تعليمات التحويل",
         pendingTitle: "بانتظار تحويلك",
         pendingDesc: "أرسل المبلغ الموضح مع المرجع أعلاه. يتم التحقق من كل تحويل يدويًا، لذا قد يستغرق الوصول وقتًا أطول قليلًا.",
         notPaidNotice: "إنشاء هذه التعليمات لا يعني أن الدفع قد تم.",
         expiryLabel: "تنتهي في",
-        amountToSendLabel: "المبلغ المطلوب إرساله",
-        verificationLabel: "التحقق من الدفع",
-        verificationDefault: "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
+        "amountToSendLabel": "المبلغ المطلوب إرساله",
+        "verificationLabel": "التحقق من الدفع",
+        "verificationDefault": "يتحقق فريقنا من التحويل قبل تفعيل خطتك."
       },
       notices: {
-        confirmed: "تم تأكيد الدفع من الخادم. يمكنك المتابعة إلى الإعداد.",
-        pending: "تم تسجيل الدفع. ننتظر تأكيد المزود.",
+        "confirmed": "تم تأكيد الدفع من الخادم. يمكنك المتابعة إلى الإعداد.",
+        "pending": "تم تسجيل الدفع. ننتظر تأكيد المزود.",
         webhookDelayed: "تم استلام الدفع. ننتظر تأكيد المزود؛ يتم تحديث هذه الصفحة تلقائيًا.",
-        failed: "فشل الدفع أو تم رفضه. لم يُمنح الوصول. يمكنك المحاولة مرة أخرى.",
-        expired: "انتهت صلاحية جلسة الدفع هذه. ابدأ عملية دفع جديدة للمتابعة.",
-        manualReview: "يتطلب هذا الدفع مراجعة يدوية. سيتحقق فريقنا منه قبل منح الوصول."
+        "failed": "فشل الدفع أو تم رفضه. لم يُمنح الوصول. يمكنك المحاولة مرة أخرى.",
+        "expired": "انتهت صلاحية جلسة الدفع هذه. ابدأ عملية دفع جديدة للمتابعة.",
+        "manualReview": "يتطلب هذا الدفع مراجعة يدوية. سيتحقق فريقنا منه قبل منح الوصول."
       },
       errors: {
         generic: "تعذر بدء الدفع. يرجى المحاولة مرة أخرى.",
-        manualReview: "تتم معالجة هذا الدفع عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
+        "manualReview": "تتم معالجة هذا الدفع عبر المراجعة اليدوية. تواصل مع الدعم للحصول على تعليمات الدفع الحالية.",
         providerUnavailable: "طريقة الدفع هذه غير متاحة الآن. اختر طريقة أخرى أو تواصل مع الدعم.",
         rateLimited: "محاولات كثيرة جدًا. يرجى الانتظار قليلًا والمحاولة مرة أخرى.",
         "duplicateCheckout": "توجد عملية دفع قيد التنفيذ لهذه الخطة بالفعل. تحقق من حالتها قبل بدء أخرى.",
@@ -21002,8 +21002,8 @@ const arTranslation = {
     reference: "مرجع الطلب"
   },
   checkoutSuccess: {
-    checkAgain: "تحقق من الدفع مرة أخرى",
-    checkAgainNote: "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
+    "checkAgain": "تحقق من الدفع مرة أخرى",
+    "checkAgainNote": "يطلب هذا من الخادم إعادة التحقق من الدفعة لدى مزوّد الدفع. لا يضمن التأكيد إذا لم يتم التحقق من الدفعة بعد.",
     verifying: "جارٍ التحقق من الدفع…",
     backToPricing: "العودة إلى الخطط",
     couldNotVerify: "لم نتمكن بعد من التحقق من دفعتك",
@@ -21015,7 +21015,7 @@ const arTranslation = {
     applicationId: "معرّف الطلب",
     securityNotice: "يتم تفعيل الوصول تلقائياً بمجرد أن يؤكد مزوّد الدفع عملية الدفع. أما التحويل البنكي فيؤكده فريقنا يدوياً.",
     goToDashboard: "الانتقال إلى لوحة التحكم",
-    contactSupport: "الاتصال بالدعم",
+    "contactSupport": "الاتصال بالدعم",
     verifyingBadge: "جارٍ التحقق",
     paymentReceived: "تم استلام الدفع. نحن نتحقق من الدفع.",
     beingVerified: "جاري التحقق من دفعتك. سيتم تحديث هذه الصفحة تلقائياً بمجرد تأكيد دفعتك. لا تغلق هذه النافذة.",
@@ -21072,14 +21072,14 @@ const arTranslation = {
     contactCta: "اطلب الوصول"
   },
   checkoutStatus: {
-    created: "تم الإنشاء",
-    pending: "في انتظار الدفع",
-    processing: "التحقق على السلسلة",
-    confirmed: "مؤكَّد",
-    failed: "فشل",
+    "created": "تم الإنشاء",
+    "pending": "في انتظار الدفع",
+    "processing": "التحقق على السلسلة",
+    "confirmed": "مؤكَّد",
+    "failed": "فشل",
     rejected: "مرفوض",
-    refunded: "مُسترد",
-    disputed: "متنازع عليه",
+    "refunded": "مُسترد",
+    "disputed": "متنازع عليه",
     canceled: "ملغى",
     pending_manual: "في انتظار المراجعة اليدوية"
   },
@@ -21109,10 +21109,10 @@ const arTranslation = {
       rejection_failed: "فشل رفض الطلب."
     },
     status: {
-      activation_pending: "التفعيل معلّق",
+      "activation_pending": "التفعيل معلّق",
       account_active: "الحساب نشط",
       rejected: "مرفوض",
-      manual_review: "مراجعة يدوية"
+      "manual_review": "مراجعة يدوية"
     }
   },
   profitCalculator: {
@@ -21450,7 +21450,7 @@ const arTranslation = {
     operatorNote: "ملاحظة المشغّل",
     riskDraft: "نص مسودة — في انتظار المراجعة القانونية. تقدّم Braxel Markets الإشارات فقط. نحن لا ندير حسابك ولا نحتفظ بأموالك ولا نضمن أي نتيجة. ينطوي التداول على مخاطر خسارة.",
     status: {
-      pending: "قيد الانتظار",
+      "pending": "قيد الانتظار",
       in_review: "قيد المراجعة",
       info_requested: "مطلوب معلومات",
       approved: "مقبول",
@@ -21499,7 +21499,7 @@ const arTranslation = {
     },
     statusTitle: "ربط حسابك",
     status: {
-      pending: "بانتظار المراجعة",
+      "pending": "بانتظار المراجعة",
       in_review: "قيد المراجعة",
       info_requested: "معلومات مطلوبة",
       approved: "تمت الموافقة",
@@ -21626,7 +21626,7 @@ const arTranslation = {
     activationNotStarted: "لم تبدأ",
     activationPendingTitle: "التفعيل قيد الانتظار",
     activationPendingNotice: "تم تأكيد دفعتك. حسابك ليس نشطًا بعد — التفعيل قيد المراجعة.",
-    created: "أُنشئ",
+    "created": "أُنشئ",
     updated: "آخر تحديث",
     nextAction: "الإجراء التالي",
     expiresIn: "ينتهي خلال {{time}}",
@@ -21643,19 +21643,19 @@ const arTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "أُنشئ",
-      pending: "قيد الانتظار",
-      processing: "قيد المعالجة",
-      manual_review: "مراجعة يدوية",
-      confirmed: "مؤكد",
-      activation_pending: "بانتظار التنشيط",
-      active: "نشط",
-      failed: "فشل",
-      expired: "منتهي",
-      cancelled: "ملغى",
-      refunded: "مُسترد",
-      disputed: "متنازع عليه",
-      past_due: "متأخر",
+      "created": "أُنشئ",
+      "pending": "قيد الانتظار",
+      "processing": "قيد المعالجة",
+      "manual_review": "مراجعة يدوية",
+      "confirmed": "مؤكد",
+      "activation_pending": "بانتظار التنشيط",
+      "active": "نشط",
+      "failed": "فشل",
+      "expired": "منتهي",
+      "cancelled": "ملغى",
+      "refunded": "مُسترد",
+      "disputed": "متنازع عليه",
+      "past_due": "متأخر",
       suspended: "موقوف",
       disconnected: "منفصل"
     },
@@ -21727,7 +21727,7 @@ const arTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "إرسال للمراجعة اليدوية",
+    "manualReviewSubmission": "إرسال للمراجعة اليدوية",
     "title": "المدفوعات والتنشيط",
     "subtitle": "راجع المدفوعات، وأكّد التحويلات اليدوية، وأدر عمليات التنشيط.",
     refresh: "تحديث",
@@ -21765,7 +21765,7 @@ const arTranslation = {
   errorBoundary: {
     "title": "حدث خطأ ما",
     message: "تعذّر تحميل هذه الصفحة. يرجى المحاولة مرة أخرى.",
-    retry: "إعادة تحميل الصفحة",
+    "retry": "إعادة تحميل الصفحة",
     home: "العودة إلى الرئيسية"
   },
   truth: {
@@ -21947,7 +21947,7 @@ const heTranslation = {
     },
     summary: {
       total: "סך החשבונות",
-      active: "חשבונות פעילים",
+      "active": "חשבונות פעילים",
       review: "בבדיקה",
       integrations: "אינטגרציות מחוברות"
     },
@@ -21973,7 +21973,7 @@ const heTranslation = {
       language: "שפה",
       edit: "עריכת פרופיל",
       kyc: {
-        pending: "אימות לא נשלח",
+        "pending": "אימות לא נשלח",
         submitted: "אימות בבדיקה",
         approved: "מאומת",
         rejected: "האימות נדחה"
@@ -21986,8 +21986,8 @@ const heTranslation = {
       "title": "החשבונות שלך",
       "subtitle": "סקירה כללית של החשבונות והאזורים בפורטל שלך.",
       total: "סך החשבונות",
-      active: "פעיל",
-      pending: "בתהליך",
+      "active": "פעיל",
+      "pending": "בתהליך",
       attention: "דורש תשומת לב",
       totalPaid: "סך ששולם",
       viewAccounts: "הצג את כל החשבונות",
@@ -22002,7 +22002,7 @@ const heTranslation = {
       "emptyBody": "בחר תוכנית כדי ליצור את חשבון Braxel הראשון שלך. החשבון יופיע כאן לאחר רישום התשלום.",
       browsePlans: "הצג תוכניות",
       loading: "טוען את החשבונות",
-      retry: "נסה שוב",
+      "retry": "נסה שוב",
       refresh: "רענן מצב",
       details: "פרטים",
       viewAccount: "הצג חשבון",
@@ -22016,7 +22016,7 @@ const heTranslation = {
       payment_submitted: "תשלום נשלח",
       payment_reviewed: "תשלום נבדק",
       payment_confirmed: "תשלום אושר",
-      activation_pending: "הפעלה ממתינה",
+      "activation_pending": "הפעלה ממתינה",
       activation_in_review: "הפעלה בבדיקה",
       account_activated: "החשבון הופעל",
       integration_connected: "אינטגרציה מחוברת"
@@ -22026,7 +22026,7 @@ const heTranslation = {
     },
     activationStatus: {
       not_started: "לא התחילה",
-      pending: "הפעלה ממתינה",
+      "pending": "הפעלה ממתינה",
       in_review: "בבדיקה",
       activated: "מופעל",
       rejected: "נדחה",
@@ -22035,7 +22035,7 @@ const heTranslation = {
     },
     integrationStatus: {
       not_connected: "לא מחובר",
-      pending: "חיבור ממתין",
+      "pending": "חיבור ממתין",
       connected: "מחובר",
       read_only: "קריאה בלבד",
       unavailable: "לא זמין",
@@ -22175,10 +22175,10 @@ const heTranslation = {
     detailsSaved: "הפרטים נשמרו בהצלחה."
   },
     checkoutPage: {
-      manualReviewAction: {
+      "manualReviewAction": {
         "title": "סקירה ידנית",
         notice: "שיטה זו מטופלת בסקירה ידנית. לאחר שליחת התשלום, שלח את האסמכתה למטה כדי שהצוות שלנו יוכל לאמת אותה. השליחה אינה מאשרת את התשלום.",
-        noDestination: "תשלומי קריפטו מטופלים כיום בסקירה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום העדכניות.",
+        "noDestination": "תשלומי קריפטו מטופלים כיום בסקירה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום העדכניות.",
         referenceLabel: "מזהה עסקה או אסמכתה (אופציונלי)",
         referencePlaceholder: "למשל hash של העסקה או אסמכתת העברה",
         noteLabel: "הערה (אופציונלי)",
@@ -22205,8 +22205,8 @@ const heTranslation = {
       methodsDesc: "בחרו כיצד לשלם. הזמינות תלויה במדינה, במטבע ובספק התשלומים.",
       copy: "העתקה",
       confirmedCta: "המשך לתהליך ההצטרפות",
-      retry: "נסה שוב",
-      contactSupport: "צור קשר עם התמיכה",
+      "retry": "נסה שוב",
+      "contactSupport": "צור קשר עם התמיכה",
       configUnavailable: "לא ניתן היה לטעון את זמינות התשלומים. הספק יאשר את הזמינות בהמשך.",
       serverTruthNote: "התוכנית, המחיר, המטבע ומצב התשלום מאושרים על ידי השרת. הפניה בדפדפן לעולם אינה מעניקה גישה.",
       methods: {
@@ -22229,41 +22229,41 @@ const heTranslation = {
         pendingTitle: "ממתין להעברה שלכם",
         pendingDesc: "שלחו את הסכום המוצג לכתובת שלמעלה. הגישה ניתנת רק לאחר אימות התשלום ברשת.",
         networkLabel: "רשת",
-        destinationLabel: "כתובת היעד",
-        confirmationsLabel: "אישורים",
+        "destinationLabel": "כתובת היעד",
+        "confirmationsLabel": "אישורים",
         expiryLabel: "בתוקף עד",
-        amountToSendLabel: "סכום לשליחה",
-        requiredConfirmationsLabel: "אישורים נדרשים",
-        memoLabel: "הערה / תג",
-        verificationLabel: "אימות התשלום",
-        verificationDefault: "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
+        "amountToSendLabel": "סכום לשליחה",
+        "requiredConfirmationsLabel": "אישורים נדרשים",
+        "memoLabel": "הערה / תג",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
       },
       bank: {
         settlementNote: "העברות בנקאיות עשויות להימשך בין יום לשלושה ימי עסקים. הגישה ניתנת רק לאחר אימות ההעברה.",
-        destinationMissing: "העברה בנקאית מטופלת כרגע בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
-        paymentLinkLabel: "קישור תשלום Wise",
-        recipientLabel: "נמען",
-        referenceInstructionsLabel: "הוראות אסמכתא",
+        "destinationMissing": "העברה בנקאית מטופלת כרגע בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
+        "paymentLinkLabel": "קישור תשלום Wise",
+        "recipientLabel": "נמען",
+        "referenceInstructionsLabel": "הוראות אסמכתא",
         createInstruction: "קבלת הוראות העברה",
         pendingTitle: "ממתין להעברה שלכם",
         pendingDesc: "שלחו את הסכום המוצג עם האסמכתה שלמעלה. כל העברה נבדקת ידנית, ולכן הגישה עשויה להימשך זמן רב יותר.",
         notPaidNotice: "יצירת ההוראות הללו אינה מסמנת את התשלום כשולם.",
         expiryLabel: "בתוקף עד",
-        amountToSendLabel: "סכום לשליחה",
-        verificationLabel: "אימות התשלום",
-        verificationDefault: "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
+        "amountToSendLabel": "סכום לשליחה",
+        "verificationLabel": "אימות התשלום",
+        "verificationDefault": "הצוות שלנו מאמת את ההעברה לפני הפעלת התוכנית שלך."
       },
       notices: {
-        confirmed: "התשלום אושר על ידי השרת. ניתן להמשיך לתהליך ההצטרפות.",
-        pending: "התשלום נרשם. אנו ממתינים לאישור הספק.",
+        "confirmed": "התשלום אושר על ידי השרת. ניתן להמשיך לתהליך ההצטרפות.",
+        "pending": "התשלום נרשם. אנו ממתינים לאישור הספק.",
         webhookDelayed: "התשלום התקבל. אנו ממתינים לאישור הספק; הדף מתעדכן אוטומטית.",
-        failed: "התשלום נכשל או נדחה. לא ניתנה גישה. ניתן לנסות שוב.",
-        expired: "פג תוקף הפעולה. התחילו תשלום חדש כדי להמשיך.",
-        manualReview: "תשלום זה דורש בדיקה ידנית. הצוות שלנו יאמת אותו לפני מתן גישה."
+        "failed": "התשלום נכשל או נדחה. לא ניתנה גישה. ניתן לנסות שוב.",
+        "expired": "פג תוקף הפעולה. התחילו תשלום חדש כדי להמשיך.",
+        "manualReview": "תשלום זה דורש בדיקה ידנית. הצוות שלנו יאמת אותו לפני מתן גישה."
       },
       errors: {
         generic: "לא הצלחנו להתחיל את התשלום. נסו שוב.",
-        manualReview: "התשלום הזה מטופל בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
+        "manualReview": "התשלום הזה מטופל בבדיקה ידנית. צור קשר עם התמיכה לקבלת הוראות התשלום הנוכחיות.",
         providerUnavailable: "אמצעי תשלום זה אינו זמין כעת. בחרו אמצעי אחר או פנו לתמיכה.",
         rateLimited: "יותר מדי ניסיונות. המתינו רגע ונסו שוב.",
         "duplicateCheckout": "כבר מתבצע תשלום עבור תוכנית זו. בדקו את מצבו לפני התחלת תשלום נוסף.",
@@ -23179,8 +23179,8 @@ const heTranslation = {
     reference: "מספר בקשה"
   },
   checkoutSuccess: {
-    checkAgain: "בדוק את התשלום שוב",
-    checkAgainNote: "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
+    "checkAgain": "בדוק את התשלום שוב",
+    "checkAgainNote": "זה מבקש מהשרת לאמת מחדש את התשלום מול הספק. זה אינו מבטיח אישור אם התשלום טרם אומת.",
     verifying: "מאמת תשלום…",
     backToPricing: "חזרה לתוכניות",
     couldNotVerify: "טרם ניתן היה לאמת את התשלום שלך",
@@ -23192,7 +23192,7 @@ const heTranslation = {
     applicationId: "מזהה בקשה",
     securityNotice: "הגישה מופעלת אוטומטית ברגע שספק התשלומים מאשר את התשלום. העברה בנקאית מאושרת ידנית על ידי הצוות שלנו.",
     goToDashboard: "מעבר ללוח הבקרה",
-    contactSupport: "פנה לתמיכה",
+    "contactSupport": "פנה לתמיכה",
     verifyingBadge: "מאמת",
     paymentReceived: "התשלום התקבל. אנו מאמתים את התשלום.",
     beingVerified: "התשלום שלך מאומת. דף זה יתעדכן אוטומטית לאחר אישור התשלום. אל תסגור חלון זה.",
@@ -23249,14 +23249,14 @@ const heTranslation = {
     contactCta: "בקש גישה"
   },
   checkoutStatus: {
-    created: "נוצר",
-    pending: "ממתין לתשלום",
-    processing: "אימות ברשת",
-    confirmed: "מאושר",
-    failed: "נכשל",
+    "created": "נוצר",
+    "pending": "ממתין לתשלום",
+    "processing": "אימות ברשת",
+    "confirmed": "מאושר",
+    "failed": "נכשל",
     rejected: "נדחה",
-    refunded: "הוחזר",
-    disputed: "במחלוקת",
+    "refunded": "הוחזר",
+    "disputed": "במחלוקת",
     canceled: "בוטל",
     pending_manual: "ממתין לבדיקה ידנית"
   },
@@ -23286,10 +23286,10 @@ const heTranslation = {
       rejection_failed: "דחיית הבקשה נכשלה."
     },
     status: {
-      activation_pending: "ממתין להפעלה",
+      "activation_pending": "ממתין להפעלה",
       account_active: "חשבון פעיל",
       rejected: "נדחה",
-      manual_review: "בדיקה ידנית"
+      "manual_review": "בדיקה ידנית"
     }
   },
   profitCalculator: {
@@ -23627,7 +23627,7 @@ const heTranslation = {
     operatorNote: "הערת המפעיל",
     riskDraft: "טקסט טיוטה — ממתין לבדיקה משפטית. Braxel Markets מספקת איתותים בלבד. אנו אינם מנהלים את חשבונך, אינם מחזיקים בכספיך ואינם מבטיחים תוצאה כלשהי. מסחר כרוך בסיכון להפסד.",
     status: {
-      pending: "ממתין",
+      "pending": "ממתין",
       in_review: "בבדיקה",
       info_requested: "נדרש מידע",
       approved: "מאושר",
@@ -23676,7 +23676,7 @@ const heTranslation = {
     },
     statusTitle: "קישור החשבון שלך",
     status: {
-      pending: "ממתין לבדיקה",
+      "pending": "ממתין לבדיקה",
       in_review: "בבדיקה",
       info_requested: "נדרש מידע",
       approved: "מאושר",
@@ -23803,7 +23803,7 @@ const heTranslation = {
     activationNotStarted: "לא התחיל",
     activationPendingTitle: "הפעלה ממתינה",
     activationPendingNotice: "התשלום שלך אושר. החשבון שלך עדיין לא פעיל — ההפעלה ממתינה לבדיקה.",
-    created: "נוצר",
+    "created": "נוצר",
     updated: "עדכון אחרון",
     nextAction: "הפעולה הבאה",
     expiresIn: "פג בעוד {{time}}",
@@ -23820,19 +23820,19 @@ const heTranslation = {
       unknown: "—"
     },
     statuses: {
-      created: "נוצר",
-      pending: "ממתין",
-      processing: "בעיבוד",
-      manual_review: "סקירה ידנית",
-      confirmed: "מאושר",
-      activation_pending: "ממתין להפעלה",
-      active: "פעיל",
-      failed: "נכשל",
-      expired: "פג תוקף",
-      cancelled: "בוטל",
-      refunded: "הוחזר",
-      disputed: "במחלוקת",
-      past_due: "באיחור",
+      "created": "נוצר",
+      "pending": "ממתין",
+      "processing": "בעיבוד",
+      "manual_review": "סקירה ידנית",
+      "confirmed": "מאושר",
+      "activation_pending": "ממתין להפעלה",
+      "active": "פעיל",
+      "failed": "נכשל",
+      "expired": "פג תוקף",
+      "cancelled": "בוטל",
+      "refunded": "הוחזר",
+      "disputed": "במחלוקת",
+      "past_due": "באיחור",
       suspended: "מושהה",
       disconnected: "מנותק"
     },
@@ -23904,7 +23904,7 @@ const heTranslation = {
     tooMany: "Too many records for one request."
   },
   operatorPayments: {
-    manualReviewSubmission: "הגשה לסקירה ידנית",
+    "manualReviewSubmission": "הגשה לסקירה ידנית",
     "title": "תשלומים והפעלות",
     "subtitle": "סקור תשלומים, אשר העברות ידניות ונהל הפעלות.",
     refresh: "רענן",
@@ -23942,7 +23942,7 @@ const heTranslation = {
   errorBoundary: {
     "title": "משהו השתבש",
     message: "לא ניתן לטעון את הדף הזה. נסה שוב.",
-    retry: "טען מחדש את הדף",
+    "retry": "טען מחדש את הדף",
     home: "חזרה לדף הבית"
   },
   truth: {

@@ -161,9 +161,14 @@ check(
   login.includes("navigate(dest.path, { state: dest.state })"),
 );
 const pricing = read("src/pages/Pricing.tsx");
+const planCta = read("src/lib/planCta.ts");
 check(
-  "pricing sends the plan through the shared buy destination",
-  pricing.includes("resolveBuyDestination(planId, signedIn)"),
+  "pricing uses the shared plan CTA hook",
+  pricing.includes("usePlanCta("),
+);
+check(
+  "the shared plan CTA sends the plan through the buy destination",
+  planCta.includes("resolveBuyDestination(planId, signedIn)"),
 );
 const checkoutAccess = read("src/lib/checkoutAccess.ts");
 check(
