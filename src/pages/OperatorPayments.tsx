@@ -147,7 +147,7 @@ function formatDateTime(iso: string | null | undefined): string {
 }
 
 const OperatorPayments = () => {
-  useDocumentMeta("operatorPayments", { noIndex: true });
+  useDocumentMeta("operatorPaymentsReview", { noIndex: true });
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<PaymentItem[]>([]);

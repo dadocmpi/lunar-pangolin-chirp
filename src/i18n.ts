@@ -1534,7 +1534,7 @@ const enTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -3719,7 +3719,7 @@ const ptTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -5904,7 +5904,7 @@ const itTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -8089,7 +8089,7 @@ const esTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -10274,7 +10274,7 @@ const frTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -12457,7 +12457,7 @@ const deTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -14644,7 +14644,7 @@ const ruTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -16825,7 +16825,7 @@ const zhTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -19006,7 +19006,7 @@ const jaTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -21197,7 +21197,7 @@ const arTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
@@ -23382,7 +23382,7 @@ const heTranslation = {
       title: "Payment status | Braxel Markets",
       description: "Check the status of your payment. Access is confirmed only after server-side verification."
     },
-    operatorPayments: {
+    operatorPaymentsReview: {
       title: "Operator - Payments | Braxel Markets",
       description: "Internal operator view for reviewing payments and activations."
     },
