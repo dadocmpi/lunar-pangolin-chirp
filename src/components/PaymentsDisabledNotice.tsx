@@ -75,7 +75,7 @@ export const PaymentsDisabledNotice = ({ planId = null, titleAs = 'h2', compact 
       </div>
     </div>
     <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-4">
-      <Link to="/#plans" className="t-body inline-flex min-h-11 items-center border border-white/30 px-5 font-semibold hover:border-[#D4AF37] hover:text-[#D4AF37]">{text.plans}</Link>
+      <Link to="/#plans" className="t-body inline-flex min-h-11 items-center border border-white/30 px-5 font-semibold hover:border-[#C5A059] hover:text-[#C5A059]">{text.plans}</Link>
       <Link to={requestHref} className="t-body inline-flex min-h-11 items-center bg-[#C5A059] px-5 font-semibold text-[#05070A] hover:bg-[#D6B874]">
         {plan ? text.requestPlan : text.request}
       </Link>

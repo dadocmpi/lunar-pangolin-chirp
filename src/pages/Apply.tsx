@@ -245,7 +245,7 @@ const Apply = () => {
     : "";
 
   const shell = (children: React.ReactNode) => (
-    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#D4AF37] selection:text-black">
+    <div className="min-h-screen bg-[#05070A] text-white selection:bg-[#C5A059] selection:text-black">
       <Navbar />
       <main id="main-content" className="container mx-auto px-4 pb-20 pt-[140px] md:px-8">
         <Link
