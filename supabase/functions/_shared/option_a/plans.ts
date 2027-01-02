@@ -34,7 +34,7 @@ export interface PlanConfig {
 export const PLANS: Record<PlanId, PlanConfig> = {
   starter: {
     id: "starter",
-    name: "Platform Access",
+    name: "Starter",
     priceCents: 200_00, // $200.00
     description: "Early-access platform access.",
     tierReference: "platform",
@@ -42,7 +42,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
   },
   professional: {
     id: "professional",
-    name: "Signal Access",
+    name: "Professional",
     priceCents: 350_00, // $350.00
     description: "Early-access signal access.",
     tierReference: "signals",
@@ -50,7 +50,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
   },
   business: {
     id: "business",
-    name: "Analytics Access",
+    name: "Business",
     priceCents: 600_00, // $600.00
     description: "Early-access analytics access.",
     tierReference: "analytics",
@@ -58,7 +58,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
   },
   enterprise: {
     id: "enterprise",
-    name: "Founder Access",
+    name: "Enterprise",
     priceCents: 820_00, // $820.00
     description: "Early-access founder access.",
     tierReference: "founder",
