@@ -84,6 +84,14 @@ short direct answer (e.g. EN "Contact support to request cancellation.").
 - `legal_documents` body — "… are DRAFTS pending legal review." → "… are published on this site."
 - Test `support-chat-tests.ts` updated to assert these draft notes are absent.
 
+## 7b. `/accounts` disabled-state intro (11 locales)
+
+Removed the implementation detail "Provider links appear only when an official
+affiliate link is configured." from `accounts.disabledBody` in all 11 locales.
+Kept "The account activation flow is not open right now. You can still request
+access and we will explain the next step." and the affiliate-commission
+disclosure.
+
 ## 8. Gates updated to enforce the new rule
 
 - `scripts/check-phase1.mjs` section [10] now asserts no internal placeholders/owner-placeholder component remain.

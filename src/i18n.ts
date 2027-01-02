@@ -1811,7 +1811,7 @@ const enTranslation = {
     riskTitle: "Risk warning",
     riskBody: "Trading in financial markets involves a substantial risk of loss and is not suitable for all investors. Signals are informational and are not investment advice. You execute every operation yourself, in your own account and at your own risk. Past performance is not indicative of future results.",
     disabledTitle: "Request account access",
-    disabledBody: "The account activation flow is not open right now. You can still request access and we will explain the next step. Provider links appear only when an official affiliate link is configured.",
+    disabledBody: "The account activation flow is not open right now. You can still request access and we will explain the next step.",
     disabledProvider: "Accounts are provided by third-party prop firms. Braxel is a technology and signals provider, not the account provider, and does not hold or manage your funds.",
     disabledCta: "CONTACT US"
   },
@@ -3957,7 +3957,7 @@ const ptTranslation = {
     riskTitle: "Aviso de risco",
     riskBody: "Negociar em mercados financeiros envolve um risco substancial de perda e não é adequado a todos os investidores. Os sinais são informativos e não constituem aconselhamento de investimento. É você que executa cada operação, na sua conta e por sua conta e risco. O desempenho passado não é indicativo de resultados futuros.",
     disabledTitle: "Pedir acesso a conta",
-    disabledBody: "O fluxo de ativação de conta não está aberto neste momento. Pode ainda pedir acesso e explicamos o próximo passo. Os links de fornecedores aparecem apenas quando existe um link de afiliado oficial configurado.",
+    disabledBody: "O fluxo de ativação de conta não está aberto neste momento. Pode ainda pedir acesso e explicamos o próximo passo.",
     disabledProvider: "As contas são fornecidas por empresas de prop trading terceiras. A Braxel é fornecedora de tecnologia e sinais, não é a fornecedora da conta e não detém nem gere os seus fundos.",
     disabledCta: "CONTACTAR-NOS"
   },
@@ -6103,7 +6103,7 @@ const itTranslation = {
     riskTitle: "Avviso di rischio",
     riskBody: "Il trading sui mercati finanziari comporta un rischio sostanziale di perdita e non è adatto a tutti gli investitori. I segnali sono informativi e non costituiscono consulenza di investimento. Sei tu a eseguire ogni operazione, nel tuo account e a tuo rischio. I risultati passati non sono indicativi di quelli futuri.",
     disabledTitle: "Richiedi accesso account",
-    disabledBody: "Il flusso di attivazione dell’account non è aperto al momento. Puoi comunque richiedere accesso e ti spieghiamo il passo successivo. I link dei fornitori compaiono solo quando è configurato un link di affiliazione ufficiale.",
+    disabledBody: "Il flusso di attivazione dell’account non è aperto al momento. Puoi comunque richiedere accesso e ti spieghiamo il passo successivo.",
     disabledProvider: "Gli account sono forniti da società di prop trading di terze parti. Braxel è un fornitore di tecnologia e segnali, non il fornitore dell'account, e non detiene né gestisce i tuoi fondi.",
     disabledCta: "CONTATTACI"
   },
@@ -8249,7 +8249,7 @@ const esTranslation = {
     riskTitle: "Advertencia de riesgo",
     riskBody: "Operar en los mercados financieros implica un riesgo sustancial de pérdida y no es adecuado para todos los inversores. Las señales son informativas y no constituyen asesoramiento de inversión. Tú ejecutas cada operación, en tu cuenta y bajo tu propio riesgo. El rendimiento pasado no es indicativo de resultados futuros.",
     disabledTitle: "Solicitar acceso a cuenta",
-    disabledBody: "El flujo de activación de cuenta no está abierto ahora. Aun así puedes solicitar acceso y te explicamos el siguiente paso. Los enlaces de proveedores solo aparecen cuando hay un enlace de afiliado oficial configurado.",
+    disabledBody: "El flujo de activación de cuenta no está abierto ahora. Aun así puedes solicitar acceso y te explicamos el siguiente paso.",
     disabledProvider: "Las cuentas las proporcionan empresas de prop trading de terceros. Braxel es un proveedor de tecnología y señales, no el proveedor de la cuenta, y no custodia ni gestiona tus fondos.",
     disabledCta: "CONTÁCTANOS"
   },
@@ -10395,7 +10395,7 @@ const frTranslation = {
     riskTitle: "Avertissement sur les risques",
     riskBody: "Le trading sur les marchés financiers comporte un risque de perte substantiel et ne convient pas à tous les investisseurs. Les signaux sont informatifs et ne constituent pas un conseil en investissement. Vous exécutez chaque opération vous-même, sur votre compte et à vos propres risques. Les performances passées ne préjugent pas des résultats futurs.",
     disabledTitle: "Demander l’accès à un compte",
-    disabledBody: "Le flux d’activation de compte n’est pas ouvert pour le moment. Vous pouvez tout de même demander l’accès et nous vous expliquerons la prochaine étape. Les liens des fournisseurs n’apparaissent que lorsqu’un lien d’affiliation officiel est configuré.",
+    disabledBody: "Le flux d’activation de compte n’est pas ouvert pour le moment. Vous pouvez tout de même demander l’accès et nous vous expliquerons la prochaine étape.",
     disabledProvider: "Les comptes sont fournis par des sociétés de prop trading tierces. Braxel est un fournisseur de technologie et de signaux, pas le fournisseur du compte, et ne détient ni ne gère vos fonds.",
     disabledCta: "NOUS CONTACTER"
   },
@@ -12539,7 +12539,7 @@ const deTranslation = {
     riskTitle: "Risikohinweis",
     riskBody: "Der Handel an Finanzmärkten birgt ein erhebliches Verlustrisiko und ist nicht für alle Anleger geeignet. Signale sind informativ und keine Anlageberatung. Du führst jede Transaktion selbst in deinem Konto und auf eigenes Risiko aus. Die frühere Wertentwicklung ist kein Hinweis auf künftige Ergebnisse.",
     disabledTitle: "Kontozugang anfragen",
-    disabledBody: "Der Kontoaktivierungsprozess ist derzeit nicht geöffnet. Sie können dennoch Zugang anfragen und wir erklären den nächsten Schritt. Anbieterlinks erscheinen nur, wenn ein offizieller Affiliate-Link konfiguriert ist.",
+    disabledBody: "Der Kontoaktivierungsprozess ist derzeit nicht geöffnet. Sie können dennoch Zugang anfragen und wir erklären den nächsten Schritt.",
     disabledProvider: "Konten werden von Drittanbietern für Prop-Trading bereitgestellt. Braxel ist ein Technologie- und Signal-Anbieter, nicht der Kontenanbieter, und verwahrt oder verwaltet Ihre Gelder nicht.",
     disabledCta: "KONTAKT"
   },
@@ -14687,7 +14687,7 @@ const ruTranslation = {
     riskTitle: "Предупреждение о рисках",
     riskBody: "Торговля на финансовых рынках связана с существенным риском потерь и подходит не всем инвесторам. Сигналы носят информационный характер и не являются инвестиционным советом. Вы исполняете каждую операцию сами, в своём счёте и на свой риск. Прошлые результаты не гарантируют будущих.",
     disabledTitle: "Запросить доступ к счёту",
-    disabledBody: "Процесс активации счёта сейчас не открыт. Вы всё равно можете запросить доступ, и мы объясним следующий шаг. Ссылки поставщиков появляются только когда настроена официальная партнёрская ссылка.",
+    disabledBody: "Процесс активации счёта сейчас не открыт. Вы всё равно можете запросить доступ, и мы объясним следующий шаг.",
     disabledProvider: "Счета предоставляются сторонними prop-фирмами. Braxel — поставщик технологий и сигналов, а не поставщик счёта, и не хранит и не управляет вашими средствами.",
     disabledCta: "СВЯЗАТЬСЯ С НАМИ"
   },
@@ -16829,7 +16829,7 @@ const zhTranslation = {
     riskTitle: "风险提示",
     riskBody: "金融市场交易存在重大亏损风险，并非适合所有投资者。信号仅供参考，不构成投资建议。每一笔操作均由您在您自己的账户中自行执行并自行承担风险。过往表现并不代表未来结果。",
     disabledTitle: "申请账户访问",
-    disabledBody: "账户激活流程目前未开放。您仍可申请访问，我们会说明下一步。只有在配置了官方联盟链接时才会显示提供商链接。",
+    disabledBody: "账户激活流程目前未开放。您仍可申请访问，我们会说明下一步。",
     disabledProvider: "账户由第三方自营交易公司提供。Braxel 是技术和信号提供商，不是账户提供商，也不持有或管理您的资金。",
     disabledCta: "联系我们"
   },
@@ -18971,7 +18971,7 @@ const jaTranslation = {
     riskTitle: "リスク警告",
     riskBody: "金融市場での取引には大きな損失リスクがあり、すべての投資家に適しているわけではありません。シグナルは情報提供のみを目的とし、投資助言ではありません。すべての取引はご自身の口座で、自己責任で実行されます。過去の実績は将来の結果を示すものではありません。",
     disabledTitle: "アカウントアクセスを申請",
-    disabledBody: "アカウント有効化フローは現在開いていません。それでもアクセスを申請でき、次のステップを説明します。提供者リンクは、公式アフィリエイトリンクが設定されている場合にのみ表示されます。",
+    disabledBody: "アカウント有効化フローは現在開いていません。それでもアクセスを申請でき、次のステップを説明します。",
     disabledProvider: "口座は第三者のプロップファームが提供します。Braxel はテクノロジーとシグナルの提供者であり、口座の提供者ではなく、お客様の資金を保有・管理しません。",
     disabledCta: "お問い合わせ"
   },
@@ -21123,7 +21123,7 @@ const arTranslation = {
     riskTitle: "تحذير المخاطر",
     riskBody: "ينطوي التداول في الأسواق المالية على مخاطر خسارة كبيرة ولا يناسب جميع المستثمرين. الإشارات لأغراض معلوماتية وليست نصيحة استثمارية. أنت تنفّذ كل عملية بنفسك في حسابك وعلى مسؤوليتك. الأداء السابق ليس مؤشرًا على النتائج المستقبلية.",
     disabledTitle: "اطلب الوصول إلى الحساب",
-    disabledBody: "مسار تفعيل الحساب غير مفتوح حاليًا. يمكنك مع ذلك طلب الوصول وسنوضح الخطوة التالية. تظهر روابط المزودين فقط عند تكوين رابط تابع رسمي.",
+    disabledBody: "مسار تفعيل الحساب غير مفتوح حاليًا. يمكنك مع ذلك طلب الوصول وسنوضح الخطوة التالية.",
     disabledProvider: "يتم توفير الحسابات من قبل شركات تداول خاصة تابعة لجهات خارجية. Braxel هي مزود للتكنولوجيا والإشارات، وليست مزود الحساب، ولا تحتفظ بأموالك أو تديرها.",
     disabledCta: "اتصل بنا"
   },
@@ -23269,7 +23269,7 @@ const heTranslation = {
     riskTitle: "אזהרת סיכון",
     riskBody: "מסחר בשווקים פיננסיים כרוך בסיכון משמעותי להפסד ואינו מתאים לכל המשקיעים. האיתותים הם למטרות מידע ואינם ייעוץ השקעות. אתה מבצע כל פעולה בעצמך, בחשבונך ועל אחריותך. ביצועי העבר אינם מעידים על תוצאות עתידיות.",
     disabledTitle: "בקש גישה לחשבון",
-    disabledBody: "תהליך הפעלת החשבון אינו פתוח כעת. עדיין ניתן לבקש גישה ונסביר את הצעד הבא. קישורי ספקים מופיעים רק כאשר מוגדר קישור שותפים רשמי.",
+    disabledBody: "תהליך הפעלת החשבון אינו פתוח כעת. עדיין ניתן לבקש גישה ונסביר את הצעד הבא.",
     disabledProvider: "החשבונות מסופקים על ידי חברות פרופ טריידינג צד שלישי. Braxel היא ספקית טכנולוגיה ואיתותים, לא ספקית החשבון, ואינה מחזיקה או מנהלת את כספיך.",
     disabledCta: "צור קשר"
   },
