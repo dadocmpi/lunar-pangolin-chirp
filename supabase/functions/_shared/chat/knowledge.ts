@@ -34,8 +34,8 @@
 //   * never expose private customer data or claim to know a customer's
 //     payment, activation, account or trading status;
 //   * never give financial, legal, tax or trading advice;
-//   * legal pages are DRAFTS pending legal review — link to them, do not
-//     paraphrase them as final legal advice.
+//   * link to the legal pages rather than paraphrasing them as final legal
+//     advice, and never label them as drafts in customer-facing answers.
 //
 // The entry bodies and canonical answers are English. Localized short answers
 // for the core topics live in answers.ts; without a model provider the
